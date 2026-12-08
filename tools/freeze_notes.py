@@ -1,5 +1,6 @@
 """Freeze a bounded public OpenStreetMap Notes sample for offline replay."""
 
+import argparse
 import hashlib
 import json
 import re
@@ -62,6 +63,9 @@ def select_notes(features):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=ROOT / "artifacts" / "notes.refresh.js")
+    args = parser.parse_args()
     req = urllib.request.Request(
         SOURCE, headers={"User-Agent": "MapNoteFinalsPrototype/1.0 (one offline snapshot)"}
     )
@@ -78,8 +82,10 @@ def main():
         "sourceRows": len(features),
         "notes": notes,
     }
-    destination = ROOT / "data" / "notes.js"
-    destination.parent.mkdir(exist_ok=True)
+    destination = args.out.resolve()
+    if destination == ROOT / "data" / "notes.js":
+        parser.error("The judging snapshot is versioned. Choose a separate output path.")
+    destination.parent.mkdir(parents=True, exist_ok=True)
     encoded = json.dumps(data, ensure_ascii=False, indent=2)
     temporary = destination.with_suffix(".tmp")
     temporary.write_text("globalThis.OSM_SNAPSHOT = " + encoded + ";\n", encoding="utf-8")
