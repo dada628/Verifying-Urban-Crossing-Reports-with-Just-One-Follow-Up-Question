@@ -15,9 +15,9 @@ const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 function Diagram({area:g,data:p,zoom}:{area:Area;data:Props;zoom:number}){
   const path=(points:Point[])=>"M"+points.map(pt=>local(g,pt).join(",")).join("L")+"Z";
   const near=p.pending.includes("L0"),far=p.pending.includes("LN");
-  const span=g.far*1.4/zoom;
+  const span=g.far*(p.expanded?1.64:1.4)/zoom;
   const unit=span/44;
-  const [dx,dy]=p.expanded?local(g,g.aim):[0,0];
+  const [dx,dy]=p.expanded&&zoom>1?local(g,g.aim):[0,0];
   return <svg className="schematic" role="img" aria-label="离线相对方位示意图，北朝上"
     viewBox={[dx-span,dy-span,span*2,span*2].join(" ")}>
     <g fill="none" stroke="#b1c5dc" strokeWidth=".12" strokeDasharray=".8 1">
@@ -26,7 +26,7 @@ function Diagram({area:g,data:p,zoom}:{area:Area;data:Props;zoom:number}){
     </g>
     <path d={p.east?path(g.eastRing):path(g.outer)+path(g.inner)} fillRule="evenodd"
       stroke={far?blue:muted} strokeWidth=".4" strokeDasharray="1.2 .9" fill={far?blue:"none"} fillOpacity=".12"/>
-    <path d={path(g.inner)} stroke={near?teal:muted} strokeWidth=".4" fill={near?teal:"none"} fillOpacity=".24"/>
+    <path d={path(p.east?g.eastPin:g.inner)} stroke={near?teal:muted} strokeWidth=".4" fill={near?teal:"none"} fillOpacity=".24"/>
     {p.expanded&&<path d={path(g.focus)} stroke={amber} strokeWidth=".45" fill="#ffbf52" fillOpacity=".43"/>}
     {p.priority&&<circle cx={local(g,p.priority)[0]} cy={local(g,p.priority)[1]} r={1.9} stroke="white" strokeWidth=".55" fill={amber}/>}
     <g transform={'scale('+unit+')'}>
@@ -44,9 +44,10 @@ export default function CoordinateMap(p:Props){
   const {lat,lon}=p.pin;
   const g=useMemo(()=>geometry({lat,lon},actionRules),[lat,lon]);
   const root=useRef<HTMLDivElement>(null);
-  const instance=useRef<MapInstance|null>(null);
+
   const [source,setSource]=useState<"local"|"osm">("local");
   const [status,setStatus]=useState("loading");
+  const [failure,report]=useState("");
   const [retry,attempt]=useState(0);
   const [zoom,setZoom]=useState(1);
   const reset=useRef(()=>{});
@@ -61,57 +62,70 @@ export default function CoordinateMap(p:Props){
     setStatus("loading");setZoom(1);
     const close=()=>{
       dead=true;clearTimeout(timer);observer?.disconnect();
-      map?.remove();instance.current=null;reset.current=()=>{};
+      map?.remove();reset.current=()=>{};
     };
-    const failed=()=>{if(!dead){setStatus("failed");close();}};
-    let timer=setTimeout(failed,4500);
+    const failed=(why:string)=>{if(!dead){report(why);setStatus("failed");close();}};
+    let timer=setTimeout(()=>failed("加载超时"),4500);
     void import("leaflet").then(L=>{
       if(dead)return;
       if(!L.Browser.svg)throw Error("NO_VECTOR_LAYER");
       const m=map=L.map(el,{center:g.center,zoom:18,maxZoom:22,minZoom:15,zoomSnap:.1,
         zoomAnimation:false,markerZoomAnimation:false,fadeAnimation:false,
         scrollWheelZoom:false,attributionControl:false,keyboard:true});
-      instance.current=m;
+
       const fit=()=>{
         m.invalidateSize({animate:false});
         m.fitBounds(g.outer,{padding:[28,28],animate:false});
       };
       reset.current=fit;
       fit();
-      observer=new ResizeObserver(()=>{if(!dead)m.invalidateSize({animate:false});});
+      let width=el.clientWidth;
+      observer=new ResizeObserver(()=>{
+        if(!dead&&width!==el.clientWidth){width=el.clientWidth;fit();}
+      });
       observer.observe(el);
       const tile=L.tileLayer(street?"https://tile.openstreetmap.org/{z}/{x}/{y}.png":"/survey-grid.svg",
         {maxNativeZoom:street?19:22,maxZoom:22,crossOrigin:"anonymous",referrerPolicy:"origin",noWrap:true,keepBuffer:0});
-      tile.on("tileerror",()=>queueMicrotask(failed));
-      tile.on("loading",()=>{clearTimeout(timer);timer=setTimeout(failed,4500);});
+      tile.on("tileerror",()=>queueMicrotask(()=>failed("瓦片未加载")));
+      tile.on("loading",()=>{clearTimeout(timer);timer=setTimeout(()=>failed("加载超时"),4500);});
       tile.on("load",()=>{if(!dead){clearTimeout(timer);setStatus("ready");}});
       tile.addTo(m);
       const layer=(points:Point[]|Point[][],color:string,fillOpacity:number,css:string,dashArray?:string)=>
         L.polygon(points,{color,weight:2,fillOpacity,dashArray,interactive:false,className:css,smoothFactor:0}).addTo(m);
       if(east)layer(g.outer,muted,0,"reference-ring","2 6");
       layer(east?g.eastRing:[g.outer,g.inner],far?blue:muted,far?.12:0,"nearby-ring","7 5");
-      layer(g.inner,near?teal:muted,near?.25:0,"pin-ring");
-      if(expanded)layer(g.focus,amber,.27,"extension-ring");
+      const tag=(where:Point,caption:string)=>{
+        L.marker(where,{interactive:false,keyboard:false,icon:L.divIcon({
+          className:"ruler-label",html:caption,iconSize:[46,20],iconAnchor:[23,10]
+        })}).addTo(m);
+      };
+      tag(g.outer[30],g.far+" m");
+      tag(g.inner[60],g.near+" m");
+      layer(east?g.eastPin:g.inner,near?teal:muted,near?.25:0,"pin-ring");
+      if(expanded){
+        layer(g.focus,amber,.27,"extension-ring");
+        tag(g.aim,"方位参考");
+      }
       L.marker(g.center,{keyboard:false,interactive:false,icon:L.divIcon({className:"origin-pin",
-        iconSize:[24,32],iconAnchor:[12,32],html:'<span></span>'})}).addTo(m);
+        iconSize:[24,32],iconAnchor:[12,29],html:'<span></span>'})}).addTo(m);
       if(north!==undefined&&west!==undefined){
         L.circleMarker([north,west],{radius:6,weight:2,color:"white",fillColor:amber,fillOpacity:1,
           className:"priority-pin"}).addTo(m).bindTooltip("优先核验 · 演练",{permanent:true,direction:"right"});
       }
       L.control.scale({imperial:false}).addTo(m);
       if(expanded){
-        const z=m.getZoom()+.35;
+        const z=m.getZoom()-.34;
         if(reduce())m.setView(g.aim,z,{animate:false});
         else m.flyTo(g.aim,z,{duration:.6});
       }
-    }).catch(failed);
+    }).catch(()=>failed("地图初始化失败"));
     return ()=>{if(!dead)close();};
   },[g,street,retry,expanded,east,near,far,north,west]);
 
   return <div className="survey" data-scope={p.scope} data-source={fallback?"svg":street?"osm":"grid"}
     data-map={status} data-sector={expanded?"expanded":east?"east":"around"} data-pending={p.pending.join(",")}>
     <div className="map-frame">
-      <div ref={root} className="coordinate-map" aria-label="地理核验范围，方向键平移，加减键缩放" hidden={fallback}/>
+      <div key={source+retry} ref={root} className="coordinate-map" aria-label="地理核验范围，方向键平移，加减键缩放" aria-hidden={fallback} inert={fallback}/>
       {fallback&&<>
         <Diagram area={g} data={p} zoom={zoom}/>
         <div className="svg-zoom">{[1,-1].map(k=><button key={k} aria-label={k>0?"放大":"缩小"}
@@ -128,9 +142,9 @@ export default function CoordinateMap(p:Props){
       <span data-on={far}>LN · {g.near}–{g.far} m{east&&" 东侧"}{!far&&" 非待核"}</span>
       {p.risk&&<b>施工遮挡待核</b>}{p.image&&<b>图像待核</b>}
       {fallback&&<button onClick={()=>attempt(v=>v+1)}>重试底图</button>}
-      {p.streets&&<button onClick={()=>setSource(street?"local":"osm")}>{street?"本地网格":"在线街道图 ↗"}</button>}
+      {p.streets&&<button title="联网后仅加载当前区域的 OpenStreetMap 瓦片，位置仅供参考" onClick={()=>setSource(street?"local":"osm")}>{street?"本地网格":"在线街道图 ↗"}</button>}
     </div>
-    {fallback&&<p role="status">底图不可用，已切换方位示意。网格不表示道路。</p>}
+    {fallback&&<p role="status">{failure}，已切换方位示意。网格不表示道路。</p>}
     {expanded&&<p className="extension">东北方位示意 · 黄色区域用于聚焦，非实测边界。请分开核对两处设施。</p>}
     {p.priority&&<p>演练优先点　{p.priority.join(", ")} · 暂核销 LN</p>}
     {p.withdrawn&&<p>已撤回优先位置 · 恢复邻近查找 LN</p>}

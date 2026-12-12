@@ -29,7 +29,7 @@ export function geometry(pin:Coordinates,rules:Rules){
     });
   }
   const inner=arc(near),outer=arc(far);
-  return {center,near,far,inner,outer,east:arc(far,180),quadrant:arc(far,90),
+  return {center,near,far,inner,outer,east:arc(far,180),eastPin:arc(near,180),quadrant:arc(far,90),
     eastRing:arc(far,180).concat(arc(near,180).reverse()),
     focus:arc(far,90).concat(arc(near,90).reverse()),aim:arc(far*.55,45).at(-1)!};
 }

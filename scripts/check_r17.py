@@ -35,12 +35,12 @@ def verify():
     assert data["distances"]==["L0","L0","LN","LN","LN",None]
     for p,g in zip(pins,data["sets"],strict=True):
         assert g["center"]==[p["lat"],p["lon"]]
-        for name,r in [("inner",5),("outer",30),("east",30),("quadrant",30)]:
+        for name,r in [("inner",5),("outer",30),("east",30),("eastPin",5),("quadrant",30)]:
             vertices=g[name]
             assert len(vertices)>=17
             error=max(abs(distance(p,q)-r) for q in vertices)
             assert error<0.001
-            if name in ("east","quadrant"):
+            if name in ("east","eastPin","quadrant"):
                 assert all(q[1]>=p["lon"]-1e-9 for q in vertices)
             if name=="quadrant":
                 assert all(q[0]>=p["lat"]-1e-8 for q in vertices)

@@ -125,7 +125,7 @@ function ActionLedger({view}:{view:View}) {
   return <div className="ledger" data-gate={a.gate}>
     <h2><Icon name="queue"/>核验动作<small>合计 <b>{a.total_cost}</b> 个工作单元</small></h2>
     {a.lines.map(l=><div className="unit" key={l.action} data-action={l.action}>
-      <code>{l.action}</code><span>{task(l)}</span><strong>× {l.cost}</strong>
+      <code>{l.action}</code><span>{view.t02.gate.sector==="east"&&l.action==="LN"?"限标注点以东 · ":""}{task(l)}</span><strong>× {l.cost}</strong>
     </div>)}
     <div className="route-evidence">
       <strong>{gates[a.gate]}</strong>
@@ -171,7 +171,7 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
   const {lat,lon}=s.coordinates;
   const phase=status?.phase??h.state;
   const dual=entry.checkpoint==="A";
-  const expanded=!!b&&h.target.includes("东北侧");
+  const expanded=!!b&&/东北(方|侧)/.test(h.target)&&b.proof.links.some(l=>/\bNE\b|north.?east/i.test(l.quote));
   const price=status?.total_cost??plan.total_cost;
   const title=status?({LOCKED:"问句已锁定",AWAITING_REPLY:"等待答复",PRIORITIZED:"优先核验",WAIT:"待人工取证",SELECTED:"问句已选"})[status.phase]:stateLabels[h.state];
   const [copied,setCopied]=useState("");
@@ -193,14 +193,14 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
     } catch {setCopied("请手动选择草稿复制");}
   }
   return <div className="scene" onClick={desk.visit}>
-    <div className="context">
+    <div className="context" tabIndex={-1}>
       <strong>#{entry.case_id}</strong><span>{s.source_tag==="OSM_BENCHMARK"?"国际公开基准":s.source_tag==="SYNTHETIC_DRILL"?"独立合成演练":"中文迁移演示"}</span>
       <span><Icon name="clock"/> {b?"B":entry.checkpoint} · {s.cutoff_utc}</span>
       <b>{title}</b><span>{dual?desk.seal.stage:"本地回放"}</span>
     </div>
     <article data-note-id={entry.case_id}>
       <div className="case-meta"><b>#{entry.case_id}</b><span>{entry.source_tag}</span></div>
-      <h1>{entry.title}</h1>
+      <h1>{entry.title}</h1>{b&&<div className="revealed-target">{h.target}</div>}
       <div className="cut"><Icon name="clock"/>截点 {b?"B":entry.checkpoint}<Time utc={s.cutoff_utc}/></div>
       <div className="location">
         <h2><Icon name="pin"/>{s.source_tag==="DOMAIN_EXTENSION_DEMO"?"模拟坐标":"报错坐标"}<small>{lat}, {lon}</small></h2>
@@ -217,7 +217,7 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
       {!b&&!status&&<Qualification view={view} toggle={toggle}/>}
       {opened&&!b&&!status&&<RankPanel view={view}/>}
     </article>
-    <aside data-state={phase}>
+    <aside id="task-desk" tabIndex={-1} data-state={phase}>
       <div className="state"><div><b>{phase}</b><strong>{title}</strong><small>{price} 项待核</small></div>
         <p>{status?last?.withdrawal?"已撤回旧依据，恢复完整核验。":status.reason:causes[h.reason_codes[0]]}</p></div>
       {dual&&<a className="review-entry" href="#review-lock">{b?"查看首判与历史对照":desk.seal.stage+" · 进入审阅"} <Icon name="arrow"/></a>}
@@ -225,7 +225,7 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
       {(b||status)&&<div className="current-plan">
         <b>当前待核 · 成本 {price}</b>
         {actions.map(id=><p key={id}>{id}　{actionRules.actions.find(x=>x.id===id)?.task}</p>)}
-        {last?.draft.map((d,i)=><p key={i}>{d}</p>)}
+        {last?.draft.filter(d=>!actionRules.actions.some(a=>d===a.task)).map((d,i)=><p key={i}>{d}</p>)}
       </div>}
       {view.proof.error && <div className="guard-notice" role="status">
         <strong>{view.proof.error==="MODEL_INVALID_OUTPUT_EXHAUSTED"?"AI 输出格式无效，修复次数已用尽":
@@ -278,7 +278,7 @@ export default function Workbench({entries,initial,issue}:{entries:Entry[];initi
     } catch(e) {if(!current.signal.aborted) setError(message(e));}
   }
   return <>
-    <header><div className="brand"><span className="crosswalk"/><strong>只补问一句</strong>
+    <a className="skip" href="#task-desk">跳至核验操作</a><header><div className="brand"><span className="crosswalk"/><strong>只补问一句</strong>
       <span className="subtitle">过街设施核验工作台</span>
       <span className="offline">离线回放 <small>免 Key</small></span></div></header>
     <main>

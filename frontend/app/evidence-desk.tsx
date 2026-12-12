@@ -11,6 +11,7 @@ type Jump={anchor:HTMLAnchorElement;key:string;segment:string;visual:boolean;lat
 export function useDesk(view:View){
   const [seal,setSeal]=useState<Seal>({later:null,stage:"首判未锁定"});
   const [flow,setFlow]=useState<WorkflowView|null>(null);
+  const [assist,setAssist]=useState(false);
   const [photo,showPhoto]=useState(!!view.vision.output);
   const [jump,setJump]=useState<Jump|null>(null);
   const last=flow?.steps.at(-1);
@@ -27,6 +28,7 @@ export function useDesk(view:View){
   const validJump=jump&&(!jump.later||b)&&jump.key===scope(jump.later)?jump:null;
   const previous=!!b&&!!validJump&&!validJump.later;
   const showing=previous?view.snapshot:snapshot;
+  const observations=!previous&&b?b.packet.extraction.observations:view.extraction.observations;
   const links=previous?view.proof.links:b?.proof.links??view.proof.links;
   const prefix=showing===view.snapshot?"ref-":"later-";
   const selected=validJump?.segment??"";
@@ -52,6 +54,11 @@ export function useDesk(view:View){
   useEffect(()=>{
     const clear=()=>{if(location.hash)history.replaceState(history.state,"",location.pathname+location.search);};
     clear();setJump(null);
+    if(b){
+      const region=document.querySelector<HTMLElement>(".context");
+      region?.focus({preventScroll:true});
+      region?.scrollIntoView({block:"start",behavior:"instant"});
+    }
     return clear;
   },[b]);
 
@@ -67,7 +74,8 @@ export function useDesk(view:View){
     const visual=approved.visual_evidence.includes(segment);
     const allowed=(later?b!.packet.review:view.snapshot).allowed_segments.some(s=>s.segment_id===segment);
     if(!(visual||allowed)||channel==="cue"&&!visual)return;
-    history.replaceState(history.state,"",a.hash);
+    if(channel==="ref"||channel==="cue")location.replace(a.hash);
+    else history.replaceState(history.state,"",a.hash);
     showPhoto(visual);
     setJump({anchor:a,key:scope(later),segment,visual,later});
   }
@@ -90,8 +98,10 @@ export function useDesk(view:View){
       {["原文时间线","图像证据"].map((title,i)=><button key={i} id={"tab-"+i} role="tab"
         tabIndex={i===Number(photo)?0:-1} aria-controls={"panel-"+i} aria-selected={i===Number(photo)}
         onClick={()=>choose(!!i)}>{title} <small>{i?view.vision.output?.visual_cues.length??0:showing.allowed_segments.length}</small></button>)}
-      {validJump&&<button className="go-back" onClick={back}>↩ 返回出处</button>}
+      {validJump&&<button className="go-back" onClick={back}>↩ 返回草稿</button>}
     </div>
+    {!photo&&snapshot.source_tag==="OSM_BENCHMARK"&&<label className="assist">
+      <input type="checkbox" checked={assist} onChange={e=>setAssist(e.target.checked)}/>显示中文观察摘要</label>}
     {b&&<p className="view-caption">{previous?"正在回查 A · 原始截点":"B · 揭晓后可见"}　{showing.cutoff_utc}</p>}
   </>;
   const timeline=<div id="panel-0" role="tabpanel" aria-labelledby="tab-0" hidden={photo}>
@@ -104,6 +114,8 @@ export function useDesk(view:View){
           <time dateTime={seg.visible_at_utc}>{seg.visible_at_utc.replace("T"," ").replace("Z"," UTC")}</time>
           <code>{id}</code>{fresh&&<small>新增</small>}</div>
         <blockquote lang={snapshot.source_tag==="DOMAIN_EXTENSION_DEMO"?"zh-CN":"en"}>{seg.text}</blockquote>
+        {assist&&seg.text&&observations.filter(o=>o.refs.some(r=>r.segment_id===id)).map(o=>
+          <p className="gloss" key={o.id}>辅助摘要 · {o.summary}</p>)}
         {!seg.text&&<small>无正文 · 仅时间线事件</small>}
         {rows.length>0&&<div className="observation">{rows.map((r,i)=>
           <span key={i}>{r.observation_id}{selected===id&&<q>{r.quote}</q>}</span>)}</div>}

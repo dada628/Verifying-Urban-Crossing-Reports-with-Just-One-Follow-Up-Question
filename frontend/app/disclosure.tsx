@@ -78,6 +78,14 @@ export default function Disclosure({view,update}:{view:View;update:(s:{later:Ass
   const [error,setError]=useState("");
   const [busy,setBusy]=useState(false);
   const pending=useRef<AbortController|null>(null);
+  const button=useRef<HTMLButtonElement>(null);
+  const restore=useRef(false);
+  useEffect(()=>{
+    if(!busy&&restore.current){
+      if(!result&&document.activeElement===document.body)button.current?.focus({preventScroll:true});
+      restore.current=false;
+    }
+  },[busy,result]);
   const a=session?.current,r=session?.receipt,dirty=!!a && note!==a.draft.reviewer_note;
   useEffect(()=>{
     update({later:only?null:result?.later??null,
@@ -88,6 +96,7 @@ export default function Disclosure({view,update}:{view:View;update:(s:{later:Ass
   async function send(action:"read"|"assess"|"lock"|"reveal"){
     if(pending.current)return;
     const ctl=new AbortController();pending.current=ctl;
+    restore.current=!!document.activeElement?.closest(".seal-actions");
     setBusy(true);setError("");setResult(null);
     const timer=setTimeout(()=>ctl.abort(),12000);
     try {
@@ -134,8 +143,8 @@ export default function Disclosure({view,update}:{view:View;update:(s:{later:Ass
         <code>{r.lock_id}</code><code>输入　{r.input_fingerprint}</code><code>完整草稿　{r.draft_fingerprint}</code></div>}</>}
     {error&&<p role="alert">{error}</p>}
     <div className="seal-actions">
-      {!a&&<button onClick={()=>send("read")} disabled={busy}>{error?"重新读取首判":"审阅首判"}</button>}
-      {a&&<><button disabled={busy} onClick={()=>send(dirty?"assess":r?"reveal":"lock")}>
+      {!a&&<button ref={button} onClick={()=>send("read")} disabled={busy}>{error?"重新读取首判":"审阅首判"}</button>}
+      {a&&<><button ref={button} disabled={busy} onClick={()=>send(dirty?"assess":r?"reveal":"lock")}>
         {dirty?"保存新版本":r?"揭晓历史":"锁定首判"}</button>
         <button disabled={busy} className="subtle" onClick={()=>send("read")}>读取已保存版本</button></>}
       {busy&&<span role="status">正在复核指纹与版本…</span>}

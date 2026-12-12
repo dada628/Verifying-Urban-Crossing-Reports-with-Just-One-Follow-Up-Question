@@ -38,7 +38,10 @@ article h1{font-size:23px;margin-top:3px}
 .location .extension{color:#874107;background:#fff3dc;padding:7px 10px}
 .map-frame{border:1px solid #c1d2e6;border-radius:6px;margin:7px 0 10px}
 .coordinate-map,.schematic{height:clamp(304px,35vh,456px);width:100%;background-color:#edf3fa;background-image:linear-gradient(#dce6f4 1px,transparent 1px),linear-gradient(90deg,#dce6f4 1px,transparent 1px);background-size:32px 32px}
-.coordinate-map[hidden],[role=tabpanel][hidden]{display:none}
+[role=tabpanel][hidden]{display:none}
+.coordinate-map[aria-hidden=true]{position:absolute;inset:0;visibility:hidden}
+.ruler-label{pointer-events:none}
+.survey .map-frame .ruler-label{font-size:10px}
 .origin-pin span{display:block;width:24px;height:24px;background:#1558bf;border:3px solid white;border-radius:100% 100% 100% 0;transform:rotate(-45deg);box-shadow:-2px 2px 8px #1c3e7950}
 .origin-pin span:after{content:"";position:absolute;inset:6px;background:white;border-radius:50%}
 .map-frame .leaflet-bar,.svg-zoom,.recenter,.north,.map-label{border:1px solid #c2d1e3;border-radius:5px;background:#fff;color:var(--ink);font-size:12px;box-shadow:0 1px 3px #27487715}
@@ -125,3 +128,17 @@ footer{margin-block:16px}
   .group h3{display:none}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+.ruler-label{font:600 11px/19px "Segoe UI","Microsoft YaHei",sans-serif;white-space:nowrap;text-align:center;border:1px solid #b9d2ec;border-radius:10px;background:#ffffffef;color:#174e97}
+aside .ledger .unit strong{font:600 13px/1.5 Consolas,monospace;color:#495d79}
+aside .ledger .unit{padding:8px 0}
+aside .ledger .route-evidence{margin-top:10px}
+aside .ledger details{margin-top:8px}
+.skip{position:fixed;top:6px;left:6px;background:white;color:#124789;padding:10px;z-index:3000;transform:translateY(-160%)}
+.skip:focus{transform:none}
+.revealed-target{padding:7px 10px;margin-bottom:8px;background:#fff2cd;color:#683a0b;border-left:3px solid #c77815}
+
+.assist{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;cursor:pointer;width:fit-content;margin-left:auto}
+.assist input{accent-color:var(--blue)}
+.gloss{font-size:13px;color:#3c536e;background:#f2f6fc;padding:5px 9px}
+article .timeline section{scroll-margin-top:10vh}
