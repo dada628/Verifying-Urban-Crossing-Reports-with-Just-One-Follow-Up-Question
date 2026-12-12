@@ -54,7 +54,11 @@ def test_write_matrix_tamper(captured,key,value,target):
         setattr(p.decision.branch_matrix[2],key,value)
     else:
         rank=a["plan"]["ranking"]
-        rank["scores" if target=="production" else target][0]["branch_matrix"][2][key]=value
+        row=rank["scores" if target=="production" else target][0]["branch_matrix"][2]
+        if target=="diagnostic":
+            value={"catalog_id":"cat_nearby_location_1.0","question_id":"q_location"}.get(key,value)
+        assert row[key]!=value
+        row[key]=value
     with pytest.raises(ValueError):
         check_plan(p,a,proof)
 
