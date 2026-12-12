@@ -38,13 +38,13 @@ class ActionPlan(SnapshotKey):
 
 class ObstructionGuard:
     @staticmethod
-    def inspect(observations, cues, clauses):
+    def inspect(observations, cues, clauses, degraded):
         risks = []
         for o in observations:
             for ref in o.refs:
                 parts = clauses[ref.segment_id]
                 # Fallback observations preserve the complete source, including punctuation.
-                quotes = parts if o.summary == "冻结原文，待人工核验" else [ref.quote]
+                quotes = parts if degraded else [ref.quote]
                 for q in quotes:
                     for kind in active_risks(q, parts):
                         item = Risk(reason=kind, observation_id=o.id, segment_id=ref.segment_id, cue_id=None)
@@ -65,6 +65,8 @@ JUNCTION = re.compile(r"\b(?:at|on)\b.+\b(?:junction|intersection) (?:with|of) \
 PRESENCE = re.compile(r"\b(?:is there|check|verify|confirm)\b[^.?!]*\b(?:pedestrian )?crossing\b", re.I)
 STRIPES = re.compile(r"磨损.{0,8}白色条纹|残留.{0,6}条纹|worn (?:white )?(?:stripes|markings)", re.I)
 ORIGIN = re.compile(r"原标注点|原点|at the (?:pin|marked point)", re.I)
+UNCERTAIN = re.compile(r"\b(?:no|not|possibly|perhaps|maybe|might|unsure|unclear|uncertain|"
+                       r"probably|could be|may be)\b|没有|未见|可能|不确定|疑似|并非|并未", re.I)
 
 
 def direct_action(observations, clauses):
@@ -76,7 +78,7 @@ def direct_action(observations, clauses):
         for ref in o.refs:
             for context in clauses[ref.segment_id]:
                 q = ref.quote
-                if q not in context:
+                if q not in context or UNCERTAIN.search(context):
                     continue
                 action = None
                 if o.kind == "POSITION_CLUE" and OFFSET.search(q) and not context.endswith(("?", "？")):
@@ -99,7 +101,7 @@ def route(review: ReviewInput, facts: Extraction, *, degraded=False):
     facts.check_against(review)
     observations = [o for o in facts.observations if not o.timeline_only]
     clauses = {s.segment_id: [part for _, part in claims_in(s.text)] for s in review.allowed_segments}
-    risks = ObstructionGuard.inspect(observations, facts.visual_cues, clauses)
+    risks = ObstructionGuard.inspect(observations, facts.visual_cues, clauses, degraded)
     require(bool(risks) == facts.obstruction_signal, "OBSTRUCTION_MISMATCH", "风险与已核依据不符")
     kinds = {c.finding_kind for c in facts.visual_cues}
     absence = any(o.kind == "REPORTED_ABSENCE" for o in observations)

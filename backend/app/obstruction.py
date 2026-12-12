@@ -9,9 +9,9 @@ PATTERNS = {
                      r"视线(?:被遮挡|受阻)|遮挡视线|被挡住看不清",
 }
 OBSTRUCTION = re.compile("|".join(f"(?P<{k}>{v})" for k,v in PATTERNS.items()), re.I)
-NEGATED = re.compile(r"(?:\b(?:no|without|not|no longer)(?: any)?\s+|没有|并无|无|未见|没有发现|未被)$", re.I)
+NEGATED = re.compile(r"(?:\b(?:no|without|not|no longer)(?: any)?\s+|没有|并无|无|未见|没有发现|未被|未|不)$", re.I)
 CLEARED = re.compile(r"^\s*(?:(?:has been|was|is|were|are|have been)\s+)?(?:removed|cleared|gone|"
-                     r"does not block|not blocking|已(?:经)?(?:拆除|撤除|移除)|不遮挡|未遮挡)", re.I)
+                     r"does not block|not blocking|已(?:经)?(?:拆除|撤除|移除)|(?:并)?(?:不|未)遮挡)", re.I)
 
 
 def hazards(text):
