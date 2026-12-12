@@ -1,0 +1,80 @@
+{
+  "version": "r03.1",
+  "initial": {
+    "4927158": {
+      "source_tag": "OSM_BENCHMARK",
+      "group_id": "event-4927158",
+      "path": "replay/4927158-A.json",
+      "cutoff_utc": "2026-09-23T09:34:44Z",
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5"
+    },
+    "5522687": {
+      "source_tag": "OSM_BENCHMARK",
+      "group_id": "event-5522687",
+      "path": "replay/5522687.json",
+      "cutoff_utc": "2026-09-16T16:14:29Z",
+      "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0"
+    },
+    "5587611": {
+      "source_tag": "OSM_BENCHMARK",
+      "group_id": "event-5587611",
+      "path": "replay/5587611.json",
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9"
+    },
+    "5598799": {
+      "source_tag": "OSM_BENCHMARK",
+      "group_id": "event-5598799",
+      "path": "replay/5598799.json",
+      "cutoff_utc": "2026-10-24T21:28:09Z",
+      "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113"
+    },
+    "5625401": {
+      "source_tag": "OSM_BENCHMARK",
+      "group_id": "event-5625401",
+      "path": "replay/5625401.json",
+      "cutoff_utc": "2026-11-10T10:26:51Z",
+      "input_fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b"
+    },
+    "CN-01": {
+      "source_tag": "DOMAIN_EXTENSION_DEMO",
+      "group_id": "event-CN-01",
+      "path": "cases/domain_extensions/CN-01.json",
+      "cutoff_utc": "2026-12-10T01:05:00Z",
+      "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e"
+    },
+    "CN-02": {
+      "source_tag": "DOMAIN_EXTENSION_DEMO",
+      "group_id": "event-CN-02",
+      "path": "cases/domain_extensions/CN-02.json",
+      "cutoff_utc": "2026-12-10T02:20:00Z",
+      "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1"
+    }
+  },
+  "later_fingerprint": "sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b",
+  "evaluation_events": [],
+  "sha256": {
+    "cases/dev_benchmarks/4927158-B.json": "5e894b08163b0d9332fc66dca32615bc5fd125a90b33d38c531e6668a9abc006",
+    "cases/dev_benchmarks/4927158.json": "fd9f4d155a3b68aa27f7035cabf6f1c47034628c94648502880379e4866071b9",
+    "cases/dev_benchmarks/5522687.json": "e973880c9cbb8685cbe9eaa6e7a720e77742d12b55723d5513131f617fb49c59",
+    "cases/dev_benchmarks/5587611.json": "cdb12e648298ae154dcf6627099b79d2b8c61f478b7e36a975b0ab95da8a6135",
+    "cases/dev_benchmarks/5598799.json": "62c31493df1d0d105838ae236a599fca97bc1e5c4f368d0273a7a15aaebdf5ea",
+    "cases/dev_benchmarks/5625401.json": "ae103c60ef69ce107c1d83ca9884a256b4e614afc4c694e339918accbc23257e",
+    "cases/dev_benchmarks/objects/node-13246837222.json": "db619c76d3e8d386f749cde06063fc99b9f615b74cc44ad57a2be756b57ce1a8",
+    "cases/dev_benchmarks/objects/node-8373690824.json": "72c193dcc434e0b149e2cbd1a094e5ff0c990bb1305dcde111153c87ed210095",
+    "cases/domain_extensions/CN-01-reply.json": "ab6b2b171fd23e7b9a081aa87d9c7e9c815da8cdc6c3141a93781f1a2fc3da2c",
+    "cases/domain_extensions/CN-01.json": "c3a362784eac4cba240eff5e83f4c329e983f2b0b3964036ad891383c00559b3",
+    "cases/domain_extensions/CN-02.json": "47401dc4000f8ddfe86ba659e5a14b745515c23798316657149d4c2cb2f4e86d",
+    "cases/domain_extensions/origin.json": "bd84574187fa615fa88977f8896dfa04c1e69e39c4e55932e2054ba0f5fad46e",
+    "cases/holdout_pool/exclusions.json": "5c2014ea55584cc3e53ac07dd7eb7d4e5ad2686df0429e4cedf93735b46befe7",
+    "cases/holdout_pool/index.json": "1380579cf984e332b5e40f6764aaa24f82e28dd1a96458bf4021f4180fc4cb9e",
+    "cases/sources.json": "4ba74314dcca5910f9387af286ef58cb3676e059a661ed1c446f684cca051ce4",
+    "media/cn01-reply.svg": "79de295353a31b40c8eae2b6d70a8ef6dfd661c255f51cd45cfd57e33e816a0a",
+    "media/cn02-markings.svg": "35cfb06ca2024de741c1872c554380e8fdca9d1de41b356a4e824c4079b4fbda",
+    "replay/4927158-A.json": "6bc150cc444531b6be6821ee9080e6e00d82f51ebe68b0f3dcc2cc3f4df58eba",
+    "replay/5522687.json": "0fbab8a737cc25ed0b82223fdb074e2d74a932daaeb630844b2299921465403c",
+    "replay/5587611.json": "9c7855c37aed0c723552855e5b5b746e9ad843f3e07f0a75240ebc29e248f0f2",
+    "replay/5598799.json": "2f226da9cca14a1b3fd34160323022d820ef966996791a59ee6887e10aebf33b",
+    "replay/5625401.json": "1b3724eaf08bd60b6582a4da04998c164948c6b9fa5bf5a80c63e6a99b4a4d4a"
+  }
+}
