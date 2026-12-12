@@ -95,9 +95,8 @@ def direct_action(observations, clauses):
     return action, list(dict.fromkeys(refs))
 
 
-def route(review: ReviewInput, facts: Extraction, *, degraded=False):
+def preflight(review: ReviewInput, facts: Extraction, *, degraded=False):
     """Called after T01/T05 validation and again by the independent packet guard."""
-    from .policy import location_question
     facts.check_against(review)
     observations = [o for o in facts.observations if not o.timeline_only]
     clauses = {s.segment_id: [part for _, part in claims_in(s.text)] for s in review.allowed_segments}
@@ -114,12 +113,15 @@ def route(review: ReviewInput, facts: Extraction, *, degraded=False):
                           high_obstruction_risk=bool(risks), fallback_received=None)
     gate = ("EVIDENCE" if status != "usable" else "DIRECT" if direct else
             "OBSTRUCTION" if risks else "CONTINUE")
-    # Preserve M1's existing Q1 fixture only. This round never generates a new question.
-    q = None
-    if gate == "CONTINUE" and absence and facts.scope == "CROSSING":
-        eastern = any("往东" in r.quote for o in observations for r in o.refs)
-        q = location_question(eastern)
-        q.evidence_refs = [next(o.id for o in observations if o.kind == "REPORTED_ABSENCE")]
+    return signals, gate, direct_refs, risks
+
+
+def route(review: ReviewInput, facts: Extraction, *, degraded=False, t02=None, run_id=None):
+    from .t02 import recheck
+    signals, gate, direct_refs, risks = preflight(review, facts, degraded=degraded)
+    direct = signals.direct_action
+    observations = [o for o in facts.observations if not o.timeline_only]
+    q = recheck(review, facts, gate, t02, run_id) if t02 is not None else None
     state, reason = resolve_state(review, facts, signals, q)
     actions = [direct] if state == "DIRECT" else list(FULL_ACTIONS)
     plan = ActionPlan(note_id=review.note_id, cutoff_utc=review.cutoff_utc,
@@ -138,7 +140,8 @@ def check_plan(packet, audit, proof):
     from .schemas import ReviewPacket
     load_rules()
     ReviewPacket.model_validate(packet)
-    signals, candidate, expected = route(packet.review, packet.extraction, degraded=proof.manual)
+    signals, candidate, expected = route(packet.review, packet.extraction, degraded=proof.manual,
+                                         t02=audit["t02"], run_id=audit["run_id"])
     plan = ActionPlan.model_validate(audit["plan"])
     if (plan != expected or audit["rule_version"] != VERSION or signals != packet.signals
             or candidate != packet.candidate or plan.support_refs != proof.support_refs

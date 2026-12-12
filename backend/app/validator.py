@@ -280,7 +280,7 @@ def manual_text(review):
                           unknowns=["nearby_identity", "site_visibility", "construction_status"])
 
 
-def certify(expected, packet, *, text, visual, actions, direct, issue=None, attempts=1, manual=False):
+def certify(expected, packet, *, text, visual, actions, direct, issue=None, attempts=1, manual=False, t02=None, run_id=None):
     """Independently derive both projections before persistence, using trusted inputs."""
     from .policy import handoff_policy
     from .routing import route
@@ -311,7 +311,7 @@ def certify(expected, packet, *, text, visual, actions, direct, issue=None, atte
         raise Rejected("EXTRACTION_MISMATCH", "extraction", 5)
     if not facts.observations and facts.visual_cues:
         raise Rejected("TEXT_SUPPORT_REQUIRED", "decision.support_refs", 6)
-    signals, question, plan = route(projected, facts, degraded=manual)
+    signals, question, plan = route(projected, facts, degraded=manual, t02=t02, run_id=run_id)
     n, status = expected.note_id, signals.evidence_status
     if packet.signals != signals or direct != signals.direct_action or packet.candidate != question:
         raise Rejected("DECISION_OVERRIDE", "signals", 5)

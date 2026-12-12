@@ -11,6 +11,7 @@ from .schemas import (Decision, Handoff, ReviewInput, ReviewPacket,
                       evaluate)
 from .policy import EXAMPLES, location_question, handoff_policy
 from .routing import route
+from .t02 import generate
 from .action_costs import VERSION
 from .schemas.decision import Question
 
@@ -77,7 +78,7 @@ def guarded_text(review, audit, data_snapshot, live, deadline, run_id):
 
 
 def replay(review: ReviewInput, *, audit=None, data_snapshot="r03.1", live_vision=False, fetch=False,
-           live_text=False, run_id=None) -> ReviewPacket:
+           live_text=False, live_t02=False, run_id=None) -> ReviewPacket:
     approved_scope(review)
     frozen = review
     run_id = run_id or uuid4().hex
@@ -112,7 +113,9 @@ def replay(review: ReviewInput, *, audit=None, data_snapshot="r03.1", live_visio
     cue_ids = [cue.cue_id for cue in facts.visual_cues]
     support = [o for o in facts.observations if not o.timeline_only]
     segments = {ref.segment_id for o in support for ref in o.refs}
-    rules, q, plan = route(review, facts, degraded=manual)
+    receipt = generate(review, facts, run_id, deadline, degraded=manual, live=live_t02)
+    audit["t02"] = receipt.model_dump(mode="json")
+    rules, q, plan = route(review, facts, degraded=manual, t02=receipt, run_id=run_id)
     status, state, reason = rules.evidence_status, plan.state, plan.reason
     audit.update(plan=plan.model_dump(mode="json"), rule_version=plan.rule_version)
     policy = handoff_policy(n, status, visual, plan)
@@ -132,7 +135,7 @@ def replay(review: ReviewInput, *, audit=None, data_snapshot="r03.1", live_visio
     if status == "conflict":
         issue = dict(code="EVIDENCE_CONFLICT", path="extraction.visual_cues")
     proof = certify(frozen, packet, text=text, visual=visual, actions=actions, direct=rules.direct_action,
-                    manual=manual, issue=issue, attempts=len(audit["attempts"]))
+                    manual=manual, issue=issue, t02=receipt, run_id=run_id, attempts=len(audit["attempts"]))
     audit["proof"] = proof.model_dump()
     check_run(run_id, frozen, audit)
     return packet

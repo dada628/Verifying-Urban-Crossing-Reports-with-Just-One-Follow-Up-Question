@@ -53,7 +53,7 @@ def location_question(chinese):
 def handoff_policy(n, status, visual, plan):
     example = EXAMPLES[n]
     actions, target = list(example.actions), example.target
-    if plan.gate in ("EVIDENCE", "OBSTRUCTION"):
+    if plan.gate in ("EVIDENCE", "OBSTRUCTION") or (plan.state == "WAIT" and n == "CN-01"):
         limits = "施工围挡、临时行人通道"
         if any(item.reason == "SCAFFOLD" for item in plan.risks):
             limits = "脚手架、施工围挡"
