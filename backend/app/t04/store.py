@@ -23,7 +23,7 @@ def markdown(sheet):
         f"{h.state} · {h.cutoff_utc} · {sheet.source} · v{sheet.revision}",
         label("已在本地确认","Confirmed locally") if sheet.confirmed else label("草稿","Draft"),
         sheet.status_text, h.assignee_role,
-        f"**{h.target}**",f"{loc.lat}, {loc.lon}  "+", ".join(sheet.objects),
+        f"**{h.target}**",f"{loc.lat}, {loc.lon}"+(" · "+", ".join(sheet.objects) if sheet.objects else ""),
         "## "+label("核验任务","Checks")+f" · {label('成本','Cost')} {sheet.total_cost}",
         *["- "+x for x in h.next_actions],
         "## "+label("完成判据","Completion criteria"),*h.completion_checks,
@@ -31,7 +31,7 @@ def markdown(sheet):
         "## "+label("重开条件","When to reopen"),h.reopen_when]
     if h.question:
         q=h.question
-        lines.extend(["## "+label("唯一补问 · 未发送","Single question · unsent"),q.en if en else q.zh,
+        lines.extend(["## "+label("唯一补问 · 未发送","Single question · unsent")+" · "+q.question_id,q.en if en else q.zh,
                       *["- "+hint for hint in (q.input_hints_en if en else q.input_hints_zh)]])
     if sheet.drill_history:
         lines+=["## "+label("模拟答复 · 已用 1 次预算","Simulated replies · one question used")]

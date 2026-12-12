@@ -22,6 +22,10 @@ def project(packet,handoff):
     check((dec.note_id,dec.cutoff_utc,dec.input_fingerprint)==
           (review.note_id,review.cutoff_utc,review.input_fingerprint) and
           (handoff.note_id,handoff.cutoff_utc)==(review.note_id,review.cutoff_utc),"SCOPE_MISMATCH")
+    type(review).model_validate(review.model_dump(mode="json"))
+    check((packet.extraction.note_id,packet.extraction.cutoff_utc)==(review.note_id,review.cutoff_utc)
+          and handoff.state==dec.state and handoff.question==packet.handoff.question
+          and handoff.reason_codes==dec.reason_codes,"UNTRUSTED_HANDOFF")
     sources={s.segment_id:s for s in review.allowed_segments}
     observations={o.id:o for o in packet.extraction.observations if not o.timeline_only}
     check(list(observations)==dec.support_refs,"OBSERVATION_MISMATCH")
@@ -52,6 +56,32 @@ def project(packet,handoff):
     return index,visual
 
 
+def describe(result,lang):
+    # Translate controlled span types only. Never infer directions from an unparsed string.
+    attrs={s.attribute:s.quote for s in result.spans}
+    side={"南侧":"south","北侧":"north","东侧":"east","西侧":"west"}
+    note=GRADES[result.kind][lang]
+    if result.kind=="WRONG_OBJECT" and attrs.get("wrong_object")=="相邻另一处设施":
+        note+=(" 对象是相邻的另一处设施。"," The other facility is next to the intended one.")[lang]
+    date=attrs.get("date","")
+    if re.fullmatch(r"\d{4} 年 \d{1,2} 月 \d{1,2} 日",date):
+        note+=" "+"-".join(re.findall(r"\d+",date))
+    if result.kind=="LOCATED" and re.fullmatch(r"-?\d+(?:\.\d+)?,\s*-?\d+(?:\.\d+)?",attrs.get("coordinates","")):
+        note+=" · "+attrs["coordinates"]
+        direction=attrs.get("direction")
+        if direction in side:
+            note+=" · "+(side[direction] if lang else direction)
+    if result.kind=="PARTIAL" and attrs.get("direction") in side:
+        span=re.fullmatch(r"(\d+) 到 (\d+) 米",attrs.get("coverage",""))
+        blind=re.fullmatch(r"围挡挡住了([东西南北]侧)和其余路段.*",attrs.get("blind_area",""))
+        if span and blind:
+            a,b=span.groups()
+            seen,hidden=attrs["direction"],blind[1]
+            note+=" · "+(f"仅看清{seen}约 {a}–{b} 米。围挡遮住{hidden}和其余路段，需补查。",
+                         f"Only the {side[seen]} side at about {a}–{b} m was visible. Recheck the {side[hidden]} side and remaining stretches behind barriers.")[lang]
+    return note
+
+
 def history(flow,lang):
     facts=[]
     if not flow:
@@ -64,11 +94,11 @@ def history(flow,lang):
         if SECRET.search(quote) or r.kind=="UNKNOWN":
             quote=("未公开未核实文本","Unverified text withheld")[lang]
         facts.append(ReplyFact(visible_at_utc=step.state.visible_at_utc,kind=r.kind,quote=quote,
-             explanation=GRADES[r.kind][lang],withdrawn=step.state.priority_id in flow.steps[-1].state.withdrawn_action_ids))
+             explanation=describe(r,lang),withdrawn=step.state.priority_id in flow.steps[-1].state.withdrawn_action_ids))
     return facts
 
 
-def wording(h,actions,lang,brief,facts,phase):
+def wording(h,actions,lang,brief,facts,phase,index):
     def tr(text):
         if not lang:
             return text
@@ -86,6 +116,8 @@ def wording(h,actions,lang,brief,facts,phase):
         phrase=STEPS["east" if unit=="LN" and east else unit][lang]
         if h.state=="DIRECT" and len(actions)==1:
             phrase=tr(h.next_actions[0])+" "+phrase
+        if unit=="L0" and any("island" in c.quote.lower() for p in index for c in p.citations):
+            phrase+=(" 核对过街安全岛是否仍在。"," Check whether the pedestrian refuge island remains.")[lang]
         if unit=="LN" and "路口东北侧" in h.target:
             phrase+=(" 分开核对原点与东北侧是否为同一设施。"," Check whether the pin and northeast site refer to the same facility.")[lang]
         if unit=="T" and any("脚手架" in line for line in h.next_actions):
@@ -102,7 +134,7 @@ def wording(h,actions,lang,brief,facts,phase):
             checks.append((("仅限标注点以东 30 米内。","Only within 30 m east of the pin.") if east else
                            ("仅限 5 至 30 米环带。","Only the 5–30 m ring was covered."))[lang])
         if any(f.withdrawn for f in facts):
-            checks.append(("撤回上一答复的优先方向，恢复邻近查找 LN。","Withdraw the prior priority and restore nearby search LN.")[lang])
+            checks.append(("撤回优先核对上一答复位置的建议，恢复邻近查找 LN。","Withdraw priority for the previously reported location and restore nearby search LN.")[lang])
         if phase=="PRIORITIZED" and facts[-1].kind=="LOCATED":
             target+=(" · 优先复查下列答复中的位置"," · Prioritise the location in the reply below")[lang]
     return TaskHandoff.model_validate(dict(h.model_dump(),state=phase,assignee_role=tr(h.assignee_role),
@@ -121,6 +153,8 @@ def rewrite(approved,index,visual,adapter=None):
                error=None,field=None)
     try:
         raw=adapter(prompt) if adapter else canonical_json(approved)
+        if not isinstance(raw,str):
+            raise ValueError("INVALID_OUTPUT")
         data=strict_object(raw)
         if data.keys()!=body["decision"].keys():
             audit["field"]="$"
@@ -151,7 +185,7 @@ def render(packet,h,flow=None,*,revision=1,confirmed=False,brief=False,adapter=N
     sheets=[]
     for lang in (0,1):
         facts=history(flow,lang)
-        task=wording(h,actions,lang,brief,facts,phase)
+        task=wording(h,actions,lang,brief,facts,phase,index)
         if not lang:
             task,audit=rewrite(task.model_copy(deep=True),index,visual,adapter)
         images=[v.model_copy(update=dict(summary=TERMS[v.summary])) if lang else v for v in visual]

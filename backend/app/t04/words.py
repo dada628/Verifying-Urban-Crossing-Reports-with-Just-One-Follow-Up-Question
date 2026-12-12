@@ -31,22 +31,22 @@ STEPS={
  "L0":("检查原标注点 5 米内的过街设施，记录其位置与状态。","Check within 5 m of the pin and record the crossing location and condition."),
  "LN":("在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。","Search for the same crossing more than 5 m and up to 30 m from the pin. Record the area covered."),
  "east":("仅在标注点以东 30 米内查找同一设施，标出已查和未查路段。","Search only within 30 m east of the pin. Mark checked and unchecked stretches."),
- "T":("记录施工、临时行人通道、围挡和视线盲区，注明未查区域。","Record works, temporary pedestrian paths, barriers, blind spots and unchecked areas."),
- "R":("核对历史位置和施工前后变化，区分临时改道与长期变化。","Compare past locations and changes during works. Distinguish temporary diversions from lasting changes."),
+ "T":("从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。","From a safe position record works, temporary pedestrian paths, barriers, blind spots and unchecked areas."),
+ "R":("复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。","Check for an original mapping error. Compare past locations and changes during works. Distinguish temporary diversions from lasting changes."),
 }
 GRADES={
  "LOCATED":("按回复位置优先复查同一设施，已核销邻近查找 LN。","Prioritise checking the same facility at the reported position. Nearby search LN is discharged."),
  "BOUNDED_NEGATIVE":("仅在回复明确覆盖且无遮挡范围记录未见，已核销 LN，仍需复核原点。","Record non-observation only in the fully visible area checked. LN is discharged. Recheck the pin."),
  "PARTIAL":("只采信实际看清的范围，遮挡及未查区域仍需核验。","Use only the visible portion. Recheck blocked and unchecked areas."),
  "WEAK_NEGATIVE":("未见范围不明，保留全部核验。","Unbounded non-observation. Keep all checks."),
- "WRONG_OBJECT":("对象不同，保留全部核验。","Different facility. Keep all checks."),
+ "WRONG_OBJECT":("答复指向另一设施，保留全部核验。","The reply concerns another facility. Keep all checks."),
  "CONFLICT":("证据矛盾，保留全部核验。","Conflicting evidence. Keep all checks."),
  "DATE_ONLY":("仅有日期，仍缺位置依据。","Date only. Location evidence is missing."),
  "UNKNOWN":("依据不足，交由人工复核。","Insufficient evidence. Review manually."),
  "NO_REPLY":("未获回复，保留全部核验。","No reply. Keep all checks."),
 }
 STATUS={
- "ASK":("仅供人工审阅，唯一补问尚未发送。","For human review. The single question has not been sent."),
+ "ASK":("联系报料者前先人工核对对象和范围，唯一补问尚未发送。","Check the object and area before contacting the reporter. The single question is unsent."),
  "WAIT":("等待人工核验，不再追问。","Await manual verification. No further question."),
  "DIRECT":("交由现场人员核验，不发问。","Proceed to field verification without a question."),
  "PRIORITIZED":("优先人工复核，不再追问。","Priority manual review. No further question."),
