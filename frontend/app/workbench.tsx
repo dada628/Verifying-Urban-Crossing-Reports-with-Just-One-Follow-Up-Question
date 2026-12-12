@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import ReplyPanel from "./reply-panel";
 import { RankPanel } from "./rank-panel";
 import CoordinateMap from "./coordinate-map";
 import { read, routeId, message, type Entry, type View } from "./read";
@@ -213,10 +214,7 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
       {opened && <div className="draft">
         <h2>人工核验草稿<button className="copy" onClick={copy}><Icon name="copy"/>{copied||"复制草稿"}</button></h2>
         <dl><dt>接手人</dt><dd>{h.assignee_role}</dd><dt>核验范围</dt><dd>{h.target}</dd></dl>
-        {h.question && <div className="question"><strong>唯一补问草稿 · 未发送</strong><p>{h.question.zh}</p>
-          {h.question.input_hints_zh.map(t=><p className="hint" key={t}>{t}</p>)}
-          <details><summary>英文问句与填答提示</summary><p lang="en">{h.question.en}</p>
-            {h.question.input_hints_en.map(t=><p className="hint" lang="en" key={t}>{t}</p>)}</details></div>}
+        {h.question && <ReplyPanel view={view} route={routeId(entry)}/>}
         <h3>下一步动作</h3>
         <ol>{h.next_actions.map((a,i)=><li key={a}><span>{i+1}</span>{a}</li>)}</ol>
         <h3>完成判据</h3>

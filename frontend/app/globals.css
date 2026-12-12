@@ -178,3 +178,18 @@ footer{padding-bottom:20px;flex-wrap:wrap}
  .rank-matrix table:has(.assumption) th:nth-child(3){width:21%}
  .rank-matrix table:has(.assumption) td{vertical-align:top}
 }
+
+.reply-lab{margin-top:14px;padding-top:12px;border-top:1px solid #cbdcf5;font-size:13px;overflow-wrap:anywhere}
+.reply-lab textarea{display:block;width:100%;margin:9px 0;resize:vertical;border:1px solid #a7bfe2;border-radius:8px;padding:10px;font:inherit;line-height:1.65;color:#133451}
+.reply-lab button{border-radius:7px;background:#265799;color:white;font-weight:600;padding:8px 11px;margin:3px 5px 3px 0}
+.reply-lab .timeout{background:#dfebfd;color:#254876}
+.reply-lab button:disabled{opacity:.55;cursor:default}
+.reply-result{margin-top:12px;padding:14px;background:white;color:#24414a;border:1px solid #d8e4f4;border-radius:10px}
+.reply-result strong{display:inline-block;color:#12665a;font-size:16px}
+.reply-result blockquote{margin:10px 0 5px;padding:9px 12px;background:#f4f7fa;white-space:pre-wrap;scroll-margin:90px}
+.reply-result mark{background:#ffdf89}
+.reply-result small{font-size:11px}
+.reply-spans{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.reply-spans a{padding:4px 7px;background:#edf6f5;color:#175f58;border-radius:5px;max-width:100%}
+.reply-result .forecast{padding-top:9px;border-top:1px solid #e0ebed}
+@media(prefers-reduced-motion:no-preference){.reply-result{animation:reply-in .2s ease-out}@keyframes reply-in{from{opacity:0;transform:translateY(4px)}}}
