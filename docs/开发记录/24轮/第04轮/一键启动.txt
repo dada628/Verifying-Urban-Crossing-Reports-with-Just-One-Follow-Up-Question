@@ -1,0 +1,28 @@
+M1 offline_replay | model credentials removed | building workbench
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.mjs took 38ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1062ms
+✓ Finished TypeScript in 2.5s
+✓ Collecting page data using 4 workers in 919ms
+✓ Generating static pages using 4 workers (2/2) in 130ms
+✓ Finalizing page optimization in 108ms
+
+Route (app)
+┌ ƒ /
+└ ○ /_not-found○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demandINFO:     Started server process [13628]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53158 - "GET /api/health HTTP/1.1" 200 OK
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 254ms
+✓ Running next.config.mjs took 31ms
+INFO:     127.0.0.1:53162 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53163 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53164 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+READY http://127.0.0.1:3000/ | Ctrl+C to stop both services
