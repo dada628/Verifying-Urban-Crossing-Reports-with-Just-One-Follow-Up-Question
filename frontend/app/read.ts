@@ -1,8 +1,8 @@
-import type { ReviewInput, Handoff } from "../src/types/contracts";
+import type { ReviewInput, Handoff, TextExtraction } from "../src/types/contracts";
 
 type Badge = { source_tag: ReviewInput["source_tag"]; mode: "offline_replay" };
 export type Entry = Badge & {case_id: string; checkpoint: string; title: string};
-export type View = {snapshot: ReviewInput; handoff: Handoff; draft_fingerprint: string; cache_key: string};
+export type View = {snapshot: ReviewInput; handoff: Handoff; extraction: TextExtraction; draft_fingerprint: string; cache_key: string};
 
 async function get<T>(route: string, signal?: AbortSignal): Promise<T> {
   const base = typeof window === "undefined" ? "http://127.0.0.1:8000" : "";
@@ -26,18 +26,22 @@ export async function read(entry: Entry, signal?: AbortSignal): Promise<View> {
   const path = "/" + encodeURIComponent(entry.case_id);
   const [a,b] = await Promise.all([
     get<Badge & {snapshot: ReviewInput; cache_key: string}>(path + "/snapshot",signal),
-    get<Badge & {handoff: Handoff; input_fingerprint: string; draft_fingerprint: string; cache_key: string}>(path + "/handoff",signal),
+    get<Badge & Omit<View,"snapshot"> & {input_fingerprint: string}>(path + "/handoff",signal),
   ]);
-  const s = a.snapshot, h = b.handoff;
+  const s = a.snapshot, h = b.handoff, t = b.extraction;
   if (!s.allowed_segments.length) throw new Error("EMPTY_SNAPSHOT");
   if (String(s.note_id) !== entry.case_id || s.note_id !== h.note_id || s.cutoff_utc !== h.cutoff_utc ||
+      !t || s.note_id !== t.note_id || s.cutoff_utc !== t.cutoff_utc ||
+      !t.observations.every(o => o.refs.length && o.refs.every(ref => s.allowed_segments.some(seg =>
+        seg.segment_id === ref.segment_id && (ref.quote.trim() ? seg.text.includes(ref.quote) :
+          o.kind === "NOTE_STATUS_EVENT" && !seg.text && !ref.quote && ["closed","reopened"].includes(seg.event))))) ||
       !a.cache_key || a.cache_key !== b.cache_key ||
       s.input_fingerprint !== b.input_fingerprint || s.source_tag !== entry.source_tag ||
       [a,b,entry].some(x => x.mode !== "offline_replay" || x.source_tag !== s.source_tag) ||
       !h.evidence.every(id => s.allowed_segments.some(segment => segment.segment_id === id))) {
     throw new Error("MISMATCH");
   }
-  return {snapshot:s, handoff:h, draft_fingerprint:b.draft_fingerprint,cache_key:a.cache_key};
+  return {snapshot:s, handoff:h, extraction:t, draft_fingerprint:b.draft_fingerprint,cache_key:a.cache_key};
 }
 
 export function message(error: unknown) {
@@ -46,6 +50,7 @@ export function message(error: unknown) {
     case "EMPTY_SNAPSHOT": return "当前截点没有可读原文，请检查快照后重试。";
     case "SNAPSHOT_MISSING": return "未找到本地快照。请恢复对应的冻结文件后重试，或切换其他案例。";
     case "SNAPSHOT_INVALID": return "快照未通过校验，请恢复原始文件后重试。";
+    case "T01_INVALID": return "文本证据未通过校验，请检查抽取记录后重试。";
     case "AUDIT_UNAVAILABLE": return "本地审计库不可用，请检查数据库后重试。";
     case "MISMATCH": return "原文与草稿的来源或版本不一致，请重新读取。";
     default: return "暂时无法连接核验服务，请检查本地服务后重试。";

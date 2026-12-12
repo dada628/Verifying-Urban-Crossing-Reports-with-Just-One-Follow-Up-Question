@@ -28,6 +28,32 @@ function Icon({name}:{name:keyof typeof icons}) {
 function Time({utc}:{utc:string}) {
   return <time dateTime={utc}>{utc.replace("T"," ").replace("Z"," UTC")}</time>;
 }
+const levels = {REPORTER_CLAIM:"报料主张", STATUS_EVENT:"状态历史", RECORDED_EDIT:"编辑历史", VERIFIED_MATERIAL:"已核材料"};
+const kinds = {REPORTED_ABSENCE:"原位未见", POSITION_CLUE:"位置", WORKS_CLUE:"施工与可见性",
+  OTHER:"现场变化", NOTE_STATUS_EVENT:"仅供回放", RECORDED_EDIT:"仅供回放"};
+const pending: Record<string,string> = {nearby_identity:"附近是否为同一设施", site_visibility:"观察范围",
+  duration:"变化时长", construction_status:"施工情况", attachment_content:"附件内容",
+  final_layout:"最终布局", position:"具体位置", existence:"设施是否存在"};
+
+function TextEvidence({view}:{view:View}) {
+  const {snapshot,extraction:t}=view;
+  return <details className="t01">
+    <summary>逐字核对 · {t.observations.length} 条观察
+      <span>{t.obstruction_hint ? "有遮挡线索" : "未提及明确遮挡"}</span>
+    </summary>
+    {t.observations.map(o=><div key={o.id} data-kind={o.kind}>
+      <b>{o.id} · {levels[o.source_level]}</b>　{kinds[o.kind]}
+      {o.refs.map((ref,i)=>{
+        const seg=snapshot.allowed_segments.find(s=>s.segment_id===ref.segment_id)!;
+        return <a href={"#ref-"+seg.segment_id} key={i}>
+          <q>{ref.quote || events[seg.event]}</q>
+          <small>↗ {seg.segment_id}　<Time utc={seg.visible_at_utc}/></small>
+        </a>;
+      })}
+    </div>)}
+    <p>仍待核实　{t.unknowns.map(k=>pending[k] ?? k).join("、")}</p>
+  </details>;
+}
 function Detail({entry,view}:{entry:Entry;view:View}) {
   const {snapshot:s,handoff:h}=view;
   const {lat,lon}=s.coordinates;
@@ -56,6 +82,7 @@ function Detail({entry,view}:{entry:Entry;view:View}) {
           <div className="event"><strong>{events[seg.event]}</strong><Time utc={seg.visible_at_utc}/><code>{seg.segment_id}</code></div>
           <blockquote lang={demo?"zh-CN":"en"}>{seg.text}</blockquote>
         </section>)}</div>
+      <TextEvidence key={view.cache_key} view={view}/>
       <div className="photo"><Icon name="image"/>附件<span>{label}</span></div>
       <div className="location">
         <h2><Icon name="pin"/>{demo?"模拟坐标":"报错坐标"}<small>{lat}, {lon}</small></h2>
