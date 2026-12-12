@@ -238,3 +238,99 @@ def normalize(review, text):
                                 summary=SUMMARIES["NOTE_STATUS_EVENT"],
                                 refs=[dict(segment_id=sid, quote=indexed[sid, True][0])])
     return TextExtraction.model_validate(dict(text.model_dump(), observations=list(result.values())))
+
+def approved_scope(review):
+    """Select only signed-off inputs, including the separate diagram and degraded media."""
+    from .snapshots import Snapshots
+    from .t05.assets import drill
+    store = Snapshots()
+    if review.note_id == 4927158 and review.input_fingerprint == store.manifest["later_fingerprint"]:
+        # A caller must already have the complete, digest-matched B. Never open B here.
+        return bind(ReviewInput.model_validate(review), review)
+    if review.source_tag == "SYNTHETIC_DRILL":
+        return bind(drill(store), review)
+    unavailable = {ref.url for ref in review.attachment_refs if ref.status == "unavailable"}
+    return bind(store.initial(review.note_id, unavailable=unavailable), review)
+
+
+def manual_text(review):
+    """Only re-project verified raw text. Preserve no model prose, IDs or suggestions."""
+    observations = []
+    for s in review.allowed_segments:
+        if s.event in ("hidden", "recorded_edit", "reopened") or not s.text.strip():
+            continue
+        observations.append(dict(id=f"o{len(observations)+1}", kind="OTHER", source_level="REPORTER_CLAIM",
+                                 summary="冻结原文，待人工核验", refs=[dict(segment_id=s.segment_id, quote=s.text)]))
+    return TextExtraction(note_id=review.note_id, cutoff_utc=review.cutoff_utc, scope="UNKNOWN",
+                          observations=observations, obstruction_hint=False,
+                          unknowns=["nearby_identity", "site_visibility", "construction_status"])
+
+
+def conflict(facts):
+    """Possible contradictions trigger review, never an inference of presence or removal."""
+    kinds = {c.finding_kind for c in facts.visual_cues}
+    return (("CLEAR_VIEW" in kinds and facts.obstruction_signal)
+            or ("MARKING_TRACE" in kinds and any(o.kind == "REPORTED_ABSENCE" for o in facts.observations)))
+
+
+def certify(expected, packet, *, text, visual, actions, direct, issue=None, attempts=1, manual=False):
+    """Independently derive both projections before persistence, using trusted inputs."""
+    from .t01.validation import merge
+    from .t05 import combine
+    from .t05.assets import RASTERS
+    distance_m = approved_scope(expected)
+    if visual.output and visual.output.visual_cues:
+        url = visual.output.visual_cues[0].attachment_url
+        if url in RASTERS and visual.image_sha256 != RASTERS[url][1]:
+            raise Rejected("ATTACHMENT_MISMATCH", "vision.image_sha256", 6)
+    if manual:
+        if text != manual_text(expected) or not issue or visual.output:
+            raise Rejected("INVALID_FALLBACK", "extraction", 5)
+    else:
+        # Canonical extracts have already passed the T01 boundary. Recheck the bound refs.
+        merge(text).check_against(expected)
+    try:
+        projected, facts = combine(expected, merge(text), visual)
+    except (ValueError, IndexError, KeyError):
+        raise Rejected("VISUAL_OVERCLAIM", "vision.output", 6) from None
+    bind(projected, packet.review)
+    decision, draft = packet.decision, packet.handoff
+    if facts != packet.extraction:
+        raise Rejected("EXTRACTION_MISMATCH", "extraction", 5)
+    if not facts.observations and facts.visual_cues:
+        raise Rejected("TEXT_SUPPORT_REQUIRED", "decision.support_refs", 6)
+    status = "degraded" if manual else "conflict" if conflict(facts) else "usable"
+    if packet.signals.evidence_status != status or packet.signals.direct_action != direct:
+        raise Rejected("DECISION_OVERRIDE", "signals", 5)
+    required = [direct] if direct and status == "usable" else list(FULL_ACTIONS)
+    if (decision.pending_actions != required or decision.withdrawn_action_ids or
+            decision.next_actions != list(actions) or draft.next_actions != list(actions)):
+        raise Rejected("ACTION_SET_MISMATCH", "decision.pending_actions", 5)
+    observations = [o for o in facts.observations if not o.timeline_only]
+    if decision.support_refs != [o.id for o in observations]:
+        raise Rejected("SUPPORT_CHAIN_BROKEN", "decision.support_refs", 5)
+    sources = {s.segment_id: s for s in expected.allowed_segments}
+    links = [Link(observation_id=o.id, segment_id=r.segment_id, quote=r.quote,
+                  visible_at_utc=sources[r.segment_id].visible_at_utc) for o in observations for r in o.refs]
+    used = {link.segment_id for link in links}
+    if draft.evidence != [key for key in sources if key in used]:
+        raise Rejected("EVIDENCE_PROJECTION_MISMATCH", "handoff.evidence", 5)
+    cues = [c.cue_id for c in facts.visual_cues]
+    if draft.visual_evidence != cues or decision.visual_support_refs != cues:
+        raise Rejected("VISUAL_PROJECTION_MISMATCH", "handoff.visual_evidence", 6)
+    try:
+        ReviewPacket.model_validate(packet)
+    except ValueError:
+        raise Rejected("DECISION_OVERRIDE", "decision", 5) from None
+    return Proof(support_refs=decision.support_refs, links=links, visual_support_refs=cues,
+                 error=issue["code"] if issue else None, field=issue["path"] if issue else None,
+                 attempts=attempts, manual=manual, distance_m=distance_m)
+
+
+def check_run(run_id, review, audit):
+    for row in (audit, audit["vision"]["report"]):
+        for name in ("note_id", "cutoff_utc", "input_fingerprint", "source_tag"):
+            if row.get(name) != getattr(review, name):
+                raise Rejected("STALE_RUN", name, 2)
+    if run_id != audit["run_id"] or run_id != audit["vision"]["run_id"]:
+        raise Rejected("STALE_RUN", "run_id", 2)

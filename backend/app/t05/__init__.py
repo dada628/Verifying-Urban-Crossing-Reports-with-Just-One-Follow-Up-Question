@@ -81,7 +81,7 @@ def _run(review, text, live, fetch, deadline, record):
         raise Skip("VISUAL_OVERREACH" if exc.code == "VISUAL_OVERCLAIM" else exc.code) from None
 
 
-def assess(review, text, *, audit, live=False, fetch=False):
+def assess(review, text, *, audit, live=False, fetch=False, deadline=None):
     """Enforce a wall clock cap across image acquisition and completion. Late results stay private."""
     start = monotonic()
     review = ReviewInput.model_validate(review)
@@ -95,7 +95,7 @@ def assess(review, text, *, audit, live=False, fetch=False):
     if ref and ref.status == "unavailable":
         reason = "ATTACHMENT_UNAVAILABLE"
     elif ref:
-        deadline = start + min(BUDGET, 3.0)
+        deadline = min(start + min(BUDGET, 3.0), deadline or float("inf"))
         completed = []
 
         def worker():

@@ -59,9 +59,12 @@ def run(live_case, out):
             if not row["quote"]:
                 assert segment.text == "" and segment.event in ("closed", "reopened") and row["timeline_only"]
         if not live_case:
-            packet = replay(review)
-            assert text.observations == packet.extraction.observations
-            assert not any(o.timeline_only and o.id in packet.decision.support_refs for o in text.observations)
+            trace = {}
+            packet = replay(review, audit=trace)
+            assert text.model_dump() == trace["wire_output"] and audit["locations"] == trace["wire_locations"]
+            assert trace["output"]["observations"] == [o.model_dump() for o in packet.extraction.observations]
+            assert not any(o.timeline_only and o.id in packet.decision.support_refs
+                           for o in packet.extraction.observations)
             assert text.obstruction_hint == (key in {"4927158-B", "5587611"})
             if key == "4927158-B":
                 assert packet.decision.state == "WAIT" and "b1" not in packet.handoff.evidence
