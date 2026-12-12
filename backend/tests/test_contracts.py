@@ -180,6 +180,21 @@ def test_direct_is_human_handoff_not_site_confirmation(note, action):
                          None)[0] == "WAIT"
 
 
+def test_conflict_before_direct_and_direct_before_question_gate():
+    review = drill()
+    facts = extraction(review, obstruction=True)
+    for status in ("conflict", "degraded", "usable"):
+        rules = signals(evidence_status=status, direct_action="LN", high_obstruction_risk=True)
+        item = packet(review, facts, rules, candidate())
+        assert item.handoff.question is None
+        if status == "usable":
+            assert item.decision.state == "DIRECT"
+            assert item.decision.pending_actions == ["LN"]
+        else:
+            assert item.decision.state == "WAIT"
+            assert item.decision.pending_actions == ALL
+
+
 def test_q1_vs_date_only():
     review, q1 = drill(), candidate()
     item = packet(review, extraction(review), signals(), q1)

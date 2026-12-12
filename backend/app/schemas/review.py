@@ -57,8 +57,8 @@ class ReviewPacket(Contract):
         if state == "DIRECT":
             require(decision.pending_actions == [self.signals.direct_action],
                     "DIRECT_ACTION_MISMATCH", "必须指向单一人工动作")
-        if self.candidate or reason in ("DEGRADED_FALLBACK", "HIGH_OBSTRUCTION_RISK",
-                                        "EVIDENCE_CONFLICT", "EVIDENCE_DEGRADED"):
+        elif self.candidate or reason in ("DEGRADED_FALLBACK", "HIGH_OBSTRUCTION_RISK",
+                                          "EVIDENCE_CONFLICT", "EVIDENCE_DEGRADED"):
             require(set(decision.pending_actions) == set(FULL_ACTIONS), "UNSAFE_FALLBACK", "缺少待核动作")
         expected_matrix = evaluate(self.candidate) if self.candidate else []
         require(decision.branch_matrix == expected_matrix, "MATRIX_MISMATCH", "分支收益或覆盖不符")
