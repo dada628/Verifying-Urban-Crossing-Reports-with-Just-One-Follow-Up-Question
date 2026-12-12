@@ -215,3 +215,24 @@ footer{padding-bottom:20px;flex-wrap:wrap}
 .timeline blockquote:target{background:#fff2c7}
 .flow .restore,.flow [role=alert]{margin:10px 0;padding:11px;background:#fff2de;color:#774414;border-radius:8px}
 .flow .restore a{margin-right:16px;text-decoration:underline}
+
+.disclosure{width:min(1140px,95%);margin:22px auto;padding:24px;border:1px solid #d1e0de;border-radius:15px;background:white;line-height:1.65;overflow-wrap:anywhere}
+.disclosure h2{font-size:19px}.seal-line,.seal-actions,.ledger,.jump{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.seal-line{justify-content:space-between}.seal-line small{color:#39685e}
+.disclosure p,.disclosure label,.disclosure h3{display:block;margin:12px 0}
+.disclosure textarea{display:block;width:100%;background:#f6f9f9;border:1px solid #bdd2d1;padding:10px;border-radius:8px;margin-top:6px}
+.disclosure button{background:#08685f;color:white;border-radius:8px;padding:8px 16px;font-weight:600}
+.disclosure button.subtle{background:#e9f3f1;color:#15524d}.disclosure button:disabled{opacity:.55}
+.disclosure [role=alert]{color:#8f420a}.disclosure a{display:inline-block;color:#09655b;text-decoration:underline;margin-right:9px}
+.disclosure code{display:block;font-size:12px;margin-top:4px;overflow-wrap:anywhere}
+.receipt,.ledger{background:#edf8f5;color:#14534e;padding:14px 18px;border-radius:9px;margin-bottom:16px}
+.comparison{border-top:1px solid #dbe6e6;margin-top:20px;padding-top:18px}
+.ledger{margin-top:15px}.ledger strong{font-size:24px}.sheets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sheet{padding:18px;border-radius:10px;border:1px solid #d5e1df}
+.sheet+.sheet{background:#f0f8f6;border-color:#98c8b9}
+.sheet h3,.comparison h3{font-weight:650}.sheet ol{list-style:decimal;padding-left:18px}
+.sheet li{margin-bottom:6px}.sheet details{margin-top:10px}.note{white-space:pre-wrap}
+.delta{margin:20px 0}.delta summary{font-size:16px;font-weight:650}
+.delta>div,.dis-sources>div{padding:10px;border-bottom:1px solid #d5e1df;scroll-margin:50px}
+.delta p,.dis-sources p{margin:4px 0}.dis-sources>div:target{background:#fff3cd}
+@media(max-width:740px){.sheets{grid-template-columns:minmax(0,1fr);gap:8px}.disclosure,.sheet{padding:14px}.delta .sheets p:before{content:"A　";font-weight:bold}.delta .sheets p+p:before{content:"B　"}}

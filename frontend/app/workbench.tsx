@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Disclosure from "./disclosure";
 import Workflow from "./workflow";
 import ReplyPanel from "./reply-panel";
 import { RankPanel } from "./rank-panel";
@@ -281,6 +282,7 @@ export default function Workbench({entries,initial,issue}:{entries:Entry[];initi
           {error && <><p>{error}</p><button onClick={()=>entry?select(entry):location.reload()}>重新读取</button></>}
         </div>}
     </main>
+    {view && entry?.checkpoint==="A" && <Disclosure key={view.snapshot.input_fingerprint} view={view}/>}
     <footer><span>仅供人工核验，不自动改图或关单。</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors · ODbL</a></footer>
   </>;
 }

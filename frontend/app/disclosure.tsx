@@ -1,0 +1,134 @@
+import {useEffect,useRef,useState} from "react";
+import type {Assessment,AssessmentView,RevealResult} from "../src/types/contracts";
+import type {View} from "./read";
+import {canonical,digest} from "./reply-panel";
+
+const eq=(a:unknown,b:unknown)=>canonical(a)===canonical(b);
+const labels:Record<string,string>={timeline:"可见事件",evidence:"草稿证据",observations:"支持观察",target:"核验范围",
+  risks:"遮挡风险",unknowns:"未确认项",tasks:"执行要求",decision:"判定依据"};
+const eventLabels:Record<string,string>={opened:"首报",closed:"关闭",commented:"评论",reopened:"重开"};
+const clock=(s:string)=>s.replace("T"," ").replace("Z"," UTC");
+
+async function valid(a:Assessment){
+  const {packet:p,proof,plan,draft}=a,s=p.review,h=draft.handoff;
+  const {source_tag,input_fingerprint,...fields}=s;
+  return await digest(source_tag==="OSM_BENCHMARK"?fields:{...fields,source_tag})===input_fingerprint &&
+    a.draft_fingerprint===await digest(draft) && s.note_id===h.note_id && s.cutoff_utc===h.cutoff_utc &&
+    p.decision.state===h.state && plan.state===h.state && eq(h.evidence,p.handoff.evidence) &&
+    eq(proof.support_refs,p.decision.support_refs) && eq(proof.pending_actions,p.decision.pending_actions) &&
+    eq(plan.lines.map(l=>l.action),proof.pending_actions) && plan.total_cost===plan.lines.reduce((x,l)=>x+l.cost,0) &&
+    eq(h.evidence,[...new Set(proof.links.map(l=>l.segment_id))]) && proof.links.every(l=>s.allowed_segments.some(
+      seg=>seg.segment_id===l.segment_id && seg.visible_at_utc===l.visible_at_utc && seg.text.includes(l.quote) && !!l.quote));
+}
+
+function Sheet({a,tag}:{a:Assessment;tag:string}){
+  const h=a.draft.handoff;
+  return <div className="sheet">
+    <div className="seal-line"><b>{tag} · {h.state}</b><small>成本 {a.plan.total_cost}</small></div>
+    <time>{clock(h.cutoff_utc)}</time><h3>{h.target}</h3>
+    <ol>{h.next_actions.map(x=><li key={x}>{x}</li>)}</ol>
+    <p><b>未确认</b>　{h.unknowns.join("、")}</p>
+    {a.draft.reviewer_note && <p className="note">人工备注　{a.draft.reviewer_note}</p>}
+    <div className="jump">{a.proof.links.map(l=><a key={l.segment_id} href={"#"+tag+"-"+l.segment_id}>
+      {l.observation_id} → {l.segment_id}</a>)}</div>
+    <details><summary>查看完整任务与指纹</summary><p>{h.assignee_role} · {h.completion_checks.join("、")}</p>
+      <p>{h.reopen_when}</p><code>{a.packet.review.input_fingerprint}</code><code>{a.draft_fingerprint}</code></details>
+  </div>;
+}
+
+function Sources({a,tag,known}:{a:Assessment;tag:string;known:number}){
+  return <div className="dis-sources">{a.packet.review.allowed_segments.map((s,i)=>
+    <div key={s.segment_id} id={tag+"-"+s.segment_id} tabIndex={-1}>
+      <b>{tag} · {s.segment_id}　{eventLabels[s.event]} {i>=known?" · 新增":""}</b> <time>{clock(s.visible_at_utc)}</time>
+      <p>{s.text||"无正文，仅作状态记录"}</p>
+    </div>)}</div>;
+}
+
+function Comparison({result}:{result:RevealResult}){
+  const {original:a,later:b,diff:d}=result;
+  const [only,setOnly]=useState(false);
+  const n=a.packet.review.allowed_segments.length;
+  return <div className="comparison">
+    <div className="seal-line"><h2>{only?"只读回看首判":"历史对照 · A → B"}</h2>
+      <button className="subtle" onClick={()=>setOnly(!only)}>{only?"返回对照":"只看原判"}</button></div>
+    {!only && <div className="ledger"><strong>{d.before_cost} → {d.after_cost}</strong>
+      <span>成本变化 {d.cost_delta}　保留 {d.retained_actions.join(" · ")}</span></div>}
+    <div className="sheets"><Sheet a={a} tag="A"/>{!only&&<Sheet a={b} tag="B"/>}</div>
+    {!only && <details className="delta" open><summary>逐项变化与原文依据</summary>
+      {d.changes.map(x=><div key={x.field}><b>{labels[x.field]}</b>
+        <div className="sheets"><p>{x.before.join(" · ")||"无"}</p><p>{x.after.join(" · ")||"无"}</p></div>
+        <small>{x.reason}</small> {x.refs.map(i=><a key={i} href={"#B-"+i}>{i}</a>)}</div>)}
+    </details>}
+    <h3>原文时间线</h3>
+    <div className="sheets"><Sources a={a} tag="A" known={n}/>{!only&&<Sources a={b} tag="B" known={n}/>}</div>
+  </div>;
+}
+
+export default function Disclosure({view}:{view:View}){
+  const [session,setSession]=useState<AssessmentView|null>(null);
+  const [note,setNote]=useState("");
+  const [result,setResult]=useState<RevealResult|null>(null);
+  const [error,setError]=useState("");
+  const [busy,setBusy]=useState(false);
+  const pending=useRef<AbortController|null>(null);
+  const a=session?.current,r=session?.receipt,dirty=!!a && note!==a.draft.reviewer_note;
+  const path="/api/cases/"+view.snapshot.note_id+"/";
+  useEffect(()=>()=>pending.current?.abort(),[]);
+  async function send(action:"read"|"assess"|"lock"|"reveal"){
+    if(pending.current)return;
+    const ctl=new AbortController();pending.current=ctl;
+    setBusy(true);setError("");setResult(null);
+    const timer=setTimeout(()=>ctl.abort(),12000);
+    try {
+      const base={event_id:crypto.randomUUID(),input_fingerprint:view.snapshot.input_fingerprint,expected_revision:a?.revision};
+      const body=action==="read"?{}:action==="assess"?{...base,reviewer_note:note}:
+        {...base,draft:a?.draft,receipt:action==="reveal"?r:undefined};
+      const res=await fetch(path+(action==="read"?"assess":action),{method:"POST",cache:"no-store",
+        headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:ctl.signal});
+      if(!res.ok)throw Error(String(res.status));
+      if(action==="reveal"){
+        const data:RevealResult=await res.json();
+        const {digest:hash,...rest}=data;
+        const {original,later,diff}=data,first=original.packet.review,second=later.packet.review;
+        if(!eq(data.receipt,r)||!eq(original,a)||hash!==await digest(rest)||!await valid(later)||
+          first.note_id!==second.note_id||first.cutoff_utc>=second.cutoff_utc||
+          !eq(second.allowed_segments.slice(0,first.allowed_segments.length),first.allowed_segments)||
+          diff.before_cost!==original.plan.total_cost||diff.after_cost!==later.plan.total_cost||
+          diff.cost_delta!==diff.after_cost-diff.before_cost||!eq(diff.drafts,[original.draft_fingerprint,later.draft_fingerprint])||
+          !eq(diff.inputs,[first.input_fingerprint,second.input_fingerprint]))throw Error();
+        if(!ctl.signal.aborted)setResult(data);
+      }else{
+        const v:AssessmentView=await res.json(),cur=v.current,lock=v.receipt;
+        if(!eq(cur.packet.review,view.snapshot)||!eq(cur.draft.handoff,view.handoff)||!await valid(cur)||
+           v.digest!==await digest([cur,lock])||(action==="lock"&&(!lock||!eq(a,cur)))||
+           (action==="assess"&&(lock||cur.draft.reviewer_note!==note||cur.revision!==a!.revision+1))||
+           (lock&&(lock.record_hash!==await digest(cur)||lock.draft_fingerprint!==cur.draft_fingerprint||
+             lock.input_fingerprint!==view.snapshot.input_fingerprint||lock.revision!==cur.revision||
+             lock.rule_version!==cur.rule_version||lock.prompt_version!==cur.prompt_version)))throw Error();
+        if(!ctl.signal.aborted){setSession(v);setNote(cur.draft.reviewer_note);}
+      }
+    }catch(err){
+      setSession(null);
+      setError(err instanceof Error&&err.message==="403"?"本次请求未获授权，请重新读取首判并检查锁判版本。":
+        "未能核对服务端记录，请重新读取。已保存的版本仍可复查。");
+    }finally{clearTimeout(timer);pending.current=null;setBusy(false);}
+  }
+  return <section className="disclosure" aria-busy={busy}>
+    <div className="seal-line"><h2>首判与历史对照</h2><small>{a?"版本 "+a.revision:"独立审阅"} · 本地审计</small></div>
+    {!a&&<p>先审阅当前截点的判断。锁定后才可读取后续记录。</p>}
+    {a&&<><p><b>{dirty?"有未保存的修改":r?"首判已锁定":"等待锁定"}</b>　{a.draft.handoff.target}</p>
+      <label>人工交接备注　<small>仅此栏可改，保存修改后需重新锁定</small>
+      <textarea value={note} disabled={busy} maxLength={400} rows={2} onChange={e=>{setNote(e.target.value);setResult(null);}}/></label>
+      {r&&!dirty&&<div className="receipt"><b>锁判回执</b>　{r.rule_version} · {r.prompt_version}
+        <code>{r.lock_id}</code><code>输入　{r.input_fingerprint}</code><code>完整草稿　{r.draft_fingerprint}</code></div>}</>}
+    {error&&<p role="alert">{error}</p>}
+    <div className="seal-actions">
+      {!a&&<button onClick={()=>send("read")} disabled={busy}>{error?"重新读取首判":"审阅首判"}</button>}
+      {a&&<><button disabled={busy} onClick={()=>send(dirty?"assess":r?"reveal":"lock")}>
+        {dirty?"保存新版本":r?"揭晓历史":"锁定首判"}</button>
+        <button disabled={busy} className="subtle" onClick={()=>send("read")}>读取已保存版本</button></>}
+      {busy&&<span role="status">正在复核指纹与版本…</span>}
+    </div>
+    {result&&<Comparison result={result}/>}
+  </section>;
+}
