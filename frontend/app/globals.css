@@ -193,3 +193,25 @@ footer{padding-bottom:20px;flex-wrap:wrap}
 .reply-spans a{padding:4px 7px;background:#edf6f5;color:#175f58;border-radius:5px;max-width:100%}
 .reply-result .forecast{padding-top:9px;border-top:1px solid #e0ebed}
 @media(prefers-reduced-motion:no-preference){.reply-result{animation:reply-in .2s ease-out}@keyframes reply-in{from{opacity:0;transform:translateY(4px)}}}
+
+.flow{margin:16px;padding:16px;border-radius:12px;border:1px solid #afd3cb;background:#f5fbf9;color:#214643;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.flow-title,.flow-stats{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.flow-title b{font-size:16px}
+.flow p,.flow details{margin:9px 0}
+.flow button{padding:7px 12px;border-radius:7px;background:#12675d;color:white;margin:5px 6px 0 0}
+.flow button.quiet{color:#235e55;background:#e0efeb}
+.flow button:disabled{opacity:.52;cursor:default}
+.flow textarea{resize:vertical;background:white;border:1px solid #a8cbc6;border-radius:8px;width:100%;padding:10px}
+.flow-stats{margin:14px 0 8px;border-top:1px solid #caddd9;padding-top:12px}
+.flow-bill{display:flex;align-items:center;gap:6px}
+.flow-bill strong{font-size:26px;color:#006658;margin-right:-3px}
+.flow-bill span{background:#d3eee5;color:#0f564b;padding:2px 7px;border-radius:5px;font-weight:600}
+.flow-bill span[data-active=false]{background:#ebefef;color:#637674;text-decoration:line-through}
+.timeline{margin:14px 5px;padding-left:14px;border-left:2px solid #b8d9d0}
+.timeline>div{position:relative;margin-top:12px}
+.timeline>div:before{content:"";position:absolute;top:6px;left:-20px;width:10px;height:10px;border-radius:50%;background:#168475}
+.timeline small,.timeline code,.flow details small{display:block;font-size:12px}
+.timeline blockquote{white-space:pre-wrap;margin:5px 0 0;border:1px solid #daeae6;background:white;padding:8px 11px;border-radius:7px;scroll-margin:90px}
+.timeline blockquote:target{background:#fff2c7}
+.flow .restore,.flow [role=alert]{margin:10px 0;padding:11px;background:#fff2de;color:#774414;border-radius:8px}
+.flow .restore a{margin-right:16px;text-decoration:underline}

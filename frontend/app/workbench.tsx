@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Workflow from "./workflow";
 import ReplyPanel from "./reply-panel";
 import { RankPanel } from "./rank-panel";
 import CoordinateMap from "./coordinate-map";
@@ -232,6 +233,7 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
           {view.vision.image_sha256 && <code>{view.vision.image_sha256}</code>}
         </details>
       </div>}
+    {h.question && <Workflow view={view} route={routeId(entry)}/>}
     </aside>
   </>;
 }
