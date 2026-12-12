@@ -3,7 +3,8 @@ from typing import Literal
 from pydantic import Field
 
 from ..action_costs import FULL_ACTIONS, UNITS, cost
-from ..schemas import sha256_json
+from ..schemas import sha256_json, canonical_json
+from ..t03 import parse
 from ..schemas.common import Contract, Fingerprint, Id, Ids, NoteId, Text, Utc
 from ..schemas.decision import Actions, MatrixRow
 from ..t03.binding import DRILL, check, shift
@@ -120,6 +121,15 @@ def precheck(s,c):
     check(c.event_id not in s.history,"DUPLICATE_EVENT")
     check(c.action in NEXT[s.phase],"TRANSITION_FORBIDDEN")
     check(s.asked_count==int(s.phase not in ("SELECTED","LOCKED")),"BUDGET_MISMATCH")
+    base=initial(c.lock,c.object_refs,s.matrix)
+    expected={"SELECTED":0,"LOCKED":1,"AWAITING_REPLY":2,"PRIORITIZED":3}
+    last={0:s.cutoff_utc,1:c.lock.locked_at,2:scheduled(c.lock,"SIMULATE_SEND"),3:scheduled(c.lock,"ANSWER")}
+    check(s.version==expected[s.phase] and s.visible_at_utc==last[s.version]
+          and s.question_id==(base.question_id if s.version<2 else None)
+          and s.evidence_refs==base.evidence_refs and not s.withdrawn_action_ids
+          and len(s.reply_ids)==int(s.version==3)
+          and (s.version!=3 or (s.priority_id=="priority-"+s.reply_ids[0] and s.reason in STRONG)),
+          "STATE_MISMATCH")
     check(s.visible_at_utc<c.occurred_at_utc<=c.visible_at_utc,"EVENT_ORDER")
     check(c.occurred_at_utc==c.visible_at_utc==scheduled(c.lock,c.action),"EVENT_NOT_VISIBLE")
     if c.action in ("ANSWER","SUPPLEMENT"):
@@ -153,13 +163,18 @@ def validated_kind(c,v):
     if not r.candidate:
         check(r.kind=="UNKNOWN" and not r.semantic_matches_question and not r.spans,"INVALID_DEGRADATION")
         return r.kind
+    parse(canonical_json(r.candidate),v.envelope)
     kind,matched,_,spans,missing,prior=observe(v.envelope)
     check(r.spans==spans and r.prior_conflict_refs==prior and r.unknowns==missing
           and r.semantic_matches_question==matched,"REPLY_EVIDENCE")
     check(r.kind==kind or (r.kind=="UNKNOWN" and r.reason=="UNSUPPORTED_STRONG_CLAIM"
                            and kind in STRONG),"GRADE_MISMATCH")
     if r.kind in STRONG:
-        check(matched and r.candidate.kind==kind and r.candidate.semantic_matches_question,
+        supported={(claim.attribute,claim.value) for claim in r.candidate.claims}
+        essential={"date","identity","coordinates","offset"} if kind=="LOCATED" else {
+            "date","identity","junction","negative","extent","coverage","visibility","east"}
+        check(matched and r.candidate.kind==kind and r.candidate.semantic_matches_question
+              and all((p.attribute,p.quote) in supported for p in spans if p.attribute in essential),
               "STRONG_NOT_SUPPORTED")
     return r.kind
 
@@ -209,6 +224,8 @@ def state_machine(state,event):
     if phase=="PRIORITIZED":
         goal=("按回复点位复查同一设施" if reason=="LOCATED" else
               "仅在已覆盖范围内记录未见，复核原点")
+        goal+=("（限标注点以东 30 米内）" if c.lock.sector=="east" else
+               "（限标注点外 5 至 30 米）" if reason=="BOUNDED_NEGATIVE" else "（限回复点位）")
     elif phase=="WAIT":
         goal="撤回旧优先项，恢复邻近查找" if withdrawal else "证据不足，保留全部核验范围"
     else:

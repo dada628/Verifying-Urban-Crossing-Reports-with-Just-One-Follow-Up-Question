@@ -40,8 +40,6 @@ def audit_reply(db,view):
                    (r.reply_id,)).fetchone()
     check(row==(view.envelope.lock.lock_id,canonical_json(view.envelope),r.input_hash,view.envelope.source,
                 canonical_json(r),view.digest,r.kind,0,r.fixture_calls,0),"REPLY_AUDIT_MISMATCH")
-    if r.candidate:
-        t03.parse(canonical_json(r.candidate),view.envelope)
 
 
 def changes(step):
@@ -108,8 +106,6 @@ def apply(db,review,request):
     if c.action in ("ANSWER","SUPPLEMENT","TIMEOUT"):
         trusted=envelope(c)
         reply=t03.analyze(trusted.model_copy(deep=True),trusted)
-        if reply.result.candidate:
-            t03.parse(canonical_json(reply.result.candidate),trusted)
     event=WorkflowEvent(command=c,version=s.version+1,reply=reply)
     step=state_machine(s,event)
     if reply:
