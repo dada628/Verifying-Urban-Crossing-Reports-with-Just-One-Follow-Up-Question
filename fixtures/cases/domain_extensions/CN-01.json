@@ -1,0 +1,24 @@
+{
+  "note_id": "CN-01",
+  "source_tag": "DOMAIN_EXTENSION_DEMO",
+  "coordinates": {
+    "lat": 31.23456,
+    "lon": 121.45678
+  },
+  "cutoff_utc": "2026-12-10T01:05:00Z",
+  "object_refs": [],
+  "asked_count": 0,
+  "responder_context": {
+    "observation_capability": "verified"
+  },
+  "allowed_segments": [
+    {
+      "segment_id": "n1",
+      "visible_at_utc": "2026-12-10T01:05:00Z",
+      "event": "opened",
+      "text": "地铁 3 号口南侧路口原来有斑马线，今天过来没看到，不知道是取消了还是往东挪了。"
+    }
+  ],
+  "attachment_refs": [],
+  "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e"
+}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-labelledby="title">
+  <title id="title">演练回复示意图。观察者只能看清西侧，东侧视线被绿色围挡阻断。</title>
+  <defs>
+    <pattern id="blind" patternUnits="userSpaceOnUse" width="12" height="12">
+      <path d="M0 12L12 0" stroke="#eeb36b" stroke-width="4"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="440" fill="#e9eee8"/>
+  <path d="M0 126H800V300H0z" fill="#53606b"/>
+  <path d="M0 210H800" stroke="#eee3b2" stroke-width="4" stroke-dasharray="24 18"/>
+  <path fill="#c2ead4" opacity=".65" d="M350 360L100 126H377z"/>
+  <path fill="url(#blind)" d="M411 282L464 126H777L595 282z"/>
+  <rect x="409" y="268" width="207" height="28" rx="3" fill="#126751"/>
+  <path stroke="#72c8a3" stroke-width="4" d="M430 268v28m40-28v28m40-28v28m40-28v28m40-28v28"/>
+  <circle cx="350" cy="360" r="10" fill="#16444b"/>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="19">
+    <text x="30" y="47" font-size="24" fill="#173638">CN-01　回复后可见范围</text>
+    <text x="772" y="47" text-anchor="end" fill="#126751">模拟场景 · 非现场照片</text>
+    <text x="350" y="102" text-anchor="middle" fill="#173638">地铁 3 号口</text>
+    <text x="225" y="185" fill="#163c35">西侧可见</text>
+    <rect x="512" y="153" width="123" height="44" rx="6" fill="#533c28"/>
+    <text x="574" y="182" text-anchor="middle" fill="white">东侧未知</text>
+    <text x="460" y="327" fill="#126751">施工围挡</text>
+    <text x="350" y="404" text-anchor="middle" fill="#173638">观察者</text>
+  </g>
+</svg>

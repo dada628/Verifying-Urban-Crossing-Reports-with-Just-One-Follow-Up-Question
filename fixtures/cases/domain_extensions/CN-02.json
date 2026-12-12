@@ -1,0 +1,29 @@
+{
+  "note_id": "CN-02",
+  "source_tag": "DOMAIN_EXTENSION_DEMO",
+  "coordinates": {
+    "lat": 30.12345,
+    "lon": 120.12345
+  },
+  "cutoff_utc": "2026-12-10T02:20:00Z",
+  "object_refs": [],
+  "asked_count": 0,
+  "responder_context": {
+    "observation_capability": "verified"
+  },
+  "allowed_segments": [
+    {
+      "segment_id": "n1",
+      "visible_at_utc": "2026-12-10T02:20:00Z",
+      "event": "opened",
+      "text": "高校北门西侧路口，原标注点地面上只剩几段磨损的白色条纹。请到原点复核这里是否仍有人行过街设施。"
+    }
+  ],
+  "attachment_refs": [
+    {
+      "url": "fixtures/media/cn02-markings.svg",
+      "status": "verified"
+    }
+  ],
+  "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1"
+}

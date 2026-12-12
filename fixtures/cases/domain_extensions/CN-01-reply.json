@@ -1,0 +1,10 @@
+{
+  "note_id": "CN-01",
+  "source_tag": "SYNTHETIC_DRILL",
+  "parent_source_tag": "DOMAIN_EXTENSION_DEMO",
+  "segment_id": "r1",
+  "event": "commented",
+  "visible_at_utc": "2026-12-10T01:10:00Z",
+  "text": "今天上午 9 点经过，路口东南侧立了一排绿色施工围挡，只看清西半边没斑马线，东边被挡住看不清。",
+  "illustration": "fixtures/media/cn01-reply.svg"
+}

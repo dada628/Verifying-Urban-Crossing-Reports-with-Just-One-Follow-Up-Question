@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc">
+  <title id="title">高校北门西侧路口 · 标线残留演练</title>
+  <desc id="desc">原创虚构场景。灰色车道上有磨损的白色标线，右侧绿色非机动车道无可见遮挡。未确认标线用途。</desc>
+  <defs>
+    <linearGradient id="road" x2="0" y2="1">
+      <stop stop-color="#656e76"/><stop offset="1" stop-color="#424b56"/>
+    </linearGradient>
+    <pattern id="tile" width="46" height="30" patternUnits="userSpaceOnUse">
+      <rect width="46" height="30" fill="#d6d3c8"/><path d="M0 30V0H46" stroke="#b5b1aa" fill="none" stroke-width="2"/>
+    </pattern>
+    <pattern id="wear" width="91" height="41" patternUnits="userSpaceOnUse">
+      <path fill="#4c5660" d="M2 5l22 2-17 5zm45 1 22 3-3 4-19-2zM14 25l41-7-7 9-28 5zm54 8 14-9 5 10z"/>
+    </pattern>
+    <path id="stripes" d="M222 253h51l-52 141h-72zm90 0h48l-25 141h-72zm87 0h51l-5 141h-72zm90 0h52l20 141h-72zm91 0h49l50 141h-72z"/>
+  </defs>
+  <rect width="960" height="600" fill="#e8e8de"/>
+  <rect width="960" height="142" fill="#bed6ce"/>
+  <path fill="#728783" d="M0 140V82h102v32h84v26zm716 0V90h84V68h160v72z"/>
+  <path fill="url(#tile)" d="M0 136h960v412H0z"/>
+  <path fill="url(#road)" d="M269 136h327l333 412H-40z"/>
+  <path fill="#43887a" stroke="#e4e4d1" stroke-width="5" d="M562 136h37l331 412H753z"/>
+  <path stroke="#faf4ce" stroke-width="4" stroke-dasharray="27 24" d="M437 140l-4 94M417 427l-4 120"/>
+  <use href="#stripes" fill="#e2dfcd" opacity=".58"/>
+  <use href="#stripes" fill="url(#wear)"/>
+  <path fill="#505962" d="M166 314l207-34-6 22-211 40zm225 48 216-25 27 13-239 33zm95-100 150 29 12 16-155-26zm-225 94 82-23-6 24-76 15z"/>
+  <g stroke="#e8f4ea" stroke-width="4" fill="none" transform="translate(763 433) skewX(30)">
+    <circle r="15"/><circle cx="55" r="15"/><path d="M0 0l14-26h31L24 0H0m24 0L11-34H5m50 34L42-40h11"/>
+  </g>
+  <g font-family="Microsoft YaHei, sans-serif">
+    <rect width="960" height="61" fill="#132d35"/>
+    <text x="28" y="39" font-size="23" fill="white">CN-02　高校北门西侧路口</text>
+    <text x="932" y="39" text-anchor="end" font-size="18" fill="#94e3bf">模拟场景 · 原创示意图</text>
+    <text x="26" y="582" font-size="20" fill="#233638">观察范围　原点路面与相邻非机动车道　｜　拍摄方向与坐标均为演练设定</text>
+  </g>
+</svg>
