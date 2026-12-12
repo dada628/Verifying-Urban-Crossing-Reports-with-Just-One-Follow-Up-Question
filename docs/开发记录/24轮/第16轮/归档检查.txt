@@ -1,0 +1,36 @@
+2740b6b · main
+@'
+from docx import Document
+from pathlib import Path
+import hashlib,re,subprocess,json
+d=Path('docs/开发记录/24轮/第16轮')
+log=json.loads((d/'运行证据.json').read_bytes())
+w=Path('docs/必读/只补问一句-提示词.docx')
+assert hashlib.sha256(w.read_bytes()).hexdigest()==log['manual_sha256']
+p=Document(w).paragraphs
+prompt=(d/'提示词.md').read_text('utf8')
+assert Path(r"<original-request-path>").read_text('utf-8-sig').strip() in prompt
+for a,b in [(13,19),(214,236),(393,416),(467,603),(604,619),(663,675)]:
+ for i in range(a,b): assert p[i].text.rstrip() in prompt,i
+t=Path('backend/app/t04/template.txt').read_bytes()
+assert t.decode().strip()=="\n".join(p[i].text for i in range(396,399))
+assert hashlib.sha256(t).hexdigest() in log["q16"]["output"]
+for f in [Path('docs/ai-evolution/R16.md'),d/'验收与开发记录.md',d/'纸面接手走查.md',Path('docs/里程碑/M4.md'),Path('README.md'),Path('docs/工程架构.md')]:
+ for u in re.findall(r'\]\((.*?)\)',f.read_text('utf8')):
+  assert u.startswith('http') or (f.parent/u).exists(),(f,u)
+for k,v in log.items():
+ if isinstance(v,dict) and 'exit_code' in v:assert v["exit_code"]==int(k in ["red16","smoke16","smoke2","trytest16","db"]),k
+for k,name in {"pytest":"pytest","q16":"离线验收","ui16":"浏览器验收","test16":"专项测试","export16":"独立导出复跑","ind16":"独立复算","chain16":"历史与下载核对","h16":"文件指纹"}.items():
+ assert [s.rstrip() for s in log[k]['output'].strip().splitlines()]==(d/(name+'.txt')).read_text('utf8').strip().splitlines(),k
+files=list(d.glob("*/*"))
+assert len(files)==167
+for f in files:
+ raw=f.read_bytes()
+ assert hashlib.sha256(raw).hexdigest() in log["h16"]["output"]
+ assert subprocess.check_output(['git','show','HEAD:'+f.as_posix()])==raw,f
+for k,n in [('pytest',732),('export16',732),('base16',690),('test13',104),('test14',62),('test15',54),('test16',42)]:assert str(n)+' passed' in log[k]['output'],k
+assert log['implementation']==subprocess.check_output(['git','rev-parse','be62c9a']).decode().strip()
+assert log["pytest"]["output"].count("PASSED")==732
+print('PASS original request, manual, T04, links, exits, raw logs, 167 files with SHA-256 and identical Git bytes, baseline and full regression')
+'@ | py -3 -X utf8 -
+PASS original request, manual, T04, links, exits, raw logs, 167 files with SHA-256 and identical Git bytes, baseline and full regression
