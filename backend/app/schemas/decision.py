@@ -8,6 +8,7 @@ from pydantic import AfterValidator, Field, model_validator
 
 from .common import Contract, Fingerprint, Id, Ids, NoteId, SnapshotKey, State, Text, require, unique
 from .evidence import Extraction, ReviewInput
+from ..matrix import MATRIX
 from ..action_costs import Action, FULL_ACTIONS, cost
 
 
@@ -94,6 +95,36 @@ class BranchEvaluation(Contract):
         return self
 
 
+class MatrixRow(BranchEvaluation):
+    name: Text
+    condition: Text
+    strategy: Text
+    question_id: Id
+    evidence_refs: Ids = Field(min_length=1)
+    catalog_id: Id
+    rule_version: Id
+    matrix_version: Id
+    full_actions: Actions
+    total_cost: int
+    remaining_cost: int
+    handler: Literal["project", "retain_all"]
+
+    @model_validator(mode="after")
+    def check_row(self) -> Self:
+        require(self.catalog_id in CATALOGS, "UNKNOWN_CATALOG", self.catalog_id)
+        _, info, fallback = CATALOGS[self.catalog_id]
+        branch = self.branch_id
+        require(branch in info or branch in fallback, "MISSING_REQUIRED_BRANCH", branch)
+        require(self.matrix_version == MATRIX["version"] and self.rule_version == MATRIX["rule_version"]
+                and all(getattr(self, k) == v for k, v in MATRIX["branches"][branch].items()),
+                "MATRIX_POLICY_MISMATCH", branch)
+        require(self.full_actions == list(FULL_ACTIONS) and self.total_cost == cost(self.full_actions)
+                and self.remaining_cost == cost(self.remaining_actions)
+                and self.remaining_actions == [a for a in self.full_actions if a != info.get(branch)]
+                and self.handler == ("project" if branch in info else "retain_all"), "MATRIX_MISMATCH", branch)
+        return self
+
+
 def evaluate(candidate: QuestionCandidate) -> list[BranchEvaluation]:
     _, informative, fallback = CATALOGS[candidate.catalog_id]
     rows = []
@@ -158,7 +189,7 @@ class Decision(SnapshotKey):
     pending_actions: Actions = Field(min_length=1)
     withdrawn_action_ids: Ids
     question_id: Id | None
-    branch_matrix: list[BranchEvaluation]
+    branch_matrix: list[MatrixRow] | list[BranchEvaluation]
     support_refs: Ids
     visual_support_refs: Ids
 

@@ -7,8 +7,7 @@ from .t01 import extract
 from .t01.validation import locate, merge
 from .validator import (Rejected, approved_scope, certify, check_run, manual_text, normalize)
 from .t05 import assess, combine, VisualReport
-from .schemas import (Decision, Handoff, ReviewInput, ReviewPacket,
-                      BranchEvaluation)
+from .schemas import Decision, Handoff, ReviewInput, ReviewPacket
 from .policy import EXAMPLES, location_question, handoff_policy
 from .routing import route
 from .t02 import generate
@@ -124,8 +123,7 @@ def replay(review: ReviewInput, *, audit=None, data_snapshot="r03.1", live_visio
                   reason_codes=[reason, audit["error"]] if manual else [reason])
     question = Question.model_validate(q.model_dump(include=set(Question.model_fields))) if q and state == "ASK" else None
     selected = next((s for s in plan.ranking.scores if s.question_id == plan.ranking.winner), None)
-    matrix = [BranchEvaluation.model_validate(row.model_dump(include=set(BranchEvaluation.model_fields)))
-              for row in selected.branch_matrix] if selected else []
+    matrix = selected.branch_matrix if selected else []
     decision = Decision(**shared, input_fingerprint=review.input_fingerprint,
                         pending_actions=[item.action for item in plan.lines],
                         withdrawn_action_ids=[], question_id=question.question_id if question else None,

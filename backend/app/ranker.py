@@ -2,12 +2,12 @@
 from hashlib import sha256
 import json
 from pathlib import Path
-from typing import Literal
+from .matrix import MATRIX, read_matrix
 
 from .action_costs import DIGEST, FULL_ACTIONS, cost, load_rules
-from .schemas import BranchEvaluation, QuestionCandidate, sha256_json
+from .schemas import QuestionCandidate, sha256_json
 from .schemas.common import Contract, Fingerprint, Id, Ids, SnapshotKey, State
-from .schemas.decision import Actions, CATALOGS
+from .schemas.decision import Actions, CATALOGS, MatrixRow
 from .t02 import recheck
 from .t02.validation import catalogs, CATALOG_SHA
 
@@ -24,6 +24,9 @@ def load_policy():
     if policy["action_sha256"] != DIGEST or policy["catalog_sha256"] != CATALOG_SHA:
         raise ValueError("RANK_DEPENDENCY_MISMATCH")
     registry = catalogs()
+    if read_matrix() != MATRIX or policy["version"] != MATRIX["rule_version"] or set(MATRIX["branches"]) != (
+            set(policy["discharge"]) | set(policy["handlers"])):
+        raise ValueError("MATRIX_POLICY_MISMATCH")
     for key, spec in registry.items():
         if not spec["INFORMATIVE"] or not spec["DEGRADED_FALLBACK"]:
             raise ValueError("MISSING_REQUIRED_BRANCH")
@@ -32,11 +35,6 @@ def load_policy():
         if any(policy["handlers"].get(b) != "retain_all" for b in spec["DEGRADED_FALLBACK"]):
             raise ValueError("UNSAFE_FALLBACK")
     return registry, policy
-
-
-class MatrixRow(BranchEvaluation):
-    remaining_cost: int
-    handler: Literal["project", "retain_all"]
 
 
 class Score(Contract):
@@ -53,6 +51,7 @@ class Score(Contract):
 
 
 class Ranking(SnapshotKey):
+    matrix_version: Id
     source_tag: Id
     input_fingerprint: Fingerprint
     rule_version: Id
@@ -116,7 +115,10 @@ def score(q, registry, policy, full, blocker=None):
                 if left != list(full) or cost(left) != total:
                     raise ValueError("UNSAFE_FALLBACK")
             remaining = cost(left)
-            rows.append(MatrixRow(branch_id=branch, tier=tier, remaining_actions=left,
+            rows.append(MatrixRow(**MATRIX["branches"][branch], matrix_version=MATRIX["version"],
+                                  rule_version=policy["version"], question_id=q.question_id,
+                                  full_actions=full, total_cost=total, catalog_id=q.catalog_id,
+                                  evidence_refs=q.evidence_refs, branch_id=branch, tier=tier, remaining_actions=left,
                                   remaining_cost=remaining, gain=total-remaining, handler=handler))
     minimum = min(gains)
     features = policy["requirements"][q.missing_fact]
@@ -140,9 +142,13 @@ def compare(candidates, full, allowed_refs, blocker=None):
         if not set(q.evidence_refs) <= set(allowed_refs):
             raise ValueError("INVALID_EVIDENCE_REFS")
         rows.append(score(q, registry, policy, full, blocker))
+    return rows, order_scores(rows)
+
+
+def order_scores(rows):
     ordered = sorted((s for s in rows if s.reason == "QUALIFIED"),
                      key=lambda s: (-s.min_informative_gain, s.difficulty, s.question_id))
-    return rows, [s.question_id for s in ordered]
+    return [s.question_id for s in ordered]
 
 
 def date_control(refs):
@@ -184,7 +190,7 @@ class SingleQuestionRanker:
         reason = gate.reason
         if eligible:
             reason = "SELECTED" if winner else "NO_INFORMATIVE_GAIN" if scores else "NO_VALID_CANDIDATE"
-        rank = Ranking(note_id=review.note_id, cutoff_utc=review.cutoff_utc,
+        rank = Ranking(matrix_version=MATRIX["version"], note_id=review.note_id, cutoff_utc=review.cutoff_utc,
                        source_tag=review.source_tag.value, input_fingerprint=review.input_fingerprint,
                        rule_version=policy["version"], config_sha256="sha256:"+RANK_SHA,
                        catalog_sha256="sha256:"+CATALOG_SHA, action_sha256="sha256:"+DIGEST,

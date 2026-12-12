@@ -22,7 +22,12 @@ def read_rules():
     return prices,json.loads(raw["branch_catalogs"]),cfg
 
 
-def compute(candidates, full, evidence, blocked=None):
+def compute(candidates, full, evidence, blocked=None, matrix_version=None):
+    if matrix_version is not None:
+        raw = (ROOT/"rules/branch_matrix.json").read_bytes()
+        require(sha256(raw).hexdigest()=="8b7328b70165637477fffbc27cd49f974ad66a77e6f0bd095c2a54c7730aeee0", "MATRIX_DIGEST")
+        labels = json.loads(raw)
+        require(labels["version"]==matrix_version, "MATRIX_VERSION")
     prices, catalogs, cfg = read_rules()
     require(set(full)<=prices.keys(),"UNKNOWN_ACTION")
     work = list(dict.fromkeys(full))
@@ -54,6 +59,11 @@ def compute(candidates, full, evidence, blocked=None):
             amount = sum(prices[k] for k in remaining)
             matrix.append(dict(branch_id=name, tier="INFORMATIVE" if name in info else "DEGRADED_FALLBACK",
                                handler=handler,remaining_actions=remaining,remaining_cost=amount,gain=total-amount))
+            if matrix_version is not None:
+                matrix[-1].update(**labels["branches"][name], matrix_version=matrix_version,
+                                  rule_version=cfg["version"], catalog_id=q["catalog_id"],
+                                  question_id=q["question_id"], evidence_refs=q["evidence_refs"],
+                                  full_actions=work, total_cost=total)
         minimum = total-max(x["remaining_cost"] for x in matrix if x["branch_id"] in info)
         features = cfg["requirements"][fact]
         results.append(dict(question_id=q["question_id"],missing_fact=fact,catalog_id=q["catalog_id"],

@@ -147,7 +147,9 @@ def check_plan(packet, audit, proof):
     signals, candidate, expected = route(packet.review, packet.extraction, degraded=proof.manual,
                                          t02=audit["t02"], run_id=audit["run_id"])
     plan = ActionPlan.model_validate(audit["plan"])
-    if (plan != expected or audit["rule_version"] != VERSION or signals != packet.signals
+    matrix = next((s.branch_matrix for s in expected.ranking.scores
+                   if s.question_id == expected.ranking.winner), [])
+    if (packet.decision.branch_matrix != matrix or plan != expected or audit["rule_version"] != VERSION or signals != packet.signals
             or candidate != packet.candidate or plan.support_refs != proof.support_refs
             or proof.manual != (audit["result"] == "REJECTED")
             or plan.state != packet.decision.state or plan.reason != packet.decision.reason_codes[0]

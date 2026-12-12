@@ -32,7 +32,7 @@ def date_experiment(record):
     audit = record["audit"]
     q1, = audit["t02"]["candidates"]
     q2 = ranker.date_control(q1["evidence_refs"])
-    inputs = dict(candidates=[q1,q2.model_dump()],full=audit["proof"]["pending_actions"],
+    inputs = dict(matrix_version="matrix-1.0", candidates=[q1,q2.model_dump()],full=audit["proof"]["pending_actions"],
                   evidence=audit["proof"]["support_refs"])
     rows, order = ranker.compare([QuestionCandidate.model_validate(q1),q2],inputs["full"],inputs["evidence"])
     result = reconcile(inputs,rows,order)
@@ -77,7 +77,7 @@ def works_experiment():
         fallback_branches=["PARTIAL_SITE_OBSERVATION","NO_REPLY","WRONG_OR_UNRELATED","UNVERIFIABLE","CONFLICT"])
     bad = deepcopy(q)
     bad.fallback_branches.remove("PARTIAL_SITE_OBSERVATION")
-    inputs = dict(candidates=[q.model_dump()],full=plan.ranking.full_actions,evidence=plan.support_refs,
+    inputs = dict(matrix_version="matrix-1.0", candidates=[q.model_dump()],full=plan.ranking.full_actions,evidence=plan.support_refs,
                   blocked=plan.reason)
     try:
         ranker.compare([bad],inputs["full"],inputs["evidence"],inputs["blocked"])
@@ -122,7 +122,7 @@ def main(out):
         a,p = record["audit"],record["packet"]
         rank = a["plan"]["ranking"]
         receipt = a["t02"]
-        inputs = dict(candidates=receipt["candidates"],full=a["proof"]["pending_actions"],
+        inputs = dict(matrix_version="matrix-1.0", candidates=receipt["candidates"],full=a["proof"]["pending_actions"],
                       evidence=a["proof"]["support_refs"])
         result = compute(**inputs)
         assert all(rank[k]==v for k,v in result.items())

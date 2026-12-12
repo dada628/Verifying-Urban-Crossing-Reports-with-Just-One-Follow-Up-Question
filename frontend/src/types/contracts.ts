@@ -75,7 +75,7 @@ export interface Decision {
   pending_actions: Array<"L0" | "LN" | "T" | "R">;
   withdrawn_action_ids: Array<string>;
   question_id: string | null;
-  branch_matrix: Array<BranchEvaluation>;
+  branch_matrix: Array<MatrixRow> | Array<BranchEvaluation>;
   support_refs: Array<string>;
   visual_support_refs: Array<string>;
 }
@@ -134,6 +134,16 @@ export interface MatrixRow {
   tier: BranchTier;
   remaining_actions: Array<"L0" | "LN" | "T" | "R">;
   gain: number;
+  name: string;
+  condition: string;
+  strategy: string;
+  question_id: string;
+  evidence_refs: Array<string>;
+  catalog_id: string;
+  rule_version: string;
+  matrix_version: string;
+  full_actions: Array<"L0" | "LN" | "T" | "R">;
+  total_cost: number;
   remaining_cost: number;
   handler: "project" | "retain_all";
 }
@@ -204,6 +214,7 @@ export interface QuestionCandidates {
 export interface Ranking {
   note_id: number | string;
   cutoff_utc: string;
+  matrix_version: string;
   source_tag: string;
   input_fingerprint: string;
   rule_version: string;
@@ -470,6 +481,77 @@ export const t02Rules = {
     "If not found, give the observation date, side or stretch checked and any obstructions. Describe only the area you saw and mark any areas you could not see."
   ],
   "digest": "sha256:09cee1247c00ce0d9ad729f0d44e6da8a0354394e0b5cf566f918afd3fc0e040"
+} as const;
+export const matrixRules = {
+  "version": "matrix-1.0",
+  "rule_version": "single-question-1.0",
+  "branches": {
+    "LOCATED": {
+      "name": "同一设施已定位",
+      "condition": "能确认同一设施，有可复查的位置和观察日期。",
+      "strategy": "免去邻近查找"
+    },
+    "BOUNDED_NEGATIVE": {
+      "name": "完整覆盖后未见",
+      "condition": "日期与路口明确，完整查过距原点大于 5 米至 30 米的范围，无遮挡且未见同一设施。",
+      "strategy": "免去邻近查找"
+    },
+    "PARTIAL": {
+      "name": "仅部分可见",
+      "condition": "能核对地点和时间，但有盲区或无法辨认同一设施。",
+      "strategy": "保留全部动作"
+    },
+    "WEAK_NEGATIVE": {
+      "name": "笼统称未见",
+      "condition": "只称未见，无法核实查找范围或观察条件。",
+      "strategy": "保留全部动作"
+    },
+    "WRONG_OBJECT": {
+      "name": "目标不符",
+      "condition": "描述的是另一处设施或另一个路口。",
+      "strategy": "保留全部动作"
+    },
+    "CONFLICT": {
+      "name": "信息冲突",
+      "condition": "同一时段的可核查观察互相矛盾，冲突尚未消解。",
+      "strategy": "保留全部动作"
+    },
+    "NO_REPLY": {
+      "name": "没有回复",
+      "condition": "截至约定时间没有收到答复。",
+      "strategy": "保留全部动作"
+    },
+    "DATE_ONLY": {
+      "name": "仅补充日期",
+      "condition": "只能核实观察日期，未补充位置或范围。",
+      "strategy": "日期不足以核销动作"
+    },
+    "SAME_CROSSING_RELOCATED": {
+      "name": "同一设施移位",
+      "condition": "确认同一设施移至邻近 5–30 米范围，有可复查点位及日期。",
+      "strategy": "免去邻近查找"
+    },
+    "ORIGINAL_CROSSING_CONFIRMED": {
+      "name": "确认仍在原点",
+      "condition": "确认同一设施仍位于原点 5 米内，有定位、日期且无遮挡。",
+      "strategy": "免去原点定位"
+    },
+    "PARTIAL_SITE_OBSERVATION": {
+      "name": "部分现场观察",
+      "condition": "地点及时段可核，围挡等遮住原点或邻近位置，无法判断是否移位。",
+      "strategy": "保留全部动作"
+    },
+    "WRONG_OR_UNRELATED": {
+      "name": "对象无关",
+      "condition": "答复指向别处或没有回应本次核验对象。",
+      "strategy": "保留全部动作"
+    },
+    "UNVERIFIABLE": {
+      "name": "无法核实",
+      "condition": "缺少可复查的时间、地点或具体观察。",
+      "strategy": "保留全部动作"
+    }
+  }
 } as const;
 export const rankRules = {
   "catalogs": {

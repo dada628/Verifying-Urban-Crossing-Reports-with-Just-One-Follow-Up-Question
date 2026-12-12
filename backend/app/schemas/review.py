@@ -5,7 +5,7 @@ from typing import Literal, Self
 from pydantic import Field, model_validator
 
 from .common import Contract, Event, Fingerprint, Id, Ids, NoteId, SnapshotKey, State, Text, Utc, require, sha256_json
-from .decision import FULL_ACTIONS, Decision, Question, QuestionCandidate, RuleSignals, evaluate, resolve_state
+from .decision import BranchEvaluation, MatrixRow, FULL_ACTIONS, Decision, Question, QuestionCandidate, RuleSignals, evaluate, resolve_state
 from .evidence import VERDICT, Extraction, ReviewInput
 
 
@@ -60,7 +60,14 @@ class ReviewPacket(Contract):
         else:
             require(set(decision.pending_actions) == set(FULL_ACTIONS), "UNSAFE_FALLBACK", "缺少待核动作")
         expected_matrix = evaluate(self.candidate) if self.candidate else []
-        require(decision.branch_matrix == expected_matrix, "MATRIX_MISMATCH", "分支收益或覆盖不符")
+        for row in decision.branch_matrix:
+            if isinstance(row, MatrixRow):
+                q = self.candidate
+                require(q and row.question_id == q.question_id and row.catalog_id == q.catalog_id
+                        and row.evidence_refs == q.evidence_refs, "MATRIX_MISMATCH", row.branch_id)
+        compact = [BranchEvaluation.model_validate(row.model_dump(include=set(BranchEvaluation.model_fields)))
+                   for row in decision.branch_matrix]
+        require(compact == expected_matrix, "MATRIX_MISMATCH", "分支收益或覆盖不符")
         expected_question = None
         if self.candidate:
             require(set(self.candidate.evidence_refs) <= set(decision.support_refs),
