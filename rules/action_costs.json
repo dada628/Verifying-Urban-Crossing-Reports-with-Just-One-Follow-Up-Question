@@ -1,0 +1,9 @@
+{
+  "rule_version": "crossing-rule-1.1",
+  "actions": [
+    {"id": "L0", "name": "原位核验", "task": "核对原点位置与可见状态", "cost": 1, "max_m": 5},
+    {"id": "LN", "name": "邻近核验", "task": "沿相邻路段查找同一设施", "cost": 1, "max_m": 30},
+    {"id": "T", "name": "施工核验", "task": "记录围挡、视线盲区及临时改道", "cost": 1},
+    {"id": "R", "name": "历史核验", "task": "核对持续变化、原图误录及历史依据", "cost": 1}
+  ]
+}

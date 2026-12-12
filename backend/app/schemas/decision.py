@@ -8,6 +8,7 @@ from pydantic import AfterValidator, Field, model_validator
 
 from .common import Contract, Fingerprint, Id, Ids, NoteId, SnapshotKey, State, Text, require, unique
 from .evidence import Extraction, ReviewInput
+from ..action_costs import Action, FULL_ACTIONS, cost
 
 
 class BranchTier(StrEnum):
@@ -15,9 +16,7 @@ class BranchTier(StrEnum):
     DEGRADED_FALLBACK = "DEGRADED_FALLBACK"
 
 
-Action = Literal["L0", "LN", "T", "R"]
 Actions = Annotated[list[Action], AfterValidator(unique)]
-FULL_ACTIONS = ("L0", "LN", "T", "R")
 FALLBACKS = ("PARTIAL", "WEAK_NEGATIVE", "WRONG_OBJECT", "CONFLICT", "NO_REPLY")
 # Each informative branch maps to the single action it can discharge, or None.
 CATALOGS = {
@@ -90,7 +89,7 @@ class BranchEvaluation(Contract):
         if self.tier == BranchTier.DEGRADED_FALLBACK:
             require(self.gain == 0 and set(self.remaining_actions) == set(FULL_ACTIONS),
                     "UNSAFE_FALLBACK", "回退分支须保留全部动作且收益为 0")
-        require(self.gain == len(FULL_ACTIONS) - len(self.remaining_actions),
+        require(self.gain == cost(FULL_ACTIONS) - cost(self.remaining_actions),
                 "GAIN_MISMATCH", "单位成本与剩余动作不匹配")
         return self
 
@@ -102,7 +101,7 @@ def evaluate(candidate: QuestionCandidate) -> list[BranchEvaluation]:
         tier = BranchTier.INFORMATIVE if branch in informative else BranchTier.DEGRADED_FALLBACK
         remaining = [action for action in FULL_ACTIONS if action != informative.get(branch)]
         rows.append(BranchEvaluation(branch_id=branch, tier=tier, remaining_actions=remaining,
-                                     gain=len(FULL_ACTIONS) - len(remaining)))
+                                     gain=cost(FULL_ACTIONS) - cost(remaining)))
     return rows
 
 

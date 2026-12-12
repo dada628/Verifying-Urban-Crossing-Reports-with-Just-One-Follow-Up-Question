@@ -7,6 +7,7 @@ from pydantic import ValidationError
 from .schemas import ReviewInput, ReviewPacket, TextExtraction, VisualCue, VisualExtraction, canonical_json
 from .schemas.common import Contract, Id, Utc
 from .schemas.decision import FULL_ACTIONS
+from .action_costs import spatial_action
 
 
 class Rejected(ValueError):
@@ -68,7 +69,7 @@ def bind(expected, candidate):
         if key not in OBJECTS:
             raise Rejected("OBJECT_MISMATCH", "review.object_refs", 2)
         distances.append(distance(pin, OBJECTS[key]))
-    if distances and max(distances) > 30:
+    if distances and spatial_action(max(distances)) is None:
         raise Rejected("OUTSIDE_NEIGHBORHOOD", "review.object_refs", 2)
     for i, seg in enumerate(candidate.allowed_segments):
         if seg.visible_at_utc > expected.cutoff_utc:
