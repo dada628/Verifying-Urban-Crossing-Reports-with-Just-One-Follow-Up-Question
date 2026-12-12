@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Disclosure from "./disclosure";
+import Transfer from "./transfer";
 import Workflow from "./workflow";
 import ReplyPanel from "./reply-panel";
 import { RankPanel } from "./rank-panel";
@@ -283,6 +284,8 @@ export default function Workbench({entries,initial,issue}:{entries:Entry[];initi
         </div>}
     </main>
     {view && entry?.checkpoint==="A" && <Disclosure key={view.snapshot.input_fingerprint} view={view}/>}
+    {view && entry && entry.checkpoint!=="A" && !view.handoff.question &&
+      <div className="paper-area"><Transfer key={routeId(entry)} route={routeId(entry)} context={{scope:"base"}} fingerprint={view.snapshot.input_fingerprint}/></div>}
     <footer><span>仅供人工核验，不自动改图或关单。</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors · ODbL</a></footer>
   </>;
 }

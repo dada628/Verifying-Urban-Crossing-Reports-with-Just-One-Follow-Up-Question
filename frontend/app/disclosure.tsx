@@ -1,3 +1,4 @@
+import Transfer from "./transfer";
 import {useEffect,useRef,useState} from "react";
 import type {Assessment,AssessmentView,RevealResult} from "../src/types/contracts";
 import type {View} from "./read";
@@ -59,6 +60,8 @@ function Comparison({result}:{result:RevealResult}){
         <div className="sheets"><p>{x.before.join(" · ")||"无"}</p><p>{x.after.join(" · ")||"无"}</p></div>
         <small>{x.reason}</small> {x.refs.map(i=><a key={i} href={"#B-"+i}>{i}</a>)}</div>)}
     </details>}
+    {!only&&<Transfer route={String(result.receipt.note_id)} context={{scope:"later",lock_id:result.receipt.lock_id}}
+      fingerprint={b.packet.review.input_fingerprint}/>}
     <h3>原文时间线</h3>
     <div className="sheets"><Sources a={a} tag="A" known={n}/>{!only&&<Sources a={b} tag="B" known={n}/>}</div>
   </div>;
@@ -129,6 +132,8 @@ export default function Disclosure({view}:{view:View}){
         <button disabled={busy} className="subtle" onClick={()=>send("read")}>读取已保存版本</button></>}
       {busy&&<span role="status">正在复核指纹与版本…</span>}
     </div>
+    {r&&!dirty&&!busy&&<Transfer key={r.lock_id} route={String(r.note_id)}
+      context={{scope:"locked",lock_id:r.lock_id}} fingerprint={r.input_fingerprint}/>}
     {result&&<Comparison result={result}/>}
   </section>;
 }

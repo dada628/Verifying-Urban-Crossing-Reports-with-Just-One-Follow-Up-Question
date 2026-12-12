@@ -1,3 +1,4 @@
+import Transfer from "./transfer";
 import {useEffect,useRef,useState} from "react";
 import type {Command,LockedQuestion,WorkflowView} from "../src/types/contracts";
 import type {View} from "./read";
@@ -138,6 +139,9 @@ export default function Workflow({view,route}:{view:View;route:string}) {
         <button className="quiet" disabled={busy} onClick={()=>submit("RETRY")}>重送末次事件</button>
       </details>
     </>}
+    {!busy&&!error&&!saved&&!s&&<Transfer route={route} context={{scope:"base"}} fingerprint={view.snapshot.input_fingerprint}/>}
+    {!busy && latest&&s&&(s.phase==="WAIT"||s.phase==="PRIORITIZED")&&<Transfer key={latest.state_hash} route={route}
+      context={{scope:"flow",workflow_id:s.workflow_id,state_hash:latest.state_hash}} fingerprint={s.input_fingerprint}/>}
     {busy && <p role="status">正在核对版本和原文…</p>}
     {(!s || s.phase==="WAIT") && <button disabled={busy} onClick={()=>submit("LOCK")}>新建演练并锁定</button>}
     {saved && <button className="quiet" disabled={busy} onClick={()=>submit("READ")}>读取演练记录</button>}

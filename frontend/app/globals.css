@@ -237,3 +237,21 @@ footer{padding-bottom:20px;flex-wrap:wrap}
 .delta>div,.dis-sources>div{padding:10px;border-bottom:1px solid #d5e1df;scroll-margin:50px}
 .delta p,.dis-sources p{margin:4px 0}.dis-sources>div:target{background:#fff3cd}
 @media(max-width:740px){.sheets{grid-template-columns:minmax(0,1fr);gap:8px}.disclosure,.sheet{padding:14px}.delta .sheets p:before{content:"A　";font-weight:bold}.delta .sheets p+p:before{content:"B　"}}
+
+.paper-area{width:min(1140px,95%);margin:0 auto}
+.transfer{background:#fff;margin:16px 0;border-radius:12px;padding:18px;border:1px solid #d3e4e0;color:#19393d;line-height:1.65;overflow-wrap:anywhere}
+.transfer .paper-head,.transfer .paper-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.transfer .paper-head{justify-content:space-between;font-size:18px}
+.transfer .paper-actions{margin-top:16px;border-top:1px solid #dce7e5;padding-top:16px}
+.transfer button{background:#116657;color:white;font-size:14px;padding:8px 14px;border-radius:7px;font-weight:600;margin:0}
+.transfer button.language{color:#145650;background:#e3f2ef}
+.transfer button:disabled{opacity:.6}
+.paper-info{margin-top:9px;color:#136858;font-weight:bold}
+.transfer h3{font-size:15px;font-weight:650;margin:14px 0 4px}
+.transfer p{margin:5px 0;white-space:pre-wrap}
+.task-fact,.task-question{margin:9px 0;border-left:3px solid #8bc3af;background:#f2f8f6;padding:10px;scroll-margin:60px}
+.task-fact:target{background:#fff1cb}
+.transfer .jump a{padding:2px 8px;border-radius:4px;background:#e6f2f1;color:#075b58;text-decoration:underline}
+.transfer small,.transfer time{font-size:12px}
+.transfer[data-scope=later]:before{content:"B";font-weight:bold;margin-right:12px}
+.transfer[data-scope=locked]:before{content:"A";font-weight:bold;margin-right:12px}
