@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <pattern id="small" patternUnits="userSpaceOnUse" width="32" height="32">
+      <path d="M0 32V0H32" fill="none" stroke="#cad8e8" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <path fill="#edf3fa" d="M0 0h256v256H0z"/>
+  <path fill="url(#small)" d="M0 0h256v256H0z"/>
+  <path d="M0 128h256M128 0v256M0 256V0H256" stroke="#c6d7eb" stroke-width=".8" fill="none"/>
+  <path d="M128 124v8m-4-4h8" stroke="#9eb5d1"/>
+</svg>
