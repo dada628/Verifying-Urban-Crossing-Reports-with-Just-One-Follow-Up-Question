@@ -71,13 +71,16 @@ def test_snapshots_and_audit(local_db, case, state):
             assert audit["input_fingerprint"] == result.input_fingerprint and audit["text_model_id"] is None
 
 
-def test_rejected_output_audited_without_draft(local_db, monkeypatch):
+def test_rejected_output_audited_with_only_trusted_manual_draft(local_db, monkeypatch):
     monkeypatch.setattr("backend.app.t01.fixture", lambda _: "bad private response")
-    with pytest.raises(HTTPException) as failure:
-        main.handoff("5598799", Response())
-    assert failure.value.detail == "T01_INVALID"
+    view = main.handoff("5598799", Response())
+    assert view.proof.manual and view.proof.attempts == 2
+    assert view.handoff.state == "WAIT" and view.handoff.evidence == ["n1"]
+    assert "private response" not in view.model_dump_json()
     with closing(sqlite3.connect(local_db)) as db:
-        assert db.execute("SELECT count(*) FROM review_runs").fetchone() == (0,)
+        assert db.execute("SELECT state FROM review_runs").fetchall() == [("WAIT",)]
+        saved = db.execute("SELECT draft_json FROM evidence_runs").fetchone()[0]
+        assert json.loads(saved) == view.handoff.model_dump()
         result, raw = db.execute("SELECT result,audit_json FROM t01_runs").fetchone()
         assert result == "REJECTED" and "private response" not in raw
 

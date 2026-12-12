@@ -65,6 +65,13 @@ export interface Handoff {
   question: Question | null;
 }
 
+export interface Link {
+  observation_id: string;
+  segment_id: string;
+  quote: string;
+  visible_at_utc: string;
+}
+
 export interface LockReceipt {
   note_id: number | string;
   cutoff_utc: string;
@@ -82,6 +89,17 @@ export interface Observation {
   source_level: "REPORTER_CLAIM" | "STATUS_EVENT" | "RECORDED_EDIT" | "VERIFIED_MATERIAL";
   summary: string;
   refs: Array<EvidenceRef>;
+}
+
+export interface Proof {
+  support_refs: Array<string>;
+  links: Array<Link>;
+  visual_support_refs: Array<string>;
+  error: string | null;
+  field: string | null;
+  attempts: number;
+  manual: boolean;
+  distance_m: number | null;
 }
 
 export interface Question {

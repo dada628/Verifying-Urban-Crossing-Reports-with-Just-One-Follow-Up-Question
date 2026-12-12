@@ -113,6 +113,10 @@ def guarded_text(review, audit, data_snapshot, live, deadline, run_id):
         audit.pop(key, None)
     audit.update(result="REJECTED", error=code, issue=dict(code=code,
                  path=last.get("issue", {}).get("path", "$"), stage=last.get("issue", {}).get("stage", 1)))
+    audit.setdefault("text_model_id", None)
+    audit.setdefault("vision_model_id", None)
+    audit.setdefault("prompt_version", "t01-1.0")
+    audit.setdefault("rule_version", "crossing-rule-1.0")
     return manual_text(review)
 
 

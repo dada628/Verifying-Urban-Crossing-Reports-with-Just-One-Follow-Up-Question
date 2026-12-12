@@ -1,6 +1,7 @@
 """Local workbench health and SQLite audit baseline."""
 
 import sqlite3
+from uuid import uuid4
 from contextlib import asynccontextmanager, closing
 from pathlib import Path
 from typing import Literal
@@ -12,6 +13,7 @@ from backend.app.offline import EXAMPLES, replay
 from backend.app.snapshot_builder import cache_key
 from backend.app.schemas import ReviewInput, SourceTag, Handoff, TextExtraction, canonical_json
 from backend.app.t05 import VisualReport
+from backend.app.validator import Proof, Rejected, check_run, manual_text
 from backend.app.t05.assets import drill, local_image
 from hashlib import sha256
 
@@ -25,6 +27,7 @@ async def lifespan(app: FastAPI):
         connection.executescript(SQL.read_text(encoding="utf-8"))
         connection.executescript((SQL.parent / "002_t01.sql").read_text(encoding="utf-8"))
         connection.executescript((SQL.parent / "003_t05.sql").read_text(encoding="utf-8"))
+        connection.executescript((SQL.parent / "004_evidence.sql").read_text(encoding="utf-8"))
         connection.execute("INSERT INTO audit_events (event) VALUES (?)", ("service_started",))
     yield
 
@@ -65,6 +68,7 @@ class SnapshotView(Badge):
 
 
 class HandoffView(Badge):
+    proof: Proof
     vision: VisualReport
     extraction: TextExtraction
     cache_key: str
@@ -123,17 +127,23 @@ def preview(case_id: str, digest: str) -> Response:
 def handoff(case_id: str, response: Response) -> HandoffView:
     response.headers["Cache-Control"] = "no-store"
     review, version = load(case_id)
-    audit = {}
+    audit, run_id = {}, uuid4().hex
     try:
-        draft = replay(review, audit=audit, data_snapshot=version).handoff
-    except ValueError:
-        draft = None
-    vision = audit.pop("vision", None)
+        packet = replay(review, audit=audit, data_snapshot=version, run_id=run_id)
+        check_run(run_id, review, audit)
+        draft = packet.handoff
+        proof = Proof.model_validate(audit.pop("proof"))
+        extraction = manual_text(review) if proof.manual else TextExtraction.model_validate(audit["output"])
+    except (Rejected, ValueError, KeyError):
+        raise HTTPException(503, "EVIDENCE_INVALID") from None
+    vision = audit.pop("vision")
     try:
         with closing(sqlite3.connect(DATABASE, timeout=2)) as db, db:
             db.execute("INSERT INTO t01_runs(run_id, result, audit_json) VALUES (?,?,?)",
                        (audit["run_id"], audit["result"], canonical_json(audit)))
             if draft:
+                db.execute("INSERT INTO evidence_runs(run_id,proof_json,decision_json,draft_json) VALUES (?,?,?,?)",
+                           (run_id, canonical_json(proof), canonical_json(packet.decision), canonical_json(draft)))
                 db.execute("INSERT INTO t05_runs(run_id,status,reason,audit_json) VALUES (?,?,?,?)",
                            (audit["run_id"], vision["report"]["status"], vision["report"]["reason"],
                             canonical_json(vision)))
@@ -145,8 +155,6 @@ def handoff(case_id: str, response: Response) -> HandoffView:
                            dict(audit, draft_fingerprint=draft.draft_fingerprint, state=draft.state))
     except sqlite3.Error as error:
         raise HTTPException(503, "AUDIT_UNAVAILABLE") from error
-    if draft is None:
-        raise HTTPException(503, "T01_INVALID")
-    return HandoffView(extraction=TextExtraction.model_validate(audit["output"]), vision=vision["report"],
+    return HandoffView(proof=proof, extraction=extraction, vision=vision["report"],
                        source_tag=review.source_tag, cache_key=cache_key(review), input_fingerprint=review.input_fingerprint,
                        draft_fingerprint=draft.draft_fingerprint, handoff=draft)
