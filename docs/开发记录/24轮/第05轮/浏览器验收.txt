@@ -1,0 +1,13 @@
+Chromium 131.0.6778.33
+PASS shell 9 responses; no later evidence markers or case prefetch
+PASS CN-01 2026-12-10T01:05:00Z DOMAIN_EXTENSION_DEMO ASK sha256:914e1087a014c0e2fe680263b49125680de4b7c4d4376728eeb8c97e9fbe37ef
+PASS CN-02 2026-12-10T02:20:00Z DOMAIN_EXTENSION_DEMO DIRECT sha256:5e226c2c6300fbe978f221ba3945a72d34f72a96c46ceca3326a070969780cc2
+PASS 5587611 2026-10-19T10:30:37Z OSM_BENCHMARK WAIT sha256:6ed58ed4aa8e73dfae4035b5994937a7491cd4f20e3302f0b41218066ffc3da9
+PASS 5598799 2026-10-24T21:28:09Z OSM_BENCHMARK WAIT sha256:bbb951b794fe5c4e1b5dae75f22346d29f88b3eb18923b255e77f11629cfe7a4
+PASS 5625401 2026-11-10T10:26:51Z OSM_BENCHMARK DIRECT sha256:5d668980ee4f901193b12fba6599ffe0becca99d7c0fb0c4f0e71c803f871e01
+PASS 5522687 2026-09-16T16:14:29Z OSM_BENCHMARK DIRECT sha256:0df9f52c63c014b4a89fd7571d21a79617950446e72d76febfdb9be77e2fe189
+snapshot {'Cringle Street': 0, 'Moat Street': 0, 'NE': 0, 'road work': 0, 'temporary pedestrian paths': 0, 'reopened': 0}
+handoff {'Cringle Street': 0, 'Moat Street': 0, 'NE': 0, 'road work': 0, 'temporary pedestrian paths': 0, 'reopened': 0}
+PASS 4927158 2026-09-23T09:34:44Z OSM_BENCHMARK WAIT sha256:6778ab92e75b4dc57652c3e8e8703fef9dd79001b2ae418ec3f1989fd7ffce01
+PASS 6 hidden path requests rejected; later cutoff and history query cannot advance A
+PASS mismatched key blocked, old view removed, retry restored A, external=0 page_errors=0
