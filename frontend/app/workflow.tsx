@@ -58,10 +58,11 @@ async function valid(w:WorkflowView,view:View,id:string,posted?:Command) {
   return true;
 }
 
-export default function Workflow({view,route}:{view:View;route:string}) {
+export default function Workflow({view,route,onFlow}:{view:View;route:string;onFlow:(v:WorkflowView|null)=>void}) {
   const root="/api/cases/"+encodeURIComponent(route);
   const storage="r14-"+view.snapshot.input_fingerprint;
   const [flow,setFlow]=useState<WorkflowView|null>(null);
+  useEffect(()=>onFlow(flow),[flow,onFlow]);
   const [saved,setSaved]=useState("");
   const [text,setText]=useState("");
   const [busy,setBusy]=useState(false);

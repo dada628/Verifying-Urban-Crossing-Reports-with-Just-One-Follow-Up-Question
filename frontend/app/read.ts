@@ -1,3 +1,5 @@
+import {digest} from "./digest";
+import {validPin} from "./geography";
 import { matchesRanking } from "./ranking";
 import type { ReviewInput, Handoff, TextExtraction, VisualReport, Proof } from "../src/types/contracts";
 import { actionRules, configHash, t02Rules, type T02View, type ActionPlan } from "../src/types/contracts";
@@ -126,7 +128,10 @@ export async function read(entry: Entry, signal?: AbortSignal): Promise<View> {
   ]);
   const s = a.snapshot, h = b.handoff, t = b.extraction;
   if (!s.allowed_segments.length) throw new Error("EMPTY_SNAPSHOT");
-  if (String(s.note_id) !== entry.case_id || s.note_id !== h.note_id || s.cutoff_utc !== h.cutoff_utc ||
+  const {source_tag,input_fingerprint,...body}=s;
+  if (!validPin(s.coordinates)||s.allowed_segments.some(seg=>seg.visible_at_utc>s.cutoff_utc)||
+      await digest(source_tag==="OSM_BENCHMARK"?body:{...body,source_tag})!==input_fingerprint||
+      String(s.note_id) !== entry.case_id || s.note_id !== h.note_id || s.cutoff_utc !== h.cutoff_utc ||
       !t || s.note_id !== t.note_id || s.cutoff_utc !== t.cutoff_utc ||
       !t.observations.every(o => o.refs.length && o.refs.every(ref => s.allowed_segments.some(seg =>
         seg.segment_id === ref.segment_id && (ref.quote.trim() ? seg.text.includes(ref.quote) :

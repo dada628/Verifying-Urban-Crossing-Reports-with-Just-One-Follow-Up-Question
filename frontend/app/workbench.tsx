@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import {useDesk} from "./evidence-desk";
 import Disclosure from "./disclosure";
 import Transfer from "./transfer";
 import Workflow from "./workflow";
@@ -63,26 +64,30 @@ function TextEvidence({view}:{view:View}) {
     <p>仍待核实　{t.unknowns.map(k=>pending[k] ?? k).join("、")}</p>
   </details>;
 }
-function VisualEvidence({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
+function VisualEvidence({entry,view,toggle,photo,selected}:{entry:Entry;view:View;toggle:()=>void;photo:boolean;selected:string}) {
   const v=view.vision, out=v.output, drill=entry.source_tag==="SYNTHETIC_DRILL";
   const [broken,setBroken]=useState(false);
   return <div className="vision" data-visual={v.status}>
     <div className="photo"><Icon name="image"/>图像线索<span>{v.status==="absent"?"无附件 · 仅核对文本":
       out?"离线夹具 · 待人工复核":v.reason==="NO_CACHED_IMAGE"?"公开链接 · 无离线缓存":"附件不可用"}</span></div>
     {v.status==="unavailable" && <p className="fallback">图片暂不可用，已切换纯文本核验</p>}
+    <div id="panel-1" role="tabpanel" aria-labelledby="tab-1" hidden={!photo}>
+    {photo&&!out&&<p>当前截点没有已核可用图片。请查阅原始文本。</p>}
     {out && <div className="visual-card">
       <div className="visual-head"><strong>{drill?"遮挡演练":"中文演练"} · 原创示意图</strong>
         <b data-risk={v.visual_obstruction_signal}>{v.visual_obstruction_signal?"遮挡待复核":"未提示遮挡"}</b></div>
-      {broken ? <p>预览加载失败，请重新读取附件。</p> :
+      <div className="preview">{broken ? <p>预览加载失败。<button onClick={()=>setBroken(false)}>重新读取附件</button></p> :
         <img src={"/api/cases/"+routeId(entry)+"/visual-preview/"+v.image_sha256}
           alt={drill?"脚手架和围挡的模拟盲区":"高校路口磨损标线示意图"} onError={()=>setBroken(true)}/>}
+        {!broken&&<span>{out.visual_cues.map(c=>c.cue_id).join(" · ")}　VISUAL_CANDIDATE · 待人工复核</span>}</div>
       <div className="visual-body">
-        {out.visual_cues.map(c=><p id={"cue-"+c.cue_id} key={c.cue_id} tabIndex={-1}>
+        {out.visual_cues.map(c=><p id={"cue-"+c.cue_id} key={c.cue_id} data-selected={selected===c.cue_id} tabIndex={-1}>
           <b>{c.cue_id} · 视觉候选</b>　{c.summary}</p>)}
         <small>局限　{out.image_limitations.join("、")}</small>
         <small>演练设定可见时间　<Time utc={v.visible_at_utc!}/></small>
       </div>
     </div>}
+    </div>
     {entry.case_id==="5587611" && <button className="switch-vision" onClick={toggle}>
       {drill?"返回公开原案":"查看独立遮挡演练"}</button>}
   </div>;
@@ -161,9 +166,14 @@ function Qualification({view,toggle}:{view:View;toggle:()=>void}) {
 }
 
 function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
-  const {snapshot:s,handoff:h}=view;
+  const desk=useDesk(view);
+  const {snapshot:s,handoff:h,plan,actions,b,status,last}=desk;
   const {lat,lon}=s.coordinates;
-  const demo=entry.source_tag==="DOMAIN_EXTENSION_DEMO";
+  const phase=status?.phase??h.state;
+  const dual=entry.checkpoint==="A";
+  const expanded=!!b&&h.target.includes("东北侧");
+  const price=status?.total_cost??plan.total_cost;
+  const title=status?({LOCKED:"问句已锁定",AWAITING_REPLY:"等待答复",PRIORITIZED:"优先核验",WAIT:"待人工取证",SELECTED:"问句已选"})[status.phase]:stateLabels[h.state];
   const [copied,setCopied]=useState("");
   const [opened,setOpened]=useState(!view.proof.manual);
   async function copy() {
@@ -182,40 +192,49 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
       setCopied("已复制");
     } catch {setCopied("请手动选择草稿复制");}
   }
-  return <>
+  return <div className="scene" onClick={desk.visit}>
+    <div className="context">
+      <strong>#{entry.case_id}</strong><span>{s.source_tag==="OSM_BENCHMARK"?"国际公开基准":s.source_tag==="SYNTHETIC_DRILL"?"独立合成演练":"中文迁移演示"}</span>
+      <span><Icon name="clock"/> {b?"B":entry.checkpoint} · {s.cutoff_utc}</span>
+      <b>{title}</b><span>{dual?desk.seal.stage:"本地回放"}</span>
+    </div>
     <article data-note-id={entry.case_id}>
       <div className="case-meta"><b>#{entry.case_id}</b><span>{entry.source_tag}</span></div>
       <h1>{entry.title}</h1>
-      <div className="cut"><Icon name="clock"/>截点 {entry.checkpoint}<Time utc={s.cutoff_utc}/></div>
-      <h2><Icon name="file"/>原文证据<small>{s.allowed_segments.length} 段</small></h2>
-      <div className="timeline">{s.allowed_segments.map(seg=>
-        <section id={"ref-"+seg.segment_id} key={seg.segment_id} tabIndex={-1}>
-          <div className="event"><strong>{events[seg.event]}</strong><Time utc={seg.visible_at_utc}/><code>{seg.segment_id}</code></div>
-          <blockquote lang={demo?"zh-CN":"en"}>{seg.text}</blockquote>
-        </section>)}</div>
-      <TextEvidence key={view.cache_key} view={view}/>
-      <VisualEvidence entry={entry} view={view} toggle={toggle}/>
-      <Qualification view={view} toggle={toggle}/>
-      {opened && <RankPanel view={view}/>}
-      {opened && <ActionLedger view={view}/>}
+      <div className="cut"><Icon name="clock"/>截点 {b?"B":entry.checkpoint}<Time utc={s.cutoff_utc}/></div>
       <div className="location">
-        <h2><Icon name="pin"/>{demo?"模拟坐标":"报错坐标"}<small>{lat}, {lon}</small></h2>
-        <CoordinateMap lat={lat} lon={lon}/>
-        <div className="legend"><span>原点 {origin.max_m} m</span><span>邻近 {nearby.max_m} m</span><span>离线坐标示意图</span></div>
+        <h2><Icon name="pin"/>{s.source_tag==="DOMAIN_EXTENSION_DEMO"?"模拟坐标":"报错坐标"}<small>{lat}, {lon}</small></h2>
+        <CoordinateMap key={String(!!b)} pin={s.coordinates} scope={s.input_fingerprint}
+          pending={actions} east={view.t02.gate.sector==="east"} expanded={expanded} priority={desk.priority}
+          withdrawn={!!last?.withdrawal} streets={s.source_tag==="OSM_BENCHMARK"&&(!dual||!!b)}
+          active={desk.selected} risk={plan.high_obstruction_risk} image={!!view.vision.output}/>
         {s.object_refs.length>0 && <p>关联对象　{s.object_refs.join("、")}</p>}
       </div>
+      {desk.toolbar}
+      {desk.timeline}
+      <VisualEvidence entry={entry} view={view} toggle={toggle} photo={desk.photo} selected={desk.selected}/>
+      {!b&&<TextEvidence key={view.cache_key} view={view}/>}
+      {!b&&!status&&<Qualification view={view} toggle={toggle}/>}
+      {opened&&!b&&!status&&<RankPanel view={view}/>}
     </article>
-    <aside data-state={h.state}>
-      <div className="state"><div><b>{h.state}</b><strong>{stateLabels[h.state]}</strong></div>
-        <p>{causes[h.reason_codes[0]]}</p></div>
+    <aside data-state={phase}>
+      <div className="state"><div><b>{phase}</b><strong>{title}</strong><small>{price} 项待核</small></div>
+        <p>{status?last?.withdrawal?"已撤回旧依据，恢复完整核验。":status.reason:causes[h.reason_codes[0]]}</p></div>
+      {dual&&<a className="review-entry" href="#review-lock">{b?"查看首判与历史对照":desk.seal.stage+" · 进入审阅"} <Icon name="arrow"/></a>}
+      {opened&&!status&&!b&&<ActionLedger view={view}/>}
+      {(b||status)&&<div className="current-plan">
+        <b>当前待核 · 成本 {price}</b>
+        {actions.map(id=><p key={id}>{id}　{actionRules.actions.find(x=>x.id===id)?.task}</p>)}
+        {last?.draft.map((d,i)=><p key={i}>{d}</p>)}
+      </div>}
       {view.proof.error && <div className="guard-notice" role="status">
         <strong>{view.proof.error==="MODEL_INVALID_OUTPUT_EXHAUSTED"?"AI 输出格式无效，修复次数已用尽":
           view.proof.manual?"已拒收无效抽取":"线索需复核"}</strong>
         <code>{view.proof.error} · {view.proof.field}</code>
         {!opened && <button onClick={()=>setOpened(true)}>查看人工核验草稿</button>}
       </div>}
-      {opened && <div className="draft">
-        <h2>人工核验草稿<button className="copy" onClick={copy}><Icon name="copy"/>{copied||"复制草稿"}</button></h2>
+      {opened && !status && <div className="draft">
+        <h2>人工核验草稿{!b&&<button className="copy" onClick={copy}><Icon name="copy"/>{copied||"复制草稿"}</button>}</h2>
         <dl><dt>接手人</dt><dd>{h.assignee_role}</dd><dt>核验范围</dt><dd>{h.target}</dd></dl>
         {h.question && <ReplyPanel view={view} route={routeId(entry)}/>}
         <h3>下一步动作</h3>
@@ -224,20 +243,22 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
         {h.completion_checks.map(check=><p key={check} className={check.startsWith("现场注意事项")?"field-note":undefined}>{check}</p>)}
         <h3>未确认项</h3><p>{h.unknowns.join("、")}</p>
         <h3>重开条件</h3><p>{h.reopen_when}</p>
-        <div className="refs">原文依据 {h.evidence.map(id=><a href={"#ref-"+id} key={id}>{id}</a>)}</div>
+        <div className="refs">原文依据 {h.evidence.map(id=><a href={(b?"#B-":"#ref-")+id} key={id}>{id}</a>)}</div>
         {!!h.visual_evidence.length && <div className="refs visual-refs">视觉候选
           {h.visual_evidence.map(id=><a href={"#cue-"+id} key={id}>{id}</a>)}<small>示意图 · 仅供复核</small></div>}
-        <EvidencePath view={view}/>
-        <details className="trace"><summary>查看指纹与判定依据</summary>
+        {!b&&<EvidencePath view={view}/>}
+        {!b&&<details className="trace"><summary>查看指纹与判定依据</summary>
           <p>{entry.mode} · {h.reason_codes[0]}</p><p>输入指纹</p><code>{s.input_fingerprint}</code><p>草稿指纹</p><code>{view.draft_fingerprint}</code>
           <p>截点缓存键</p><code>{view.cache_key}</code>
           <p>T05 · {view.vision.reason} · {view.vision.origin}</p>
           {view.vision.image_sha256 && <code>{view.vision.image_sha256}</code>}
-        </details>
+        </details>}
       </div>}
-    {h.question && <Workflow view={view} route={routeId(entry)}/>}
+    {h.question && <Workflow view={view} route={routeId(entry)} onFlow={desk.setFlow}/>}
+      {!dual&&!h.question&&<div className="paper-area"><Transfer route={routeId(entry)} context={{scope:"base"}} fingerprint={view.snapshot.input_fingerprint}/></div>}
     </aside>
-  </>;
+    {dual&&<Disclosure view={view} update={desk.setSeal}/>}
+  </div>;
 }
 
 export default function Workbench({entries,initial,issue}:{entries:Entry[];initial:View|null;issue:string}) {
@@ -269,8 +290,8 @@ export default function Workbench({entries,initial,issue}:{entries:Entry[];initi
         {["OSM_BENCHMARK","DOMAIN_EXTENSION_DEMO"].map(tag=>
           <div className="group" key={tag}><h3>{tag==="OSM_BENCHMARK"?"国际公开基准":"中文迁移演示"}</h3>
           {entries.filter(x=>x.source_tag===tag).map(x=>
-            <button key={x.case_id} data-id={x.case_id} aria-current={x===entry?"true":undefined} onClick={()=>select(x)}>
-              <span>#{x.case_id}　截点 {x.checkpoint}</span><strong>{x.title}</strong><Icon name="arrow"/>
+            <button key={x.case_id} data-id={x.case_id} aria-current={x.case_id===entry?.case_id?"true":undefined} onClick={()=>select(x)}>
+              <span>#{x.case_id} <em>{tag==="OSM_BENCHMARK"?"OSM":"演示"}</em></span><strong>{x.title}</strong><Icon name="arrow"/>
             </button>)}</div>)}
       </nav>
       {entry && view ? <Detail key={routeId(entry)} entry={entry} view={view} toggle={()=>{
@@ -283,9 +304,6 @@ export default function Workbench({entries,initial,issue}:{entries:Entry[];initi
           {error && <><p>{error}</p><button onClick={()=>entry?select(entry):location.reload()}>重新读取</button></>}
         </div>}
     </main>
-    {view && entry?.checkpoint==="A" && <Disclosure key={view.snapshot.input_fingerprint} view={view}/>}
-    {view && entry && entry.checkpoint!=="A" && !view.handoff.question &&
-      <div className="paper-area"><Transfer key={routeId(entry)} route={routeId(entry)} context={{scope:"base"}} fingerprint={view.snapshot.input_fingerprint}/></div>}
     <footer><span>仅供人工核验，不自动改图或关单。</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors · ODbL</a></footer>
   </>;
 }

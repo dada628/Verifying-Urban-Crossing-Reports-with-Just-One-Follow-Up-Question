@@ -2,6 +2,7 @@ import Transfer from "./transfer";
 import {useEffect,useRef,useState} from "react";
 import type {Assessment,AssessmentView,RevealResult} from "../src/types/contracts";
 import type {View} from "./read";
+import {validPin} from "./geography";
 import {canonical,digest} from "./reply-panel";
 
 const eq=(a:unknown,b:unknown)=>canonical(a)===canonical(b);
@@ -13,7 +14,9 @@ const clock=(s:string)=>s.replace("T"," ").replace("Z"," UTC");
 async function valid(a:Assessment){
   const {packet:p,proof,plan,draft}=a,s=p.review,h=draft.handoff;
   const {source_tag,input_fingerprint,...fields}=s;
-  return await digest(source_tag==="OSM_BENCHMARK"?fields:{...fields,source_tag})===input_fingerprint &&
+  return validPin(s.coordinates) && !s.allowed_segments.some(seg=>seg.visible_at_utc>s.cutoff_utc) &&
+    p.decision.input_fingerprint===input_fingerprint && plan.input_fingerprint===input_fingerprint &&
+    s.note_id===p.decision.note_id && s.cutoff_utc===p.decision.cutoff_utc && await digest(source_tag==="OSM_BENCHMARK"?fields:{...fields,source_tag})===input_fingerprint &&
     a.draft_fingerprint===await digest(draft) && s.note_id===h.note_id && s.cutoff_utc===h.cutoff_utc &&
     p.decision.state===h.state && plan.state===h.state && eq(h.evidence,p.handoff.evidence) &&
     eq(proof.support_refs,p.decision.support_refs) && eq(proof.pending_actions,p.decision.pending_actions) &&
@@ -45,9 +48,9 @@ function Sources({a,tag,known}:{a:Assessment;tag:string;known:number}){
     </div>)}</div>;
 }
 
-function Comparison({result}:{result:RevealResult}){
+function Comparison({result,only,setOnly}:{result:RevealResult;only:boolean;setOnly:(v:boolean)=>void}){
   const {original:a,later:b,diff:d}=result;
-  const [only,setOnly]=useState(false);
+
   const n=a.packet.review.allowed_segments.length;
   return <div className="comparison">
     <div className="seal-line"><h2>{only?"只读回看首判":"历史对照 · A → B"}</h2>
@@ -56,7 +59,7 @@ function Comparison({result}:{result:RevealResult}){
       <span>成本变化 {d.cost_delta}　保留 {d.retained_actions.join(" · ")}</span></div>}
     <div className="sheets"><Sheet a={a} tag="A"/>{!only&&<Sheet a={b} tag="B"/>}</div>
     {!only && <details className="delta" open><summary>逐项变化与原文依据</summary>
-      {d.changes.map(x=><div key={x.field}><b>{labels[x.field]}</b>
+      {d.changes.map(x=><div key={x.field} data-change={x.field==="target"?"extend":"add"}><b>{x.field==="target"?"扩展":"新增对照"} · {labels[x.field]}</b>
         <div className="sheets"><p>{x.before.join(" · ")||"无"}</p><p>{x.after.join(" · ")||"无"}</p></div>
         <small>{x.reason}</small> {x.refs.map(i=><a key={i} href={"#B-"+i}>{i}</a>)}</div>)}
     </details>}
@@ -67,7 +70,8 @@ function Comparison({result}:{result:RevealResult}){
   </div>;
 }
 
-export default function Disclosure({view}:{view:View}){
+export default function Disclosure({view,update}:{view:View;update:(s:{later:Assessment|null;stage:string})=>void}){
+  const [only,setOnly]=useState(false);
   const [session,setSession]=useState<AssessmentView|null>(null);
   const [note,setNote]=useState("");
   const [result,setResult]=useState<RevealResult|null>(null);
@@ -75,6 +79,10 @@ export default function Disclosure({view}:{view:View}){
   const [busy,setBusy]=useState(false);
   const pending=useRef<AbortController|null>(null);
   const a=session?.current,r=session?.receipt,dirty=!!a && note!==a.draft.reviewer_note;
+  useEffect(()=>{
+    update({later:only?null:result?.later??null,
+      stage:dirty?"修改待保存":result&&!only?"历史已揭晓":r?"首判已锁定":a?"等待锁定":"首判未锁定"});
+  },[dirty,result,only,r,a,update]);
   const path="/api/cases/"+view.snapshot.note_id+"/";
   useEffect(()=>()=>pending.current?.abort(),[]);
   async function send(action:"read"|"assess"|"lock"|"reveal"){
@@ -94,12 +102,12 @@ export default function Disclosure({view}:{view:View}){
         const {digest:hash,...rest}=data;
         const {original,later,diff}=data,first=original.packet.review,second=later.packet.review;
         if(!eq(data.receipt,r)||!eq(original,a)||hash!==await digest(rest)||!await valid(later)||
-          first.note_id!==second.note_id||first.cutoff_utc>=second.cutoff_utc||
+          !eq(first.coordinates,second.coordinates)||first.source_tag!==second.source_tag||first.note_id!==second.note_id||first.cutoff_utc>=second.cutoff_utc||
           !eq(second.allowed_segments.slice(0,first.allowed_segments.length),first.allowed_segments)||
           diff.before_cost!==original.plan.total_cost||diff.after_cost!==later.plan.total_cost||
           diff.cost_delta!==diff.after_cost-diff.before_cost||!eq(diff.drafts,[original.draft_fingerprint,later.draft_fingerprint])||
           !eq(diff.inputs,[first.input_fingerprint,second.input_fingerprint]))throw Error();
-        if(!ctl.signal.aborted)setResult(data);
+        if(!ctl.signal.aborted){setOnly(false);setResult(data);}
       }else{
         const v:AssessmentView=await res.json(),cur=v.current,lock=v.receipt;
         if(!eq(cur.packet.review,view.snapshot)||!eq(cur.draft.handoff,view.handoff)||!await valid(cur)||
@@ -116,7 +124,7 @@ export default function Disclosure({view}:{view:View}){
         "未能核对服务端记录，请重新读取。已保存的版本仍可复查。");
     }finally{clearTimeout(timer);pending.current=null;setBusy(false);}
   }
-  return <section className="disclosure" aria-busy={busy}>
+  return <section id="review-lock" tabIndex={-1} className="disclosure" aria-busy={busy}>
     <div className="seal-line"><h2>首判与历史对照</h2><small>{a?"版本 "+a.revision:"独立审阅"} · 本地审计</small></div>
     {!a&&<p>先审阅当前截点的判断。锁定后才可读取后续记录。</p>}
     {a&&<><p><b>{dirty?"有未保存的修改":r?"首判已锁定":"等待锁定"}</b>　{a.draft.handoff.target}</p>
@@ -134,6 +142,6 @@ export default function Disclosure({view}:{view:View}){
     </div>
     {r&&!dirty&&!busy&&<Transfer key={r.lock_id} route={String(r.note_id)}
       context={{scope:"locked",lock_id:r.lock_id}} fingerprint={r.input_fingerprint}/>}
-    {result&&<Comparison result={result}/>}
+    {result&&<Comparison result={result} only={only} setOnly={setOnly}/>}
   </section>;
 }
