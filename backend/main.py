@@ -6,7 +6,9 @@ from contextlib import asynccontextmanager, closing
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Response
+from fastapi import FastAPI, HTTPException, Response, Request, Body
+from backend.app import disclosure
+from backend.app.disclosure.contracts import AssessmentView,RevealResult
 from pydantic import BaseModel, ConfigDict
 from backend.app.snapshots import Snapshots
 from backend.app import workflow as workflows
@@ -41,6 +43,7 @@ async def lifespan(app: FastAPI):
         connection.executescript((SQL.parent / "007_ranking.sql").read_text(encoding="utf-8"))
         connection.executescript((SQL.parent / "008_t03.sql").read_text(encoding="utf-8"))
         connection.executescript((SQL.parent / "009_workflow.sql").read_text(encoding="utf-8"))
+        connection.executescript((SQL.parent / "disclosure/010_assessment.sql").read_text(encoding="utf-8"))
         connection.execute("INSERT INTO audit_events (event) VALUES (?)", ("service_started",))
     yield
 
@@ -251,3 +254,33 @@ def workflow(case_id: str, request: Command, response: Response) -> WorkflowView
 @app.get("/api/cases/{case_id}/workflow/{workflow_id}")
 def workflow_history(case_id: str, workflow_id: str, response: Response) -> WorkflowView:
     return workflow_request(case_id,response,workflow_id=workflow_id)
+
+
+def journal(case_id,request,response,op,body):
+    response.headers["Cache-Control"]="private, no-store"
+    token=request.cookies.get("crossing_review")
+    if op=="assess" and not token:
+        token=uuid4().hex+uuid4().hex
+        response.set_cookie("crossing_review",token,httponly=True,samesite="strict",path="/api/cases")
+    sid="sha256:"+sha256(token.encode()).hexdigest() if token else ""
+    try:
+        return disclosure.submit(DATABASE,sid,case_id,op,{} if body is None else body)
+    except (Blocked,sqlite3.Error,ValueError) as error:
+        code=str(error) if isinstance(error,Blocked) else "AUDIT_UNAVAILABLE"
+        raise HTTPException(503 if code in ("AUDIT_UNAVAILABLE","STORAGE_ERROR") else 403,code,
+                            headers={"Cache-Control":"private, no-store"}) from None
+
+
+@app.post("/api/cases/{case_id}/assess")
+def assessment(case_id:str,request:Request,response:Response,body:object=Body(None))->AssessmentView:
+    return journal(case_id,request,response,"assess",body)
+
+
+@app.post("/api/cases/{case_id}/lock")
+def lock_assessment(case_id:str,request:Request,response:Response,body:object=Body(None))->AssessmentView:
+    return journal(case_id,request,response,"lock",body)
+
+
+@app.post("/api/cases/{case_id}/reveal")
+def reveal(case_id:str,request:Request,response:Response,body:object=Body(None))->RevealResult:
+    return journal(case_id,request,response,"reveal",body)
