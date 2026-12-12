@@ -1,0 +1,19 @@
+{
+  "note_id": 5587611,
+  "cutoff_utc": "2026-10-19T10:30:37Z",
+  "visual_cues": [
+    {
+      "cue_id": "v1",
+      "attachment_url": "fixtures/media/5587611_site.jpg",
+      "source_level": "VISUAL_CANDIDATE",
+      "finding_kind": "SCAFFOLDING_OR_BARRIER",
+      "summary": "画面南侧人行道上方存在脚手架与围挡结构，遮挡近端路面局部区域",
+      "obstruction_detected": true,
+      "confidence_band": "HIGH"
+    }
+  ],
+  "overall_obstruction_detected": true,
+  "image_limitations": [
+    "单视角静态照片，脚手架后方与相邻路口侧不可见"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "note_id": 5598799,
+  "candidates": [
+    {
+      "question_id": "q_location",
+      "missing_fact": "nearby_identity_location",
+      "catalog_id": "cat_nearby_location_1.0",
+      "zh": "你对标注点附近同一处过街点的定位核查结果是什么？",
+      "en": "What did your location check find for the same crossing near this map pin?",
+      "input_hints_zh": [
+        "找到时标出坐标或路口侧及地标，并注明观察日期。",
+        "未找到时注明观察日期、已查路段及遮挡区域。"
+      ],
+      "input_hints_en": [
+        "If found, share coordinates or junction side/landmark with date.",
+        "If not found, share date, checked stretch, and any obstruction."
+      ],
+      "responder_requirement": "近期到场观察过相关路口并能辨认对应过街设施",
+      "evidence_refs": [
+        "o1"
+      ],
+      "informative_branches": [
+        "LOCATED",
+        "BOUNDED_NEGATIVE"
+      ],
+      "fallback_branches": [
+        "PARTIAL",
+        "WEAK_NEGATIVE",
+        "WRONG_OBJECT",
+        "CONFLICT",
+        "NO_REPLY"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "lock_id": "lock-4927158-A",
+  "note_id": 4927158,
+  "cutoff_utc": "2026-09-23T09:34:44Z",
+  "rule_version": "crossing-rule-1.0",
+  "prompt_version": "prompt-spec-1.0",
+  "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+  "draft_fingerprint": "sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e"
+}

@@ -1,0 +1,32 @@
+{
+  "note_id": 4927158,
+  "cutoff_utc": "2026-09-23T17:57:24Z",
+  "after_lock_id": "lock-4927158-A",
+  "added_segments": [
+    {
+      "segment_id": "b1",
+      "visible_at_utc": "2026-09-23T10:55:16Z",
+      "event": "reopened",
+      "text": ""
+    },
+    {
+      "segment_id": "b2",
+      "visible_at_utc": "2026-09-23T10:57:17Z",
+      "event": "commented",
+      "text": "NE of the junctions with Cringle Street and Moat Street?"
+    },
+    {
+      "segment_id": "b3a",
+      "visible_at_utc": "2026-09-23T17:57:24Z",
+      "event": "commented",
+      "text": "road work"
+    },
+    {
+      "segment_id": "b3",
+      "visible_at_utc": "2026-09-23T17:57:24Z",
+      "event": "commented",
+      "text": "temporary pedestrian paths, so unsure what this will eventually become."
+    }
+  ],
+  "input_fingerprint": "sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b"
+}

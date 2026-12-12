@@ -1,0 +1,22 @@
+{
+  "note_id": 5587611,
+  "question_id": "q_location",
+  "kind": "WEAK_NEGATIVE",
+  "semantic_matches_question": true,
+  "claims": [
+    {
+      "attribute": "obstruction",
+      "value": "南侧脚手架遮挡部分视线",
+      "refs": [
+        {
+          "segment_id": "a1",
+          "quote": "脚手架挡住半边"
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "search_coverage",
+    "nearby_identity"
+  ]
+}
