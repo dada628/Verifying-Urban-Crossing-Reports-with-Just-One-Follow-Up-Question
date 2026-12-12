@@ -1,0 +1,130 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import CoordinateMap from "./coordinate-map";
+import { read, message, type Entry, type View } from "./read";
+import { stateLabels } from "../src/types/state-labels";
+
+const events = {opened:"首报", closed:"关帖记录", commented:"评论", reopened:"重开", hidden:"隐藏记录", recorded_edit:"地图编辑记录"};
+const causes: Record<string,string> = {
+  KEY_BRANCH_UNVERIFIED: "原位未见过街岛，附近设施与变化原因仍需核实。",
+  RESPONDER_UNVERIFIED: "报料人的现场观察范围未核实，暂不追问。",
+  HIGH_OBSTRUCTION_RISK: "现场存在遮挡风险，保留全部核验动作。",
+  DIRECT_ACTION_IDENTIFIED: "已有明确的现场核查地点，可交由人工复核。",
+  QUESTION_WORTH_ASKING: "位置仍不明确，向近期到场的报料人补问一次。",
+};
+const icons = {
+  queue:"M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3",
+  pin:"M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
+  file:"M14 3H5v18h14V8zM14 3v6h5M9 13h6m-6 4h4",
+  copy:"M9 9h11v12H9zM15 6V3H4v13h2",
+  image:"M3 4h18v16H3zM3 17l6-6 4 4 3-3 5 5M16 8h.1",
+  clock:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2",
+  arrow:"M9 6l6 6-6 6",
+};
+function Icon({name}:{name:keyof typeof icons}) {
+  return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={icons[name]}/></svg>;
+}
+function Time({utc}:{utc:string}) {
+  return <time dateTime={utc}>{utc.replace("T"," ").replace("Z"," UTC")}</time>;
+}
+function Detail({entry,view}:{entry:Entry;view:View}) {
+  const {snapshot:s,handoff:h}=view;
+  const {lat,lon}=s.coordinates;
+  const demo=entry.source_tag==="DOMAIN_EXTENSION_DEMO";
+  const [copied,setCopied]=useState("");
+  const photo=s.attachment_refs[0];
+  const label=!photo ? "无附件" : photo.status==="verified" ? "本地示意图已校验" : photo.status==="unavailable" ? "附件不可用，保留文字" : "仅有链接，尚未核验";
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(["#"+entry.case_id, entry.source_tag,entry.mode,h.cutoff_utc,
+        h.state+" · "+stateLabels[h.state],h.assignee_role,h.target,h.question?.zh,...h.next_actions,
+        "未确认项　"+h.unknowns.join("、"),"完成判据　"+h.completion_checks.join("、"),"重开条件　"+h.reopen_when,
+        ...s.allowed_segments.filter(x=>h.evidence.includes(x.segment_id)).map(x=>x.segment_id+" "+x.visible_at_utc+" "+x.text),
+        view.draft_fingerprint].filter(Boolean).join("\n"));
+      setCopied("已复制");
+    } catch {setCopied("请手动选择草稿复制");}
+  }
+  return <>
+    <article data-note-id={entry.case_id}>
+      <div className="case-meta"><b>#{entry.case_id}</b><span>{entry.source_tag}</span></div>
+      <h1>{entry.title}</h1>
+      <div className="cut"><Icon name="clock"/>截点 {entry.checkpoint}<Time utc={s.cutoff_utc}/></div>
+      <h2><Icon name="file"/>原文证据<small>{s.allowed_segments.length} 段</small></h2>
+      <div className="timeline">{s.allowed_segments.map(seg=>
+        <section id={"ref-"+seg.segment_id} key={seg.segment_id} tabIndex={-1}>
+          <div className="event"><strong>{events[seg.event]}</strong><Time utc={seg.visible_at_utc}/><code>{seg.segment_id}</code></div>
+          <blockquote lang={demo?"zh-CN":"en"}>{seg.text}</blockquote>
+        </section>)}</div>
+      <div className="photo"><Icon name="image"/>附件<span>{label}</span></div>
+      <div className="location">
+        <h2><Icon name="pin"/>{demo?"模拟坐标":"报错坐标"}<small>{lat}, {lon}</small></h2>
+        <CoordinateMap lat={lat} lon={lon}/>
+        <div className="legend"><span>原点 5 m</span><span>邻近 30 m</span><span>离线坐标示意图</span></div>
+        {s.object_refs.length>0 && <p>关联对象　{s.object_refs.join("、")}</p>}
+      </div>
+    </article>
+    <aside data-state={h.state}>
+      <div className="state"><div><b>{h.state}</b><strong>{stateLabels[h.state]}</strong></div>
+        <p>{causes[h.reason_codes[0]]}</p></div>
+      <div className="draft">
+        <h2>人工核验草稿<button className="copy" onClick={copy}><Icon name="copy"/>{copied||"复制草稿"}</button></h2>
+        <dl><dt>接手人</dt><dd>{h.assignee_role}</dd><dt>核验范围</dt><dd>{h.target}</dd></dl>
+        {h.question && <div className="question"><strong>唯一补问</strong><p>{h.question.zh}</p>
+          <details><summary>填答提示与英文原意</summary>{h.question.input_hints_zh.map(t=><p key={t}>{t}</p>)}<p lang="en">{h.question.en}</p></details></div>}
+        <h3>下一步动作</h3>
+        <ol>{h.next_actions.map((a,i)=><li key={a}><span>{i+1}</span>{a}</li>)}</ol>
+        <h3>完成判据</h3><p>{h.completion_checks.join("、")}</p>
+        <h3>未确认项</h3><p>{h.unknowns.join("、")}</p>
+        <h3>重开条件</h3><p>{h.reopen_when}</p>
+        <div className="refs">原文依据 {h.evidence.map(id=><a href={"#ref-"+id} key={id}>{id}</a>)}</div>
+        <details className="trace"><summary>查看指纹与判定依据</summary>
+          <p>{entry.mode} · {h.reason_codes[0]}</p><p>输入指纹</p><code>{s.input_fingerprint}</code><p>草稿指纹</p><code>{view.draft_fingerprint}</code>
+        </details>
+      </div>
+    </aside>
+  </>;
+}
+
+export default function Workbench({entries,initial,issue}:{entries:Entry[];initial:View|null;issue:string}) {
+  const [entry,setEntry]=useState<Entry|undefined>(entries[0]);
+  const [view,setView]=useState(initial);
+  const [error,setError]=useState(issue);
+  const request=useRef<AbortController|null>(null);
+  useEffect(()=>()=>request.current?.abort(),[]);
+  async function select(next:Entry) {
+    request.current?.abort();
+    const current=new AbortController();
+    request.current=current;
+    setEntry(next); setView(null); setError("");
+    try {
+      const data=await read(next,current.signal);
+      if(!current.signal.aborted) setView(data);
+    } catch(e) {if(!current.signal.aborted) setError(message(e));}
+  }
+  return <>
+    <header><div className="brand"><span className="crosswalk"/><strong>只补问一句</strong>
+      <span className="subtitle">过街设施核验工作台</span>
+      <span className="offline">离线回放 <small>免 Key</small></span></div></header>
+    <main>
+      <nav aria-label="案例列表">
+        <h2><Icon name="queue"/>核验案例<small>{entries.length} 例</small></h2>
+        <select aria-label="切换案例" value={entry?.case_id??""} onChange={e=>select(entries.find(x=>x.case_id===e.target.value)!)}>
+          {entries.map(x=><option key={x.case_id} value={x.case_id}>#{x.case_id}　{x.title}</option>)}
+        </select>
+        {["OSM_BENCHMARK","DOMAIN_EXTENSION_DEMO"].map(tag=>
+          <div className="group" key={tag}><h3>{tag==="OSM_BENCHMARK"?"国际公开基准":"中文迁移演示"}</h3>
+          {entries.filter(x=>x.source_tag===tag).map(x=>
+            <button key={x.case_id} data-id={x.case_id} aria-current={x===entry?"true":undefined} onClick={()=>select(x)}>
+              <span>#{x.case_id}　截点 {x.checkpoint}</span><strong>{x.title}</strong><Icon name="arrow"/>
+            </button>)}</div>)}
+      </nav>
+      {entry && view ? <Detail key={entry.case_id} entry={entry} view={view}/> :
+        <div className="notice" role={error?"alert":"status"}>
+          <h2>{entry?"#"+entry.case_id:"案例目录"}　{error?"读取失败":"正在读取快照与草稿…"}</h2>
+          {error && <><p>{error}</p><button onClick={()=>entry?select(entry):location.reload()}>重新读取</button></>}
+        </div>}
+    </main>
+    <footer><span>仅供人工核验，不自动改图或关单。</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors · ODbL</a></footer>
+  </>;
+}

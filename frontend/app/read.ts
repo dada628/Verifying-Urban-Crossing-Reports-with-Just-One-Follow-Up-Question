@@ -1,0 +1,52 @@
+import type { ReviewInput, Handoff } from "../src/types/contracts";
+
+type Badge = { source_tag: ReviewInput["source_tag"]; mode: "offline_replay" };
+export type Entry = Badge & {case_id: string; checkpoint: string; title: string};
+export type View = {snapshot: ReviewInput; handoff: Handoff; draft_fingerprint: string};
+
+async function get<T>(route: string, signal?: AbortSignal): Promise<T> {
+  const base = typeof window === "undefined" ? "http://127.0.0.1:8000" : "";
+  const res = await fetch(base + "/api/cases" + route, {
+    cache: "no-store", signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(8000)]) : AbortSignal.timeout(8000),
+  });
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error(data.detail ?? "UNAVAILABLE");
+  }
+  return res.json();
+}
+
+export async function list() {
+  const items = await get<Entry[]>("");
+  if (!Array.isArray(items) || !items.length) throw new Error("EMPTY_CATALOG");
+  return items;
+}
+
+export async function read(entry: Entry, signal?: AbortSignal): Promise<View> {
+  const path = "/" + encodeURIComponent(entry.case_id);
+  const [a,b] = await Promise.all([
+    get<Badge & {snapshot: ReviewInput}>(path + "/snapshot",signal),
+    get<Badge & {handoff: Handoff; input_fingerprint: string; draft_fingerprint: string}>(path + "/handoff",signal),
+  ]);
+  const s = a.snapshot, h = b.handoff;
+  if (String(s.note_id) !== entry.case_id || s.note_id !== h.note_id || s.cutoff_utc !== h.cutoff_utc ||
+      s.input_fingerprint !== b.input_fingerprint || s.source_tag !== entry.source_tag ||
+      [a,b,entry].some(x => x.mode !== "offline_replay" || x.source_tag !== s.source_tag) ||
+      !h.evidence.every(id => s.allowed_segments.some(segment => segment.segment_id === id))) {
+    throw new Error("MISMATCH");
+  }
+  if (!s.allowed_segments.length) throw new Error("EMPTY_SNAPSHOT");
+  return {snapshot:s, handoff:h, draft_fingerprint:b.draft_fingerprint};
+}
+
+export function message(error: unknown) {
+  switch (error instanceof Error ? error.message : "") {
+    case "EMPTY_CATALOG": return "暂无可用案例，请检查案例目录后重试。";
+    case "EMPTY_SNAPSHOT": return "当前截点没有可读原文，请检查快照后重试。";
+    case "SNAPSHOT_MISSING": return "未找到本地快照。请恢复对应的冻结文件后重试，或切换其他案例。";
+    case "SNAPSHOT_INVALID": return "快照未通过校验，请恢复原始文件后重试。";
+    case "AUDIT_UNAVAILABLE": return "本地审计库不可用，请检查数据库后重试。";
+    case "MISMATCH": return "原文与草稿的来源或版本不一致，请重新读取。";
+    default: return "暂时无法连接核验服务，请检查本地服务后重试。";
+  }
+}
