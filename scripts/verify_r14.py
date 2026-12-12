@@ -216,6 +216,13 @@ def run(out):
         assert audit(db)==db.execute("SELECT count(reply_id) FROM workflow_events").fetchone()[0]
         assert db.execute("SELECT count(*) FROM workflow_drafts").fetchone()==db.execute(
             "SELECT count(*) FROM workflow_events").fetchone()
+        t02=db.execute("SELECT sum(fixture_calls),sum(network_calls),sum(asked_count) FROM t02_runs").fetchone()
+        assert t02==(len(traces),0,0)
+        for table in ("t01_runs","t05_runs"):
+            rows=[json.loads(raw) for raw, in db.execute(f"SELECT audit_json FROM {table}")]
+            assert len(rows)==len(traces) and not any(row.get("transport_attempted") for row in rows)
+            print("PASS",table,len(rows),"parent audits")
+        print("PASS T02 persisted fixture/online/asked",t02)
         print("PASS 13 tables",len(checks),"checks",len(traces),"workflows")
     save(out,"database",tables())
 

@@ -4,7 +4,7 @@ from pydantic import Field
 
 from ..action_costs import FULL_ACTIONS, UNITS, cost
 from ..schemas import sha256_json, canonical_json
-from ..t03 import parse
+from ..t03 import parse, messages
 from ..schemas.common import Contract, Fingerprint, Id, Ids, NoteId, Text, Utc
 from ..schemas.decision import Actions, MatrixRow
 from ..t03.binding import DRILL, check, shift
@@ -155,13 +155,19 @@ def validated_kind(c,v):
     r=v.result
     check(v.digest==sha256_json(r) and r.input_hash==sha256_json(v.envelope)
           and not r.in_denominator and not r.network_calls,"REPLY_FINGERPRINT")
-    if c.action=="TIMEOUT":
+    timeout=c.action=="TIMEOUT"
+    check(r.semantic_reason==("ANSWERS_TARGET" if r.semantic_matches_question else "NO_TARGET_ANSWER")
+          and r.exclusion==("NO_REPLY" if timeout else "DRILL_EXCLUDED")
+          and r.prompt_hash==(None if timeout else sha256_json(messages(v.envelope))),"REPLY_RECEIPT")
+    if timeout:
         check(r.kind=="NO_REPLY" and r.mode=="program" and not r.candidate and not r.fixture_calls
-              and not r.spans and not r.semantic_matches_question,"INVALID_TIMEOUT")
+              and not r.spans and not r.semantic_matches_question and not r.prior_conflict_refs
+              and not r.unknowns and r.reason=="REPLAY_DEADLINE","INVALID_TIMEOUT")
         return r.kind
     check(r.mode=="offline_replay" and r.fixture_calls==1 and r.kind!="NO_REPLY","REPLY_MODE")
     if not r.candidate:
-        check(r.kind=="UNKNOWN" and not r.semantic_matches_question and not r.spans,"INVALID_DEGRADATION")
+        check(r.kind=="UNKNOWN" and not r.semantic_matches_question and not r.spans
+              and not r.prior_conflict_refs and r.unknowns==["manual_review"],"INVALID_DEGRADATION")
         return r.kind
     parse(canonical_json(r.candidate),v.envelope)
     kind,matched,_,spans,missing,prior=observe(v.envelope)

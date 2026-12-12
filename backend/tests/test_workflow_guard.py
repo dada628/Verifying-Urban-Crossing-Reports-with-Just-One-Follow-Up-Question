@@ -64,11 +64,13 @@ def test_forged_state_or_event(example,what):
 
 
 @pytest.mark.parametrize("what",["candidate","quote","claim","class","match","input","denominator","source",
-                                 "foreign","origin","date","object","grade","version","qid"])
+                                 "foreign","origin","date","object","grade","version","qid","prompt","exclusion"])
 def test_redigested_reply_cannot_advance(example,what):
     a,v,_,_=example
     e=v.steps[2].event
     r=e.reply.result
+    if what=="prompt": r.prompt_hash=None
+    if what=="exclusion": r.exclusion="INCLUDED"
     if what=="candidate": r.candidate.kind="PARTIAL"
     if what=="quote": r.spans[0].quote="伪造"
     if what=="claim": r.candidate.claims=[x for x in r.candidate.claims if x.attribute!="date"]
