@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import CoordinateMap from "./coordinate-map";
 import { read, routeId, message, type Entry, type View } from "./read";
 import { stateLabels } from "../src/types/state-labels";
+import { actionRules, type ActionLine } from "../src/types/contracts";
 
 const events = {opened:"首报", closed:"关帖记录", commented:"评论", reopened:"重开", hidden:"隐藏记录", recorded_edit:"地图编辑记录"};
 const causes: Record<string,string> = {
@@ -93,6 +94,43 @@ function EvidencePath({view}:{view:View}) {
   </details>;
 }
 
+const riskNames: Record<string,string> = {
+  SCAFFOLD:"脚手架", BARRIER:"施工围挡", TEMPORARY_PATH:"临时行人通道", SIGHT_BLOCKED:"视线受阻",
+  LOW_QUALITY:"画面覆盖不足", SCAFFOLDING_OR_BARRIER:"疑似脚手架或围挡",
+};
+const [origin,nearby]=actionRules.actions;
+function task(line:ActionLine) {
+  const unit=actionRules.actions.find(u=>u.id===line.action)!;
+  const scope = unit.id==="L0" ? "（≤ "+origin.max_m+" 米）" :
+    unit.id==="LN" ? "（>"+origin.max_m+" 至 "+nearby.max_m+" 米）" : "";
+  return unit.task+scope;
+}
+
+function ActionLedger({view}:{view:View}) {
+  const a=view.plan, p=view.proof;
+  const gates={DIRECT:"核验地点明确",OBSTRUCTION:"遮挡风险高，暂缓补问",
+    EVIDENCE:p.manual?"抽取失效，转人工":"图文冲突，转人工",CONTINUE:"进入补问条件检查"};
+  const refs=a.direct_refs.length ? a.direct_refs : a.support_refs;
+  return <section className="ledger" data-gate={a.gate}>
+    <h2><Icon name="queue"/>核验动作<small>合计 <b>{a.total_cost}</b> 个工作单元</small></h2>
+    {a.lines.map(l=><div className="unit" key={l.action} data-action={l.action}>
+      <code>{l.action}</code><span>{task(l)}</span><strong>× {l.cost}</strong>
+    </div>)}
+    <div className="route-evidence">
+      <strong>{gates[a.gate]}</strong>
+      {refs.map(id=><a key={id} href={"#ref-"+p.links.find(r=>r.observation_id===id)!.segment_id}>{id} ↗</a>)}
+    </div>
+    {a.high_obstruction_risk && <div className="risk-links">
+      {a.risks.map((r,i)=><a key={i} href={r.cue_id?"#cue-"+r.cue_id:"#ref-"+r.segment_id}>
+        {r.cue_id?"图示候选":"原文"} · {riskNames[r.reason]} {r.cue_id??r.segment_id} ↗</a>)}
+    </div>}
+    <details><summary>复算依据 · {a.rule_version}</summary>
+      <p>{a.lines.map(l=>l.action+" × "+l.cost).join(" + ")} = {a.total_cost}。同一动作只计一次，数值表示核验工作量。</p>
+      <code>{a.reason}</code><code>{a.config_sha256}</code>
+    </details>
+  </section>;
+}
+
 function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
   const {snapshot:s,handoff:h}=view;
   const {lat,lon}=s.coordinates;
@@ -103,6 +141,9 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
     try {
       await navigator.clipboard.writeText(["#"+entry.case_id, entry.source_tag,entry.mode,h.cutoff_utc,
         h.state+" · "+stateLabels[h.state],view.proof.error,h.assignee_role,h.target,h.question?.zh,...h.next_actions,
+        "待核工作量 "+view.plan.total_cost+" 单元 · "+view.plan.rule_version+" · "+view.plan.reason,
+        ...view.plan.lines.map(l=>l.action+" "+task(l)+" × "+l.cost),
+        ...view.plan.risks.map(r=>riskNames[r.reason]+" · "+(r.cue_id??r.segment_id)),
         "未确认项　"+h.unknowns.join("、"),"完成判据　"+h.completion_checks.join("、"),"重开条件　"+h.reopen_when,
         ...s.allowed_segments.filter(x=>h.evidence.includes(x.segment_id)).map(x=>x.segment_id+" "+x.visible_at_utc+" "+x.text),
         ...(view.vision.output?.visual_cues.map(c=>c.cue_id+" 视觉候选 · 示意图 "+c.summary)??[]),
@@ -123,10 +164,11 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
         </section>)}</div>
       <TextEvidence key={view.cache_key} view={view}/>
       <VisualEvidence entry={entry} view={view} toggle={toggle}/>
+      {opened && <ActionLedger view={view}/>}
       <div className="location">
         <h2><Icon name="pin"/>{demo?"模拟坐标":"报错坐标"}<small>{lat}, {lon}</small></h2>
         <CoordinateMap lat={lat} lon={lon}/>
-        <div className="legend"><span>原点 5 m</span><span>邻近 30 m</span><span>离线坐标示意图</span></div>
+        <div className="legend"><span>原点 {origin.max_m} m</span><span>邻近 {nearby.max_m} m</span><span>离线坐标示意图</span></div>
         {s.object_refs.length>0 && <p>关联对象　{s.object_refs.join("、")}</p>}
       </div>
     </article>

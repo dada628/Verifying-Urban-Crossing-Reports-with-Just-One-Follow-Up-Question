@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { Map as LeafletMap } from "leaflet";
+import { actionRules } from "../src/types/contracts";
 
 export default function CoordinateMap({ lat, lon }: { lat: number; lon: number }) {
   const container = useRef<HTMLDivElement>(null);
@@ -20,10 +21,10 @@ export default function CoordinateMap({ lat, lon }: { lat: number; lon: number }
       });
       instance.current = map;
       L.circle([lat, lon], {
-        radius: 30, color: "#168876", weight: 2, dashArray: "5 5", fillOpacity: 0.09,
+        radius: actionRules.actions[1].max_m, color: "#168876", weight: 2, dashArray: "5 5", fillOpacity: 0.09,
       }).addTo(map);
       L.circle([lat, lon], {
-        radius: 5, color: "#087b68", weight: 2, fillOpacity: 0.18,
+        radius: actionRules.actions[0].max_m, color: "#087b68", weight: 2, fillOpacity: 0.18,
       }).addTo(map);
       L.circleMarker([lat, lon], {
         radius: 8, color: "#fff", weight: 3, fillColor: "#086858", fillOpacity: 1,

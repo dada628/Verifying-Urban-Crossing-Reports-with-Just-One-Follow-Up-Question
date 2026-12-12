@@ -72,6 +72,19 @@ footer{padding-bottom:20px;flex-wrap:wrap}
  article,.draft,.state{padding:18px}.notice{grid-column:1/-1}
 }
 
+.ledger{margin:20px 0 8px;border-top:1px solid #dce6e5;padding-top:18px}
+.ledger h2{margin:0 0 10px}.ledger h2 b{font-size:18px;color:#095d52}
+.unit,.route-evidence,.risk-links{display:flex;align-items:center;gap:8px}
+.unit{padding:7px 0;border-bottom:1px solid #e8eeee;line-height:1.5}
+.unit code{background:#eaf5f1;color:#086557;min-width:34px;text-align:center;border-radius:5px;font-weight:bold}
+.unit strong{margin-left:auto;white-space:nowrap;color:#3e615c;font-variant-numeric:tabular-nums}
+.route-evidence,.risk-links{margin-top:10px;flex-wrap:wrap;font-size:13px}
+.route-evidence a{color:#086457}.ledger a:hover{text-decoration:underline}
+.risk-links a{color:#8d4c0c;background:#fff4df;padding:3px 7px;border-radius:4px}
+.ledger details{font-size:13px;margin-top:10px;color:#536870}
+.ledger details code{display:block;overflow-wrap:anywhere;font-size:12px}
+@media(max-width:760px){.ledger{margin:0 12px;padding-block:12px}.unit{font-size:13px}}
+
 .proof{margin-top:16px;padding:12px;background:#f2f8f7;border-radius:9px;font-size:14px;overflow-wrap:anywhere}
 .proof summary{color:#126257;font-weight:600}
 .proof summary small{float:right}
