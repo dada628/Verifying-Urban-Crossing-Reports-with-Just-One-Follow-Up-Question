@@ -1,0 +1,38 @@
+3acc2e2 · main
+@'
+from docx import Document
+from pathlib import Path
+import hashlib,re,subprocess,json
+d=Path('docs/开发记录/24轮/第17轮')
+log=json.loads((d/'运行证据.json').read_bytes())
+w=Path('docs/必读/只补问一句-提示词.docx')
+assert hashlib.sha256(w.read_bytes()).hexdigest()==log['manual_sha256']
+p=Document(w).paragraphs
+prompt=(d/'提示词.md').read_text('utf8')
+assert Path(r"<original-request-path>").read_text('utf-8-sig').strip() in prompt
+for a,b in [(13,19),(225,247),(467,603),(604,619),(663,675)]:
+ for i in range(a,b): assert p[i].text.rstrip() in prompt,i
+for f in [Path('docs/ai-evolution/R17.md'),d/'验收与开发记录.md',Path('README.md'),Path('docs/工程架构.md')]:
+ for u in re.findall(r'\]\((.*?)\)',f.read_text('utf8')):
+  assert u.startswith('http') or (f.parent/u).exists(),(f,u)
+for k,v in log.items():
+ if isinstance(v,dict) and 'exit_code' in v:assert v["exit_code"]==int(k in ["red17","ts17try","b12FixedLive17","try17","try17b"]),k
+for k,name in {"pytestR17":"pytest","ui17":"浏览器验收","zip17":"独立导出复跑","db17check":"数据库核对","h17":"文件指纹","cold17":"冷启动复跑","verifyiso17":"独立工作台复跑"}.items():
+ assert [s.rstrip() for s in log[k]['output'].strip().splitlines()]==(d/(name+'.txt')).read_text('utf8').strip().splitlines(),k
+files=list(d.glob("*/*"))
+assert len(files)==62 and sum(f.suffix==".png" for f in files)==52
+for f in files:
+ raw=f.read_bytes()
+ assert hashlib.sha256(raw).hexdigest() in log["h17"]["output"]
+ assert subprocess.check_output(['git','show','HEAD:'+f.as_posix()])==raw,f
+for k,n in [('pytestB17',732),('zip17',732),('pytestR17',732),('test13R17',104),('test14R17',62),('test15R17',54),('test16R17',42)]:assert str(n)+' passed' in log[k]['output'],k
+assert log['implementation']==subprocess.check_output(['git','rev-parse','df4e0a7']).decode().strip()
+assert log["pytestR17"]["output"].count("PASSED")==732
+assert not subprocess.check_output(["git","diff","--name-only","7a2d36b","HEAD","--","fixtures","rules","backend","frontend/package.json","frontend/package-lock.json"])
+for width in (1440,1280,390):
+ trace=json.loads((d/f'浏览器/traffic-{width}.json').read_bytes())
+ assert trace['digest'] in log['db15']['output'] and not trace['errors']
+assert len(json.loads((d/'浏览器/street.json').read_bytes())['requests'])==6
+print("PASS pasted request, manual, links, exits, 52 screenshots and 62 Git blobs, SHA, frozen inputs, three disclosures, regressions and cold start")
+'@ | py -3 -X utf8 -
+PASS pasted request, manual, links, exits, 52 screenshots and 62 Git blobs, SHA, frozen inputs, three disclosures, regressions and cold start
