@@ -1,0 +1,3 @@
+...........................................................................................PASS rollback both reply tables, seven M3 tables unchanged
+.............
+104 passed in 27.93s

@@ -1,0 +1,27 @@
+Chromium 131.0.6778.33
+PASS 1480 LOCATED same lock, excluded
+PASS 1480 BOUNDED_NEGATIVE same lock, excluded
+PASS 1480 PARTIAL same lock, excluded
+PASS 1480 WEAK_NEGATIVE same lock, excluded
+PASS 1480 WRONG_OBJECT same lock, excluded
+PASS 1480 DATE_ONLY same lock, excluded
+PASS 1480 NO_REPLY same lock, excluded
+PASS 1480 quote rejected and recovered
+PASS 1480 scope rejected and recovered
+PASS 1480 kind rejected and recovered
+PASS 1480 denominator rejected and recovered
+PASS 1480 source rejected and recovered
+PASS 1480 switch and CN east, no external requests or JS errors
+PASS 390 LOCATED same lock, excluded
+PASS 390 BOUNDED_NEGATIVE same lock, excluded
+PASS 390 PARTIAL same lock, excluded
+PASS 390 WEAK_NEGATIVE same lock, excluded
+PASS 390 WRONG_OBJECT same lock, excluded
+PASS 390 DATE_ONLY same lock, excluded
+PASS 390 NO_REPLY same lock, excluded
+PASS 390 quote rejected and recovered
+PASS 390 scope rejected and recovered
+PASS 390 kind rejected and recovered
+PASS 390 denominator rejected and recovered
+PASS 390 source rejected and recovered
+PASS 390 switch and CN east, no external requests or JS errors

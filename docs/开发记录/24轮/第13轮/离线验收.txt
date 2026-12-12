@@ -1,0 +1,10 @@
+OSM archived events 13 after opening 8 certified pairs=0, denominator=0, no performance estimate
+PASS H1 LOCATED {'kind': 'LOCATED', 'semantic': True, 'included': False, 'fixture': 1, 'network': 0, 'asked': 0, 'sent': False} DRILL_EXCLUDED diff {}
+PASS H2 BOUNDED_NEGATIVE {'kind': 'BOUNDED_NEGATIVE', 'semantic': True, 'included': False, 'fixture': 1, 'network': 0, 'asked': 0, 'sent': False} DRILL_EXCLUDED diff {}
+PASS H3 PARTIAL {'kind': 'PARTIAL', 'semantic': True, 'included': False, 'fixture': 1, 'network': 0, 'asked': 0, 'sent': False} DRILL_EXCLUDED diff {}
+PASS H4 WEAK_NEGATIVE {'kind': 'WEAK_NEGATIVE', 'semantic': True, 'included': False, 'fixture': 1, 'network': 0, 'asked': 0, 'sent': False} DRILL_EXCLUDED diff {}
+PASS H5 WRONG_OBJECT {'kind': 'WRONG_OBJECT', 'semantic': False, 'included': False, 'fixture': 1, 'network': 0, 'asked': 0, 'sent': False} DRILL_EXCLUDED diff {}
+PASS H6 DATE_ONLY {'kind': 'DATE_ONLY', 'semantic': False, 'included': False, 'fixture': 1, 'network': 0, 'asked': 0, 'sent': False} DRILL_EXCLUDED diff {}
+PASS H7 None {'kind': 'NO_REPLY', 'semantic': False, 'included': False, 'fixture': 0, 'network': 0, 'asked': 0, 'sent': False} NO_REPLY diff {}
+PASS ten-table join 7 fixture 6 live=sent=included=0
+PASS H1-H7, socket disabled, no dispatch, no M3 mutation

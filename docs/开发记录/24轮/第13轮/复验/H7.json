@@ -1,0 +1,110 @@
+{
+  "id": "H7",
+  "source": "INTERACTIVE_DRILL_REPLY",
+  "expected": {
+    "kind": "NO_REPLY",
+    "semantic": false,
+    "included": false,
+    "fixture": 0,
+    "network": 0,
+    "asked": 0,
+    "sent": false
+  },
+  "actual": {
+    "kind": "NO_REPLY",
+    "semantic": false,
+    "included": false,
+    "fixture": 0,
+    "network": 0,
+    "asked": 0,
+    "sent": false
+  },
+  "differences": {},
+  "raw_sha256": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "reason": "REPLAY_DEADLINE",
+  "exclusion": "NO_REPLY",
+  "candidate": null,
+  "spans": 0,
+  "reply": {
+    "envelope": {
+      "lock": {
+        "input_fingerprint": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+        "draft_fingerprint": "sha256:7c8c7cb332294fcc4e033af4a993e4442eee1b055241251a6447d803bb856aee",
+        "lock_id": "a19fc9c6a99a4e29bc705940138a9758",
+        "run_id": "8641d41f96aa46da9caccb64b90bea8c",
+        "note_id": 5598799,
+        "source_tag": "SYNTHETIC_DRILL",
+        "source": "INTERACTIVE_DRILL_REPLY",
+        "question": {
+          "question_id": "q_location",
+          "zh": "你对标注点附近同一处过街点的定位核查结果是什么？",
+          "en": "What did your location check find for the same crossing near this map pin?",
+          "input_hints_zh": [
+            "找到同一处过街点时，标出坐标或写明路口哪一侧与附近地标，并注明观察日期。",
+            "未找到时，注明观察日期、已查路侧或路段及有无遮挡。只写实际看过的范围，标明未看清区域。"
+          ],
+          "input_hints_en": [
+            "If found, give coordinates or the junction side and nearby landmark, with the observation date.",
+            "If not found, give the observation date, side or stretch checked and any obstructions. Describe only the area you saw and mark any areas you could not see."
+          ]
+        },
+        "question_hash": "sha256:b12827e38b8981de7d486f67724abc9799fbdda22892217e3ec7f7e27d851317",
+        "question_version": "t02-1.0",
+        "cutoff_utc": "2026-10-24T21:28:09Z",
+        "locked_at": "2026-10-24T21:28:10Z",
+        "timeout_at": "2026-10-25T21:28:10Z",
+        "expires_at": "2026-12-12T17:54:45Z",
+        "coordinates": {
+          "lat": 51.5196896,
+          "lon": -0.0890307
+        },
+        "sector": "around",
+        "radius_m": 30,
+        "prior": [
+          {
+            "id": "o1",
+            "kind": "REPORTED_ABSENCE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "报告者称原标注点位未见到过街点",
+            "refs": [
+              {
+                "segment_id": "n1",
+                "quote": "No crossing here"
+              }
+            ]
+          }
+        ],
+        "asked_count": 0,
+        "sent": false
+      },
+      "note_id": 5598799,
+      "question_id": "q_location",
+      "source": "INTERACTIVE_DRILL_REPLY",
+      "source_ref": "a19fc9c6a99a4e29bc705940138a9758",
+      "as_of": "2026-10-25T21:28:10Z",
+      "event": "timeout",
+      "segments": []
+    },
+    "result": {
+      "reply_id": "6924e801b060430983b7face047aa02a",
+      "input_hash": "sha256:c10fc13dc1d65b7a6de0d9bcaf0693722f6d7612e01a3e63531881a89b29d277",
+      "prompt_version": "t03-1.0",
+      "prompt_hash": null,
+      "mode": "program",
+      "candidate": null,
+      "kind": "NO_REPLY",
+      "semantic_matches_question": false,
+      "semantic_reason": "NO_TARGET_ANSWER",
+      "in_denominator": false,
+      "exclusion": "NO_REPLY",
+      "reason": "REPLAY_DEADLINE",
+      "spans": [],
+      "prior_conflict_refs": [],
+      "unknowns": [],
+      "fixture_calls": 0,
+      "network_calls": 0
+    },
+    "digest": "sha256:c6c639740bd809a4bbf29725109d3d46ca5e1f35f10847b46a725a17ff5af696"
+  },
+  "runtime_messages": null
+}

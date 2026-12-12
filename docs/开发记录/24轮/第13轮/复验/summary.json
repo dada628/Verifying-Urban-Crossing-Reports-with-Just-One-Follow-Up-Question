@@ -1,0 +1,198 @@
+[
+  {
+    "id": "H1",
+    "source": "INTERACTIVE_DRILL_REPLY",
+    "expected": {
+      "kind": "LOCATED",
+      "semantic": true,
+      "included": false,
+      "fixture": 1,
+      "network": 0,
+      "asked": 0,
+      "sent": false
+    },
+    "actual": {
+      "kind": "LOCATED",
+      "semantic": true,
+      "included": false,
+      "fixture": 1,
+      "network": 0,
+      "asked": 0,
+      "sent": false
+    },
+    "differences": {},
+    "raw_sha256": "sha256:0bf1993186dcb2ef8d7e72a87f00f55a9dded43041676d51337f78368aad1a99",
+    "reason": "SAME_OBJECT_IN_SCOPE",
+    "exclusion": "DRILL_EXCLUDED",
+    "candidate": "LOCATED",
+    "spans": 7
+  },
+  {
+    "id": "H2",
+    "source": "INTERACTIVE_DRILL_REPLY",
+    "expected": {
+      "kind": "BOUNDED_NEGATIVE",
+      "semantic": true,
+      "included": false,
+      "fixture": 1,
+      "network": 0,
+      "asked": 0,
+      "sent": false
+    },
+    "actual": {
+      "kind": "BOUNDED_NEGATIVE",
+      "semantic": true,
+      "included": false,
+      "fixture": 1,
+      "network": 0,
+      "asked": 0,
+      "sent": false
+    },
+    "differences": {},
+    "raw_sha256": "sha256:6eb1b45110a5605b448f66d9d81d2b61b1eec6d9e2c50bf0699f4c20eec3b7b4",
+    "reason": "FULL_VISIBLE_RANGE",
+    "exclusion": "DRILL_EXCLUDED",
+    "candidate": "BOUNDED_NEGATIVE",
+    "spans": 8
+  },
+  {
+    "id": "H3",
+    "source": "INTERACTIVE_DRILL_REPLY",
+    "expected": {
+      "kind": "PARTIAL",
+      "semantic": true,
+      "included": false,
+      "fixture": 1,
+      "network": 0,
+      "asked": 0,
+      "sent": false
+    },
+    "actual": {
+      "kind": "PARTIAL",
+      "semantic": true,
+      "included": false,
+      "fixture": 1,
+      "network": 0,
+      "asked": 0,
+      "sent": false
+    },
+    "differences": {},
+    "raw_sha256": "sha256:77a46f5832fd0f50e5cf61dca12e37df1f240397c6b1d3092b45c5e4a786bf08",
+    "reason": "LIMITED_OBSERVATION",
+    "exclusion": "DRILL_EXCLUDED",
+    "candidate": "PARTIAL",
+    "spans": 9
+  },
+  {
+    "id": "H4",
+    "source": "INTERACTIVE_DRILL_REPLY",
+    "expected": {
+      "kind": "WEAK_NEGATIVE",
+      "semantic": true,
+      "included": false,
+      "fixture": 1,
+      "network": 0,
+      "asked": 0,
+      "sent": false
+    },
+    "actual": {
+      "kind": "WEAK_NEGATIVE",
+      "semantic": true,
+      "included": false,
+      "fixture": 1,
+      "network": 0,
+      "asked": 0,
+      "sent": false
+    },
+    "differences": {},
+    "raw_sha256": "sha256:1b92e0ea5eacd42f7ae5101e874143dd635cc1b8b4985d72fe12b31d8ea2696e",
+    "reason": "UNBOUNDED_NEGATIVE",
+    "exclusion": "DRILL_EXCLUDED",
+    "candidate": "WEAK_NEGATIVE",
+    "spans": 1
+  },
+  {
+    "id": "H5",
+    "source": "INTERACTIVE_DRILL_REPLY",
+    "expected": {
+      "kind": "WRONG_OBJECT",
+      "semantic": false,
+      "included": false,
+      "fixture": 1,
+      "network": 0,
+      "asked": 0,
+      "sent": false
+    },
+    "actual": {
+      "kind": "WRONG_OBJECT",
+      "semantic": false,
+      "included": false,
+      "fixture": 1,
+      "network": 0,
+      "asked": 0,
+      "sent": false
+    },
+    "differences": {},
+    "raw_sha256": "sha256:034f1369e98a5e6077805b3880ef3e4f71bdd05538f180876a8536fa17e05246",
+    "reason": "DIFFERENT_OBJECT",
+    "exclusion": "DRILL_EXCLUDED",
+    "candidate": "WRONG_OBJECT",
+    "spans": 2
+  },
+  {
+    "id": "H6",
+    "source": "INTERACTIVE_DRILL_REPLY",
+    "expected": {
+      "kind": "DATE_ONLY",
+      "semantic": false,
+      "included": false,
+      "fixture": 1,
+      "network": 0,
+      "asked": 0,
+      "sent": false
+    },
+    "actual": {
+      "kind": "DATE_ONLY",
+      "semantic": false,
+      "included": false,
+      "fixture": 1,
+      "network": 0,
+      "asked": 0,
+      "sent": false
+    },
+    "differences": {},
+    "raw_sha256": "sha256:6fbebf5594f455c6a0507d2b88253f8de980ded39b4580bc978dd6d3d2a02c09",
+    "reason": "DATE_WITHOUT_LOCATION",
+    "exclusion": "DRILL_EXCLUDED",
+    "candidate": "DATE_ONLY",
+    "spans": 1
+  },
+  {
+    "id": "H7",
+    "source": "INTERACTIVE_DRILL_REPLY",
+    "expected": {
+      "kind": "NO_REPLY",
+      "semantic": false,
+      "included": false,
+      "fixture": 0,
+      "network": 0,
+      "asked": 0,
+      "sent": false
+    },
+    "actual": {
+      "kind": "NO_REPLY",
+      "semantic": false,
+      "included": false,
+      "fixture": 0,
+      "network": 0,
+      "asked": 0,
+      "sent": false
+    },
+    "differences": {},
+    "raw_sha256": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "reason": "REPLAY_DEADLINE",
+    "exclusion": "NO_REPLY",
+    "candidate": null,
+    "spans": 0
+  }
+]

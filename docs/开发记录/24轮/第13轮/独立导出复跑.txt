@@ -1,0 +1,5 @@
+20e20a6 ['-m', 'pytest', '-q', 'backend/tests/test_t03.py', '--tb=short', '-k', 'test_seven'] 1 1 failed in 1.60s
+d79802e ['-m', 'pytest', '-q', 'backend/tests/test_t03.py', '--tb=short', '-k', 'test_seven'] 0 1 passed in 1.45s
+af909f6 ['-m', 'pytest', '-q', 'backend/tests/test_t03.py', '--tb=short', '-k', 'test_language_and_semantics or test_no_overclaim'] 1 7 failed, 40 passed, 46 deselected in 13.95s
+07ef914 ['scripts/verify_replay.py', '--q1-replies'] 0 PASS H1-H7, socket disabled, no dispatch, no M3 mutation
+07ef914 ['-m', 'pytest', '-q', 'backend/tests', '--tb=short'] 0 574 passed in 48.54s

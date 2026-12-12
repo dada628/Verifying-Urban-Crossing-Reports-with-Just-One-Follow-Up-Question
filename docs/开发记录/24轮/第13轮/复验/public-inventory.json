@@ -1,0 +1,132 @@
+[
+  {
+    "note_id": 4927158,
+    "source_id": "c1",
+    "event": "opened",
+    "visible_at": "2025-08-24T11:50:45Z",
+    "archive_sha256": "fd9f4d155a3b68aa27f7035cabf6f1c47034628c94648502880379e4866071b9",
+    "quote_hash": "sha256:0ce064629771ce961962ebdc34e4a4f8a9b66ef76ca12e8e6f965af847f22426",
+    "exclusion": "OPENING",
+    "in_denominator": false
+  },
+  {
+    "note_id": 4927158,
+    "source_id": "c2",
+    "event": "closed",
+    "visible_at": "2026-09-23T09:34:44Z",
+    "archive_sha256": "fd9f4d155a3b68aa27f7035cabf6f1c47034628c94648502880379e4866071b9",
+    "quote_hash": "sha256:3f6d64dae336c6e77c15777eaef0fdd0caf1caa73bc4115edeefc9db3e3d3b14",
+    "exclusion": "NO_CERTIFIED_QUESTION_LINK",
+    "in_denominator": false
+  },
+  {
+    "note_id": 4927158,
+    "source_id": "c3",
+    "event": "reopened",
+    "visible_at": "2026-09-23T10:55:16Z",
+    "archive_sha256": "fd9f4d155a3b68aa27f7035cabf6f1c47034628c94648502880379e4866071b9",
+    "quote_hash": "sha256:12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+    "exclusion": "NO_CERTIFIED_QUESTION_LINK",
+    "in_denominator": false
+  },
+  {
+    "note_id": 4927158,
+    "source_id": "c4",
+    "event": "commented",
+    "visible_at": "2026-09-23T10:57:17Z",
+    "archive_sha256": "fd9f4d155a3b68aa27f7035cabf6f1c47034628c94648502880379e4866071b9",
+    "quote_hash": "sha256:5440c9e6574e9444f778b1fd860c8c28db7c6df143e44fcc913cab40abdf5505",
+    "exclusion": "NO_CERTIFIED_QUESTION_LINK",
+    "in_denominator": false
+  },
+  {
+    "note_id": 4927158,
+    "source_id": "c5",
+    "event": "commented",
+    "visible_at": "2026-09-23T17:57:24Z",
+    "archive_sha256": "fd9f4d155a3b68aa27f7035cabf6f1c47034628c94648502880379e4866071b9",
+    "quote_hash": "sha256:b98a18173ff9b925e1a62aeb94e151e950f4212283af88de92c79f7b35a9f61d",
+    "exclusion": "NO_CERTIFIED_QUESTION_LINK",
+    "in_denominator": false
+  },
+  {
+    "note_id": 5522687,
+    "source_id": "c1",
+    "event": "opened",
+    "visible_at": "2026-09-16T16:14:29Z",
+    "archive_sha256": "e973880c9cbb8685cbe9eaa6e7a720e77742d12b55723d5513131f617fb49c59",
+    "quote_hash": "sha256:83014e22e91e628a15ff0c6680627635070fa25b1c6a7b897ca76be8f37853a1",
+    "exclusion": "OPENING",
+    "in_denominator": false
+  },
+  {
+    "note_id": 5522687,
+    "source_id": "c2",
+    "event": "closed",
+    "visible_at": "2026-09-29T16:44:12Z",
+    "archive_sha256": "e973880c9cbb8685cbe9eaa6e7a720e77742d12b55723d5513131f617fb49c59",
+    "quote_hash": "sha256:ff0925f5689937f12df3e3c2934045a2057b195e39b1efb15edeaa12a592da11",
+    "exclusion": "NO_CERTIFIED_QUESTION_LINK",
+    "in_denominator": false
+  },
+  {
+    "note_id": 5587611,
+    "source_id": "c1",
+    "event": "opened",
+    "visible_at": "2026-10-18T15:25:20Z",
+    "archive_sha256": "cdb12e648298ae154dcf6627099b79d2b8c61f478b7e36a975b0ab95da8a6135",
+    "quote_hash": "sha256:c6241ad2d2aad6313675316f103acf69b1ababa406ba427df79e4d3f012601bd",
+    "exclusion": "OPENING",
+    "in_denominator": false
+  },
+  {
+    "note_id": 5587611,
+    "source_id": "c2",
+    "event": "commented",
+    "visible_at": "2026-10-19T10:30:37Z",
+    "archive_sha256": "cdb12e648298ae154dcf6627099b79d2b8c61f478b7e36a975b0ab95da8a6135",
+    "quote_hash": "sha256:f31a5451e68411fb6e9a1252c79e7eef26cbb0cc7f433fcd310c0cd0153f8d32",
+    "exclusion": "NO_CERTIFIED_QUESTION_LINK",
+    "in_denominator": false
+  },
+  {
+    "note_id": 5587611,
+    "source_id": "c3",
+    "event": "closed",
+    "visible_at": "2026-10-19T17:45:25Z",
+    "archive_sha256": "cdb12e648298ae154dcf6627099b79d2b8c61f478b7e36a975b0ab95da8a6135",
+    "quote_hash": "sha256:ceca9b921bed6771a19de38d7ba10c840c644803648023a254554f9873b32c02",
+    "exclusion": "NO_CERTIFIED_QUESTION_LINK",
+    "in_denominator": false
+  },
+  {
+    "note_id": 5598799,
+    "source_id": "c1",
+    "event": "opened",
+    "visible_at": "2026-10-24T21:28:09Z",
+    "archive_sha256": "62c31493df1d0d105838ae236a599fca97bc1e5c4f368d0273a7a15aaebdf5ea",
+    "quote_hash": "sha256:67a15f62935599c4d8ceff68df96a8e5fbae10c08bdcb6875d865ddfdb688c5a",
+    "exclusion": "OPENING",
+    "in_denominator": false
+  },
+  {
+    "note_id": 5598799,
+    "source_id": "c2",
+    "event": "closed",
+    "visible_at": "2026-10-25T09:05:36Z",
+    "archive_sha256": "62c31493df1d0d105838ae236a599fca97bc1e5c4f368d0273a7a15aaebdf5ea",
+    "quote_hash": "sha256:726d4e99c3f336995ae14958361c067b50e00847d66bdd16c5dfa0267b850a94",
+    "exclusion": "NO_CERTIFIED_QUESTION_LINK",
+    "in_denominator": false
+  },
+  {
+    "note_id": 5625401,
+    "source_id": "c1",
+    "event": "opened",
+    "visible_at": "2026-11-10T10:26:51Z",
+    "archive_sha256": "ae103c60ef69ce107c1d83ca9884a256b4e614afc4c694e339918accbc23257e",
+    "quote_hash": "sha256:61084065566348ccbc6250f9181027fffe7dd748a106e06cf138f2aa1f34f6d1",
+    "exclusion": "OPENING",
+    "in_denominator": false
+  }
+]
