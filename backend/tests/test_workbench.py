@@ -63,6 +63,23 @@ def test_snapshots_and_audit(local_db, case, state):
         assert db.execute("select note_id,state,draft_fingerprint from review_runs").fetchall() == [
             (case, state, h.draft_fingerprint)] * 2
         assert db.execute("select count(*) from lock_receipts").fetchone() == (0,)
+        rows = db.execute("SELECT audit_json FROM t01_runs JOIN review_runs USING(run_id)").fetchall()
+        assert len(rows) == 2
+        for row in rows:
+            audit = json.loads(row[0])
+            assert audit["result"] == "ACCEPTED" and audit["output"] == result.extraction.model_dump()
+            assert audit["input_fingerprint"] == result.input_fingerprint and audit["text_model_id"] is None
+
+
+def test_rejected_output_audited_without_draft(local_db, monkeypatch):
+    monkeypatch.setattr("backend.app.t01.fixture", lambda _: "bad private response")
+    with pytest.raises(HTTPException) as failure:
+        main.handoff("5598799", Response())
+    assert failure.value.detail == "T01_INVALID"
+    with closing(sqlite3.connect(local_db)) as db:
+        assert db.execute("SELECT count(*) FROM review_runs").fetchone() == (0,)
+        result, raw = db.execute("SELECT result,audit_json FROM t01_runs").fetchone()
+        assert result == "REJECTED" and "private response" not in raw
 
 
 @pytest.mark.parametrize("key", ["4927158-B", "CN-01-reply", "4694596", "0", "../"])

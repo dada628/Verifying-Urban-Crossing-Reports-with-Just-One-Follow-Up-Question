@@ -1,7 +1,6 @@
 """Local workbench health and SQLite audit baseline."""
 
 import sqlite3
-from uuid import uuid4
 from contextlib import asynccontextmanager, closing
 from pathlib import Path
 from typing import Literal
@@ -11,7 +10,7 @@ from pydantic import BaseModel, ConfigDict
 from backend.app.snapshots import Snapshots
 from backend.app.offline import EXAMPLES, replay
 from backend.app.snapshot_builder import cache_key
-from backend.app.schemas import ReviewInput, SourceTag, Handoff, RunAudit
+from backend.app.schemas import ReviewInput, SourceTag, Handoff, TextExtraction, canonical_json
 
 DATABASE = Path(__file__).resolve().parent / "audit.sqlite3"
 SQL = Path(__file__).parent / "migrations/001_workbench.sql"
@@ -21,6 +20,7 @@ SQL = Path(__file__).parent / "migrations/001_workbench.sql"
 async def lifespan(app: FastAPI):
     with closing(sqlite3.connect(DATABASE)) as connection, connection:
         connection.executescript(SQL.read_text(encoding="utf-8"))
+        connection.executescript((SQL.parent / "002_t01.sql").read_text(encoding="utf-8"))
         connection.execute("INSERT INTO audit_events (event) VALUES (?)", ("service_started",))
     yield
 
@@ -61,6 +61,7 @@ class SnapshotView(Badge):
 
 
 class HandoffView(Badge):
+    extraction: TextExtraction
     cache_key: str
     input_fingerprint: str
     draft_fingerprint: str
@@ -101,20 +102,26 @@ def snapshot(case_id: str, response: Response) -> SnapshotView:
 def handoff(case_id: str, response: Response) -> HandoffView:
     response.headers["Cache-Control"] = "no-store"
     review, version = load(case_id)
-    draft = replay(review).handoff
-    audit = RunAudit(run_id=uuid4().hex, model_mode="offline_replay", text_model_id=None, vision_model_id=None,
-                     prompt_version="prompt-spec-1.0", rule_version="crossing-rule-1.0", data_snapshot=version)
+    audit = {}
+    try:
+        draft = replay(review, audit=audit, data_snapshot=version).handoff
+    except ValueError:
+        draft = None
     try:
         with closing(sqlite3.connect(DATABASE, timeout=2)) as db, db:
-            db.execute("""INSERT INTO review_runs
-                (run_id, note_id, cutoff_utc, source_tag, model_mode, text_model_id, vision_model_id,
-                 prompt_version, rule_version, data_snapshot, input_fingerprint, draft_fingerprint, state)
-                VALUES (:run_id,:note_id,:cutoff_utc,:source_tag,:model_mode,:text_model_id,:vision_model_id,
-                        :prompt_version,:rule_version,:data_snapshot,:input_fingerprint,:draft_fingerprint,:state)""",
-                       dict(**audit.model_dump(), note_id=case_id, cutoff_utc=review.cutoff_utc,
-                            source_tag=review.source_tag.value, input_fingerprint=review.input_fingerprint,
-                            draft_fingerprint=draft.draft_fingerprint, state=draft.state))
+            db.execute("INSERT INTO t01_runs(run_id, result, audit_json) VALUES (?,?,?)",
+                       (audit["run_id"], audit["result"], canonical_json(audit)))
+            if draft:
+                db.execute("""INSERT INTO review_runs
+                    (run_id, note_id, cutoff_utc, source_tag, model_mode, text_model_id, vision_model_id,
+                     prompt_version, rule_version, data_snapshot, input_fingerprint, draft_fingerprint, state)
+                    VALUES (:run_id,:note_id,:cutoff_utc,:source_tag,:model_mode,:text_model_id,:vision_model_id,
+                            :prompt_version,:rule_version,:data_snapshot,:input_fingerprint,:draft_fingerprint,:state)""",
+                           dict(audit, draft_fingerprint=draft.draft_fingerprint, state=draft.state))
     except sqlite3.Error as error:
         raise HTTPException(503, "AUDIT_UNAVAILABLE") from error
-    return HandoffView(source_tag=review.source_tag, cache_key=cache_key(review), input_fingerprint=review.input_fingerprint,
+    if draft is None:
+        raise HTTPException(503, "T01_INVALID")
+    return HandoffView(extraction=TextExtraction.model_validate(audit["output"]),
+                       source_tag=review.source_tag, cache_key=cache_key(review), input_fingerprint=review.input_fingerprint,
                        draft_fingerprint=draft.draft_fingerprint, handoff=draft)
