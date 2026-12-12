@@ -12,7 +12,8 @@ from pydantic import ValidationError
 
 from ..schemas import ReviewInput, RunAudit, TextExtraction, canonical_json, sha256_json
 from ..snapshot_builder import model_payload
-from .validation import SUMMARIES, UNKNOWN, locate, strict_object, validate
+from .validation import SUMMARIES, UNKNOWN, locate, strict_object
+from ..validator import Rejected, text_input
 
 ROOT = Path(__file__).resolve().parents[3]
 TEMPLATE = Path(__file__).with_name("template.txt").read_text(encoding="utf-8").strip()
@@ -75,11 +76,13 @@ def request_completion(model: str, prompt: list[dict], log: dict, *, timeout=8) 
         connection.close()
 
 
-def extract(review: ReviewInput, *, audit: dict, data_snapshot: str, live=False) -> TextExtraction:
+def extract(review: ReviewInput, *, audit: dict, data_snapshot: str, live=False, timeout=8, repair=False) -> TextExtraction:
     """Call once. Audit is populated on rejection too, without raw rejected content or credentials."""
     start = monotonic()
     review = ReviewInput.model_validate(review)
     prompt = messages(review)
+    if repair:
+        prompt[0]["content"] += "\n上次格式无效。仅按上述契约输出一个合法 JSON 对象。"
     model = (os.getenv("OPENAI_MODEL") or None) if live else None
     meta = RunAudit(run_id=uuid4().hex, model_mode="live_model" if live else "offline_replay",
                     text_model_id=model, vision_model_id=None, prompt_version=VERSION,
@@ -90,13 +93,18 @@ def extract(review: ReviewInput, *, audit: dict, data_snapshot: str, live=False)
                  input_fingerprint=review.input_fingerprint, payload_hash=sha256_json(json.loads(prompt[1]["content"])),
                  prompt_hash=sha256_json(prompt), result="REJECTED")
     try:
-        raw = request_completion(model, prompt, audit) if live else fixture(json.loads(prompt[1]["content"]))
+        raw = request_completion(model, prompt, audit, timeout=timeout) if live else fixture(json.loads(prompt[1]["content"]))
         audit["output_hash"] = sha256_json(raw)
-        text = validate(review, raw)
+        text = text_input(review, raw)
         audit.update(result="ACCEPTED", locations=locate(review, text), output=text.model_dump())
         return text
     except (ValueError, KeyError, IndexError, TypeError, OSError, HTTPException, RecursionError) as exc:
-        if isinstance(exc, ValidationError):
+        if isinstance(exc, Rejected):
+            code = exc.code
+            audit["issue"] = exc.issue()
+        elif isinstance(exc, json.JSONDecodeError):
+            code = "SCHEMA_INVALID"
+        elif isinstance(exc, ValidationError):
             code = exc.errors()[0]["type"]
         elif isinstance(exc, TimeoutError):
             code = "MODEL_TIMEOUT"

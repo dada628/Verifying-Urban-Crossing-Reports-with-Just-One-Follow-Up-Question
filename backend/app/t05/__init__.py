@@ -13,6 +13,7 @@ from ..schemas.common import Contract, Fingerprint, SnapshotKey, Utc
 from ..t01 import request_completion
 from .assets import MARKINGS, RASTERS, ROOT, SCAFFOLD, Skip, binding, local_image, public_image, remaining
 from .validation import SYSTEM, validate
+from ..validator import Rejected, visual_input
 
 BUDGET = 3.0
 CAUTION = "现场注意事项　图像存在盲区，请到场核对未覆盖区域，保留原有核验动作。"
@@ -71,7 +72,13 @@ def _run(review, text, live, fetch, deadline, record):
     else:
         raw = offline_result(ref.url, digest)
     record["output_hash"] = sha256_json(raw)
-    return validate(raw, review, ref.url)
+    try:
+        return visual_input(review, raw, ref.url)
+    except Rejected as exc:
+        record["issue"] = exc.issue()
+        if exc.__cause__:
+            raise exc.__cause__
+        raise Skip("VISUAL_OVERREACH" if exc.code == "VISUAL_OVERCLAIM" else exc.code) from None
 
 
 def assess(review, text, *, audit, live=False, fetch=False):

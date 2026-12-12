@@ -57,8 +57,7 @@ class ReviewPacket(Contract):
         if state == "DIRECT":
             require(decision.pending_actions == [self.signals.direct_action],
                     "DIRECT_ACTION_MISMATCH", "必须指向单一人工动作")
-        elif self.candidate or reason in ("DEGRADED_FALLBACK", "HIGH_OBSTRUCTION_RISK",
-                                          "EVIDENCE_CONFLICT", "EVIDENCE_DEGRADED"):
+        else:
             require(set(decision.pending_actions) == set(FULL_ACTIONS), "UNSAFE_FALLBACK", "缺少待核动作")
         expected_matrix = evaluate(self.candidate) if self.candidate else []
         require(decision.branch_matrix == expected_matrix, "MATRIX_MISMATCH", "分支收益或覆盖不符")
@@ -75,6 +74,7 @@ class ReviewPacket(Contract):
 
         observations = {o.id: o for o in self.extraction.observations if not o.timeline_only}
         require(set(decision.support_refs) <= observations.keys(), "UNKNOWN_OBSERVATION", "引用越界或仅为事件")
+        require(list(observations) == decision.support_refs, "INCOMPLETE_PROJECTION", "首轮待核观察不得静默删除")
         segment_ids = {ref.segment_id for key in decision.support_refs for ref in observations[key].refs}
         projected = [s.segment_id for s in self.review.allowed_segments if s.segment_id in segment_ids]
         require(draft.evidence == projected, "EVIDENCE_PROJECTION_MISMATCH", "原文投影不符")
