@@ -1,0 +1,30 @@
+{
+  "note_id": 5598799,
+  "cutoff_utc": "2026-10-24T21:28:09Z",
+  "coordinates": {
+    "lat": 51.5196896,
+    "lon": -0.0890307
+  },
+  "object_refs": [
+    "node/13246837222"
+  ],
+  "allowed_segments": [
+    {
+      "segment_id": "n1",
+      "visible_at_utc": "2026-10-24T21:28:09Z",
+      "event": "opened",
+      "text": "No crossing here"
+    }
+  ],
+  "attachment_refs": [
+    {
+      "url": "https://streetcomplete.app/p/380062.jpg",
+      "status": "not_verified"
+    }
+  ],
+  "responder_context": {
+    "observation_capability": "unknown"
+  },
+  "asked_count": 0,
+  "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113"
+}

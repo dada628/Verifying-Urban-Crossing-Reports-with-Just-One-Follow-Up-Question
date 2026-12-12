@@ -1,0 +1,28 @@
+{
+  "note_id": 5522687,
+  "cutoff_utc": "2026-09-16T16:14:29Z",
+  "coordinates": {
+    "lat": 51.521573,
+    "lon": -0.0971407
+  },
+  "object_refs": [],
+  "allowed_segments": [
+    {
+      "segment_id": "n1",
+      "event": "opened",
+      "visible_at_utc": "2026-09-16T16:14:29Z",
+      "text": "Crossing set back from junction"
+    }
+  ],
+  "attachment_refs": [
+    {
+      "url": "https://streetcomplete.app/p/371457.jpg",
+      "status": "not_verified"
+    }
+  ],
+  "responder_context": {
+    "observation_capability": "unknown"
+  },
+  "asked_count": 0,
+  "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0"
+}

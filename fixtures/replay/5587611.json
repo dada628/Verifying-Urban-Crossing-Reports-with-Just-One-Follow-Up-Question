@@ -1,0 +1,42 @@
+{
+  "note_id": 5587611,
+  "cutoff_utc": "2026-10-19T10:30:37Z",
+  "coordinates": {
+    "lat": 51.5141903,
+    "lon": -0.1063843
+  },
+  "object_refs": [
+    "node/8373690824"
+  ],
+  "allowed_segments": [
+    {
+      "segment_id": "n1",
+      "event": "opened",
+      "visible_at_utc": "2026-10-18T15:25:20Z",
+      "text": "Crossing does not exist"
+    },
+    {
+      "segment_id": "n2a",
+      "event": "commented",
+      "visible_at_utc": "2026-10-19T10:30:37Z",
+      "text": "scaffolding over the pavement on the south side"
+    },
+    {
+      "segment_id": "n2b",
+      "event": "commented",
+      "visible_at_utc": "2026-10-19T10:30:37Z",
+      "text": "I can't see any markings where a crossing *used* to be"
+    }
+  ],
+  "attachment_refs": [
+    {
+      "url": "https://streetcomplete.app/p/378778.jpg",
+      "status": "not_verified"
+    }
+  ],
+  "responder_context": {
+    "observation_capability": "unknown"
+  },
+  "asked_count": 0,
+  "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9"
+}

@@ -1,0 +1,34 @@
+{
+  "note_id": 4927158,
+  "cutoff_utc": "2026-09-23T09:34:44Z",
+  "coordinates": {
+    "lat": 51.4809798,
+    "lon": -0.1384786
+  },
+  "object_refs": [],
+  "allowed_segments": [
+    {
+      "segment_id": "n1",
+      "visible_at_utc": "2025-08-24T11:50:45Z",
+      "event": "opened",
+      "text": "Crossing island removed - is this temporary or permanent?"
+    },
+    {
+      "segment_id": "n2",
+      "visible_at_utc": "2026-09-23T09:34:44Z",
+      "event": "closed",
+      "text": "no traffic island here, can see new asphalt"
+    }
+  ],
+  "attachment_refs": [
+    {
+      "url": "https://streetcomplete.app/p/300607.jpg",
+      "status": "not_verified"
+    }
+  ],
+  "responder_context": {
+    "observation_capability": "unknown"
+  },
+  "asked_count": 0,
+  "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5"
+}
