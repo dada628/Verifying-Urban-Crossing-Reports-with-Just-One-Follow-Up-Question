@@ -275,6 +275,8 @@ def conflict(facts):
 
 def certify(expected, packet, *, text, visual, actions, direct, issue=None, attempts=1, manual=False):
     """Independently derive both projections before persistence, using trusted inputs."""
+    from .policy import EXAMPLES, handoff_policy, location_question
+    from .schemas import RuleSignals, resolve_state
     from .t01.validation import merge
     from .t05 import combine
     from .t05.assets import RASTERS
@@ -300,12 +302,28 @@ def certify(expected, packet, *, text, visual, actions, direct, issue=None, atte
     if not facts.observations and facts.visual_cues:
         raise Rejected("TEXT_SUPPORT_REQUIRED", "decision.support_refs", 6)
     status = "degraded" if manual else "conflict" if conflict(facts) else "usable"
-    if packet.signals.evidence_status != status or packet.signals.direct_action != direct:
+    n = expected.note_id
+    example = EXAMPLES[n]
+    signals = RuleSignals(evidence_status=status, direct_action=example.direct,
+                          high_obstruction_risk=example.obstruction or visual.visual_obstruction_signal,
+                          fallback_received=None)
+    question = location_question(n == "CN-01") if status == "usable" and n in (5598799, "CN-01") else None
+    if packet.signals != signals or direct != example.direct or packet.candidate != question:
         raise Rejected("DECISION_OVERRIDE", "signals", 5)
-    required = [direct] if direct and status == "usable" else list(FULL_ACTIONS)
+    state, reason = resolve_state(projected, facts, signals, question)
+    reasons = [reason, issue["code"]] if manual else [reason]
+    if (decision.state != state or draft.state != state or decision.reason_codes != reasons
+            or draft.reason_codes != reasons):
+        raise Rejected("DECISION_OVERRIDE", "decision", 5)
+    policy = handoff_policy(n, status, visual)
+    required = [direct] if state == "DIRECT" else list(FULL_ACTIONS)
     if (decision.pending_actions != required or decision.withdrawn_action_ids or
+            list(actions) != policy.pop("next_actions") or
             decision.next_actions != list(actions) or draft.next_actions != list(actions)):
         raise Rejected("ACTION_SET_MISMATCH", "decision.pending_actions", 5)
+    for field, value in policy.items():
+        if getattr(draft, field) != value:
+            raise Rejected("HANDOFF_OVERRIDE", "handoff." + field, 5)
     observations = [o for o in facts.observations if not o.timeline_only]
     if decision.support_refs != [o.id for o in observations]:
         raise Rejected("SUPPORT_CHAIN_BROKEN", "decision.support_refs", 5)
