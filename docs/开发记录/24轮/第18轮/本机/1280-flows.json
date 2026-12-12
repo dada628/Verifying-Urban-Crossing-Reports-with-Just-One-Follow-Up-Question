@@ -1,0 +1,210 @@
+[
+  {
+    "id": "0a5e68990571475d97f070a29b3f6206",
+    "case": 5598799,
+    "source": "DRILL_EXCLUDED",
+    "kind": "LOCATED",
+    "fixture": 1,
+    "cost": 3,
+    "withdrawn": [],
+    "pending": [
+      "L0",
+      "T",
+      "R"
+    ],
+    "used": 1,
+    "hash": "sha256:35c45ee99bce3f35ee9616a255619608402fd151d494bffbe61465f1314c5c35"
+  },
+  {
+    "id": "0a5e68990571475d97f070a29b3f6206",
+    "case": 5598799,
+    "source": "DRILL_EXCLUDED",
+    "kind": "WRONG_OBJECT",
+    "fixture": 1,
+    "cost": 4,
+    "withdrawn": [
+      "priority-57040902a8a54ac19a73ee139b9a13da"
+    ],
+    "pending": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "used": 1,
+    "hash": "sha256:72ee9f2e6185808b176ccc747e4a342c63a14587fa9b9305e46ebc0cd92e6fb0"
+  },
+  {
+    "id": "0623ac9de0da4cf997de8323d2d6e7cc",
+    "case": 5598799,
+    "source": "DRILL_EXCLUDED",
+    "kind": "BOUNDED_NEGATIVE",
+    "fixture": 1,
+    "cost": 3,
+    "withdrawn": [],
+    "pending": [
+      "L0",
+      "T",
+      "R"
+    ],
+    "used": 1,
+    "hash": "sha256:9108c17d9b04f9593031ddb329fa07a0592311f033e0dbf965eb31fbff769923"
+  },
+  {
+    "id": "0623ac9de0da4cf997de8323d2d6e7cc",
+    "case": 5598799,
+    "source": "DRILL_EXCLUDED",
+    "kind": "CONFLICT",
+    "fixture": 1,
+    "cost": 4,
+    "withdrawn": [
+      "priority-09fe051c6de143fdac57bc97ca22627e"
+    ],
+    "pending": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "used": 1,
+    "hash": "sha256:b7b920b2218957575ab51f199ceae868383aecf31e0819bf50614ff5da74845f"
+  },
+  {
+    "id": "75b1fe6b0d4b413f944bc9293c854013",
+    "case": 5598799,
+    "source": "DRILL_EXCLUDED",
+    "kind": "PARTIAL",
+    "fixture": 1,
+    "cost": 4,
+    "withdrawn": [],
+    "pending": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "used": 1,
+    "hash": "sha256:84e1fca159e7c1e34aff1680565a27dd8026a757f98c84a4e0410e46460665bd"
+  },
+  {
+    "id": "2a500d46623c492388f3cd7a905940ba",
+    "case": 5598799,
+    "source": "DRILL_EXCLUDED",
+    "kind": "WEAK_NEGATIVE",
+    "fixture": 1,
+    "cost": 4,
+    "withdrawn": [],
+    "pending": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "used": 1,
+    "hash": "sha256:f0e2dca4a8cd6d82358b2c49cf935a71d1db97eee8aa542be8a2b8aba8129185"
+  },
+  {
+    "id": "c72dc196adf0413388c44f60238ae9af",
+    "case": "CN-01",
+    "source": "DRILL_EXCLUDED",
+    "kind": "LOCATED",
+    "fixture": 1,
+    "cost": 3,
+    "withdrawn": [],
+    "pending": [
+      "L0",
+      "T",
+      "R"
+    ],
+    "used": 1,
+    "hash": "sha256:1c3aba026e2957b4d8574763be9ed32b117879cef509bd107bdc8ab7e03af3bb"
+  },
+  {
+    "id": "c72dc196adf0413388c44f60238ae9af",
+    "case": "CN-01",
+    "source": "DRILL_EXCLUDED",
+    "kind": "WRONG_OBJECT",
+    "fixture": 1,
+    "cost": 4,
+    "withdrawn": [
+      "priority-06685d99ecf14fc3a8b2040b8490ffd1"
+    ],
+    "pending": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "used": 1,
+    "hash": "sha256:326a5e52efc2e4d544ee4e37509dd9d146bf126657ffb96df8876dd360dd8065"
+  },
+  {
+    "id": "3031463590e34e929a07cdc01c6fb17b",
+    "case": "CN-01",
+    "source": "DRILL_EXCLUDED",
+    "kind": "BOUNDED_NEGATIVE",
+    "fixture": 1,
+    "cost": 3,
+    "withdrawn": [],
+    "pending": [
+      "L0",
+      "T",
+      "R"
+    ],
+    "used": 1,
+    "hash": "sha256:b4b2bb6705364296f228a84b9c3f066f8dd806440d7782ea41c0f49e1bdd6451"
+  },
+  {
+    "id": "3031463590e34e929a07cdc01c6fb17b",
+    "case": "CN-01",
+    "source": "DRILL_EXCLUDED",
+    "kind": "CONFLICT",
+    "fixture": 1,
+    "cost": 4,
+    "withdrawn": [
+      "priority-b6f355d14d8b417081b3b6a3e12722d9"
+    ],
+    "pending": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "used": 1,
+    "hash": "sha256:eb072ade0327e9549a013fec9493cab08b7b12e86d065fe85be7cc0bbb8805eb"
+  },
+  {
+    "id": "6ef700c14fe54770b23147be2a8f347a",
+    "case": "CN-01",
+    "source": "DRILL_EXCLUDED",
+    "kind": "PARTIAL",
+    "fixture": 1,
+    "cost": 4,
+    "withdrawn": [],
+    "pending": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "used": 1,
+    "hash": "sha256:b269ea50b38c9a7f82e0d33c3d87d756bd74af8998e9c10ff8ffb55494b896e4"
+  },
+  {
+    "id": "04baaf99d44742e6ab31e45c3125097e",
+    "case": "CN-01",
+    "source": "DRILL_EXCLUDED",
+    "kind": "WEAK_NEGATIVE",
+    "fixture": 1,
+    "cost": 4,
+    "withdrawn": [],
+    "pending": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "used": 1,
+    "hash": "sha256:254fb21f78ef083dad7bf4798b0ad9a9e1b8192a8c8673b63efb88b1320e6577"
+  }
+]

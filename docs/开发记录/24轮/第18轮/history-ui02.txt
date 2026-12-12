@@ -1,0 +1,233 @@
+$env:PLAYWRIGHT_NODEJS_PATH=(Get-Command node).Source;$failed=@();foreach($i in @('m1')+(5..16|ForEach-Object {'r'+$_.ToString('00')})) {Write-Output "RUN $i";.venv/Scripts/python.exe -X utf8 "scripts/browser_$i.py"; if ($LASTEXITCODE){$failed+=$i}}; Write-Output "FAILED $failed";if($failed){$global:LASTEXITCODE=1}
+RUN m1
+Chromium 131.0.6778.33
+PASS initial 12 responses, no later or reply markers, no browser prefetch
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_m1.py", line 157, in <module>
+    run(pw, args.shots, args.export)
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_m1.py", line 78, in run
+    verify("4927158")
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_m1.py", line 64, in verify
+    expect(page.locator("ol li")).to_have_count(len(h["next_actions"]))
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 19306, in to_have_count
+    self._sync(self._impl_obj.to_have_count(count=count, timeout=timeout))
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_assertions.py", line 309, in to_have_count
+    await self._expect_impl(
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_assertions.py", line 74, in _expect_impl
+    raise AssertionError(
+AssertionError: Locator expected to have count '2'
+Actual value: 8
+Call log:
+  - LocatorAssertions.to_have_count with timeout 5000ms
+  -   - waiting for locator("ol li")
+  -     9 × locator resolved to 8 elements
+  -       - unexpected value "8"
+
+RUN r05
+Chromium 131.0.6778.33
+PASS shell 12 responses; no later evidence markers or case prefetch
+PASS CN-01 2026-12-10T01:05:00Z DOMAIN_EXTENSION_DEMO ASK sha256:914e1087a014c0e2fe680263b49125680de4b7c4d4376728eeb8c97e9fbe37ef
+PASS CN-02 2026-12-10T02:20:00Z DOMAIN_EXTENSION_DEMO DIRECT sha256:5e226c2c6300fbe978f221ba3945a72d34f72a96c46ceca3326a070969780cc2
+PASS 5587611 2026-10-19T10:30:37Z OSM_BENCHMARK WAIT sha256:6ed58ed4aa8e73dfae4035b5994937a7491cd4f20e3302f0b41218066ffc3da9
+PASS 5598799 2026-10-24T21:28:09Z OSM_BENCHMARK WAIT sha256:bbb951b794fe5c4e1b5dae75f22346d29f88b3eb18923b255e77f11629cfe7a4
+PASS 5625401 2026-11-10T10:26:51Z OSM_BENCHMARK DIRECT sha256:5d668980ee4f901193b12fba6599ffe0becca99d7c0fb0c4f0e71c803f871e01
+PASS 5522687 2026-09-16T16:14:29Z OSM_BENCHMARK DIRECT sha256:0df9f52c63c014b4a89fd7571d21a79617950446e72d76febfdb9be77e2fe189
+snapshot {'Cringle Street': 0, 'Moat Street': 0, 'NE': 0, 'road work': 0, 'temporary pedestrian paths': 0, 'reopened': 0}
+handoff {'Cringle Street': 0, 'Moat Street': 0, 'NE': 0, 'road work': 0, 'temporary pedestrian paths': 0, 'reopened': 0}
+PASS 4927158 2026-09-23T09:34:44Z OSM_BENCHMARK WAIT sha256:6778ab92e75b4dc57652c3e8e8703fef9dd79001b2ae418ec3f1989fd7ffce01
+PASS 6 hidden path requests rejected; later cutoff and history query cannot advance A
+PASS mismatched key blocked, old view removed, retry restored A, external=0 page_errors=0
+RUN r06
+Chromium 131.0.6778.33
+PASS 4927158 3 observations, exact links and UTC WAIT
+PASS CN-01 3 observations, exact links and UTC ASK
+PASS 5522687 1 observations, exact links and UTC DIRECT
+PASS 5587611 3 observations, exact links and UTC WAIT
+PASS 5598799 1 observations, exact links and UTC WAIT
+PASS 5625401 1 observations, exact links and UTC DIRECT
+PASS CN-02 2 observations, exact links and UTC DIRECT
+PASS same-key forged quote rejected, stale draft removed, retry restored A, mobile, external=0 page_errors=0
+RUN r07
+Chromium 131.0.6778.33 A no prefetch or later evidence
+PASS 4927158 OSM_BENCHMARK unavailable WAIT NO_CACHED_IMAGE False
+PASS CN-01 DOMAIN_EXTENSION_DEMO absent ASK NO_ATTACHMENT False
+PASS 5587611 OSM_BENCHMARK unavailable WAIT NO_CACHED_IMAGE False
+PASS 5587611-drill SYNTHETIC_DRILL verified WAIT OK True
+PASS CN-02 DOMAIN_EXTENSION_DEMO verified DIRECT OK False
+PASS 4 wrong preview paths denied
+PASS swapped image blocked, retry, mobile, external=0 page_errors=0
+RUN r08
+Chromium 131.0.6778.33 A only, independent B route denied
+PASS 4927158 WAIT ['o1', 'o2'] ['n1', 'n2'] None None
+PASS 5598799 WAIT ['o1'] ['n1'] 0.007 None
+PASS 5587611 WAIT ['o1', 'o2', 'o3'] ['n1', 'n2a', 'n2b'] 0.011 None
+PASS CN-01 ASK ['o1', 'o2', 'o3'] ['n1'] None None
+PASS CN-02 DIRECT ['o1', 'o2'] ['n1'] None None
+PASS broken support rejected, retry, 390px, external=0 page_errors=0
+RUN r09
+Chromium 131.0.6778.33
+PASS 4927158 CONTINUE WAIT ['L0', 'LN', 'T', 'R'] 4 risk False links, rules and copy
+PASS 5522687 DIRECT DIRECT ['LN'] 1 risk False links, rules and copy
+PASS 5625401 DIRECT DIRECT ['L0'] 1 risk False links, rules and copy
+PASS 5598799 CONTINUE WAIT ['L0', 'LN', 'T', 'R'] 4 risk False links, rules and copy
+PASS CN-01 CONTINUE ASK ['L0', 'LN', 'T', 'R'] 4 risk False links, rules and copy
+PASS CN-02 DIRECT DIRECT ['L0'] 1 risk False links, rules and copy
+PASS 5587611 OBSTRUCTION WAIT ['L0', 'LN', 'T', 'R'] 4 risk True links, rules and copy
+PASS 5587611-drill OBSTRUCTION WAIT ['L0', 'LN', 'T', 'R'] 4 risk True links, rules and copy
+PASS cost rejected and recovered
+PASS missing rejected and recovered
+PASS version rejected and recovered
+PASS risk rejected and recovered
+PASS swap rejected and recovered
+PASS mobile 390px, B denied, external=0 page_errors=0
+RUN r10
+Chromium 131.0.6778.33
+PASS 4927158 RESPONDER_CAPABILITY_UNKNOWN fixture 0 sent 0
+PASS 5598799 RESPONDER_CAPABILITY_UNKNOWN fixture 0 sent 0
+PASS 5598799-drill ELIGIBLE fixture 1 sent 0
+PASS 5598799 RESPONDER_CAPABILITY_UNKNOWN fixture 0 sent 0
+PASS CN-01 ELIGIBLE fixture 1 sent 0
+PASS 5587611 HIGH_OBSTRUCTION_RISK fixture 0 sent 0
+PASS 5522687 DIRECT_ACTION_IDENTIFIED fixture 0 sent 0
+PASS 5625401 DIRECT_ACTION_IDENTIFIED fixture 0 sent 0
+PASS CN-02 DIRECT_ACTION_IDENTIFIED fixture 0 sent 0
+PASS rejected gate and recovered
+PASS rejected hints and recovered
+PASS rejected budget and recovered
+PASS rejected refs and recovered
+PASS rejected branch and recovered
+PASS mobile, zero page errors, zero external requests
+RUN r11
+Chromium 131.0.6778.33
+PASS 4927158 WAIT RESPONDER_CAPABILITY_UNKNOWN [] rows 0
+PASS 5598799 WAIT RESPONDER_CAPABILITY_UNKNOWN [] rows 0
+PASS 5598799-drill ASK SELECTED ['q_location'] rows 13
+PASS CN-01 ASK SELECTED ['q_location'] rows 7
+PASS 5587611 WAIT HIGH_OBSTRUCTION_RISK [] rows 0
+PASS 5522687 DIRECT DIRECT_ACTION_IDENTIFIED [] rows 0
+PASS 5625401 DIRECT DIRECT_ACTION_IDENTIFIED [] rows 0
+PASS CN-02 DIRECT DIRECT_ACTION_IDENTIFIED [] rows 0
+PASS forged gain blocked and recovered
+PASS forged winner blocked and recovered
+PASS forged tier blocked and recovered
+PASS forged order blocked and recovered
+PASS forged difficulty blocked and recovered
+PASS forged fallback blocked and recovered
+PASS forged config blocked and recovered
+PASS forged scope blocked and recovered
+PASS forged diagnostic blocked and recovered
+PASS desktop, mobile 390px, no external calls or page errors
+RUN r12
+Chromium 131.0.6778.33
+PASS 4927158 WAIT RESPONDER_CAPABILITY_UNKNOWN [] rows 0
+PASS 5598799 WAIT RESPONDER_CAPABILITY_UNKNOWN [] rows 0
+PASS 5598799-drill ASK SELECTED ['q_location'] rows 13
+PASS CN-01 ASK SELECTED ['q_location'] rows 7
+PASS 5587611 WAIT HIGH_OBSTRUCTION_RISK [] rows 0
+PASS 5522687 DIRECT DIRECT_ACTION_IDENTIFIED [] rows 0
+PASS 5625401 DIRECT DIRECT_ACTION_IDENTIFIED [] rows 0
+PASS CN-02 DIRECT DIRECT_ACTION_IDENTIFIED [] rows 0
+PASS forged gain blocked and recovered
+PASS forged winner blocked and recovered
+PASS forged tier blocked and recovered
+PASS forged order blocked and recovered
+PASS forged difficulty blocked and recovered
+PASS forged fallback blocked and recovered
+PASS forged config blocked and recovered
+PASS forged scope blocked and recovered
+PASS forged diagnostic blocked and recovered
+PASS desktop, mobile 390px, no external calls or page errors
+PASS 7 branch conditions, formulas, evidence target, desktop and mobile
+PASS rejected name cleared and recovered
+PASS rejected condition cleared and recovered
+PASS rejected strategy cleared and recovered
+PASS rejected handler cleared and recovered
+PASS rejected question_id cleared and recovered
+PASS rejected catalog_id cleared and recovered
+PASS rejected evidence_refs cleared and recovered
+PASS rejected full_actions cleared and recovered
+PASS rejected total_cost cleared and recovered
+PASS rejected matrix_version cleared and recovered
+PASS rejected remaining_cost cleared and recovered
+RUN r13
+Chromium 131.0.6778.33
+PASS 1480 LOCATED same lock, excluded
+PASS 1480 BOUNDED_NEGATIVE same lock, excluded
+PASS 1480 PARTIAL same lock, excluded
+PASS 1480 WEAK_NEGATIVE same lock, excluded
+PASS 1480 WRONG_OBJECT same lock, excluded
+PASS 1480 DATE_ONLY same lock, excluded
+PASS 1480 NO_REPLY same lock, excluded
+PASS 1480 quote rejected and recovered
+PASS 1480 scope rejected and recovered
+PASS 1480 kind rejected and recovered
+PASS 1480 denominator rejected and recovered
+PASS 1480 source rejected and recovered
+PASS 1480 switch and CN east, no external requests or JS errors
+PASS 390 LOCATED same lock, excluded
+PASS 390 BOUNDED_NEGATIVE same lock, excluded
+PASS 390 PARTIAL same lock, excluded
+PASS 390 WEAK_NEGATIVE same lock, excluded
+PASS 390 WRONG_OBJECT same lock, excluded
+PASS 390 DATE_ONLY same lock, excluded
+PASS 390 NO_REPLY same lock, excluded
+PASS 390 quote rejected and recovered
+PASS 390 scope rejected and recovered
+PASS 390 kind rejected and recovered
+PASS 390 denominator rejected and recovered
+PASS 390 source rejected and recovered
+PASS 390 switch and CN east, no external requests or JS errors
+RUN r14
+Chromium 131.0.6778.33
+PASS 1480 v1-v4 1c8941de681242759ae9dc671cbc2956 4→3→4, citations, send + restore retry
+PASS 1480 phase rejected and recovered
+PASS 1480 total_cost rejected and recovered
+PASS 1480 withdrawal rejected and recovered
+PASS 1480 asked_count rejected and recovered
+PASS 1480 pending_actions rejected and recovered
+PASS 1480 note_id rejected and recovered
+PASS 1480 [[200, 'OK'], [409, 'VERSION_CONFLICT']] stale, delayed switch, CN independent timeout, no external traffic or JS errors
+PASS 390 v1-v4 79209bd9913b4ddd88f618ac8f07f80b 4→3→4, citations, send + restore retry
+PASS 390 phase rejected and recovered
+PASS 390 total_cost rejected and recovered
+PASS 390 withdrawal rejected and recovered
+PASS 390 asked_count rejected and recovered
+PASS 390 pending_actions rejected and recovered
+PASS 390 note_id rejected and recovered
+PASS 390 [[409, 'VERSION_CONFLICT'], [200, 'OK']] stale, delayed switch, CN independent timeout, no external traffic or JS errors
+RUN r15
+Chromium 131.0.6778.33
+PASS 1480 clean 403 SESSION_OR_CASE_REQUIRED
+PASS 1480 03184cc690224a57a95ebef61b832905 403 LOCK_REQUIRED
+PASS 1480 8d4f324a2c89496ebea82ebbebf62d8d 403 RECEIPT_MISMATCH
+PASS 1480 a762c5620eef4ec49688edb33091026e 403 VERSION_DRIFT
+PASS 1480 09feac7e9f584c269efeba83bfb2bbd3 403 VERSION_DRIFT
+PASS 1480 before reveal 23 responses, no future strings in HTML/scripts/API
+PASS 1480 assessment-0c9daa9537ea49e1ac3df55b1c2f6ca1 reload, double click, diff, scoped jumps, stale and delayed, recovery
+PASS 390 clean 403 SESSION_OR_CASE_REQUIRED
+PASS 390 c1fd9615665948e0be68f6cb5d71837f 403 LOCK_REQUIRED
+PASS 390 c71e11e574cc4ec2b0ef4a8ab1bb09f6 403 RECEIPT_MISMATCH
+PASS 390 375a7d655e2a45b384abac2da28ebcbb 403 VERSION_DRIFT
+PASS 390 be4e053fd9bf4b74b98f7700fc43270f 403 VERSION_DRIFT
+PASS 390 before reveal 23 responses, no future strings in HTML/scripts/API
+PASS 390 assessment-229a93de458646339ce61d4444017c90 reload, double click, diff, scoped jumps, stale and delayed, recovery
+RUN r16
+Chromium 131.0.6778.33
+PASS 1440 A WAIT n1 zh/en copy/jump 4 downloads
+PASS 1440 B WAIT b2 zh/en copy/jump 8 downloads
+PASS 1440 ask ASK n1 zh/en copy/jump 12 downloads
+PASS 1440 located PRIORITIZED n1 zh/en copy/jump 16 downloads
+PASS 1440 withdrawn WAIT n1 zh/en copy/jump 20 downloads
+PASS 1440 visual DIRECT v1 zh/en copy/jump 24 downloads
+PASS 1440 stale response, refresh, corrupt export recovery. External=0 page errors=0
+PASS 390 A WAIT n1 zh/en copy/jump 4 downloads
+PASS 390 B WAIT b2 zh/en copy/jump 8 downloads
+PASS 390 ask ASK n1 zh/en copy/jump 8 downloads
+PASS 390 located PRIORITIZED n1 zh/en copy/jump 8 downloads
+PASS 390 withdrawn WAIT n1 zh/en copy/jump 8 downloads
+PASS 390 visual DIRECT v1 zh/en copy/jump 8 downloads
+PASS 390 stale response, refresh, corrupt export recovery. External=0 page errors=0
+FAILED m1

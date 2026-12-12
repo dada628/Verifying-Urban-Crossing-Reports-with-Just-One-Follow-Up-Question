@@ -1,0 +1,4 @@
+backend/.venv/Scripts/python.exe -m scripts.sync_contracts && npm.cmd --prefix frontend run typecheck
+
+> typecheck
+> tsc --noEmit

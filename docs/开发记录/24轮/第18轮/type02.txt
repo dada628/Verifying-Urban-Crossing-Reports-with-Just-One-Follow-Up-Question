@@ -1,0 +1,38 @@
+npm.cmd --prefix frontend run typecheck && node --test tests/crossing-contract.test.cjs tests/crossing-snapshot.test.cjs archive/road-notes/tests/engine.test.cjs && backend/.venv/Scripts/python.exe -m scripts.sync_contracts --check
+
+> typecheck
+> tsc --noEmit
+
+✔ Frozen source and labels are usable offline and disjoint (1.8881ms)
+✔ Visibility of the later discussion cannot change an assessment (5.1567ms)
+✔ Direction, object, and proposed changes take distinct paths (1.6227ms)
+✔ An AI import keeps only the current note and traceable evidence (1.2878ms)
+✔ An unknown answer remains unresolved and exports a local review draft (0.7744ms)
+✔ All benchmark totals can be recomputed from individual decisions (2.6623ms)
+✔ #4927158 A/B use the frozen fingerprints and include exactly the cutoff second (5.1129ms)
+✔ review input rejects null, missing fields, wrong note, invalid dates and coordinates, and extra fields (2.9531ms)
+✔ review input rejects duplicate evidence and enforces configurable limits (0.4643ms)
+✔ #4927158 A/B WAIT drafts preserve the visible evidence projection and original questions (6.3331ms)
+✔ extraction blocks cross-note and future references and distinguishes reopening from observation (1.6637ms)
+✔ #5598799 Q1 keeps the original bilingual question and checks the two positive fixture branches (3.1494ms)
+✔ #5598799 Q1 partial fixture forces WAIT and boundary conditions do not allow another question (0.7853ms)
+✔ DIRECT allows human handoff with unknown site result; status never encodes confirmation (1.308ms)
+✔ run audit uses explicit mode and version identity (0.3156ms)
+✔ frozen file hashes, official source metadata and original main-response hash match (10.3057ms)
+✔ offline source and ReviewInput files resolve five Notes and six declared cutoffs (9.7162ms)
+✔ #4927158 A includes the closing second and excludes the reopening and later text (0.4917ms)
+✔ #4927158 B adds the reopening and all four new cues at their public timestamps (0.3208ms)
+✔ #4927158 a re-fingerprinted B segment and B replay event are rejected at A (1.5886ms)
+✔ attachments are link-only at four Notes and removing links preserves #4927158 text and WAIT (2.9209ms)
+✔ control Notes separate first-report evidence, later map edits, synthetic Q1 and no follow-up (4.2356ms)
+✔ development grouping keeps A/B together and excludes an audited cross-Note duplicate and out-of-scope reports (3.8809ms)
+✔ candidate query counts and holdout are tracked separately from any evaluation denominator (1.1119ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 309.399
+PASS TypeScript matches Pydantic JSON Schema

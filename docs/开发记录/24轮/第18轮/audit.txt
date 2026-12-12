@@ -1,0 +1,67 @@
+@"
+from pathlib import Path
+import hashlib,json,sqlite3,subprocess,os,shutil
+from playwright.sync_api import sync_playwright
+os.environ['PLAYWRIGHT_NODEJS_PATH']=shutil.which('node')
+base=Path('docs/开发记录/24轮')
+d=base/'第18轮'
+sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
+assert sha(Path('docs/必读/只补问一句-提示词.docx'))=='6bc2d59e105fc63d49658c8aa393b3752670dcd9e233087919d676f4258e25d7'
+for i in range(12,18):
+    root=base/f'第{i}轮'
+    log=json.loads((root/'运行证据.json').read_bytes())
+    expected=log['hashes' if i==12 else 'h'+str(i)]['output'] if i<16 else (root/'文件指纹.txt').read_text('utf8')
+    lines=expected.strip().splitlines()
+    for line in lines:
+        file,fp=line.rsplit(' ',1)
+        candidates=list(root.glob('*/'+file)) if i<14 else [Path(file)]
+        assert any(sha(f)==fp for f in candidates),file
+    print('PASS',i,len(lines),'historic SHA-256')
+for f in (d/'复验').glob('*'):
+    assert sha(f)==sha(Path('artifacts/workbench-m1-r18-27001e2/artifacts/independent')/f.name)
+with sync_playwright() as pw:
+    br=pw.chromium.launch()
+    for f in sorted((d/'复验').glob('*.webm')):
+        p=br.new_page()
+        p.goto(f.resolve().as_uri(),wait_until='domcontentloaded')
+        p.wait_for_function("document.querySelector('video')?.readyState>=2",timeout=9000)
+        print('PASS first frame',f.name,p.evaluate("()=>{const v=document.querySelector('video'); return [v.videoWidth,v.videoHeight]}"))
+        p.close()
+    br.close()
+with sqlite3.connect('artifacts/workbench-m1-r18-27001e2/backend/audit.sqlite3') as db:
+    for f in sorted((d/'复验').glob('*-flows.json')):
+        flows=json.loads(f.read_bytes())
+        for uid in set(x['id'] for x in flows):
+            entries=[x for x in flows if x['id']==uid]
+            assert db.execute('select state_hash from workflow_states where workflow_id=?',(uid,)).fetchone()==(entries[-1]['hash'],)
+            for row in entries:assert row['used']==1 and row['source']=='DRILL_EXCLUDED'
+        print('PASS',f.name,len(flows),'excluded')
+    for f in sorted((d/'复验').glob('*.sse')):
+        rows=[json.loads(l[6:]) for l in f.read_text('utf8').splitlines() if l.startswith('data: ')]
+        assert rows==json.loads(db.execute('select events_json from assessment_streams where run_id=?',(rows[0]['run_id'],)).fetchone()[0])
+        print('PASS',f.name,len(rows),'frames match sqlite')
+print('PASS verification')
+"@ | .venv/Scripts/python.exe -X utf8 -
+PASS 12 31 historic SHA-256
+PASS 13 28 historic SHA-256
+PASS 14 44 historic SHA-256
+PASS 15 29 historic SHA-256
+PASS 16 167 historic SHA-256
+PASS 17 62 historic SHA-256
+PASS first frame 1280-79ba76.webm [1280, 940]
+PASS first frame 1440-e3648b.webm [1440, 940]
+PASS first frame 390-0bbf98.webm [390, 940]
+PASS 1280-flows.json 12 excluded
+PASS 1440-flows.json 12 excluded
+PASS 390-flows.json 12 excluded
+PASS 4927158-proxy.sse 12 frames match sqlite
+PASS 5522687-proxy.sse 12 frames match sqlite
+PASS 5587611-drill-proxy.sse 12 frames match sqlite
+PASS 5587611-proxy.sse 12 frames match sqlite
+PASS 5598799-drill-direct.sse 12 frames match sqlite
+PASS 5598799-drill-proxy.sse 12 frames match sqlite
+PASS 5598799-proxy.sse 12 frames match sqlite
+PASS 5625401-proxy.sse 12 frames match sqlite
+PASS CN-01-proxy.sse 12 frames match sqlite
+PASS CN-02-proxy.sse 12 frames match sqlite
+PASS verification

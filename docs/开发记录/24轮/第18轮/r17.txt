@@ -1,0 +1,98 @@
+$env:PLAYWRIGHT_NODEJS_PATH=(Get-Command node).Source;backend/.venv/Scripts/python.exe -X utf8 scripts/verify_r01.py && .venv/Scripts/python.exe -X utf8 scripts/browser_m1.py && .venv/Scripts/python.exe -X utf8 scripts/verify_r17.py --out artifacts/r18-r17
+GET http://127.0.0.1:8000/api/health -> 200
+{"status":"ok","database":"sqlite"}
+SQLite service_started 2026-12-12T22:26:31Z
+GET http://127.0.0.1:3000/ -> 200
+PASS #4927158 A | 2 visible segments | scope and future-text checks
+Chromium 131.0.6778.33
+PASS initial 12 responses, no later or reply markers, no browser prefetch
+PASS 4927158 2026-09-23T09:34:44Z OSM_BENCHMARK WAIT sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e
+PASS CN-01 2026-12-10T01:05:00Z DOMAIN_EXTENSION_DEMO ASK sha256:a63db3df66fe0e63e2fad1f47ff621a3c46751b3b654087c05d980da9ebd3301
+PASS 4927158 2026-09-23T09:34:44Z OSM_BENCHMARK WAIT sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e
+PASS 5522687 2026-09-16T16:14:29Z OSM_BENCHMARK DIRECT sha256:3033e7bc1defbab4f47a84f142bd4b3825ee5d2785d773c872ab31cd3e77bd93
+PASS 5587611 2026-10-19T10:30:37Z OSM_BENCHMARK WAIT sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8
+PASS 5598799 2026-10-24T21:28:09Z OSM_BENCHMARK WAIT sha256:4aedeb04b93ce19f4461d2a11fd1a185f4e8415f244afc263980a02cd278f90b
+PASS 5625401 2026-11-10T10:26:51Z OSM_BENCHMARK DIRECT sha256:dcfee2bd20c66428cbdda6080daa31030ccaac70b69e03f28bcd09b1e1460633
+PASS CN-02 2026-12-10T02:20:00Z DOMAIN_EXTENSION_DEMO DIRECT sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a
+PASS 4927158 2026-09-23T09:34:44Z OSM_BENCHMARK WAIT sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e
+PASS CN-01 2026-12-10T01:05:00Z DOMAIN_EXTENSION_DEMO ASK sha256:a63db3df66fe0e63e2fad1f47ff621a3c46751b3b654087c05d980da9ebd3301
+PASS CN-02 2026-12-10T02:20:00Z DOMAIN_EXTENSION_DEMO DIRECT sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a
+PASS CN-01 2026-12-10T01:05:00Z DOMAIN_EXTENSION_DEMO ASK sha256:a63db3df66fe0e63e2fad1f47ff621a3c46751b3b654087c05d980da9ebd3301
+PASS delayed response, switch cancellation, empty data rejected, retry
+PASS clipboard, references, zoom, recenter, mobile, external=0 page_errors=0
+(node:2228) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of ./frontend/app/geography.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to ./传智杯数智创新与AI应用挑战赛1\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS 51.4809798 inner 121 vertices max radial error (m) 7.2e-10
+PASS 51.4809798 outer 121 vertices max radial error (m) 1.7e-09
+PASS 51.4809798 east 61 vertices max radial error (m) 1.7e-09
+PASS 51.4809798 eastPin 61 vertices max radial error (m) 7.2e-10
+PASS 51.4809798 quadrant 31 vertices max radial error (m) 1.7e-09
+PASS 31.23456 inner 121 vertices max radial error (m) 6.96e-10
+PASS 31.23456 outer 121 vertices max radial error (m) 8.55e-10
+PASS 31.23456 east 61 vertices max radial error (m) 8.55e-10
+PASS 31.23456 eastPin 61 vertices max radial error (m) 6.96e-10
+PASS 31.23456 quadrant 31 vertices max radial error (m) 8.55e-10
+PASS -67 inner 121 vertices max radial error (m) 2.63e-09
+PASS -67 outer 121 vertices max radial error (m) 1.34e-09
+PASS -67 east 61 vertices max radial error (m) 1.34e-09
+PASS -67 eastPin 61 vertices max radial error (m) 2.63e-09
+PASS -67 quadrant 31 vertices max radial error (m) 1.34e-09
+PASS substitutions rejected 5 boundary classes ['L0', 'L0', 'LN', 'LN', 'LN', None]
+Using existing workbench
+PASS 1440 A scoped DOM/AX/storage/cache keys and 12 responses clean
+KEY .review-entry 首判未锁定 · 进入审阅  Enter
+KEY .seal-actions button:first-child 审阅首判 Space
+KEY .seal-actions button:first-child 锁定首判 Enter
+KEY .disclosure textarea  End
+KEY .seal-actions button:first-child 保存新版本 Space
+KEY .seal-actions button:first-child 锁定首判 Enter
+PASS 1440 relocked scoped DOM/AX/storage/cache keys and 28 responses clean
+KEY .seal-actions button:first-child 揭晓历史 Enter
+KEY .draft .refs a[href="#B-b2"] b2 Enter
+KEY .go-back ↩ 返回草稿 Space
+PASS 1440 Tab Enter Space Shift+Tab edit relock reveal + authorized NE sector and diff + return
+PASS 1440 five scope-bound jumps, B transfer, return focus, edit and bilingual downloads
+PASS 1440 8 anonymous tile attempts blocked before network, SVG then grid
+PASS 1440 4 -> 3 -> 4, priority removed; no second question
+PASS 1440 works, eastern range, three observation refs, visual candidate + keyboard tab switch
+PASS 1440 aborted and stalled local tiles, retry
+PASS 1440 swap rejected and recovered
+PASS 1440 invalid rejected and recovered
+PASS 1440 future rejected and recovered
+PASS 1440 foreign rejected and recovered
+PASS 1440 image unavailable retry and missing SVG renderer API fallback
+PASS 1280 A scoped DOM/AX/storage/cache keys and 12 responses clean
+KEY .review-entry 首判未锁定 · 进入审阅  Enter
+KEY .seal-actions button:first-child 审阅首判 Space
+KEY .seal-actions button:first-child 锁定首判 Enter
+KEY .disclosure textarea  End
+KEY .seal-actions button:first-child 保存新版本 Space
+KEY .seal-actions button:first-child 锁定首判 Enter
+PASS 1280 relocked scoped DOM/AX/storage/cache keys and 28 responses clean
+KEY .seal-actions button:first-child 揭晓历史 Enter
+KEY .draft .refs a[href="#B-b2"] b2 Enter
+KEY .go-back ↩ 返回草稿 Space
+PASS 1280 Tab Enter Space Shift+Tab edit relock reveal + authorized NE sector and diff + return
+PASS 1280 five scope-bound jumps, B transfer, return focus, edit and bilingual downloads
+PASS 1280 6 anonymous tile attempts blocked before network, SVG then grid
+PASS 1280 4 -> 3 -> 4, priority removed; no second question
+PASS 1280 works, eastern range, three observation refs, visual candidate + keyboard tab switch
+PASS 390 A scoped DOM/AX/storage/cache keys and 12 responses clean
+KEY .review-entry 首判未锁定 · 进入审阅  Enter
+KEY .seal-actions button:first-child 审阅首判 Space
+KEY .seal-actions button:first-child 锁定首判 Enter
+KEY .disclosure textarea  End
+KEY .seal-actions button:first-child 保存新版本 Space
+KEY .seal-actions button:first-child 锁定首判 Enter
+PASS 390 relocked scoped DOM/AX/storage/cache keys and 28 responses clean
+KEY .seal-actions button:first-child 揭晓历史 Enter
+KEY .draft .refs a[href="#B-b2"] b2 Enter
+KEY .go-back ↩ 返回草稿 Space
+PASS 390 Tab Enter Space Shift+Tab edit relock reveal + authorized NE sector and diff + return
+PASS 390 five scope-bound jumps, B transfer, return focus, edit and bilingual downloads
+PASS 390 4 anonymous tile attempts blocked before network, SVG then grid
+PASS 390 4 -> 3 -> 4, priority removed; no second question
+PASS 390 works, eastern range, three observation refs, visual candidate + keyboard tab switch
+PASS R17 interaction and geometry suite

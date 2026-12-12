@@ -1,0 +1,48 @@
+id: 2e0e7235119144d8a566ca784562c4e0:1
+event: stage
+data: {"run_id":"2e0e7235119144d8a566ca784562c4e0","seq":1,"case_id":"CN-02","stage":"snapshot","status":"started","terminal":false,"cutoff_utc":null,"input_fingerprint":null,"source":null,"elapsed_ms":0.0,"reason":"START","evidence_refs":[],"actions":[],"fixture_calls":0,"network_calls":0,"ranking":null,"draft_fingerprint":null}
+
+id: 2e0e7235119144d8a566ca784562c4e0:2
+event: stage
+data: {"run_id":"2e0e7235119144d8a566ca784562c4e0","seq":2,"case_id":"CN-02","stage":"snapshot","status":"completed","terminal":false,"cutoff_utc":"2026-12-10T02:20:00Z","input_fingerprint":"sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1","source":"DOMAIN_EXTENSION_DEMO","elapsed_ms":3.632,"reason":"FROZEN","evidence_refs":[],"actions":[],"fixture_calls":0,"network_calls":0,"ranking":null,"draft_fingerprint":null}
+
+id: 2e0e7235119144d8a566ca784562c4e0:3
+event: stage
+data: {"run_id":"2e0e7235119144d8a566ca784562c4e0","seq":3,"case_id":"CN-02","stage":"T01","status":"started","terminal":false,"cutoff_utc":"2026-12-10T02:20:00Z","input_fingerprint":"sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1","source":"DOMAIN_EXTENSION_DEMO","elapsed_ms":0.0,"reason":"START","evidence_refs":[],"actions":[],"fixture_calls":0,"network_calls":0,"ranking":null,"draft_fingerprint":null}
+
+id: 2e0e7235119144d8a566ca784562c4e0:4
+event: stage
+data: {"run_id":"2e0e7235119144d8a566ca784562c4e0","seq":4,"case_id":"CN-02","stage":"T01","status":"completed","terminal":false,"cutoff_utc":"2026-12-10T02:20:00Z","input_fingerprint":"sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1","source":"DOMAIN_EXTENSION_DEMO","elapsed_ms":5.743,"reason":"VERBATIM","evidence_refs":["n1"],"actions":[],"fixture_calls":1,"network_calls":0,"ranking":null,"draft_fingerprint":null}
+
+id: 2e0e7235119144d8a566ca784562c4e0:5
+event: stage
+data: {"run_id":"2e0e7235119144d8a566ca784562c4e0","seq":5,"case_id":"CN-02","stage":"T05","status":"started","terminal":false,"cutoff_utc":"2026-12-10T02:20:00Z","input_fingerprint":"sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1","source":"DOMAIN_EXTENSION_DEMO","elapsed_ms":0.0,"reason":"START","evidence_refs":[],"actions":[],"fixture_calls":0,"network_calls":0,"ranking":null,"draft_fingerprint":null}
+
+id: 2e0e7235119144d8a566ca784562c4e0:6
+event: stage
+data: {"run_id":"2e0e7235119144d8a566ca784562c4e0","seq":6,"case_id":"CN-02","stage":"T05","status":"completed","terminal":false,"cutoff_utc":"2026-12-10T02:20:00Z","input_fingerprint":"sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1","source":"DOMAIN_EXTENSION_DEMO","elapsed_ms":7.327,"reason":"OK","evidence_refs":["v1"],"actions":[],"fixture_calls":1,"network_calls":0,"ranking":null,"draft_fingerprint":null}
+
+id: 2e0e7235119144d8a566ca784562c4e0:7
+event: stage
+data: {"run_id":"2e0e7235119144d8a566ca784562c4e0","seq":7,"case_id":"CN-02","stage":"gate","status":"started","terminal":false,"cutoff_utc":"2026-12-10T02:20:00Z","input_fingerprint":"sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1","source":"DOMAIN_EXTENSION_DEMO","elapsed_ms":0.0,"reason":"START","evidence_refs":[],"actions":[],"fixture_calls":0,"network_calls":0,"ranking":null,"draft_fingerprint":null}
+
+id: 2e0e7235119144d8a566ca784562c4e0:8
+event: stage
+data: {"run_id":"2e0e7235119144d8a566ca784562c4e0","seq":8,"case_id":"CN-02","stage":"gate","status":"blocked","terminal":false,"cutoff_utc":"2026-12-10T02:20:00Z","input_fingerprint":"sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1","source":"DOMAIN_EXTENSION_DEMO","elapsed_ms":0.802,"reason":"DIRECT_ACTION_IDENTIFIED","evidence_refs":["n1"],"actions":[],"fixture_calls":0,"network_calls":0,"ranking":null,"draft_fingerprint":null}
+
+id: 2e0e7235119144d8a566ca784562c4e0:9
+event: stage
+data: {"run_id":"2e0e7235119144d8a566ca784562c4e0","seq":9,"case_id":"CN-02","stage":"rank","status":"started","terminal":false,"cutoff_utc":"2026-12-10T02:20:00Z","input_fingerprint":"sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1","source":"DOMAIN_EXTENSION_DEMO","elapsed_ms":0.0,"reason":"START","evidence_refs":[],"actions":[],"fixture_calls":0,"network_calls":0,"ranking":null,"draft_fingerprint":null}
+
+id: 2e0e7235119144d8a566ca784562c4e0:10
+event: stage
+data: {"run_id":"2e0e7235119144d8a566ca784562c4e0","seq":10,"case_id":"CN-02","stage":"rank","status":"skipped","terminal":false,"cutoff_utc":"2026-12-10T02:20:00Z","input_fingerprint":"sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1","source":"DOMAIN_EXTENSION_DEMO","elapsed_ms":3.308,"reason":"DIRECT_ACTION_IDENTIFIED","evidence_refs":[],"actions":["L0"],"fixture_calls":0,"network_calls":0,"ranking":null,"draft_fingerprint":null}
+
+id: 2e0e7235119144d8a566ca784562c4e0:11
+event: stage
+data: {"run_id":"2e0e7235119144d8a566ca784562c4e0","seq":11,"case_id":"CN-02","stage":"T04","status":"started","terminal":false,"cutoff_utc":"2026-12-10T02:20:00Z","input_fingerprint":"sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1","source":"DOMAIN_EXTENSION_DEMO","elapsed_ms":0.0,"reason":"START","evidence_refs":[],"actions":[],"fixture_calls":0,"network_calls":0,"ranking":null,"draft_fingerprint":null}
+
+id: 2e0e7235119144d8a566ca784562c4e0:12
+event: stage
+data: {"run_id":"2e0e7235119144d8a566ca784562c4e0","seq":12,"case_id":"CN-02","stage":"T04","status":"completed","terminal":true,"cutoff_utc":"2026-12-10T02:20:00Z","input_fingerprint":"sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1","source":"DOMAIN_EXTENSION_DEMO","elapsed_ms":12.047,"reason":"DIRECT","evidence_refs":["n1","v1"],"actions":["L0"],"fixture_calls":0,"network_calls":0,"ranking":null,"draft_fingerprint":"sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a"}
+

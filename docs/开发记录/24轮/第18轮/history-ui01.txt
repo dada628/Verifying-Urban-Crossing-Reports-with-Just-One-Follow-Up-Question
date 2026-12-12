@@ -1,0 +1,327 @@
+$failed=@();foreach($i in @('m1')+(5..16|ForEach-Object {'r'+$_.ToString('00')})) {Write-Output "RUN $i";.venv/Scripts/python.exe -X utf8 "scripts/browser_$i.py"; if ($LASTEXITCODE){$failed+=$i}}; Write-Output "FAILED $failed";if($failed){$global:LASTEXITCODE=1}
+RUN m1
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_m1.py", line 156, in <module>
+    with sync_playwright() as pw:
+         ^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\sync_api\_context_manager.py", line 79, in __enter__
+    playwright = self._playwright
+                 ^^^^^^^^^^^^^^^^
+AttributeError: 'PlaywrightContextManager' object has no attribute '_playwright'
+Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<Connection.run.<locals>.init() done, defined at ./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py:276> exception=Exception('Connection.init: Connection closed while reading from the driver')>
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 277, in init
+    self.playwright_future.set_result(await self._root_object.initialize())
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 219, in initialize
+    await self._channel.send(
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+Exception: Connection.init: Connection closed while reading from the driver
+RUN r05
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_r05.py", line 90, in <module>
+    run(parser.parse_args().shots)
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_r05.py", line 13, in run
+    with sync_playwright() as pw:
+         ^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\sync_api\_context_manager.py", line 79, in __enter__
+    playwright = self._playwright
+                 ^^^^^^^^^^^^^^^^
+AttributeError: 'PlaywrightContextManager' object has no attribute '_playwright'
+Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<Connection.run.<locals>.init() done, defined at ./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py:276> exception=Exception('Connection.init: Connection closed while reading from the driver')>
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 277, in init
+    self.playwright_future.set_result(await self._root_object.initialize())
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 219, in initialize
+    await self._channel.send(
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+Exception: Connection.init: Connection closed while reading from the driver
+RUN r06
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_r06.py", line 77, in <module>
+    run(parser.parse_args().shots)
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_r06.py", line 12, in run
+    with sync_playwright() as pw:
+         ^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\sync_api\_context_manager.py", line 79, in __enter__
+    playwright = self._playwright
+                 ^^^^^^^^^^^^^^^^
+AttributeError: 'PlaywrightContextManager' object has no attribute '_playwright'
+Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<Connection.run.<locals>.init() done, defined at ./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py:276> exception=Exception('Connection.init: Connection closed while reading from the driver')>
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 277, in init
+    self.playwright_future.set_result(await self._root_object.initialize())
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 219, in initialize
+    await self._channel.send(
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+Exception: Connection.init: Connection closed while reading from the driver
+RUN r07
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_r07.py", line 122, in <module>
+    run(args.shots, args.export)
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_r07.py", line 12, in run
+    with sync_playwright() as pw:
+         ^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\sync_api\_context_manager.py", line 79, in __enter__
+    playwright = self._playwright
+                 ^^^^^^^^^^^^^^^^
+AttributeError: 'PlaywrightContextManager' object has no attribute '_playwright'
+Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<Connection.run.<locals>.init() done, defined at ./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py:276> exception=Exception('Connection.init: Connection closed while reading from the driver')>
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 277, in init
+    self.playwright_future.set_result(await self._root_object.initialize())
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 219, in initialize
+    await self._channel.send(
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+Exception: Connection.init: Connection closed while reading from the driver
+RUN r08
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_r08.py", line 112, in <module>
+    run(args.shots, args.export)
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_r08.py", line 11, in run
+    with sync_playwright() as pw:
+         ^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\sync_api\_context_manager.py", line 79, in __enter__
+    playwright = self._playwright
+                 ^^^^^^^^^^^^^^^^
+AttributeError: 'PlaywrightContextManager' object has no attribute '_playwright'
+Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<Connection.run.<locals>.init() done, defined at ./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py:276> exception=Exception('Connection.init: Connection closed while reading from the driver')>
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 277, in init
+    self.playwright_future.set_result(await self._root_object.initialize())
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 219, in initialize
+    await self._channel.send(
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+Exception: Connection.init: Connection closed while reading from the driver
+RUN r09
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_r09.py", line 111, in <module>
+    run(parser.parse_args().shots)
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_r09.py", line 23, in run
+    with sync_playwright() as pw:
+         ^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\sync_api\_context_manager.py", line 79, in __enter__
+    playwright = self._playwright
+                 ^^^^^^^^^^^^^^^^
+AttributeError: 'PlaywrightContextManager' object has no attribute '_playwright'
+Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<Connection.run.<locals>.init() done, defined at ./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py:276> exception=Exception('Connection.init: Connection closed while reading from the driver')>
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 277, in init
+    self.playwright_future.set_result(await self._root_object.initialize())
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 219, in initialize
+    await self._channel.send(
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+Exception: Connection.init: Connection closed while reading from the driver
+RUN r10
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_r10.py", line 94, in <module>
+    run(parser.parse_args().shots)
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_r10.py", line 11, in run
+    with sync_playwright() as pw:
+         ^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\sync_api\_context_manager.py", line 79, in __enter__
+    playwright = self._playwright
+                 ^^^^^^^^^^^^^^^^
+AttributeError: 'PlaywrightContextManager' object has no attribute '_playwright'
+Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<Connection.run.<locals>.init() done, defined at ./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py:276> exception=Exception('Connection.init: Connection closed while reading from the driver')>
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 277, in init
+    self.playwright_future.set_result(await self._root_object.initialize())
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 219, in initialize
+    await self._channel.send(
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+Exception: Connection.init: Connection closed while reading from the driver
+RUN r11
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_r11.py", line 112, in <module>
+    run(parser.parse_args().shots)
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_r11.py", line 10, in run
+    with sync_playwright() as pw:
+         ^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\sync_api\_context_manager.py", line 79, in __enter__
+    playwright = self._playwright
+                 ^^^^^^^^^^^^^^^^
+AttributeError: 'PlaywrightContextManager' object has no attribute '_playwright'
+Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<Connection.run.<locals>.init() done, defined at ./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py:276> exception=Exception('Connection.init: Connection closed while reading from the driver')>
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 277, in init
+    self.playwright_future.set_result(await self._root_object.initialize())
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 219, in initialize
+    await self._channel.send(
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+Exception: Connection.init: Connection closed while reading from the driver
+RUN r12
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_r12.py", line 63, in <module>
+    run(parser.parse_args().shots)
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_r12.py", line 10, in run
+    regress(shots)
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_r11.py", line 10, in run
+    with sync_playwright() as pw:
+         ^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\sync_api\_context_manager.py", line 79, in __enter__
+    playwright = self._playwright
+                 ^^^^^^^^^^^^^^^^
+AttributeError: 'PlaywrightContextManager' object has no attribute '_playwright'
+Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<Connection.run.<locals>.init() done, defined at ./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py:276> exception=Exception('Connection.init: Connection closed while reading from the driver')>
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 277, in init
+    self.playwright_future.set_result(await self._root_object.initialize())
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 219, in initialize
+    await self._channel.send(
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+Exception: Connection.init: Connection closed while reading from the driver
+RUN r13
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_r13.py", line 124, in <module>
+    run(parser.parse_args().shots)
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_r13.py", line 14, in run
+    with sync_playwright() as pw:
+         ^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\sync_api\_context_manager.py", line 79, in __enter__
+    playwright = self._playwright
+                 ^^^^^^^^^^^^^^^^
+AttributeError: 'PlaywrightContextManager' object has no attribute '_playwright'
+Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<Connection.run.<locals>.init() done, defined at ./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py:276> exception=Exception('Connection.init: Connection closed while reading from the driver')>
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 277, in init
+    self.playwright_future.set_result(await self._root_object.initialize())
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 219, in initialize
+    await self._channel.send(
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+Exception: Connection.init: Connection closed while reading from the driver
+RUN r14
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_r14.py", line 136, in <module>
+    run(parser.parse_args().shots)
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_r14.py", line 12, in run
+    with sync_playwright() as pw:
+         ^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\sync_api\_context_manager.py", line 79, in __enter__
+    playwright = self._playwright
+                 ^^^^^^^^^^^^^^^^
+AttributeError: 'PlaywrightContextManager' object has no attribute '_playwright'
+Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<Connection.run.<locals>.init() done, defined at ./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py:276> exception=Exception('Connection.init: Connection closed while reading from the driver')>
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 277, in init
+    self.playwright_future.set_result(await self._root_object.initialize())
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 219, in initialize
+    await self._channel.send(
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+Exception: Connection.init: Connection closed while reading from the driver
+RUN r15
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_r15.py", line 147, in <module>
+    run(parser.parse_args().shots)
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_r15.py", line 22, in run
+    with sync_playwright() as pw:
+         ^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\sync_api\_context_manager.py", line 79, in __enter__
+    playwright = self._playwright
+                 ^^^^^^^^^^^^^^^^
+AttributeError: 'PlaywrightContextManager' object has no attribute '_playwright'
+Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<Connection.run.<locals>.init() done, defined at ./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py:276> exception=Exception('Connection.init: Connection closed while reading from the driver')>
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 277, in init
+    self.playwright_future.set_result(await self._root_object.initialize())
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 219, in initialize
+    await self._channel.send(
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+Exception: Connection.init: Connection closed while reading from the driver
+RUN r16
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_r16.py", line 141, in <module>
+    run(ap.parse_args().shots)
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\browser_r16.py", line 11, in run
+    with sync_playwright() as pw:
+         ^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\sync_api\_context_manager.py", line 79, in __enter__
+    playwright = self._playwright
+                 ^^^^^^^^^^^^^^^^
+AttributeError: 'PlaywrightContextManager' object has no attribute '_playwright'
+Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<Connection.run.<locals>.init() done, defined at ./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py:276> exception=Exception('Connection.init: Connection closed while reading from the driver')>
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 277, in init
+    self.playwright_future.set_result(await self._root_object.initialize())
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 219, in initialize
+    await self._channel.send(
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+Exception: Connection.init: Connection closed while reading from the driver
+FAILED m1 r05 r06 r07 r08 r09 r10 r11 r12 r13 r14 r15 r16

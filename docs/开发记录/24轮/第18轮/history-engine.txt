@@ -1,0 +1,26 @@
+$ErrorActionPreference='Stop';node --test archive/road-notes/tests/engine.test.cjs; if ($LASTEXITCODE){throw "node"};foreach($x in @('r01','r03','t01','t05')+(8..16|ForEach-Object {'r'+$_.ToString('00')})){Write-Output "RUN $x";backend/.venv/Scripts/python.exe -X utf8 "scripts/verify_$x.py";if($LASTEXITCODE){throw $x}};backend/.venv/Scripts/python.exe -X utf8 scripts/verify_replay.py --q1-replies && backend/.venv/Scripts/python.exe -X utf8 scripts/verify_replay.py --case 4927158
+✔ Frozen source and labels are usable offline and disjoint (2.2055ms)
+✔ Visibility of the later discussion cannot change an assessment (5.1035ms)
+✔ Direction, object, and proposed changes take distinct paths (1.9391ms)
+✔ An AI import keeps only the current note and traceable evidence (0.6129ms)
+✔ An unknown answer remains unresolved and exports a local review draft (0.395ms)
+✔ All benchmark totals can be recomputed from individual decisions (2.4247ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 187.5873
+RUN r01
+GET http://127.0.0.1:8000/api/health -> 200
+{"status":"ok","database":"sqlite"}
+SQLite service_started 2026-12-12T22:20:35Z
+GET http://127.0.0.1:3000/ -> 200
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\verify_r01.py", line 54, in <module>
+    main()
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\verify_r01.py", line 49, in main
+    raise RuntimeError(f"Out-of-scope or future content: {value}")
+RuntimeError: Out-of-scope or future content: 方向

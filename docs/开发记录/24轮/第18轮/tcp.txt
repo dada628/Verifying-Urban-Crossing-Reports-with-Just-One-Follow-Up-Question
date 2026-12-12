@@ -1,0 +1,18 @@
+.venv/Scripts/python.exe -X utf8 scripts/verify_r18.py --out artifacts/r18-tcp --http-only && .venv/Scripts/python.exe -X utf8 -c "import sys,json,pathlib;sys.path.insert(0,'scripts');from verify_r18 import audit_drills; [audit_drills(json.loads(p.read_bytes())) for p in pathlib.Path('artifacts/r18-final').glob('*-flows.json')]"
+Using existing workbench
+PASS 4927158-proxy WAIT RESPONDER_CAPABILITY_UNKNOWN first/last ms 6.248 52.8 calls [0, 1, 0, 0, 0, 0]
+PASS CN-01-proxy ASK ELIGIBLE first/last ms 6.166 68.656 calls [0, 1, 0, 0, 1, 0]
+PASS 5522687-proxy DIRECT DIRECT_ACTION_IDENTIFIED first/last ms 28.065 71.258 calls [0, 1, 0, 0, 0, 0]
+PASS 5587611-proxy WAIT HIGH_OBSTRUCTION_RISK first/last ms 5.724 49.755 calls [0, 1, 0, 0, 0, 0]
+PASS 5598799-proxy WAIT RESPONDER_CAPABILITY_UNKNOWN first/last ms 5.19 43.339 calls [0, 1, 0, 0, 0, 0]
+PASS 5625401-proxy DIRECT DIRECT_ACTION_IDENTIFIED first/last ms 5.323 45.136 calls [0, 1, 0, 0, 0, 0]
+PASS CN-02-proxy DIRECT DIRECT_ACTION_IDENTIFIED first/last ms 5.423 54.918 calls [0, 1, 1, 0, 0, 0]
+PASS 5598799-drill-proxy ASK ELIGIBLE first/last ms 4.94 73.081 calls [0, 1, 0, 0, 1, 0]
+PASS 5587611-drill-proxy WAIT HIGH_OBSTRUCTION_RISK first/last ms 5.044 67.286 calls [0, 1, 1, 0, 0, 0]
+PASS 5598799-drill-direct ASK ELIGIBLE first/last ms 3.999 85.158 calls [0, 1, 0, 0, 1, 0]
+PASS TCP reader closed after first id; no audit for bbc11355d8ab49358f7e8917e1831444
+PASS SQLite 7+1, idempotent reconnect, scope boundaries
+PASS R18
+PASS 12 T03 excluded + workflow final hashes
+PASS 12 T03 excluded + workflow final hashes
+PASS 12 T03 excluded + workflow final hashes

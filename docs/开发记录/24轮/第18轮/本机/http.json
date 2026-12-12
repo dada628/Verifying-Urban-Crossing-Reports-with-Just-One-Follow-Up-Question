@@ -1,0 +1,483 @@
+{
+  "4927158": {
+    "run": "5b171ec3b06b4dbb8cc498f7cb43604b",
+    "arrival_ms": [
+      18.245,
+      19.454,
+      19.698,
+      25.327,
+      25.694,
+      30.417,
+      30.518,
+      31.614,
+      31.708,
+      35.266,
+      35.369,
+      63.38
+    ],
+    "steps_ms": [
+      3.68,
+      5.0,
+      5.146,
+      1.117,
+      3.38,
+      8.022
+    ],
+    "reasons": [
+      "FROZEN",
+      "VERBATIM",
+      "NO_CACHED_IMAGE",
+      "RESPONDER_CAPABILITY_UNKNOWN",
+      "RESPONDER_CAPABILITY_UNKNOWN",
+      "WAIT"
+    ],
+    "fixture_calls": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "network_calls": 0,
+    "sha": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5"
+  },
+  "CN-01": {
+    "run": "3582ae71d0544c23820d8d7f7436768d",
+    "arrival_ms": [
+      6.523,
+      9.094,
+      9.16,
+      14.291,
+      14.353,
+      14.986,
+      15.126,
+      18.111,
+      18.25,
+      30.843,
+      31.012,
+      72.543
+    ],
+    "steps_ms": [
+      2.727,
+      4.95,
+      0.774,
+      2.75,
+      11.542,
+      13.227
+    ],
+    "reasons": [
+      "FROZEN",
+      "VERBATIM",
+      "NO_ATTACHMENT",
+      "ELIGIBLE",
+      "SELECTED",
+      "ASK"
+    ],
+    "fixture_calls": [
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "network_calls": 0,
+    "sha": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e"
+  },
+  "5522687": {
+    "run": "5038e4ff043e4adab945556e035a59fc",
+    "arrival_ms": [
+      25.163,
+      28.947,
+      29.1,
+      36.267,
+      36.415,
+      41.542,
+      41.643,
+      42.632,
+      43.141,
+      46.641,
+      46.819,
+      75.855
+    ],
+    "steps_ms": [
+      4.028,
+      6.933,
+      5.123,
+      1.04,
+      3.672,
+      7.259
+    ],
+    "reasons": [
+      "FROZEN",
+      "VERBATIM",
+      "NO_CACHED_IMAGE",
+      "DIRECT_ACTION_IDENTIFIED",
+      "DIRECT_ACTION_IDENTIFIED",
+      "DIRECT"
+    ],
+    "fixture_calls": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "actions": [
+      "LN"
+    ],
+    "network_calls": 0,
+    "sha": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0"
+  },
+  "5587611": {
+    "run": "513fea93fe844f92ad0cd9ee8f23bd1a",
+    "arrival_ms": [
+      10.391,
+      14.777,
+      15.178,
+      25.335,
+      25.443,
+      31.929,
+      32.02,
+      33.575,
+      33.67,
+      37.299,
+      37.433,
+      69.094
+    ],
+    "steps_ms": [
+      4.758,
+      8.93,
+      7.396,
+      1.406,
+      3.59,
+      8.811
+    ],
+    "reasons": [
+      "FROZEN",
+      "VERBATIM",
+      "NO_CACHED_IMAGE",
+      "HIGH_OBSTRUCTION_RISK",
+      "HIGH_OBSTRUCTION_RISK",
+      "WAIT"
+    ],
+    "fixture_calls": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "network_calls": 0,
+    "sha": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9"
+  },
+  "5598799": {
+    "run": "f9d4edf67e184cd8941d72e9e6f96409",
+    "arrival_ms": [
+      7.476,
+      10.194,
+      10.308,
+      16.083,
+      16.244,
+      20.382,
+      20.486,
+      21.697,
+      21.749,
+      24.712,
+      24.983,
+      51.254
+    ],
+    "steps_ms": [
+      3.413,
+      5.545,
+      3.788,
+      1.538,
+      2.53,
+      6.308
+    ],
+    "reasons": [
+      "FROZEN",
+      "VERBATIM",
+      "NO_CACHED_IMAGE",
+      "RESPONDER_CAPABILITY_UNKNOWN",
+      "RESPONDER_CAPABILITY_UNKNOWN",
+      "WAIT"
+    ],
+    "fixture_calls": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "network_calls": 0,
+    "sha": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113"
+  },
+  "5625401": {
+    "run": "69dd1c27c8f44e729ac857904f1a1c22",
+    "arrival_ms": [
+      26.566,
+      28.919,
+      28.985,
+      33.381,
+      33.444,
+      33.981,
+      34.054,
+      34.661,
+      34.76,
+      38.257,
+      38.378,
+      66.265
+    ],
+    "steps_ms": [
+      2.588,
+      4.288,
+      0.643,
+      0.577,
+      3.191,
+      6.066
+    ],
+    "reasons": [
+      "FROZEN",
+      "VERBATIM",
+      "NO_ATTACHMENT",
+      "DIRECT_ACTION_IDENTIFIED",
+      "DIRECT_ACTION_IDENTIFIED",
+      "DIRECT"
+    ],
+    "fixture_calls": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "actions": [
+      "L0"
+    ],
+    "network_calls": 0,
+    "sha": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b"
+  },
+  "CN-02": {
+    "run": "2e0e7235119144d8a566ca784562c4e0",
+    "arrival_ms": [
+      5.822,
+      9.409,
+      9.544,
+      15.531,
+      15.625,
+      22.643,
+      22.726,
+      23.648,
+      23.971,
+      27.353,
+      27.835,
+      61.448
+    ],
+    "steps_ms": [
+      3.632,
+      5.743,
+      7.327,
+      0.802,
+      3.308,
+      12.047
+    ],
+    "reasons": [
+      "FROZEN",
+      "VERBATIM",
+      "OK",
+      "DIRECT_ACTION_IDENTIFIED",
+      "DIRECT_ACTION_IDENTIFIED",
+      "DIRECT"
+    ],
+    "fixture_calls": [
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "actions": [
+      "L0"
+    ],
+    "network_calls": 0,
+    "sha": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1"
+  },
+  "5598799-drill": {
+    "run": "60c5fef6609c40858971fe643513ae1f",
+    "arrival_ms": [
+      19.481,
+      22.224,
+      22.303,
+      28.887,
+      28.976,
+      33.384,
+      33.464,
+      34.976,
+      35.043,
+      46.079,
+      46.237,
+      88.176
+    ],
+    "steps_ms": [
+      3.561,
+      6.382,
+      4.319,
+      1.543,
+      10.057,
+      13.497
+    ],
+    "reasons": [
+      "FROZEN",
+      "VERBATIM",
+      "NO_CACHED_IMAGE",
+      "ELIGIBLE",
+      "SELECTED",
+      "ASK"
+    ],
+    "fixture_calls": [
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "network_calls": 0,
+    "sha": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf"
+  },
+  "5587611-drill": {
+    "run": "0e7a56156f0146c98b88456a0d394064",
+    "arrival_ms": [
+      25.229,
+      29.581,
+      29.664,
+      36.809,
+      36.898,
+      47.895,
+      47.977,
+      51.1,
+      51.226,
+      56.299,
+      56.418,
+      105.876
+    ],
+    "steps_ms": [
+      4.765,
+      6.837,
+      10.755,
+      2.611,
+      4.923,
+      18.277
+    ],
+    "reasons": [
+      "FROZEN",
+      "VERBATIM",
+      "OK",
+      "HIGH_OBSTRUCTION_RISK",
+      "HIGH_OBSTRUCTION_RISK",
+      "WAIT"
+    ],
+    "fixture_calls": [
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "network_calls": 0,
+    "sha": "sha256:541e3bf51e69c77f35228f7c6aa73f9258347b7eb2e617973cbee966ca10c3dc"
+  },
+  "direct": {
+    "run": "0a1a0decb6d84e7389ec0c3b15707b2d",
+    "arrival_ms": [
+      4.231,
+      7.331,
+      7.689,
+      14.815,
+      15.021,
+      19.944,
+      20.184,
+      22.346,
+      22.61,
+      34.363,
+      34.647,
+      84.842
+    ],
+    "steps_ms": [
+      3.435,
+      7.175,
+      4.892,
+      2.157,
+      11.252,
+      13.585
+    ],
+    "reasons": [
+      "FROZEN",
+      "VERBATIM",
+      "NO_CACHED_IMAGE",
+      "ELIGIBLE",
+      "SELECTED",
+      "ASK"
+    ],
+    "fixture_calls": [
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "network_calls": 0,
+    "sha": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf"
+  }
+}

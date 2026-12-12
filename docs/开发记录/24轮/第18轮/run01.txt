@@ -1,0 +1,40 @@
+.venv/Scripts/python.exe -X utf8 scripts/verify_r18.py --out artifacts/r18-first --width 1440
+Using existing workbench
+PASS 4927158-proxy WAIT RESPONDER_CAPABILITY_UNKNOWN first/last ms 18.479 63.932 calls [0, 1, 0, 0, 0, 0]
+PASS CN-01-proxy ASK ELIGIBLE first/last ms 20.222 75.953 calls [0, 1, 0, 0, 1, 0]
+PASS 5522687-proxy DIRECT DIRECT_ACTION_IDENTIFIED first/last ms 6.944 56.769 calls [0, 1, 0, 0, 0, 0]
+PASS 5587611-proxy WAIT HIGH_OBSTRUCTION_RISK first/last ms 7.553 58.354 calls [0, 1, 0, 0, 0, 0]
+PASS 5598799-proxy WAIT RESPONDER_CAPABILITY_UNKNOWN first/last ms 5.174 53.278 calls [0, 1, 0, 0, 0, 0]
+PASS 5625401-proxy DIRECT DIRECT_ACTION_IDENTIFIED first/last ms 5.325 45.222 calls [0, 1, 0, 0, 0, 0]
+PASS CN-02-proxy DIRECT DIRECT_ACTION_IDENTIFIED first/last ms 6.384 71.317 calls [0, 1, 1, 0, 0, 0]
+PASS 5598799-drill-proxy ASK ELIGIBLE first/last ms 6.996 84.676 calls [0, 1, 0, 0, 1, 0]
+PASS 5587611-drill-proxy WAIT HIGH_OBSTRUCTION_RISK first/last ms 7.46 76.397 calls [0, 1, 1, 0, 0, 0]
+PASS 5598799-drill-direct ASK ELIGIBLE first/last ms 5.14 99.656 calls [0, 1, 0, 0, 1, 0]
+PASS SQLite 7+1, idempotent reconnect, scope boundaries
+PASS 1440 5598799 LOCATED 3 []
+PASS 1440 5598799 WRONG_OBJECT 4 ['priority-700aaf43157a48119fdc899b3df1bb2f']
+PASS 1440 5598799 BOUNDED_NEGATIVE 3 []
+PASS 1440 5598799 CONFLICT 4 ['priority-211c02ec2c59439b919d84f64e5331bd']
+PASS 1440 5598799 PARTIAL 4 []
+PASS 1440 5598799 WEAK_NEGATIVE 4 []
+PASS 1440 CN-01 LOCATED 3 []
+PASS 1440 CN-01 WRONG_OBJECT 4 ['priority-608b1959de9747c79b021bde6d6ee1e2']
+PASS 1440 CN-01 BOUNDED_NEGATIVE 3 []
+PASS 1440 CN-01 CONFLICT 4 ['priority-7f7f2e181f5445448d5cd0d4a1e53eeb']
+PASS 1440 CN-01 PARTIAL 4 []
+PASS 1440 CN-01 WEAK_NEGATIVE 4 []
+PASS rejected seq
+PASS rejected run_id
+PASS rejected input_fingerprint
+PASS rejected gain
+PASS rejected missing
+PASS rejected extra
+PASS rejected invalid
+PASS reconnect, cancel and switch
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\verify_r18.py", line 301, in <module>
+    ui(browser,width,args.out)
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\verify_r18.py", line 231, in ui
+    video.path().rename(folder/f"{width}-{uuid4().hex[:6]}.webm")
+    ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'rename'

@@ -1,0 +1,20 @@
+$ErrorActionPreference='Stop';node --test archive/road-notes/tests/engine.test.cjs; if ($LASTEXITCODE){throw "node"};foreach($x in @('r03','t01','t05')+(8..16|ForEach-Object {'r'+$_.ToString('00')})){Write-Output "RUN $x";backend/.venv/Scripts/python.exe -X utf8 "scripts/verify_$x.py";if($LASTEXITCODE){throw $x}};backend/.venv/Scripts/python.exe -X utf8 scripts/verify_replay.py --q1-replies && backend/.venv/Scripts/python.exe -X utf8 scripts/verify_replay.py --case 4927158
+✔ Frozen source and labels are usable offline and disjoint (2.055ms)
+✔ Visibility of the later discussion cannot change an assessment (4.4447ms)
+✔ Direction, object, and proposed changes take distinct paths (1.6069ms)
+✔ An AI import keeps only the current note and traceable evidence (0.8788ms)
+✔ An unknown answer remains unresolved and exports a local review draft (0.7525ms)
+✔ All benchmark totals can be recomputed from individual decisions (2.3637ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 160.095
+RUN r03
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\verify_r03.py", line 9, in <module>
+    from backend.app.schemas import Handoff, LockReceipt, ReviewInput
+ModuleNotFoundError: No module named 'backend'

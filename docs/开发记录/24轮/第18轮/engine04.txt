@@ -1,0 +1,508 @@
+$env:PYTHONPATH=(Get-Location).Path;$ErrorActionPreference='Stop';node --test archive/road-notes/tests/engine.test.cjs; if ($LASTEXITCODE){throw "node"};foreach($x in @('r03','t01','t05')+(8..16|ForEach-Object {'r'+$_.ToString('00')})){Write-Output "RUN $x";backend/.venv/Scripts/python.exe -X utf8 "scripts/verify_$x.py";if($LASTEXITCODE){throw $x}};backend/.venv/Scripts/python.exe -X utf8 scripts/verify_replay.py --q1-replies && backend/.venv/Scripts/python.exe -X utf8 scripts/verify_replay.py --case 4927158
+✔ Frozen source and labels are usable offline and disjoint (1.4348ms)
+✔ Visibility of the later discussion cannot change an assessment (4.3613ms)
+✔ Direction, object, and proposed changes take distinct paths (1.1706ms)
+✔ An AI import keeps only the current note and traceable evidence (0.6702ms)
+✔ An unknown answer remains unresolved and exports a local review draft (0.6899ms)
+✔ All benchmark totals can be recomputed from individual decisions (1.8882ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 159.167
+RUN r03
+OFFLINE Python socket operations disabled
+PASS hashes 22 files; 8 provenance records; privacy scan
+PASS 4927158 OSM_BENCHMARK 2026-09-23T09:34:44Z sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5
+PASS 5522687 OSM_BENCHMARK 2026-09-16T16:14:29Z sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0
+PASS 5587611 OSM_BENCHMARK 2026-10-19T10:30:37Z sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9
+PASS 5598799 OSM_BENCHMARK 2026-10-24T21:28:09Z sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113
+PASS 5625401 OSM_BENCHMARK 2026-11-10T10:26:51Z sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b
+PASS CN-01 DOMAIN_EXTENSION_DEMO 2026-12-10T01:05:00Z sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e
+PASS CN-02 DOMAIN_EXTENSION_DEMO 2026-12-10T02:20:00Z sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1
+PASS A=2 B=6 segments sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b timeline [('opened', '2025-08-24T11:50:45Z'), ('closed', '2026-09-23T09:34:44Z'), ('reopened', '2026-09-23T10:55:16Z'), ('commented', '2026-09-23T10:57:17Z'), ('commented', '2026-09-23T17:57:24Z')]
+PASS simulated unavailable attachment; text retained, original unchanged
+PASS CN-01 T0 isolated from simulated T1; CN-02 local illustration bound
+PASS London handbook=160/129 (historical), capture=160/127, groups= 142 dev-blocked= 5 screening only, sealed=0
+RUN t01
+OFFLINE fixtures, Python sockets disabled
+PASS 4927158 2026-09-23T09:34:44Z OSM_BENCHMARK offline_replay refs 4 obstruction False unknowns nearby_identity,duration,attachment_content
+PASS 5522687 2026-09-16T16:14:29Z OSM_BENCHMARK offline_replay refs 1 obstruction False unknowns position,attachment_content
+PASS 5587611 2026-10-19T10:30:37Z OSM_BENCHMARK offline_replay refs 3 obstruction True unknowns nearby_identity,site_visibility,duration,construction_status,attachment_content,existence
+PASS 5598799 2026-10-24T21:28:09Z OSM_BENCHMARK offline_replay refs 1 obstruction False unknowns nearby_identity,site_visibility,duration,construction_status,attachment_content
+PASS 5625401 2026-11-10T10:26:51Z OSM_BENCHMARK offline_replay refs 1 obstruction False unknowns existence
+PASS CN-01 2026-12-10T01:05:00Z DOMAIN_EXTENSION_DEMO offline_replay refs 3 obstruction False unknowns nearby_identity,site_visibility,duration,construction_status,position
+PASS CN-02 2026-12-10T02:20:00Z DOMAIN_EXTENSION_DEMO offline_replay refs 2 obstruction False unknowns existence,attachment_content
+PASS 4927158-B 2026-09-23T17:57:24Z OSM_BENCHMARK offline_replay refs 9 obstruction True unknowns nearby_identity,duration,attachment_content,final_layout,site_visibility
+PASS 24 locations: 23 nonempty, 1 empty status events
+RUN t05
+OFFLINE Python sockets disabled, T01 and T05 fixtures
+4927158 OSM_BENCHMARK PUBLIC_LINK unavailable NO_CACHED_IMAGE T01 False T05 False merged False WAIT []
+5522687 OSM_BENCHMARK PUBLIC_LINK unavailable NO_CACHED_IMAGE T01 False T05 False merged False DIRECT []
+5587611 OSM_BENCHMARK PUBLIC_LINK unavailable NO_CACHED_IMAGE T01 True T05 False merged True WAIT []
+5598799 OSM_BENCHMARK PUBLIC_LINK unavailable NO_CACHED_IMAGE T01 False T05 False merged False WAIT []
+5625401 OSM_BENCHMARK NO_ATTACHMENT absent NO_ATTACHMENT T01 False T05 False merged False DIRECT []
+CN-01 DOMAIN_EXTENSION_DEMO NO_ATTACHMENT absent NO_ATTACHMENT T01 False T05 False merged False ASK []
+CN-02 DOMAIN_EXTENSION_DEMO DOMAIN_DIAGRAM verified OK T01 False T05 False merged False DIRECT ['v1']
+5587611-drill SYNTHETIC_DRILL SYNTHETIC_DIAGRAM verified OK T01 True T05 True merged True WAIT ['v1']
+4927158-B OSM_BENCHMARK PUBLIC_LINK unavailable NO_CACHED_IMAGE T01 True T05 False merged True WAIT []
+PASS 9 projections; 2 diagrams; 0 field photos; 0 VLM calls
+RUN r08
+PASS 4927158 OSM_BENCHMARK WAIT ['o1', 'o2'] ['n1', 'n2'] [] None
+PASS 5598799 OSM_BENCHMARK WAIT ['o1'] ['n1'] [] 0.007
+PASS 5587611 OSM_BENCHMARK WAIT ['o1', 'o2', 'o3'] ['n1', 'n2a', 'n2b'] [] 0.011
+PASS CN-01 DOMAIN_EXTENSION_DEMO ASK ['o1', 'o2', 'o3'] ['n1'] [] None
+PASS CN-02 DOMAIN_EXTENSION_DEMO DIRECT ['o1', 'o2'] ['n1'] ['v1'] None
+PASS 5522687 OSM_BENCHMARK DIRECT ['o1'] ['n1'] [] None
+PASS 5625401 OSM_BENCHMARK DIRECT ['o1'] ['n1'] [] None
+PASS 5587611-drill SYNTHETIC_DRILL WAIT ['o1', 'o2', 'o3'] ['n1', 'n2a', 'n2b'] ['v1'] 0.011
+PASS 4927158-B OSM_BENCHMARK WAIT ['o1', 'o2', 'o4', 'o5'] ['n1', 'n2', 'b2', 'b3a', 'b3'] [] None
+REJECT CROSS_NOTE_REF note_id attempts 1 unchanged
+REJECT SEGMENT_NOT_VISIBLE_AT_CUTOFF observations[3].refs[0].segment_id attempts 1 unchanged
+REJECT QUOTE_MISMATCH observations[0].refs[0].quote attempts 1 unchanged
+REJECT DUPLICATE_OBS_ID observations[1].id attempts 1 unchanged
+REJECT VISUAL_OVERCLAIM visual_cues attempts 1 unchanged
+REJECT SCHEMA_INVALID $ attempts 2 unchanged
+PASS M2 9 replays, 6 rejections, conflict WAIT, network disabled
+RUN r09
+PASS 4927158-A WAIT KEY_BRANCH_UNVERIFIED L0+LN+T+R = 4 []
+PASS 5522687 DIRECT DIRECT_ACTION_IDENTIFIED LN = 1 []
+PASS 5625401 DIRECT DIRECT_ACTION_IDENTIFIED L0 = 1 []
+PASS 5587611 WAIT HIGH_OBSTRUCTION_RISK L0+LN+T+R = 4 [('SCAFFOLD', 'n2a'), ('SIGHT_BLOCKED', 'n2b')]
+PASS 5598799 WAIT RESPONDER_UNVERIFIED L0+LN+T+R = 4 []
+PASS CN-01 ASK QUESTION_WORTH_ASKING L0+LN+T+R = 4 []
+PASS CN-02 DIRECT DIRECT_ACTION_IDENTIFIED L0 = 1 []
+PASS 5587611-drill WAIT HIGH_OBSTRUCTION_RISK L0+LN+T+R = 4 [('SCAFFOLD', 'n2a'), ('SIGHT_BLOCKED', 'n2b'), ('SCAFFOLDING_OR_BARRIER', 'v1')]
+PASS 4927158-B WAIT HIGH_OBSTRUCTION_RISK L0+LN+T+R = 4 [('TEMPORARY_PATH', 'b3')]
+PASS conflict WAIT EVIDENCE_CONFLICT L0+LN+T+R = 4 [('SCAFFOLD', 'n2a'), ('SIGHT_BLOCKED', 'n2b')]
+PASS direct-risk DIRECT DIRECT_ACTION_IDENTIFIED L0 = 1 [('SCAFFOLDING_OR_BARRIER', 'v1')]
+PASS overclaim DIRECT DIRECT_ACTION_IDENTIFIED L0 = 1 []
+PASS degraded WAIT EVIDENCE_DEGRADED L0+LN+T+R = 4 []
+PASS 9 frozen/drill views + 4 fault simulations, independent prices, sockets disabled
+RUN r10
+PASS 4927158-A OSM_BENCHMARK unknown RESPONDER_CAPABILITY_UNKNOWN WAIT fixture 0 sent 0 cost 4
+PASS 5598799 OSM_BENCHMARK unknown RESPONDER_CAPABILITY_UNKNOWN WAIT fixture 0 sent 0 cost 4
+PASS 5598799-drill SYNTHETIC_DRILL verified_on_site ELIGIBLE ASK fixture 1 sent 0 cost 4
+PASS CN-01 DOMAIN_EXTENSION_DEMO verified ELIGIBLE ASK fixture 1 sent 0 cost 4
+PASS 5587611 OSM_BENCHMARK unknown HIGH_OBSTRUCTION_RISK WAIT fixture 0 sent 0 cost 4
+PASS 5522687 OSM_BENCHMARK unknown DIRECT_ACTION_IDENTIFIED DIRECT fixture 0 sent 0 cost 1
+PASS 5625401 OSM_BENCHMARK unknown DIRECT_ACTION_IDENTIFIED DIRECT fixture 0 sent 0 cost 1
+PASS CN-02 DOMAIN_EXTENSION_DEMO verified DIRECT_ACTION_IDENTIFIED DIRECT fixture 0 sent 0 cost 1
+PASS 4927158-B OSM_BENCHMARK unknown HIGH_OBSTRUCTION_RISK WAIT fixture 0 sent 0 cost 4
+PASS 9 views, 7 blocked, 2 T02 offline fixture calls, 0 live, 0 sent, 0 replies, sockets disabled
+RUN r11
+4927158-A full L0+LN+T+R 4 order [] winner None
+5598799 full L0+LN+T+R 4 order [] winner None
+B1 diagnostic full L0+LN+T+R 4 order ['q_location'] winner q_location
+q_date NO_INFORMATIVE_GAIN min 0 difficulty 1 ['date'] safe True
+  DATE_ONLY INFORMATIVE L0+LN+T+R cost 4 gain 0 project
+  PARTIAL DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WEAK_NEGATIVE DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WRONG_OBJECT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  CONFLICT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  NO_REPLY DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+q_location QUALIFIED min 1 difficulty 3 ['date', 'identify_same_crossing', 'bound_search'] safe True
+  LOCATED INFORMATIVE L0+T+R cost 3 gain 1 project
+  BOUNDED_NEGATIVE INFORMATIVE L0+T+R cost 3 gain 1 project
+  PARTIAL DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WEAK_NEGATIVE DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WRONG_OBJECT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  CONFLICT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  NO_REPLY DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+5598799-drill full L0+LN+T+R 4 order ['q_location'] winner q_location
+q_location QUALIFIED min 1 difficulty 3 ['date', 'identify_same_crossing', 'bound_search'] safe True
+  LOCATED INFORMATIVE L0+T+R cost 3 gain 1 project
+  BOUNDED_NEGATIVE INFORMATIVE L0+T+R cost 3 gain 1 project
+  PARTIAL DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WEAK_NEGATIVE DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WRONG_OBJECT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  CONFLICT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  NO_REPLY DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+CN-01 full L0+LN+T+R 4 order ['q_location'] winner q_location
+q_location QUALIFIED min 1 difficulty 3 ['date', 'identify_same_crossing', 'bound_search'] safe True
+  LOCATED INFORMATIVE L0+T+R cost 3 gain 1 project
+  BOUNDED_NEGATIVE INFORMATIVE L0+T+R cost 3 gain 1 project
+  PARTIAL DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WEAK_NEGATIVE DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WRONG_OBJECT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  CONFLICT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  NO_REPLY DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+5587611 full L0+LN+T+R 4 order [] winner None
+5522687 full LN 1 order [] winner None
+5625401 full L0 1 order [] winner None
+CN-02 full L0 1 order [] winner None
+4927158-B full L0+LN+T+R 4 order [] winner None
+E2 rejected MISSING_REQUIRED_BRANCH DEGRADED_FALLBACK missing=['PARTIAL_SITE_OBSERVATION'] extra=[]
+E2 isolated full L0+LN+T+R 4 order [] winner None
+q_works HIGH_OBSTRUCTION_RISK min 1 difficulty 4 ['date', 'identify_same_crossing', 'bound_search', 'distinguish_temporary_route'] safe True
+  SAME_CROSSING_RELOCATED INFORMATIVE L0+T+R cost 3 gain 1 project
+  ORIGINAL_CROSSING_CONFIRMED INFORMATIVE LN+T+R cost 3 gain 1 project
+  PARTIAL_SITE_OBSERVATION DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  NO_REPLY DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WRONG_OR_UNRELATED DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  UNVERIFIABLE DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  CONFLICT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+PASS 9 views + B1/E2 diagnostic, 2 fixture calls, no network/sends/replies, E2 T02 calls 0
+RUN r12
+OFFLINE socket guard enabled by R11 baseline. No answer is sent.
+4927158-A full L0+LN+T+R 4 order [] winner None
+5598799 full L0+LN+T+R 4 order [] winner None
+B1 diagnostic full L0+LN+T+R 4 order ['q_location'] winner q_location
+q_date NO_INFORMATIVE_GAIN min 0 difficulty 1 ['date'] safe True
+  DATE_ONLY INFORMATIVE L0+LN+T+R cost 4 gain 0 project
+  PARTIAL DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WEAK_NEGATIVE DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WRONG_OBJECT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  CONFLICT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  NO_REPLY DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+q_location QUALIFIED min 1 difficulty 3 ['date', 'identify_same_crossing', 'bound_search'] safe True
+  LOCATED INFORMATIVE L0+T+R cost 3 gain 1 project
+  BOUNDED_NEGATIVE INFORMATIVE L0+T+R cost 3 gain 1 project
+  PARTIAL DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WEAK_NEGATIVE DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WRONG_OBJECT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  CONFLICT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  NO_REPLY DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+5598799-drill full L0+LN+T+R 4 order ['q_location'] winner q_location
+q_location QUALIFIED min 1 difficulty 3 ['date', 'identify_same_crossing', 'bound_search'] safe True
+  LOCATED INFORMATIVE L0+T+R cost 3 gain 1 project
+  BOUNDED_NEGATIVE INFORMATIVE L0+T+R cost 3 gain 1 project
+  PARTIAL DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WEAK_NEGATIVE DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WRONG_OBJECT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  CONFLICT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  NO_REPLY DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+CN-01 full L0+LN+T+R 4 order ['q_location'] winner q_location
+q_location QUALIFIED min 1 difficulty 3 ['date', 'identify_same_crossing', 'bound_search'] safe True
+  LOCATED INFORMATIVE L0+T+R cost 3 gain 1 project
+  BOUNDED_NEGATIVE INFORMATIVE L0+T+R cost 3 gain 1 project
+  PARTIAL DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WEAK_NEGATIVE DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WRONG_OBJECT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  CONFLICT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  NO_REPLY DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+5587611 full L0+LN+T+R 4 order [] winner None
+5522687 full LN 1 order [] winner None
+5625401 full L0 1 order [] winner None
+CN-02 full L0 1 order [] winner None
+4927158-B full L0+LN+T+R 4 order [] winner None
+E2 rejected MISSING_REQUIRED_BRANCH DEGRADED_FALLBACK missing=['PARTIAL_SITE_OBSERVATION'] extra=[]
+E2 isolated full L0+LN+T+R 4 order [] winner None
+q_works HIGH_OBSTRUCTION_RISK min 1 difficulty 4 ['date', 'identify_same_crossing', 'bound_search', 'distinguish_temporary_route'] safe True
+  SAME_CROSSING_RELOCATED INFORMATIVE L0+T+R cost 3 gain 1 project
+  ORIGINAL_CROSSING_CONFIRMED INFORMATIVE LN+T+R cost 3 gain 1 project
+  PARTIAL_SITE_OBSERVATION DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  NO_REPLY DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WRONG_OR_UNRELATED DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  UNVERIFIABLE DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  CONFLICT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+PASS 9 views + B1/E2 diagnostic, 2 fixture calls, no network/sends/replies, E2 T02 calls 0
+PASS 1 4927158-A WAIT RESPONDER_CAPABILITY_UNKNOWN calls 0 asked 0 diff {}
+PASS 1 5598799 WAIT RESPONDER_CAPABILITY_UNKNOWN calls 0 asked 0 diff {}
+PASS 1 5598799-drill ASK SELECTED calls 1 asked 0 diff {}
+PASS 6 CN-01 ASK SELECTED calls 1 asked 0 diff {}
+PASS 4 5587611 WAIT HIGH_OBSTRUCTION_RISK calls 0 asked 0 diff {}
+PASS 1 5522687 DIRECT DIRECT_ACTION_IDENTIFIED calls 0 asked 0 diff {}
+PASS 1 5625401 DIRECT DIRECT_ACTION_IDENTIFIED calls 0 asked 0 diff {}
+PASS 6 CN-02 DIRECT DIRECT_ACTION_IDENTIFIED calls 0 asked 0 diff {}
+PASS 4 4927158-B WAIT HIGH_OBSTRUCTION_RISK calls 0 asked 0 diff {}
+PASS 2 wire-ordinary-partial WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-works-partial-site WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-no-info-field WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-no-fallback-field WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-empty WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-duplicate WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-unregistered WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-cross WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-promote WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-reverse WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 3 wire-date WAIT NO_ACTION_CHANGE calls 0 asked 0 diff {}
+PASS 3 wire-reserved WAIT RESERVED_DIAGNOSTIC_ID calls 0 asked 0 diff {}
+PASS 3 wire-forced WAIT INVALID_CANDIDATE calls 0 asked 0 diff {}
+PASS 3 wire-foreign WAIT INVALID_EVIDENCE_REFS calls 0 asked 0 diff {}
+PASS 1 RESPONDER_OBJECT_MISMATCH WAIT RESPONDER_OBJECT_MISMATCH calls 0 asked 0 diff {}
+PASS 1 RESPONDER_TIME_MISMATCH WAIT RESPONDER_TIME_MISMATCH calls 0 asked 0 diff {}
+PASS 1 RESPONDER_RANGE_INSUFFICIENT WAIT RESPONDER_RANGE_INSUFFICIENT calls 0 asked 0 diff {}
+PASS 1 RESPONDER_CAPABILITY_UNKNOWN WAIT RESPONDER_CAPABILITY_UNKNOWN calls 0 asked 0 diff {}
+PASS 1 NO_ANSWER_BUDGET WAIT NO_ANSWER_BUDGET calls 0 asked 1 diff {}
+PASS 3 Q2-alone WAIT NO_INFORMATIVE_GAIN calls 0 asked 0 diff {}
+PASS 3 B1 ASK ['NO_INFORMATIVE_GAIN', 'QUALIFIED'] calls 0 asked 0 diff {}
+PASS 4 E2-1 WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 4 E2-2 WAIT HIGH_OBSTRUCTION_RISK calls 0 asked 0 diff {}
+PASS 5 stability ASK ['QUALIFIED', 'QUALIFIED', 'QUALIFIED'] calls 0 asked 0 diff {}
+PASS stability 6 permutations and 32 shuffles, deduplicated cost 4
+PASS draw CN-01 ASK SELECTED scores 1
+PASS draw 4927158-A WAIT RESPONDER_CAPABILITY_UNKNOWN scores 0
+PASS isolated WAIT-diagnostic [('q_date', 0)]
+PASS isolated COVERAGE-WORKS-01 [('q_works', 1)]
+PASS isolated B1 [('q_date', 0), ('q_location', 1)]
+PASS {'groups': {1: 10, 2: 10, 3: 6, 4: 4, 5: 1, 6: 2}, 'assertions': 329, 'failures': [], 'calls': {'fixture_calls': 2, 'network_calls': 0, 'sent': 0}, 'rules': {'action_costs.json': '72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609', 'branch_catalogs.json': '09cee1247c00ce0d9ad729f0d44e6da8a0354394e0b5cf566f918afd3fc0e040', 'branch_matrix.json': '8b7328b70165637477fffbc27cd49f974ad66a77e6f0bd095c2a54c7730aeee0', 'ranking.json': '5bdef2ec0c0840cb664bb8d317f0ffd1938b346378dc415c42a52d68e1923180'}}
+RUN r13
+RUN r14
+PASS 1-progress {'versions': [1, 2, 3], 'kind': 'LOCATED', 'phase': 'PRIORITIZED', 'actions': ['L0', 'T', 'R'], 'cost': 3, 'gain': 1, 'question': None, 'budget': [0, 1, 1], 'restored': [], 'priority': 'priority-3f567191bde64e7785e212c3cce0ceb5', 'withdrawn': [], 'removed': ['LN'], 'replay': True} diff {}
+PASS 1-covered {'versions': [1, 2, 3], 'kind': 'BOUNDED_NEGATIVE', 'phase': 'PRIORITIZED', 'actions': ['L0', 'T', 'R'], 'cost': 3, 'gain': 1, 'question': None, 'budget': [0, 1, 1], 'restored': [], 'priority': 'priority-3a5346b547254954b7f6b8a4f525a7d1', 'withdrawn': [], 'removed': ['LN'], 'replay': True} diff {}
+PASS 1-east {'versions': [1, 2, 3], 'kind': 'BOUNDED_NEGATIVE', 'phase': 'PRIORITIZED', 'actions': ['L0', 'T', 'R'], 'cost': 3, 'gain': 1, 'question': None, 'budget': [0, 1, 1], 'restored': [], 'priority': 'priority-2da3d029123e46fcaba9b0de002695da', 'withdrawn': [], 'removed': ['LN'], 'replay': True} diff {}
+PASS 2-withdrawn {'versions': [1, 2, 3, 4], 'kind': 'WRONG_OBJECT', 'phase': 'WAIT', 'actions': ['L0', 'LN', 'T', 'R'], 'cost': 4, 'gain': -1, 'question': None, 'budget': [0, 1, 1, 1], 'restored': ['LN'], 'priority': None, 'withdrawn': ['priority-3f567191bde64e7785e212c3cce0ceb5'], 'removed': [], 'replay': True} diff {}
+PASS 3-idempotence {'prefix': True, 'current': True, 'conflict': 'EVENT_ID_CONFLICT', 'snapshots': True} diff {}
+PASS 4-race {'responses': ['ACCEPTED', 'VERSION_CONFLICT']} diff {}
+PASS 4-committed {'versions': [1, 2, 3], 'kind': 'BOUNDED_NEGATIVE', 'phase': 'PRIORITIZED', 'actions': ['L0', 'T', 'R'], 'cost': 3, 'gain': 1, 'question': None, 'budget': [0, 1, 1], 'restored': [], 'priority': 'priority-8c287771289b4b5a8d700a81f002c25c', 'withdrawn': [], 'removed': ['LN'], 'replay': True} diff {}
+PASS 4-rollback {'error': 'AUDIT_UNAVAILABLE', 'same': True, 'count': 15} diff {}
+PASS 4-retry {'versions': [1, 2, 3], 'kind': 'LOCATED', 'phase': 'PRIORITIZED', 'actions': ['L0', 'T', 'R'], 'cost': 3, 'gain': 1, 'question': None, 'budget': [0, 1, 1], 'restored': [], 'priority': 'priority-592526605b2a475eaaf675f3c75e46d0', 'withdrawn': [], 'removed': ['LN'], 'replay': True} diff {}
+PASS 5-object {'error': 'OBJECT_MISMATCH', 'unchanged': True} diff {}
+PASS 5-workflow {'error': 'WORKFLOW_MISMATCH', 'unchanged': True} diff {}
+PASS 5-version {'error': 'VERSION_CONFLICT', 'unchanged': True} diff {}
+PASS 5-order {'error': 'EVENT_ORDER', 'unchanged': True} diff {}
+PASS 5-future {'error': 'EVENT_NOT_VISIBLE', 'unchanged': True} diff {}
+PASS 5-cutoff {'error': 'CUTOFF_MISMATCH', 'unchanged': True} diff {}
+PASS 5-question {'error': 'QUESTION_MISMATCH', 'unchanged': True} diff {}
+PASS 5-note {'error': 'WORKFLOW_MISMATCH', 'unchanged': True} diff {}
+PASS 5-hash {'error': 'WORKFLOW_MISMATCH', 'unchanged': True} diff {}
+PASS 5-original {'versions': [1, 2, 3], 'kind': 'LOCATED', 'phase': 'PRIORITIZED', 'actions': ['L0', 'T', 'R'], 'cost': 3, 'gain': 1, 'question': None, 'budget': [0, 1, 1], 'restored': [], 'priority': 'priority-cf9cd9e4a27d4d539234589c2e37f897', 'withdrawn': [], 'removed': ['LN'], 'replay': True} diff {}
+PASS 6-5598799-drill-PARTIAL {'versions': [1, 2, 3], 'kind': 'PARTIAL', 'phase': 'WAIT', 'actions': ['L0', 'LN', 'T', 'R'], 'cost': 4, 'gain': 0, 'question': None, 'budget': [0, 1, 1], 'restored': [], 'priority': None, 'withdrawn': [], 'removed': [], 'replay': True} diff {}
+PASS 6-5598799-drill-WEAK_NEGATIVE {'versions': [1, 2, 3], 'kind': 'WEAK_NEGATIVE', 'phase': 'WAIT', 'actions': ['L0', 'LN', 'T', 'R'], 'cost': 4, 'gain': 0, 'question': None, 'budget': [0, 1, 1], 'restored': [], 'priority': None, 'withdrawn': [], 'removed': [], 'replay': True} diff {}
+PASS 6-5598799-drill-WRONG_OBJECT {'versions': [1, 2, 3], 'kind': 'WRONG_OBJECT', 'phase': 'WAIT', 'actions': ['L0', 'LN', 'T', 'R'], 'cost': 4, 'gain': 0, 'question': None, 'budget': [0, 1, 1], 'restored': [], 'priority': None, 'withdrawn': [], 'removed': [], 'replay': True} diff {}
+PASS 6-5598799-drill-DATE_ONLY {'versions': [1, 2, 3], 'kind': 'DATE_ONLY', 'phase': 'WAIT', 'actions': ['L0', 'LN', 'T', 'R'], 'cost': 4, 'gain': 0, 'question': None, 'budget': [0, 1, 1], 'restored': [], 'priority': None, 'withdrawn': [], 'removed': [], 'replay': True} diff {}
+PASS 6-5598799-drill-NO_REPLY {'versions': [1, 2, 3], 'kind': 'NO_REPLY', 'phase': 'WAIT', 'actions': ['L0', 'LN', 'T', 'R'], 'cost': 4, 'gain': 0, 'question': None, 'budget': [0, 1, 1], 'restored': [], 'priority': None, 'withdrawn': [], 'removed': [], 'replay': True} diff {}
+PASS 6-5598799-drill-UNKNOWN {'versions': [1, 2, 3], 'kind': 'UNKNOWN', 'phase': 'WAIT', 'actions': ['L0', 'LN', 'T', 'R'], 'cost': 4, 'gain': 0, 'question': None, 'budget': [0, 1, 1], 'restored': [], 'priority': None, 'withdrawn': [], 'removed': [], 'replay': True} diff {}
+PASS 6-5598799-drill-CONFLICT {'versions': [1, 2, 3], 'kind': 'CONFLICT', 'phase': 'WAIT', 'actions': ['L0', 'LN', 'T', 'R'], 'cost': 4, 'gain': 0, 'question': None, 'budget': [0, 1, 1], 'restored': [], 'priority': None, 'withdrawn': [], 'removed': [], 'replay': True} diff {}
+PASS 6-CN-01-PARTIAL {'versions': [1, 2, 3], 'kind': 'PARTIAL', 'phase': 'WAIT', 'actions': ['L0', 'LN', 'T', 'R'], 'cost': 4, 'gain': 0, 'question': None, 'budget': [0, 1, 1], 'restored': [], 'priority': None, 'withdrawn': [], 'removed': [], 'replay': True} diff {}
+PASS 6-CN-01-WEAK_NEGATIVE {'versions': [1, 2, 3], 'kind': 'WEAK_NEGATIVE', 'phase': 'WAIT', 'actions': ['L0', 'LN', 'T', 'R'], 'cost': 4, 'gain': 0, 'question': None, 'budget': [0, 1, 1], 'restored': [], 'priority': None, 'withdrawn': [], 'removed': [], 'replay': True} diff {}
+PASS 6-CN-01-WRONG_OBJECT {'versions': [1, 2, 3], 'kind': 'WRONG_OBJECT', 'phase': 'WAIT', 'actions': ['L0', 'LN', 'T', 'R'], 'cost': 4, 'gain': 0, 'question': None, 'budget': [0, 1, 1], 'restored': [], 'priority': None, 'withdrawn': [], 'removed': [], 'replay': True} diff {}
+PASS 6-CN-01-DATE_ONLY {'versions': [1, 2, 3], 'kind': 'DATE_ONLY', 'phase': 'WAIT', 'actions': ['L0', 'LN', 'T', 'R'], 'cost': 4, 'gain': 0, 'question': None, 'budget': [0, 1, 1], 'restored': [], 'priority': None, 'withdrawn': [], 'removed': [], 'replay': True} diff {}
+PASS 6-CN-01-NO_REPLY {'versions': [1, 2, 3], 'kind': 'NO_REPLY', 'phase': 'WAIT', 'actions': ['L0', 'LN', 'T', 'R'], 'cost': 4, 'gain': 0, 'question': None, 'budget': [0, 1, 1], 'restored': [], 'priority': None, 'withdrawn': [], 'removed': [], 'replay': True} diff {}
+PASS 6-CN-01-UNKNOWN {'versions': [1, 2, 3], 'kind': 'UNKNOWN', 'phase': 'WAIT', 'actions': ['L0', 'LN', 'T', 'R'], 'cost': 4, 'gain': 0, 'question': None, 'budget': [0, 1, 1], 'restored': [], 'priority': None, 'withdrawn': [], 'removed': [], 'replay': True} diff {}
+PASS 6-CN-01-CONFLICT {'versions': [1, 2, 3], 'kind': 'CONFLICT', 'phase': 'WAIT', 'actions': ['L0', 'LN', 'T', 'R'], 'cost': 4, 'gain': 0, 'question': None, 'budget': [0, 1, 1], 'restored': [], 'priority': None, 'withdrawn': [], 'removed': [], 'replay': True} diff {}
+PASS 6-fault {'versions': [1, 2, 3], 'kind': 'UNKNOWN', 'phase': 'WAIT', 'actions': ['L0', 'LN', 'T', 'R'], 'cost': 4, 'gain': 0, 'question': None, 'budget': [0, 1, 1], 'restored': [], 'priority': None, 'withdrawn': [], 'removed': [], 'replay': True} diff {}
+PASS 6-high {'actions': ['L0', 'LN', 'T', 'R'], 'cost': 4, 'reason': ['HIGH_OBSTRUCTION_RISK'], 'calls': [0, 0], 'state': 'WAIT'} diff {}
+PASS 7-readonly {'A': True, 'B': True, 'distinct': True, 'history': True, 'states': ['WAIT', 'WAIT', 'WAIT']} diff {}
+PASS restart {'equal': True, 'unchanged': True} diff {}
+PASS ten-table join 22 fixture 20 live=sent=included=0
+PASS t01_runs 21 parent audits
+PASS t05_runs 21 parent audits
+PASS T02 persisted fixture/online/asked (21, 0, 0)
+PASS 13 tables 37 checks 21 workflows
+PASS fixture attempts 21 including one simulated timeout, online=sent=included=0
+1-progress
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 PRIORITIZED LOCATED ['L0', 'T', 'R'] 3 gain 1 budget 1 ['o1'] ['3f567191bde64e7785e212c3cce0ceb5'] withdraw [] restore []
+1-covered
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 PRIORITIZED BOUNDED_NEGATIVE ['L0', 'T', 'R'] 3 gain 1 budget 1 ['o1'] ['3a5346b547254954b7f6b8a4f525a7d1'] withdraw [] restore []
+1-east
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o2', 'o3'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] [] withdraw [] restore []
+PASS 3 PRIORITIZED BOUNDED_NEGATIVE ['L0', 'T', 'R'] 3 gain 1 budget 1 ['o2', 'o3'] ['2da3d029123e46fcaba9b0de002695da'] withdraw [] restore []
+2-withdrawn
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 PRIORITIZED LOCATED ['L0', 'T', 'R'] 3 gain 1 budget 1 ['o1'] ['3f567191bde64e7785e212c3cce0ceb5'] withdraw [] restore []
+PASS 4 WAIT WRONG_OBJECT ['L0', 'LN', 'T', 'R'] 4 gain -1 budget 1 ['o1'] ['3f567191bde64e7785e212c3cce0ceb5', 'e1b211b4c20f474b8e1d7ba94d81e48f'] withdraw ['priority-3f567191bde64e7785e212c3cce0ceb5'] restore ['LN']
+4-committed
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 PRIORITIZED BOUNDED_NEGATIVE ['L0', 'T', 'R'] 3 gain 1 budget 1 ['o1'] ['8c287771289b4b5a8d700a81f002c25c'] withdraw [] restore []
+4-retry
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 PRIORITIZED LOCATED ['L0', 'T', 'R'] 3 gain 1 budget 1 ['o1'] ['592526605b2a475eaaf675f3c75e46d0'] withdraw [] restore []
+5-original
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 PRIORITIZED LOCATED ['L0', 'T', 'R'] 3 gain 1 budget 1 ['o1'] ['cf9cd9e4a27d4d539234589c2e37f897'] withdraw [] restore []
+6-5598799-drill-PARTIAL
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 WAIT PARTIAL ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] ['b7ca7ac1830e47878c65b118900739fe'] withdraw [] restore []
+6-5598799-drill-WEAK_NEGATIVE
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 WAIT WEAK_NEGATIVE ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] ['2d42561c01754b2c8dd8cda029b7205d'] withdraw [] restore []
+6-5598799-drill-WRONG_OBJECT
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 WAIT WRONG_OBJECT ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] ['7d8109bcdd884de4bb653e1bc07f53d0'] withdraw [] restore []
+6-5598799-drill-DATE_ONLY
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 WAIT DATE_ONLY ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] ['d09b180b5b634992b14e0d6e0186e0c7'] withdraw [] restore []
+6-5598799-drill-NO_REPLY
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 WAIT NO_REPLY ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] ['1f45d6cacb344625b36d6c3cd2db36dc'] withdraw [] restore []
+6-5598799-drill-UNKNOWN
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 WAIT UNKNOWN ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] ['1a2be1121514486ca74a7d05014f4972'] withdraw [] restore []
+6-5598799-drill-CONFLICT
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 WAIT CONFLICT ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] ['4d45b982cc634f309fbb85d06271ea91'] withdraw [] restore []
+6-CN-01-PARTIAL
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o2', 'o3'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] [] withdraw [] restore []
+PASS 3 WAIT PARTIAL ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] ['e3ba3c643b784336aa059fb9121d5923'] withdraw [] restore []
+6-CN-01-WEAK_NEGATIVE
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o2', 'o3'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] [] withdraw [] restore []
+PASS 3 WAIT WEAK_NEGATIVE ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] ['b2dee094c0f844e88b15d9f855dfc8e0'] withdraw [] restore []
+6-CN-01-WRONG_OBJECT
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o2', 'o3'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] [] withdraw [] restore []
+PASS 3 WAIT WRONG_OBJECT ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] ['35db9d9e6dd242e29c0940c990175ae3'] withdraw [] restore []
+6-CN-01-DATE_ONLY
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o2', 'o3'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] [] withdraw [] restore []
+PASS 3 WAIT DATE_ONLY ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] ['0928e4a5bf6147cbb87b98bac38908bc'] withdraw [] restore []
+6-CN-01-NO_REPLY
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o2', 'o3'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] [] withdraw [] restore []
+PASS 3 WAIT NO_REPLY ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] ['ffe6384e83a0444693019c33925dbc91'] withdraw [] restore []
+6-CN-01-UNKNOWN
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o2', 'o3'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] [] withdraw [] restore []
+PASS 3 WAIT UNKNOWN ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] ['73600d882c5f46cebee89a98d59e2c66'] withdraw [] restore []
+6-CN-01-CONFLICT
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o2', 'o3'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] [] withdraw [] restore []
+PASS 3 WAIT CONFLICT ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] ['d86060ac99434220b854ae194cddc10e'] withdraw [] restore []
+6-fault
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 WAIT UNKNOWN ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] ['28b05ef48cba4a4b96e13da84d2dd98a'] withdraw [] restore []
+PASS 22 traces. T03 grades supplied, accounting recomputed without application imports.
+RUN r15
+PASS 01-clean 403 SESSION_OR_CASE_REQUIRED []
+PASS 02-first 200 OK []
+PASS 03-before-lock 403 LOCK_REQUIRED []
+PASS 04-lock-abort 503 STORAGE_ERROR []
+PASS 05-lock 200 OK []
+PASS 06-lock-retry 200 OK []
+PASS 07-id-conflict 403 EVENT_ID_CONFLICT []
+PASS 08-one-char 200 OK []
+PASS 09-edit-retry 200 OK []
+PASS 10-changed 403 LOCK_REQUIRED []
+PASS 11-relock 200 OK []
+PASS 12-another 200 OK []
+PASS 13-foreign-lock 200 OK []
+PASS 14-lock_id 403 RECEIPT_MISMATCH []
+PASS 14-note_id 403 OBJECT_MISMATCH []
+PASS 14-object_refs 403 OBJECT_MISMATCH []
+PASS 14-rule_version 403 VERSION_DRIFT []
+PASS 14-prompt_version 403 VERSION_DRIFT []
+PASS 14-cutoff_utc 403 RECEIPT_MISMATCH []
+PASS 14-draft_fingerprint 403 RECEIPT_MISMATCH []
+PASS 14-input_fingerprint 403 RECEIPT_MISMATCH []
+PASS 15-runtime-rule 403 VERSION_DRIFT []
+PASS 16-runtime-prompt 403 VERSION_DRIFT []
+PASS 17-session 200 OK []
+PASS 18-second-lock 200 OK []
+PASS 19-cross-session 403 SESSION_MISMATCH []
+PASS 20-evidence 403 DRAFT_MISMATCH []
+PASS 20-next_actions 403 DRAFT_MISMATCH []
+PASS 20-unknowns 403 DRAFT_MISMATCH []
+PASS 21-stale 403 RECEIPT_MISMATCH []
+PASS 22-abort 503 STORAGE_ERROR []
+PASS 23-recovered 200 OK []
+PASS 24-reveal-retry 200 OK []
+PASS 25-reread 200 OK []
+PASS restart, immutable v1, no pre-authorization archive read 34 cases 198 checks
+PASS offline pipeline invocations 5 network=sent=0
+PASS historical A2 sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e
+PASS A sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5 sha256:ba6379010104d04cc75944dd88aabf52bf6769cfdca5f77acd53d7765dca0aaf ['o1', 'o2'] ['n1', 'n2']
+PASS B sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b sha256:101b1414dcd80f5f323ae97974579426d588d08b04edbee384ec168e0c2fd907 ['o1', 'o2', 'o4', 'o5'] ['n1', 'n2', 'b2', 'b3a', 'b3']
+PASS 34 cases, diff 8 fields, 4/4 changes, WAIT 4 → WAIT 4
+RUN r16
+PASS A WAIT ['L0', 'LN', 'T', 'R'] 4 ['n1', 'n2'] []
+PASS B WAIT ['L0', 'LN', 'T', 'R'] 4 ['n1', 'n2', 'b2', 'b3a', 'b3'] []
+PASS 5598799 WAIT ['L0', 'LN', 'T', 'R'] 4 ['n1'] []
+PASS 5598799-drill ASK ['L0', 'LN', 'T', 'R'] 4 ['n1'] []
+PASS 5522687 DIRECT ['LN'] 1 ['n1'] []
+PASS 5587611 WAIT ['L0', 'LN', 'T', 'R'] 4 ['n1', 'n2a', 'n2b'] []
+PASS 5587611-drill WAIT ['L0', 'LN', 'T', 'R'] 4 ['n1', 'n2a', 'n2b'] ['v1']
+PASS 5625401 DIRECT ['L0'] 1 ['n1'] []
+PASS CN-01 ASK ['L0', 'LN', 'T', 'R'] 4 ['n1'] []
+PASS CN-02 DIRECT ['L0'] 1 ['n1'] ['v1']
+PASS LOCATED PRIORITIZED ['L0', 'T', 'R'] 3 ['n1'] []
+PASS withdrawn WAIT ['L0', 'LN', 'T', 'R'] 4 ['n1'] []
+PASS BOUNDED_NEGATIVE PRIORITIZED ['L0', 'T', 'R'] 3 ['n1'] []
+PASS PARTIAL WAIT ['L0', 'LN', 'T', 'R'] 4 ['n1'] []
+PASS WEAK_NEGATIVE WAIT ['L0', 'LN', 'T', 'R'] 4 ['n1'] []
+PASS WRONG_OBJECT WAIT ['L0', 'LN', 'T', 'R'] 4 ['n1'] []
+PASS DATE_ONLY WAIT ['L0', 'LN', 'T', 'R'] 4 ['n1'] []
+PASS NO_REPLY WAIT ['L0', 'LN', 'T', 'R'] 4 ['n1'] []
+PASS CONFLICT WAIT ['L0', 'LN', 'T', 'R'] 4 ['n1'] []
+PASS UNKNOWN WAIT ['L0', 'LN', 'T', 'R'] 4 ['n1'] []
+PASS safe fallback state UNAUTHORIZED_CHANGE state
+PASS safe fallback reason_codes UNAUTHORIZED_CHANGE reason_codes
+PASS safe fallback evidence UNAUTHORIZED_CHANGE evidence
+PASS safe fallback evidence UNAUTHORIZED_CHANGE evidence
+PASS safe fallback evidence UNAUTHORIZED_CHANGE evidence
+PASS safe fallback visual_evidence UNAUTHORIZED_CHANGE visual_evidence
+PASS safe fallback note_id UNAUTHORIZED_CHANGE note_id
+PASS safe fallback cutoff_utc UNAUTHORIZED_CHANGE cutoff_utc
+PASS safe fallback target UNAUTHORIZED_CHANGE target
+PASS safe fallback unknowns UNAUTHORIZED_CHANGE unknowns
+PASS safe fallback next_actions UNAUTHORIZED_CHANGE next_actions
+PASS safe fallback support_refs UNAUTHORIZED_CHANGE $
+PASS safe fallback target UNAUTHORIZED_CHANGE target
+PASS safe fallback target UNAUTHORIZED_CHANGE target
+PASS safe fallback question.en UNAUTHORIZED_CHANGE question
+PASS safe fallback question.question_id UNAUTHORIZED_CHANGE question
+PASS safe fallback question.input_hints_zh UNAUTHORIZED_CHANGE question
+PASS safe fallback question.zh UNAUTHORIZED_CHANGE question
+PASS safe fallback target UNAUTHORIZED_CHANGE target
+PASS safe fallback evidence_index UNAUTHORIZED_CHANGE $
+PASS safe fallback truncated INVALID_OUTPUT $
+PASS safe fallback duplicate INVALID_OUTPUT $
+PASS safe fallback array INVALID_OUTPUT $
+PASS safe fallback timeout TIMEOUT $
+PASS safe fallback missing_key NO_KEY $
+PASS restart [40, 20] T04 offline only, simulated faults 25 network=sent=0 b847f1d62b2e8baf13b9c2f7265c88bf1fd86b175cd026a621febdd896fedda5
+PASS independent A WAIT sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5 2 passages x zh/en
+PASS independent B WAIT sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b 5 passages x zh/en
+PASS independent 5598799 WAIT sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113 1 passages x zh/en
+PASS independent 5598799-drill ASK sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf 1 passages x zh/en
+PASS independent 5522687 DIRECT sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0 1 passages x zh/en
+PASS independent 5587611 WAIT sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9 3 passages x zh/en
+PASS independent 5587611-drill WAIT sha256:541e3bf51e69c77f35228f7c6aa73f9258347b7eb2e617973cbee966ca10c3dc 3 passages x zh/en
+PASS independent 5625401 DIRECT sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b 1 passages x zh/en
+PASS independent CN-01 ASK sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e 1 passages x zh/en
+PASS independent CN-02 DIRECT sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1 1 passages x zh/en
+PASS independent LOCATED PRIORITIZED sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf 1 passages x zh/en
+PASS independent withdrawn WAIT sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf 1 passages x zh/en
+PASS independent BOUNDED_NEGATIVE PRIORITIZED sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf 1 passages x zh/en
+PASS independent PARTIAL WAIT sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf 1 passages x zh/en
+PASS independent WEAK_NEGATIVE WAIT sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf 1 passages x zh/en
+PASS independent WRONG_OBJECT WAIT sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf 1 passages x zh/en
+PASS independent DATE_ONLY WAIT sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf 1 passages x zh/en
+PASS independent NO_REPLY WAIT sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf 1 passages x zh/en
+PASS independent CONFLICT WAIT sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf 1 passages x zh/en
+PASS independent UNKNOWN WAIT sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf 1 passages x zh/en
+PASS 20 snapshots, 40 sheets, 40 Markdown files
+OSM archived events 13 after opening 8 certified pairs=0, denominator=0, no performance estimate
+PASS H1 LOCATED {'kind': 'LOCATED', 'semantic': True, 'included': False, 'fixture': 1, 'network': 0, 'asked': 0, 'sent': False} DRILL_EXCLUDED diff {}
+PASS H2 BOUNDED_NEGATIVE {'kind': 'BOUNDED_NEGATIVE', 'semantic': True, 'included': False, 'fixture': 1, 'network': 0, 'asked': 0, 'sent': False} DRILL_EXCLUDED diff {}
+PASS H3 PARTIAL {'kind': 'PARTIAL', 'semantic': True, 'included': False, 'fixture': 1, 'network': 0, 'asked': 0, 'sent': False} DRILL_EXCLUDED diff {}
+PASS H4 WEAK_NEGATIVE {'kind': 'WEAK_NEGATIVE', 'semantic': True, 'included': False, 'fixture': 1, 'network': 0, 'asked': 0, 'sent': False} DRILL_EXCLUDED diff {}
+PASS H5 WRONG_OBJECT {'kind': 'WRONG_OBJECT', 'semantic': False, 'included': False, 'fixture': 1, 'network': 0, 'asked': 0, 'sent': False} DRILL_EXCLUDED diff {}
+PASS H6 DATE_ONLY {'kind': 'DATE_ONLY', 'semantic': False, 'included': False, 'fixture': 1, 'network': 0, 'asked': 0, 'sent': False} DRILL_EXCLUDED diff {}
+PASS H7 None {'kind': 'NO_REPLY', 'semantic': False, 'included': False, 'fixture': 0, 'network': 0, 'asked': 0, 'sent': False} NO_REPLY diff {}
+PASS ten-table join 7 fixture 6 live=sent=included=0
+PASS H1-H7, socket disabled, no dispatch, no M3 mutation
+A model {'Cringle Street': 0, 'Moat Street': 0, 'NE': 0, 'road work': 0, 'temporary pedestrian paths': 0, 'reopened': 0}
+A API {'Cringle Street': 0, 'Moat Street': 0, 'NE': 0, 'road work': 0, 'temporary pedestrian paths': 0, 'reopened': 0}
+PASS shared model/rule/evaluation/API 4927158 OSM_BENCHMARK sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5
+PASS 2026-09-23T09:34:44Z ['n1', 'n2'] sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5 cache sha256:6778ab92e75b4dc57652c3e8e8703fef9dd79001b2ae418ec3f1989fd7ffce01
+PASS 2026-09-23T17:57:24Z ['n1', 'n2', 'b1', 'b2', 'b3a', 'b3'] sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b cache sha256:54ed7f92734d0e14c494bfac062e578d5537733d2d52e79c7a112f68d75de217
+PASS shared model/rule/evaluation/API 5522687 OSM_BENCHMARK sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0
+PASS shared model/rule/evaluation/API 5587611 OSM_BENCHMARK sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9
+PASS shared model/rule/evaluation/API 5598799 OSM_BENCHMARK sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113
+PASS shared model/rule/evaluation/API 5625401 OSM_BENCHMARK sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b
+PASS shared model/rule/evaluation/API CN-01 DOMAIN_EXTENSION_DEMO sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e
+PASS shared model/rule/evaluation/API CN-02 DOMAIN_EXTENSION_DEMO sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1
+PASS 7 cases, 2 cutoffs, offline only; B kept outside public API
