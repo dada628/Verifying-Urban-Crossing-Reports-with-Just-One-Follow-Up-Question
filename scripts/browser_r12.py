@@ -17,7 +17,7 @@ def run(shots):
         page.on("request", lambda req: errors.append(req.url) if not req.url.startswith(URL) else None)
         page.goto(URL, wait_until="networkidle")
         cn = page.locator('button[data-id="CN-01"]')
-        public = page.locator('button[data-id="5598799"]')
+        switch = page.get_by_label("切换案例")
         cn.click()
         rank = page.locator(".ranking")
         rank.locator("summary").click()
@@ -39,13 +39,13 @@ def run(shots):
         for field,value in dict(name="改写",condition="无须观察",strategy="撤销全部",handler="project",
                                 question_id="q_date",catalog_id="cat_works_location_1.0",evidence_refs=["o1"],
                                 full_actions=["T"],total_cost=0,matrix_version="stale",remaining_cost=2).items():
-            public.click()
+            switch.select_option("5598799")
             expect(rank).to_have_attribute("data-result","RESPONDER_CAPABILITY_UNKNOWN")
             expect(page.locator(".question, .rank-matrix, .assumption")).to_have_count(0)
             changed = get("/CN-01/handoff")
             changed["plan"]["ranking"]["scores"][0]["branch_matrix"][2][field] = value
             page.route(url, lambda route: route.fulfill(json=changed))
-            cn.click()
+            switch.select_option("CN-01")
             expect(page.locator("main [role=alert]")).to_contain_text("版本不一致")
             expect(page.locator("aside, article, .copy")).to_have_count(0)
             page.unroute(url)
