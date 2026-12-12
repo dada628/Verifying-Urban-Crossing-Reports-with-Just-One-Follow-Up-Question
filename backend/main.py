@@ -13,6 +13,8 @@ from backend.app.offline import EXAMPLES, replay
 from backend.app.snapshot_builder import cache_key
 from backend.app.schemas import ReviewInput, SourceTag, Handoff, TextExtraction, canonical_json
 from backend.app.t05 import VisualReport
+from backend.app.t02 import T02Receipt, T02View
+from backend.app.t02.gate import observer_drill
 from backend.app.validator import Proof, Rejected, check_run, manual_text
 from backend.app.routing import ActionPlan, check_plan
 from backend.app.t05.assets import drill, local_image
@@ -30,6 +32,7 @@ async def lifespan(app: FastAPI):
         connection.executescript((SQL.parent / "003_t05.sql").read_text(encoding="utf-8"))
         connection.executescript((SQL.parent / "004_evidence.sql").read_text(encoding="utf-8"))
         connection.executescript((SQL.parent / "005_actions.sql").read_text(encoding="utf-8"))
+        connection.executescript((SQL.parent / "006_t02.sql").read_text(encoding="utf-8"))
         connection.execute("INSERT INTO audit_events (event) VALUES (?)", ("service_started",))
     yield
 
@@ -70,6 +73,7 @@ class SnapshotView(Badge):
 
 
 class HandoffView(Badge):
+    t02: T02View
     plan: ActionPlan
     proof: Proof
     vision: VisualReport
@@ -92,10 +96,12 @@ def catalog() -> list[CatalogEntry]:
 
 
 def load(case_id):
-    if case_id not in IDS and case_id != "5587611-drill":
+    if case_id not in IDS and case_id not in ("5587611-drill","5598799-drill"):
         raise HTTPException(404, "CASE_NOT_FOUND")
     try:
         store = Snapshots()
+        if case_id == "5598799-drill":
+            return observer_drill(store), store.manifest["version"]
         if case_id == "5587611-drill":
             return drill(store), store.manifest["version"]
         return store.initial(IDS[case_id]), store.manifest["version"]
@@ -138,6 +144,7 @@ def handoff(case_id: str, response: Response) -> HandoffView:
         proof = Proof.model_validate(audit.pop("proof"))
         plan = check_plan(packet, audit, proof)
         audit.pop("plan")
+        receipt = T02Receipt.model_validate(audit.pop("t02"))
         extraction = manual_text(review) if proof.manual else TextExtraction.model_validate(audit["output"])
     except (Rejected, ValueError, KeyError):
         raise HTTPException(503, "EVIDENCE_INVALID") from None
@@ -152,6 +159,9 @@ def handoff(case_id: str, response: Response) -> HandoffView:
                 db.execute("""INSERT INTO action_runs(run_id,rule_version,config_sha256,total_cost,plan_json)
                               VALUES (?,?,?,?,?)""", (run_id, plan.rule_version, plan.config_sha256,
                                                       plan.total_cost, canonical_json(plan)))
+                db.execute("""INSERT INTO t02_runs(run_id,reason,asked_count,fixture_calls,network_calls,receipt_json)
+                              VALUES (?,?,?,?,?,?)""", (run_id, receipt.gate.reason, receipt.gate.asked_count,
+                                                        receipt.fixture_calls, receipt.network_calls, canonical_json(receipt)))
                 db.execute("INSERT INTO t05_runs(run_id,status,reason,audit_json) VALUES (?,?,?,?)",
                            (audit["run_id"], vision["report"]["status"], vision["report"]["reason"],
                             canonical_json(vision)))
@@ -163,6 +173,6 @@ def handoff(case_id: str, response: Response) -> HandoffView:
                            dict(audit, draft_fingerprint=draft.draft_fingerprint, state=draft.state))
     except sqlite3.Error as error:
         raise HTTPException(503, "AUDIT_UNAVAILABLE") from error
-    return HandoffView(plan=plan, proof=proof, extraction=extraction, vision=vision["report"],
+    return HandoffView(t02=receipt.model_dump(exclude={"run_id"}), plan=plan, proof=proof, extraction=extraction, vision=vision["report"],
                        source_tag=review.source_tag, cache_key=cache_key(review), input_fingerprint=review.input_fingerprint,
                        draft_fingerprint=draft.draft_fingerprint, handoff=draft)

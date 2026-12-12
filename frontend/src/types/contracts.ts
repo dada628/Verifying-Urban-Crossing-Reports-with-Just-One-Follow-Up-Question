@@ -27,6 +27,24 @@ export interface Attachment {
   status: "not_verified" | "verified" | "unavailable";
 }
 
+export interface Attestation {
+  note_id: number | string;
+  cutoff_utc: string;
+  input_fingerprint: string;
+  evidence_id: string;
+  provenance: string;
+  source_tag: string;
+  observer_id: string;
+  on_site: boolean;
+  can_identify: boolean;
+  object_refs: Array<string>;
+  coordinates: Coordinates;
+  sector: "around" | "east";
+  radius_m: number;
+  observed_at: string;
+  visible_at: string;
+}
+
 export interface BranchEvaluation {
   branch_id: string;
   tier: BranchTier;
@@ -35,6 +53,11 @@ export interface BranchEvaluation {
 }
 
 export type BranchTier = "INFORMATIVE" | "DEGRADED_FALLBACK";
+
+export interface Check {
+  index: number;
+  code: string;
+}
 
 export interface Coordinates {
   lat: number;
@@ -125,6 +148,22 @@ export interface Proof {
   distance_m: number | null;
 }
 
+export interface Qualification {
+  note_id: number | string;
+  cutoff_utc: string;
+  input_fingerprint: string;
+  source_tag: string;
+  declared: Responder;
+  sector: "around" | "east";
+  radius_m: number;
+  window_start: string;
+  proof: Attestation | null;
+  verified: boolean;
+  reason: string;
+  asked_count: 0 | 1;
+  remaining: 0 | 1;
+}
+
 export interface Question {
   question_id: string;
   zh: string;
@@ -177,7 +216,7 @@ export interface ReplyExtraction {
 }
 
 export interface Responder {
-  observation_capability: "unknown" | "verified" | "unavailable";
+  observation_capability: "unknown" | "verified" | "verified_on_site" | "unavailable";
 }
 
 export interface ReviewInput {
@@ -235,6 +274,21 @@ export interface Segment {
 
 export type SourceTag = "OSM_BENCHMARK" | "OSM_HOLDOUT" | "DOMAIN_EXTENSION_DEMO" | "SYNTHETIC_DRILL";
 
+export interface T02View {
+  gate: Qualification;
+  mode: "offline_replay" | "live_model";
+  prompt_version?: "t02-1.0";
+  catalog_hash?: string;
+  prompt_hash?: string | null;
+  output_hash?: string | null;
+  fixture_calls?: 0 | 1;
+  network_calls?: 0 | 1;
+  sent?: 0;
+  replies?: 0;
+  candidates: Array<QuestionCandidate>;
+  checks: Array<Check>;
+}
+
 export interface TextExtraction {
   note_id: number | string;
   cutoff_utc: string;
@@ -287,3 +341,88 @@ export const actionRules = {
   ]
 } as const;
 export const configHash = "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609";
+export const t02Rules = {
+  "forms": [
+    {
+      "sector": "around",
+      "catalog": "cat_nearby_location_1.0",
+      "zh": "你对标注点附近同一处过街点的定位核查结果是什么？",
+      "en": "What did your location check find for the same crossing near this map pin?",
+      "missing_fact": "nearby_identity_location",
+      "INFORMATIVE": [
+        "LOCATED",
+        "BOUNDED_NEGATIVE"
+      ],
+      "DEGRADED_FALLBACK": [
+        "PARTIAL",
+        "WEAK_NEGATIVE",
+        "WRONG_OBJECT",
+        "CONFLICT",
+        "NO_REPLY"
+      ]
+    },
+    {
+      "sector": "east",
+      "catalog": "cat_nearby_location_1.0",
+      "zh": "标注点以东 30 米内同一处过街设施的核查结果是什么？",
+      "en": "What did your check find for the same crossing within 30 m east of the pin?",
+      "missing_fact": "nearby_identity_location",
+      "INFORMATIVE": [
+        "LOCATED",
+        "BOUNDED_NEGATIVE"
+      ],
+      "DEGRADED_FALLBACK": [
+        "PARTIAL",
+        "WEAK_NEGATIVE",
+        "WRONG_OBJECT",
+        "CONFLICT",
+        "NO_REPLY"
+      ]
+    },
+    {
+      "sector": "around",
+      "catalog": "cat_works_location_1.0",
+      "zh": "施工期间标注点附近同一处过街点的位置核查结果是什么？",
+      "en": "What did your location check find for the same crossing near the pin during construction?",
+      "missing_fact": "works_location",
+      "INFORMATIVE": [
+        "SAME_CROSSING_RELOCATED",
+        "ORIGINAL_CROSSING_CONFIRMED"
+      ],
+      "DEGRADED_FALLBACK": [
+        "PARTIAL_SITE_OBSERVATION",
+        "NO_REPLY",
+        "WRONG_OR_UNRELATED",
+        "UNVERIFIABLE",
+        "CONFLICT"
+      ]
+    },
+    {
+      "sector": "east",
+      "catalog": "cat_works_location_1.0",
+      "zh": "施工期间标注点以东 30 米内同一处过街点的位置核查结果是什么？",
+      "en": "What did your location check find for the same crossing within 30 m east of the pin during construction?",
+      "missing_fact": "works_location",
+      "INFORMATIVE": [
+        "SAME_CROSSING_RELOCATED",
+        "ORIGINAL_CROSSING_CONFIRMED"
+      ],
+      "DEGRADED_FALLBACK": [
+        "PARTIAL_SITE_OBSERVATION",
+        "NO_REPLY",
+        "WRONG_OR_UNRELATED",
+        "UNVERIFIABLE",
+        "CONFLICT"
+      ]
+    }
+  ],
+  "zh": [
+    "找到同一处过街点时，标出坐标或写明路口哪一侧与附近地标，并注明观察日期。",
+    "未找到时，注明观察日期、已查路侧或路段及有无遮挡。只写实际看过的范围，标明未看清区域。"
+  ],
+  "en": [
+    "If found, give coordinates or the junction side and nearby landmark, with the observation date.",
+    "If not found, give the observation date, side or stretch checked and any obstructions. Describe only the area you saw and mark any areas you could not see."
+  ],
+  "digest": "sha256:09cee1247c00ce0d9ad729f0d44e6da8a0354394e0b5cf566f918afd3fc0e040"
+} as const;

@@ -17,8 +17,7 @@ from .validation import CATALOG_SHA, Check, EN, ZH, catalogs, fixture, options, 
 TEMPLATE = Path(__file__).with_name("template.txt").read_text("utf8").strip()
 
 
-class T02Receipt(Contract):
-    run_id: Id
+class T02View(Contract):
     gate: Qualification
     mode: Literal["offline_replay", "live_model"]
     prompt_version: Literal["t02-1.0"] = "t02-1.0"
@@ -31,6 +30,10 @@ class T02Receipt(Contract):
     replies: Literal[0] = 0
     candidates: list[QuestionCandidate]
     checks: list[Check]
+
+
+class T02Receipt(T02View):
+    run_id: Id
 
 
 def messages(gate, facts):
