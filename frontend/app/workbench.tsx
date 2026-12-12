@@ -80,6 +80,7 @@ function Detail({entry,view}:{entry:Entry;view:View}) {
         <div className="refs">原文依据 {h.evidence.map(id=><a href={"#ref-"+id} key={id}>{id}</a>)}</div>
         <details className="trace"><summary>查看指纹与判定依据</summary>
           <p>{entry.mode} · {h.reason_codes[0]}</p><p>输入指纹</p><code>{s.input_fingerprint}</code><p>草稿指纹</p><code>{view.draft_fingerprint}</code>
+          <p>截点缓存键</p><code>{view.cache_key}</code>
         </details>
       </div>
     </aside>

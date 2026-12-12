@@ -5,6 +5,8 @@ from pathlib import Path
 
 from .schemas import Handoff, LockReceipt, ReviewInput, input_fingerprint
 from .offline import replay
+from .archives import archive_history, first_history
+from .snapshot_builder import SnapshotBuilder
 
 ROOT = Path(__file__).resolve().parents[2]
 BENCHMARKS = (4927158, 5522687, 5587611, 5598799, 5625401)
@@ -24,6 +26,8 @@ class Snapshots:
         if sha256(raw).hexdigest() != MANIFEST_SHA256:
             raise ValueError("MANIFEST_MISMATCH")
         self.manifest = json.loads(raw)
+        self.captures = json.loads(self.checked("cases/sources.json"))["capture"]
+        self.demo_created = json.loads(self.checked("cases/domain_extensions/origin.json"))["created_utc"]
 
     def checked(self, relative):
         digest = self.manifest["sha256"][relative]
@@ -45,7 +49,11 @@ class Snapshots:
         if (original.input_fingerprint != record["input_fingerprint"] or record["source_tag"] != expected
                 or original.cutoff_utc != record["cutoff_utc"] or record["path"] != FIRST[note]):
             raise ValueError("INPUT_MISMATCH")
-        derived = original.model_dump(mode="json")
+        builder = SnapshotBuilder(first_history(original, self.captures, self.demo_created))
+        built = builder.build(record["cutoff_utc"])
+        if built != original:
+            raise ValueError("FIRST_PROJECTION_MISMATCH")
+        derived = built.model_dump(mode="json")
         for ref in derived["attachment_refs"]:
             url = ref["url"]
             if url in unavailable:
@@ -66,7 +74,10 @@ class Snapshots:
                 or receipt.prompt_version != "prompt-spec-1.0"
                 or receipt.draft_fingerprint != replay(a).handoff.draft_fingerprint):
             raise ValueError("WRONG_LOCK")
-        b = ReviewInput.from_benchmark(json.loads(self.checked(LATER)))
+        history = archive_history(a, json.loads(self.checked("cases/dev_benchmarks/4927158.json")), [], self.captures)
+        b = SnapshotBuilder(history).build("2026-09-23T17:57:24Z")
+        if b != ReviewInput.from_benchmark(json.loads(self.checked(LATER))):
+            raise ValueError("HISTORY_PROJECTION_MISMATCH")
         if (b.note_id != a.note_id or b.cutoff_utc <= a.cutoff_utc
                 or b.allowed_segments[:len(a.allowed_segments)] != a.allowed_segments
                 or b.input_fingerprint != self.manifest["later_fingerprint"]):

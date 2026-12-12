@@ -10,6 +10,7 @@ from fastapi import FastAPI, HTTPException, Response
 from pydantic import BaseModel, ConfigDict
 from backend.app.snapshots import Snapshots
 from backend.app.offline import EXAMPLES, replay
+from backend.app.snapshot_builder import cache_key
 from backend.app.schemas import ReviewInput, SourceTag, Handoff, RunAudit
 
 DATABASE = Path(__file__).resolve().parent / "audit.sqlite3"
@@ -56,9 +57,11 @@ class CatalogEntry(Badge):
 
 class SnapshotView(Badge):
     snapshot: ReviewInput
+    cache_key: str
 
 
 class HandoffView(Badge):
+    cache_key: str
     input_fingerprint: str
     draft_fingerprint: str
     handoff: Handoff
@@ -91,7 +94,7 @@ def load(case_id):
 def snapshot(case_id: str, response: Response) -> SnapshotView:
     response.headers["Cache-Control"] = "no-store"
     review, _ = load(case_id)
-    return SnapshotView(source_tag=review.source_tag, snapshot=review)
+    return SnapshotView(source_tag=review.source_tag, snapshot=review, cache_key=cache_key(review))
 
 
 @app.get("/api/cases/{case_id}/handoff")
@@ -113,5 +116,5 @@ def handoff(case_id: str, response: Response) -> HandoffView:
                             draft_fingerprint=draft.draft_fingerprint, state=draft.state))
     except sqlite3.Error as error:
         raise HTTPException(503, "AUDIT_UNAVAILABLE") from error
-    return HandoffView(source_tag=review.source_tag, input_fingerprint=review.input_fingerprint,
+    return HandoffView(source_tag=review.source_tag, cache_key=cache_key(review), input_fingerprint=review.input_fingerprint,
                        draft_fingerprint=draft.draft_fingerprint, handoff=draft)

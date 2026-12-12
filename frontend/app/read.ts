@@ -2,7 +2,7 @@ import type { ReviewInput, Handoff } from "../src/types/contracts";
 
 type Badge = { source_tag: ReviewInput["source_tag"]; mode: "offline_replay" };
 export type Entry = Badge & {case_id: string; checkpoint: string; title: string};
-export type View = {snapshot: ReviewInput; handoff: Handoff; draft_fingerprint: string};
+export type View = {snapshot: ReviewInput; handoff: Handoff; draft_fingerprint: string; cache_key: string};
 
 async function get<T>(route: string, signal?: AbortSignal): Promise<T> {
   const base = typeof window === "undefined" ? "http://127.0.0.1:8000" : "";
@@ -25,18 +25,19 @@ export async function list() {
 export async function read(entry: Entry, signal?: AbortSignal): Promise<View> {
   const path = "/" + encodeURIComponent(entry.case_id);
   const [a,b] = await Promise.all([
-    get<Badge & {snapshot: ReviewInput}>(path + "/snapshot",signal),
-    get<Badge & {handoff: Handoff; input_fingerprint: string; draft_fingerprint: string}>(path + "/handoff",signal),
+    get<Badge & {snapshot: ReviewInput; cache_key: string}>(path + "/snapshot",signal),
+    get<Badge & {handoff: Handoff; input_fingerprint: string; draft_fingerprint: string; cache_key: string}>(path + "/handoff",signal),
   ]);
   const s = a.snapshot, h = b.handoff;
   if (!s.allowed_segments.length) throw new Error("EMPTY_SNAPSHOT");
   if (String(s.note_id) !== entry.case_id || s.note_id !== h.note_id || s.cutoff_utc !== h.cutoff_utc ||
+      !a.cache_key || a.cache_key !== b.cache_key ||
       s.input_fingerprint !== b.input_fingerprint || s.source_tag !== entry.source_tag ||
       [a,b,entry].some(x => x.mode !== "offline_replay" || x.source_tag !== s.source_tag) ||
       !h.evidence.every(id => s.allowed_segments.some(segment => segment.segment_id === id))) {
     throw new Error("MISMATCH");
   }
-  return {snapshot:s, handoff:h, draft_fingerprint:b.draft_fingerprint};
+  return {snapshot:s, handoff:h, draft_fingerprint:b.draft_fingerprint,cache_key:a.cache_key};
 }
 
 export function message(error: unknown) {
