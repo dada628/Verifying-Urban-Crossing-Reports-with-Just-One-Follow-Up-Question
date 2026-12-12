@@ -136,11 +136,32 @@ def validate_event(event, trusted):
 CERTIFIED_PAIRS = frozenset()
 
 
+def verified_thread(event):
+    """Require both reviewed question correspondence and a byte-pinned public comment."""
+    from ..snapshots import BENCHMARKS, Snapshots
+    lock=event.lock
+    if (event.source!=REAL or lock.source!=REAL or lock.source_tag!="OSM_BENCHMARK"
+            or lock.note_id not in BENCHMARKS or event.note_id!=lock.note_id
+            or event.question_id!=lock.question.question_id or lock.question_hash!=sha256_json(lock.question)
+            or event.event!="reply" or len(event.segments)!=1):
+        return False
+    seg=event.segments[0]
+    if not (lock.cutoff_utc<=lock.locked_at<seg.occurred_at_utc<=seg.visible_at_utc<=event.as_of<lock.timeout_at):
+        return False
+    archive=Snapshots()
+    raw=json.loads(archive.checked(f"cases/dev_benchmarks/{event.note_id}.json"))
+    pair=(event.note_id,lock.input_fingerprint,lock.question_hash,lock.locked_at,event.source_ref)
+    return (pair in CERTIFIED_PAIRS and raw["note_id"]==event.note_id
+            and any(c["event"]=="commented" and c["source_id"]==event.source_ref==seg.segment_id
+                    and c["visible_at_utc"]==seg.occurred_at_utc==seg.visible_at_utc
+                    and c["text"]==seg.text for c in raw["comments"]))
+
+
 def denominator(event, matches):
     if event.event=="timeout":
         return False,"NO_REPLY"
     if event.source!=REAL or event.lock.source_tag!="OSM_BENCHMARK":
         return False,"DRILL_EXCLUDED"
-    if sha256_json(event) not in CERTIFIED_PAIRS:
+    if not verified_thread(event):
         return False,"NO_VERIFIED_THREAD_PAIR"
     return (True,"INCLUDED") if matches else (False,"UNRELATED")

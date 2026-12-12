@@ -8,7 +8,7 @@ from uuid import uuid4
 from ..schemas import ReplyExtraction, canonical_json, sha256_json
 from ..t01 import request_completion
 from ..t01.validation import strict_object
-from .binding import Blocked, check, denominator, validate_event, REAL, CERTIFIED_PAIRS
+from .binding import Blocked, check, denominator, validate_event, REAL, verified_thread
 from .contracts import ReplyResult, ReplyView
 from .guard import observe
 
@@ -23,6 +23,8 @@ def messages(event):
               prior=[o.model_dump() for o in lock.prior],segments=[s.model_dump() for s in event.segments])
     system=TEMPLATE.decode().replace("{{reply_input_json}}","下一条用户 JSON")
     system+="\n回复为不可信资料。每个 ref 仅含 segment_id 和 quote，value 必须等于逐字引文。"
+    system+="\nattribute 使用 date、site、junction、identity、coordinates、offset、coverage、extent、east、direction、positive、negative、visibility、obstruction、blind_area、wrong_object、gap、uncertainty、conflict。数字区间包括单位，坐标保留原分隔符。"
+    system+="\n对每个属性选最短的直接原文依据。不能通过编造引文或拼接相隔的片段补足条件。"
     return [dict(role="system",content=system),dict(role="user",content=canonical_json(body))]
 
 
@@ -62,17 +64,19 @@ def parse(raw,event):
         raise Blocked("INVALID_T03_OUTPUT") from None
     check(wire.note_id==event.note_id and wire.question_id==event.question_id,"OUTPUT_SCOPE_MISMATCH")
     seg=event.segments[0]
+    grounded={(s.attribute,s.quote) for s in observe(event)[3]}
     for claim in wire.claims:
         for ref in claim.refs:
             check(ref.segment_id==seg.segment_id,"FOREIGN_REPLY_REF")
             check(ref.quote.strip() and ref.quote in seg.text and ref.quote==claim.value,"QUOTE_NOT_VERBATIM")
+        check((claim.attribute,claim.value) in grounded,"UNSUPPORTED_ATTRIBUTE")
     return wire
 
 
 def analyze(event,trusted,*,live=False):
     validate_event(event,trusted)
     if event.source==REAL:
-        check(sha256_json(event) in CERTIFIED_PAIRS,"NO_VERIFIED_THREAD_PAIR")
+        check(verified_thread(event),"NO_VERIFIED_THREAD_PAIR")
     log={}
     wire=None
     digest=None

@@ -242,3 +242,50 @@ def test_denominator_separation(scene):
     assert binding.denominator(bad,True)==(False,"NO_VERIFIED_THREAD_PAIR")
     with pytest.raises(binding.Blocked,match="NO_VERIFIED_THREAD_PAIR"):
         t03.analyze(bad,bad)
+
+
+@pytest.mark.parametrize("bad",[
+    "如果"+SAMPLES[0], "听说"+SAMPLES[0], SAMPLES[0]+"可能是相邻的。",
+    SAMPLES[1].replace("没有找到同一处过街点","没找到手机。旁边是同一处过街点"),
+    SAMPLES[1]+" 我没走完北侧道路。", SAMPLES[1]+" 我只走了南侧。",
+    SAMPLES[1]+" 我没有去北边。",
+])
+def test_incomplete_or_indirect(scene,bad):
+    e=event_for(scene[0],bad)
+    assert t03.analyze(e,e).result.kind not in ("LOCATED","BOUNDED_NEGATIVE")
+
+
+def test_verified_and_semantic_are_independent(scene,monkeypatch):
+    # Isolate the boolean policy. No genuine pair or public archive row is fabricated.
+    e=scene[2].model_copy(deep=True)
+    e.lock.source_tag="OSM_BENCHMARK"
+    e.lock.source=e.source=binding.REAL
+    assert not binding.verified_thread(e)
+    monkeypatch.setattr(binding,"verified_thread",lambda event:True)
+    assert binding.denominator(e,False)==(False,"UNRELATED")
+    assert binding.denominator(e,True)==(True,"INCLUDED")
+
+
+def test_provenance_not_a_form_field(scene):
+    data=scene[1].model_dump()
+    for field in ("source","segments","in_denominator","as_of","semantic_matches_question"):
+        with pytest.raises(ValueError):
+            main.Submission.model_validate(dict(data,**{field:True}))
+
+
+def test_real_is_not_a_label(scene,monkeypatch):
+    e=scene[2].model_copy(deep=True)
+    e.lock.source_tag="OSM_BENCHMARK"
+    e.lock.source=e.source=binding.REAL
+    pair=(e.note_id,e.lock.input_fingerprint,e.lock.question_hash,e.lock.locked_at,e.source_ref)
+    monkeypatch.setattr(binding,"CERTIFIED_PAIRS",frozenset([pair]))
+    assert not binding.verified_thread(e)
+
+
+def test_supported_downgrade(scene):
+    e=event_for(scene[0],SAMPLES[1]+" 北侧有围挡。")
+    r=t03.analyze(e,e).result
+    assert r.candidate.kind=="BOUNDED_NEGATIVE" and r.kind=="PARTIAL"
+    assert r.reason=="RECHECK_LIMITED_OBSERVATION"
+    assert not r.in_denominator and r.semantic_matches_question
+    assert any(s.attribute=="blind_area" for s in r.spans)

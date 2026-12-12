@@ -36,7 +36,7 @@ const names:Record<string,string>={
   WEAK_NEGATIVE:"未见，范围不足",WRONG_OBJECT:"目标不符",CONFLICT:"证据冲突",
   DATE_ONLY:"仅有日期",UNKNOWN:"仍需人工复核",NO_REPLY:"模拟超时未回"
 };
-const fields:Record<string,string>={date:"日期",coordinates:"坐标",offset:"偏移",site:"地点",junction:"路口",
+const fields:Record<string,string>={date:"日期",direction:"方位",coordinates:"坐标",offset:"偏移",site:"地点",junction:"路口",
   identity:"对象",visibility:"视线",coverage:"查找范围",extent:"覆盖程度",east:"方向",gap:"缺口",
   blind_area:"盲区描述",obstruction:"遮挡",negative:"未见",positive:"位置描述",uncertainty:"不确定",
   wrong_object:"对象不符",conflict:"冲突",position:"定位",manual_review:"人工核验"};
