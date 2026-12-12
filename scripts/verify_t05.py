@@ -59,6 +59,8 @@ def run(out, live, fetch):
             if key == DEMO:
                 assert packet.handoff.state == "WAIT" and packet.review.source_tag == "SYNTHETIC_DRILL"
             if key in ("4927158", "4927158-B", "5587611"):
+                assert report["reason"] == "NO_CACHED_IMAGE"
+                assert report["visible_at_utc"] == review.allowed_segments[0].visible_at_utc
                 assert packet.handoff.state == "WAIT"
         print(key, report["source_tag"], report["origin"], report["status"], report["reason"],
               "T01", audit["output"]["obstruction_hint"], "T05", report["visual_obstruction_signal"],

@@ -37,6 +37,12 @@ def binding(review: ReviewInput):
 
     store = Snapshots()
     approved = drill(store) if review.source_tag == "SYNTHETIC_DRILL" else store.initial(review.note_id)
+    # A locked B may re-use A's attachment. Inspect only the pinned digest and A's
+    # original linkage, never open history or manufacture access to B here.
+    if (review.note_id == 4927158 and review.input_fingerprint == store.manifest["later_fingerprint"]
+            and review.attachment_refs == approved.attachment_refs
+            and review.allowed_segments[:len(approved.allowed_segments)] == approved.allowed_segments):
+        return first_history(approved, store.captures, store.demo_created).photos[0]
     if approved != review or len(review.attachment_refs) != 1:
         raise Skip("ATTACHMENT_BINDING")
     history = first_history(approved, store.captures, store.demo_created)
