@@ -48,7 +48,7 @@ def run(live_case, out):
             record = dict(audit=audit, messages=prompt)
             if out:
                 (out / f"{key}.json").write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n",
-                                                 encoding="utf-8")
+                                                 encoding="utf-8", newline="\n")
             elif live_case:
                 print(json.dumps(record, ensure_ascii=False))
         segments = {s.segment_id: s for s in review.allowed_segments}
