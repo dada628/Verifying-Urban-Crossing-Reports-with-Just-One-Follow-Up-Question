@@ -7,6 +7,8 @@ from pathlib import Path
 from pydantic import TypeAdapter
 from backend.app.t05 import VisualReport
 from backend.app.validator import Proof
+from backend.app.routing import ActionPlan
+from backend.app.action_costs import FILE, DIGEST
 
 from backend.app.schemas import (
     LockReceipt, QuestionCandidates, ReplayEvent, ReplyExtraction,
@@ -15,7 +17,7 @@ from backend.app.schemas import (
 
 TARGET = Path(__file__).resolve().parents[1] / "frontend/src/types/contracts.ts"
 ROOTS = (ReviewPacket | QuestionCandidates | ReplyExtraction | TextExtraction |
-         VisualExtraction | ReplayEvent | LockReceipt | RunAudit | VisualReport | Proof)
+         VisualExtraction | ReplayEvent | LockReceipt | RunAudit | VisualReport | Proof | ActionPlan)
 
 
 def type_name(schema: dict) -> str:
@@ -47,7 +49,9 @@ def render() -> str:
         else:
             lines.append(f"export type {name} = {type_name(schema)};")
         lines.append("")
-    return "\n".join(lines)
+    lines.append("export const actionRules = " + FILE.read_text(encoding="utf8").strip() + " as const;")
+    lines.append(f'export const configHash = "sha256:{DIGEST}";')
+    return "\n".join(lines) + "\n"
 
 
 if __name__ == "__main__":

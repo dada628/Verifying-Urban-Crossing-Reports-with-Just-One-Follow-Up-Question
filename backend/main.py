@@ -14,6 +14,7 @@ from backend.app.snapshot_builder import cache_key
 from backend.app.schemas import ReviewInput, SourceTag, Handoff, TextExtraction, canonical_json
 from backend.app.t05 import VisualReport
 from backend.app.validator import Proof, Rejected, check_run, manual_text
+from backend.app.routing import ActionPlan, check_plan
 from backend.app.t05.assets import drill, local_image
 from hashlib import sha256
 
@@ -28,6 +29,7 @@ async def lifespan(app: FastAPI):
         connection.executescript((SQL.parent / "002_t01.sql").read_text(encoding="utf-8"))
         connection.executescript((SQL.parent / "003_t05.sql").read_text(encoding="utf-8"))
         connection.executescript((SQL.parent / "004_evidence.sql").read_text(encoding="utf-8"))
+        connection.executescript((SQL.parent / "005_actions.sql").read_text(encoding="utf-8"))
         connection.execute("INSERT INTO audit_events (event) VALUES (?)", ("service_started",))
     yield
 
@@ -68,6 +70,7 @@ class SnapshotView(Badge):
 
 
 class HandoffView(Badge):
+    plan: ActionPlan
     proof: Proof
     vision: VisualReport
     extraction: TextExtraction
@@ -133,6 +136,8 @@ def handoff(case_id: str, response: Response) -> HandoffView:
         check_run(run_id, review, audit)
         draft = packet.handoff
         proof = Proof.model_validate(audit.pop("proof"))
+        plan = check_plan(packet, audit, proof)
+        audit.pop("plan")
         extraction = manual_text(review) if proof.manual else TextExtraction.model_validate(audit["output"])
     except (Rejected, ValueError, KeyError):
         raise HTTPException(503, "EVIDENCE_INVALID") from None
@@ -144,6 +149,9 @@ def handoff(case_id: str, response: Response) -> HandoffView:
             if draft:
                 db.execute("INSERT INTO evidence_runs(run_id,proof_json,decision_json,draft_json) VALUES (?,?,?,?)",
                            (run_id, canonical_json(proof), canonical_json(packet.decision), canonical_json(draft)))
+                db.execute("""INSERT INTO action_runs(run_id,rule_version,config_sha256,total_cost,plan_json)
+                              VALUES (?,?,?,?,?)""", (run_id, plan.rule_version, plan.config_sha256,
+                                                      plan.total_cost, canonical_json(plan)))
                 db.execute("INSERT INTO t05_runs(run_id,status,reason,audit_json) VALUES (?,?,?,?)",
                            (audit["run_id"], vision["report"]["status"], vision["report"]["reason"],
                             canonical_json(vision)))
@@ -155,6 +163,6 @@ def handoff(case_id: str, response: Response) -> HandoffView:
                            dict(audit, draft_fingerprint=draft.draft_fingerprint, state=draft.state))
     except sqlite3.Error as error:
         raise HTTPException(503, "AUDIT_UNAVAILABLE") from error
-    return HandoffView(proof=proof, extraction=extraction, vision=vision["report"],
+    return HandoffView(plan=plan, proof=proof, extraction=extraction, vision=vision["report"],
                        source_tag=review.source_tag, cache_key=cache_key(review), input_fingerprint=review.input_fingerprint,
                        draft_fingerprint=draft.draft_fingerprint, handoff=draft)

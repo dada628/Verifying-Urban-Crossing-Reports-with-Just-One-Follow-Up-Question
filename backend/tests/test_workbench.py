@@ -123,3 +123,58 @@ def test_snapshot_failure_preserves_privacy(error, code, monkeypatch):
         with pytest.raises(HTTPException) as err:
             method("CN-01", Response())
         assert err.value.status_code == 503 and err.value.detail == code
+
+@pytest.mark.parametrize("field", ["lines", "cost", "duplicate", "risk", "version", "withdraw", "cross"])
+def test_refuse_modified_plan_before_writing(field, local_db, monkeypatch):
+    original = main.replay
+
+    def changed(*args, **kwargs):
+        packet = original(*args, **kwargs)
+        plan = kwargs["audit"]["plan"]
+        if field == "lines":
+            plan["lines"].pop()
+            plan["total_cost"] -= 1
+        if field == "cost":
+            plan["lines"][0]["cost"] += 1
+            plan["total_cost"] += 1
+        if field == "duplicate":
+            plan["lines"].append(plan["lines"][0])
+        if field == "risk":
+            plan["risks"] = []
+            plan["high_obstruction_risk"] = False
+        if field == "version":
+            plan["rule_version"] = kwargs["audit"]["rule_version"] = "changed"
+        if field == "withdraw":
+            packet.decision.pending_actions.remove("T")
+        if field == "cross":
+            plan["risks"][0]["segment_id"] = "b2"
+        return packet
+
+    monkeypatch.setattr(main, "replay", changed)
+    with pytest.raises(HTTPException) as err:
+        main.handoff("5587611", Response())
+    assert err.value.detail == "EVIDENCE_INVALID"
+    with closing(sqlite3.connect(local_db)) as db:
+        for table in ("t01_runs","t05_runs","review_runs","evidence_runs","action_runs"):
+            assert db.execute("SELECT count(*) FROM "+table).fetchone() == (0,)
+
+
+def test_plan_matches_audit(local_db):
+    view = main.handoff("5587611", Response())
+    with closing(sqlite3.connect(local_db)) as db:
+        version, cost, raw, dec = db.execute("""SELECT r.rule_version,a.total_cost,a.plan_json,e.decision_json
+            FROM review_runs r JOIN action_runs a USING(run_id) JOIN evidence_runs e USING(run_id)""").fetchone()
+        assert cost == view.plan.total_cost == 4 and version == view.plan.rule_version
+        assert json.loads(raw) == view.plan.model_dump()
+        assert [line.action for line in view.plan.lines] == json.loads(dec)["pending_actions"]
+
+
+def test_failed_insert_rolls_back_all_audits(local_db):
+    with closing(sqlite3.connect(local_db)) as db, db:
+        db.execute("CREATE TRIGGER reject_action BEFORE INSERT ON action_runs BEGIN SELECT RAISE(ABORT,'reject'); END")
+    with pytest.raises(HTTPException) as err:
+        main.handoff("5587611", Response())
+    assert err.value.detail == "AUDIT_UNAVAILABLE"
+    with closing(sqlite3.connect(local_db)) as db:
+        for table in ("t01_runs","t05_runs","review_runs","evidence_runs","action_runs"):
+            assert db.execute("SELECT count(*) FROM "+table).fetchone() == (0,)

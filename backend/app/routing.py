@@ -130,3 +130,20 @@ def route(review: ReviewInput, facts: Extraction, *, degraded=False):
                       lines=[ActionLine(action=k, cost=UNITS[k]["cost"]) for k in actions],
                       total_cost=cost(actions))
     return signals, q, plan
+
+
+def check_plan(packet, audit, proof):
+    """Last check at the write boundary, independent of the projection supplied for display."""
+    from .action_costs import load_rules
+    from .schemas import ReviewPacket
+    load_rules()
+    ReviewPacket.model_validate(packet)
+    signals, candidate, expected = route(packet.review, packet.extraction, degraded=proof.manual)
+    plan = ActionPlan.model_validate(audit["plan"])
+    if (plan != expected or audit["rule_version"] != VERSION or signals != packet.signals
+            or candidate != packet.candidate or plan.support_refs != proof.support_refs
+            or proof.manual != (audit["result"] == "REJECTED")
+            or plan.state != packet.decision.state or plan.reason != packet.decision.reason_codes[0]
+            or [line.action for line in plan.lines] != packet.decision.pending_actions):
+        raise ValueError("ACTION_PLAN_MISMATCH")
+    return plan
