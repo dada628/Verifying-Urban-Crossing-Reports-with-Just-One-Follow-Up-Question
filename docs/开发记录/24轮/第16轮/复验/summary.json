@@ -1,0 +1,291 @@
+[
+  {
+    "name": "A",
+    "state": "WAIT",
+    "cost": 4,
+    "actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "source": "OSM_BENCHMARK",
+    "prompt_receipt": "sha256:57cfefffc6cfe538695dbac28cba05fdcd0357d901c5964c9291819513aaf047",
+    "input": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+    "output": "sha256:2d3bb0fb22d8de40e9ad70d2cac58fd3e618529fe46aa78e3077664b85f2f7de"
+  },
+  {
+    "name": "B",
+    "state": "WAIT",
+    "cost": 4,
+    "actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "source": "OSM_BENCHMARK",
+    "prompt_receipt": "sha256:2fd75d0045990c00f0c60185a4ec1cc24341654ceafc3b4572aaaa9333509dec",
+    "input": "sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b",
+    "output": "sha256:a2338cf3731745d3398b718e4dffdfa9e0b2f7f0bf191e1ac280e164536ab46d"
+  },
+  {
+    "name": "5598799",
+    "state": "WAIT",
+    "cost": 4,
+    "actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "source": "OSM_BENCHMARK",
+    "prompt_receipt": "sha256:d4d17ce16009c6c92d0cebb240684e86d4b65a607322c4270918ea61628ad174",
+    "input": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+    "output": "sha256:b14534472349a987b2855512ad46f1042751bc45d2d91308eb264335e7b3c671"
+  },
+  {
+    "name": "5598799-drill",
+    "state": "ASK",
+    "cost": 4,
+    "actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "source": "SYNTHETIC_DRILL",
+    "prompt_receipt": "sha256:9cf5eed72de0620bd645eff300e3262bf5f38b64cc328e4d700ee894b5a032a1",
+    "input": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+    "output": "sha256:8d7f2682ee44f7462b94b54a9c441f2947bea749da1ed6a59d7af395b182fd01"
+  },
+  {
+    "name": "5522687",
+    "state": "DIRECT",
+    "cost": 1,
+    "actions": [
+      "LN"
+    ],
+    "source": "OSM_BENCHMARK",
+    "prompt_receipt": "sha256:5b6a16c774da0d57f6fca77612e6aec86ab6c33e89583331e88d1e62cd39d4f3",
+    "input": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+    "output": "sha256:862ae9307a535333eb1c1f91b1af9a2f9e1ae2c7bd8c580c6c04e59e62494d66"
+  },
+  {
+    "name": "5587611",
+    "state": "WAIT",
+    "cost": 4,
+    "actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "source": "OSM_BENCHMARK",
+    "prompt_receipt": "sha256:bd62276bed2677ca311f4ce3940db8af8e9c4fe00ca57856f8f45ac644ac7467",
+    "input": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+    "output": "sha256:96fc7e89d62d37c46b0097e958bb867778dba1c2e5205bbb09877282553fb4eb"
+  },
+  {
+    "name": "5587611-drill",
+    "state": "WAIT",
+    "cost": 4,
+    "actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "source": "SYNTHETIC_DRILL",
+    "prompt_receipt": "sha256:450af09604454de7618b43ed9c1454736fb69688f7a8480ca62b5f004687fff8",
+    "input": "sha256:541e3bf51e69c77f35228f7c6aa73f9258347b7eb2e617973cbee966ca10c3dc",
+    "output": "sha256:20dda2d2cc0632ff818b8d1504f07adcd6911b96a19ac756d765a83d8df2ba6f"
+  },
+  {
+    "name": "5625401",
+    "state": "DIRECT",
+    "cost": 1,
+    "actions": [
+      "L0"
+    ],
+    "source": "OSM_BENCHMARK",
+    "prompt_receipt": "sha256:2df2b1b651c1df7966b6a2f7f573cd6a586e6ea25d1b72a9143b3dcc4fdbe72d",
+    "input": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+    "output": "sha256:e45ffe55e36856a971d5ebc0e97bc15e03b5710c4e5729642239103e12f2de58"
+  },
+  {
+    "name": "CN-01",
+    "state": "ASK",
+    "cost": 4,
+    "actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "source": "DOMAIN_EXTENSION_DEMO",
+    "prompt_receipt": "sha256:bc49bc9e7a19a4a6cb95e980db686800ddb0d7a9a452d04c56b952fd776fff56",
+    "input": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+    "output": "sha256:8ac408917564e59b1a041bc4eec0fa309c2181102bed29e09dacc3bfc5f051c5"
+  },
+  {
+    "name": "CN-02",
+    "state": "DIRECT",
+    "cost": 1,
+    "actions": [
+      "L0"
+    ],
+    "source": "DOMAIN_EXTENSION_DEMO",
+    "prompt_receipt": "sha256:9d7e3e58ba53351c656f64a33eb462a44d0cc9deca8f0e49884447e12c2e8dfb",
+    "input": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+    "output": "sha256:e54284769b63cc3862da5c9636c54bf9e559e0b7a6d99fa4ff2940049b11f6ac"
+  },
+  {
+    "name": "LOCATED",
+    "state": "PRIORITIZED",
+    "cost": 3,
+    "actions": [
+      "L0",
+      "T",
+      "R"
+    ],
+    "source": "SYNTHETIC_DRILL",
+    "prompt_receipt": "sha256:ea5821434696781778260bc61c1810e9bf1b8ed409285b81ead017f97fc3de43",
+    "input": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+    "output": "sha256:e3fd9681b8ac7c9255a6e53f3f8f27cd20e75206fd789ddc6894791389c7233b"
+  },
+  {
+    "name": "withdrawn",
+    "state": "WAIT",
+    "cost": 4,
+    "actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "source": "SYNTHETIC_DRILL",
+    "prompt_receipt": "sha256:516aa3c568ee44951c6d3d9ea33274003b19ac99944fd3c237bb193bd0151d50",
+    "input": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+    "output": "sha256:719341e0fb7cd600157706b325f7b9259fd062222ecfa97858706b20c5126f59"
+  },
+  {
+    "name": "BOUNDED_NEGATIVE",
+    "state": "PRIORITIZED",
+    "cost": 3,
+    "actions": [
+      "L0",
+      "T",
+      "R"
+    ],
+    "source": "SYNTHETIC_DRILL",
+    "prompt_receipt": "sha256:3cae7f78dc6c2ec9976206670accedd62530f367f8dfd0336919cf8211bba3ba",
+    "input": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+    "output": "sha256:2f18930b7b3024287cd8d06d38ca781e119bc95e11e0c645d7bb71a938935e8e"
+  },
+  {
+    "name": "PARTIAL",
+    "state": "WAIT",
+    "cost": 4,
+    "actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "source": "SYNTHETIC_DRILL",
+    "prompt_receipt": "sha256:f8fa43a175b77c9ce9e4223b538883c60ddd33473734d9408faad6fa93b282db",
+    "input": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+    "output": "sha256:9bfbfdea7e6ac080c80a1fae69de0d27d02c5e3de18fdb3826add611c99fa098"
+  },
+  {
+    "name": "WEAK_NEGATIVE",
+    "state": "WAIT",
+    "cost": 4,
+    "actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "source": "SYNTHETIC_DRILL",
+    "prompt_receipt": "sha256:0d4c21ebe9459680171d8e63671382f40feef28e592ab6d9ea04ec35804207d9",
+    "input": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+    "output": "sha256:ac836ce618ee703ac3719810543ca5c9a60917fc3b971c0eb84cc82901bb7d0e"
+  },
+  {
+    "name": "WRONG_OBJECT",
+    "state": "WAIT",
+    "cost": 4,
+    "actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "source": "SYNTHETIC_DRILL",
+    "prompt_receipt": "sha256:ed3bf2f17dcbbac40d026ee4dc9dc42e84d5d01ce6cee9975a43dd2942cd9d24",
+    "input": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+    "output": "sha256:05705447ad8857f93ee3446b0326b2265c9497fdc3a548e973f1411bdfd157e8"
+  },
+  {
+    "name": "DATE_ONLY",
+    "state": "WAIT",
+    "cost": 4,
+    "actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "source": "SYNTHETIC_DRILL",
+    "prompt_receipt": "sha256:390a7b70b69896afeaa7f7a0ffaa46f15a53470a99be6f4065dc4b41f4babcc4",
+    "input": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+    "output": "sha256:300cc17b2b79a9748fa53f0bd95a1748c2de9cdea4175b05f92590a06ee6612a"
+  },
+  {
+    "name": "NO_REPLY",
+    "state": "WAIT",
+    "cost": 4,
+    "actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "source": "SYNTHETIC_DRILL",
+    "prompt_receipt": "sha256:7cd74247cf42eeffcf3b8a559aadb176a64f2b7ed449201bf9220f065adb0b18",
+    "input": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+    "output": "sha256:1cfd09f7b8e4cf8b7e120c3fcfe1bb83ebd5f63fb0f02f152bf183485e726719"
+  },
+  {
+    "name": "CONFLICT",
+    "state": "WAIT",
+    "cost": 4,
+    "actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "source": "SYNTHETIC_DRILL",
+    "prompt_receipt": "sha256:2dae46bbdef63a7f5596b8e5cffd7c33819795225fd62a8f75a038ff32036f0b",
+    "input": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+    "output": "sha256:9cd1e6e0acff8fa03c42c44f44af3fe31171a06acac6d4cdbee42961ef334fda"
+  },
+  {
+    "name": "UNKNOWN",
+    "state": "WAIT",
+    "cost": 4,
+    "actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "source": "SYNTHETIC_DRILL",
+    "prompt_receipt": "sha256:dabfd72374cfb0df4a56fa95cd15555f1e2c06251f0273aa44499e466919b0d0",
+    "input": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+    "output": "sha256:4d284e4c43b2b3d98757526c53ddd7c4cc3859af9e399a9e91e6e74ffeec503c"
+  }
+]

@@ -1,0 +1,108 @@
+{
+  "snapshot": {
+    "note_id": 5522687,
+    "cutoff_utc": "2026-09-16T16:14:29Z",
+    "source_tag": "OSM_BENCHMARK",
+    "coordinates": {
+      "lat": 51.521573,
+      "lon": -0.0971407
+    },
+    "object_refs": [],
+    "allowed_segments": [
+      {
+        "segment_id": "n1",
+        "visible_at_utc": "2026-09-16T16:14:29Z",
+        "event": "opened",
+        "text": "Crossing set back from junction"
+      }
+    ],
+    "attachment_refs": [
+      {
+        "url": "https://streetcomplete.app/p/371457.jpg",
+        "status": "not_verified"
+      }
+    ],
+    "responder_context": {
+      "observation_capability": "unknown"
+    },
+    "asked_count": 0,
+    "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0"
+  },
+  "extraction": {
+    "note_id": 5522687,
+    "cutoff_utc": "2026-09-16T16:14:29Z",
+    "scope": "CROSSING",
+    "observations": [
+      {
+        "id": "o1",
+        "kind": "POSITION_CLUE",
+        "source_level": "REPORTER_CLAIM",
+        "summary": "原文提供待核对的位置线索",
+        "refs": [
+          {
+            "segment_id": "n1",
+            "quote": "Crossing set back from junction"
+          }
+        ]
+      }
+    ],
+    "visual_cues": [],
+    "obstruction_signal": false,
+    "unknowns": [
+      "position",
+      "attachment_content"
+    ]
+  },
+  "decision": {
+    "note_id": 5522687,
+    "cutoff_utc": "2026-09-16T16:14:29Z",
+    "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+    "state": "DIRECT",
+    "reason_codes": [
+      "DIRECT_ACTION_IDENTIFIED"
+    ],
+    "next_actions": [
+      "沿路口两侧查找同一过街设施，标注方位、偏移距离或可回查地标"
+    ],
+    "pending_actions": [
+      "LN"
+    ],
+    "withdrawn_action_ids": [],
+    "question_id": null,
+    "branch_matrix": [],
+    "support_refs": [
+      "o1"
+    ],
+    "visual_support_refs": []
+  },
+  "approved": {
+    "note_id": 5522687,
+    "cutoff_utc": "2026-09-16T16:14:29Z",
+    "state": "DIRECT",
+    "assignee_role": "可到场的 OSM 编辑者",
+    "target": "路口与退后设置的过街点",
+    "next_actions": [
+      "沿路口两侧查找同一过街设施，标注方位、偏移距离或可回查地标"
+    ],
+    "evidence": [
+      "n1"
+    ],
+    "visual_evidence": [],
+    "completion_checks": [
+      "逐处留可回查位置、观察日期、设施状态和施工可见性"
+    ],
+    "unknowns": [
+      "实际偏移距离"
+    ],
+    "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+    "reason_codes": [
+      "DIRECT_ACTION_IDENTIFIED"
+    ],
+    "question": null
+  },
+  "flow": null,
+  "context": {
+    "scope": "base"
+  },
+  "version": "sha256:862ae9307a535333eb1c1f91b1af9a2f9e1ae2c7bd8c580c6c04e59e62494d66"
+}

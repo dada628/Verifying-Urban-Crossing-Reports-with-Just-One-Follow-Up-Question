@@ -1,0 +1,15 @@
+{
+  "draft": "sha256:1fcd98f1d1789f73462fac57ab15c6fbf1373c63efe1a4b01b7cc3f0241eade7",
+  "confirmed": "sha256:8d7f2682ee44f7462b94b54a9c441f2947bea749da1ed6a59d7af395b182fd01",
+  "origin": "sha256:ba911abba3ca5e77fdedfdba70fb509c3dabbff31ba514b4bb7339aa3282bafe",
+  "prompt": "sha256:9cf5eed72de0620bd645eff300e3262bf5f38b64cc328e4d700ee894b5a032a1",
+  "program": "sha256:7c8c7cb332294fcc4e033af4a993e4442eee1b055241251a6447d803bb856aee",
+  "approved": "sha256:7c8c7cb332294fcc4e033af4a993e4442eee1b055241251a6447d803bb856aee",
+  "rewrite": "sha256:8cc6150d9ce29dc841944f13cdc597f120072db20306c46c7fac4f8553c3d689",
+  "public": {
+    "zh": "sha256:1ba72b59bb89a0a2236b2a86ded22f5b51c1fb6ee36f6391484060f403bf5ca9",
+    "en": "sha256:4e6f5777c9c4f6fc79746b9971fee783020e14acfc0eccf5c079958cff6fd24e",
+    "markdown_zh": "sha256:e4a067ca34c8db8a6051f00cc96d17bddd4de5ec85f2a4517532fa75c5854d21",
+    "markdown_en": "sha256:b7197b9c154bc2f5178cc0269e511488dd9b73e9f5ceec47616332c300ace147"
+  }
+}

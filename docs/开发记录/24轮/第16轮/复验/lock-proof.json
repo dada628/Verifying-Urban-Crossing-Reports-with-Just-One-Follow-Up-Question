@@ -1,0 +1,866 @@
+{
+  "receipt": {
+    "lock_id": "assessment-3ec3083c917e429581e363b4b6de7600",
+    "session_id": "sha256:8235f928369e2d60999ea19e785253a58dd1ac96ed5c7917adf5411c9fc798b8",
+    "note_id": 4927158,
+    "cutoff_utc": "2026-09-23T09:34:44Z",
+    "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+    "draft_fingerprint": "sha256:f7e104665fe99893cc6df8c7a21a8558df28efc9005d69b607453c532f318b54",
+    "rule_version": "crossing-rule-1.1",
+    "prompt_version": "t01-1.0",
+    "revision": 1,
+    "run_id": "0a85a3255e034b17865294e825dc5fa2",
+    "locked_utc": "2026-12-12T21:19:40Z",
+    "record_hash": "sha256:54a7689b178f6c58d53cdd0fcab9de5cb3ec1caef105a26d1e4b1148c91aa360",
+    "source_tag": "OSM_BENCHMARK",
+    "object_refs": []
+  },
+  "original": {
+    "run_id": "0a85a3255e034b17865294e825dc5fa2",
+    "packet": {
+      "review": {
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "source_tag": "OSM_BENCHMARK",
+        "coordinates": {
+          "lat": 51.4809798,
+          "lon": -0.1384786
+        },
+        "object_refs": [],
+        "allowed_segments": [
+          {
+            "segment_id": "n1",
+            "visible_at_utc": "2025-08-24T11:50:45Z",
+            "event": "opened",
+            "text": "Crossing island removed - is this temporary or permanent?"
+          },
+          {
+            "segment_id": "n2",
+            "visible_at_utc": "2026-09-23T09:34:44Z",
+            "event": "closed",
+            "text": "no traffic island here, can see new asphalt"
+          }
+        ],
+        "attachment_refs": [
+          {
+            "url": "https://streetcomplete.app/p/300607.jpg",
+            "status": "not_verified"
+          }
+        ],
+        "responder_context": {
+          "observation_capability": "unknown"
+        },
+        "asked_count": 0,
+        "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5"
+      },
+      "extraction": {
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "scope": "CROSSING",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "OTHER",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文描述待核实的现场变化",
+            "refs": [
+              {
+                "segment_id": "n1",
+                "quote": "Crossing island removed - is this temporary or permanent?"
+              }
+            ]
+          },
+          {
+            "id": "o2",
+            "kind": "WORKS_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提及施工或可见性线索",
+            "refs": [
+              {
+                "segment_id": "n2",
+                "quote": "no traffic island here, can see new asphalt"
+              }
+            ]
+          },
+          {
+            "id": "o6",
+            "kind": "NOTE_STATUS_EVENT",
+            "source_level": "STATUS_EVENT",
+            "summary": "历史状态变更",
+            "refs": [
+              {
+                "segment_id": "n2",
+                "quote": "no traffic island here"
+              }
+            ]
+          }
+        ],
+        "visual_cues": [],
+        "obstruction_signal": false,
+        "unknowns": [
+          "nearby_identity",
+          "duration",
+          "attachment_content"
+        ]
+      },
+      "candidate": null,
+      "signals": {
+        "evidence_status": "usable",
+        "direct_action": null,
+        "high_obstruction_risk": false,
+        "fallback_received": null
+      },
+      "decision": {
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+        "state": "WAIT",
+        "reason_codes": [
+          "KEY_BRANCH_UNVERIFIED"
+        ],
+        "next_actions": [
+          "核对原点与邻近过街设施",
+          "记录施工状态、视线与查找范围"
+        ],
+        "pending_actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "withdrawn_action_ids": [],
+        "question_id": null,
+        "branch_matrix": [],
+        "support_refs": [
+          "o1",
+          "o2"
+        ],
+        "visual_support_refs": []
+      },
+      "handoff": {
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "state": "WAIT",
+        "assignee_role": "可到场的 OSM 编辑者",
+        "target": "原报错点及其邻近过街位置",
+        "next_actions": [
+          "核对原点与邻近过街设施",
+          "记录施工状态、视线与查找范围"
+        ],
+        "evidence": [
+          "n1",
+          "n2"
+        ],
+        "visual_evidence": [],
+        "completion_checks": [
+          "逐处留可回查位置、观察日期、设施状态和施工可见性"
+        ],
+        "unknowns": [
+          "附近同一设施是否存在",
+          "施工变化是否临时或持续"
+        ],
+        "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+        "reason_codes": [
+          "KEY_BRANCH_UNVERIFIED"
+        ],
+        "question": null
+      }
+    },
+    "proof": {
+      "pending_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "support_refs": [
+        "o1",
+        "o2"
+      ],
+      "links": [
+        {
+          "observation_id": "o1",
+          "segment_id": "n1",
+          "quote": "Crossing island removed - is this temporary or permanent?",
+          "visible_at_utc": "2025-08-24T11:50:45Z"
+        },
+        {
+          "observation_id": "o2",
+          "segment_id": "n2",
+          "quote": "no traffic island here, can see new asphalt",
+          "visible_at_utc": "2026-09-23T09:34:44Z"
+        }
+      ],
+      "visual_support_refs": [],
+      "error": null,
+      "field": null,
+      "attempts": 1,
+      "manual": false,
+      "distance_m": null
+    },
+    "plan": {
+      "note_id": 4927158,
+      "cutoff_utc": "2026-09-23T09:34:44Z",
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "rule_version": "crossing-rule-1.1",
+      "config_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+      "state": "WAIT",
+      "reason": "KEY_BRANCH_UNVERIFIED",
+      "gate": "CONTINUE",
+      "high_obstruction_risk": false,
+      "risks": [],
+      "direct_refs": [],
+      "support_refs": [
+        "o1",
+        "o2"
+      ],
+      "lines": [
+        {
+          "action": "L0",
+          "cost": 1
+        },
+        {
+          "action": "LN",
+          "cost": 1
+        },
+        {
+          "action": "T",
+          "cost": 1
+        },
+        {
+          "action": "R",
+          "cost": 1
+        }
+      ],
+      "total_cost": 4,
+      "ranking": {
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "matrix_version": "matrix-1.0",
+        "source_tag": "OSM_BENCHMARK",
+        "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+        "rule_version": "single-question-1.0",
+        "config_sha256": "sha256:5bdef2ec0c0840cb664bb8d317f0ffd1938b346378dc415c42a52d68e1923180",
+        "catalog_sha256": "sha256:09cee1247c00ce0d9ad729f0d44e6da8a0354394e0b5cf566f918afd3fc0e040",
+        "action_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+        "gate": "RESPONDER_CAPABILITY_UNKNOWN",
+        "asked_count": 0,
+        "candidate_hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "full_actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "total_cost": 4,
+        "scores": [],
+        "order": [],
+        "winner": null,
+        "reason": "RESPONDER_CAPABILITY_UNKNOWN",
+        "state": "WAIT",
+        "diagnostic": []
+      }
+    },
+    "draft": {
+      "handoff": {
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "state": "WAIT",
+        "assignee_role": "可到场的 OSM 编辑者",
+        "target": "原报错点及其邻近过街位置",
+        "next_actions": [
+          "核对原点与邻近过街设施",
+          "记录施工状态、视线与查找范围"
+        ],
+        "evidence": [
+          "n1",
+          "n2"
+        ],
+        "visual_evidence": [],
+        "completion_checks": [
+          "逐处留可回查位置、观察日期、设施状态和施工可见性"
+        ],
+        "unknowns": [
+          "附近同一设施是否存在",
+          "施工变化是否临时或持续"
+        ],
+        "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+        "reason_codes": [
+          "KEY_BRANCH_UNVERIFIED"
+        ],
+        "question": null
+      },
+      "reviewer_note": ""
+    },
+    "revision": 1,
+    "draft_fingerprint": "sha256:f7e104665fe99893cc6df8c7a21a8558df28efc9005d69b607453c532f318b54",
+    "rule_version": "crossing-rule-1.1",
+    "prompt_version": "t01-1.0",
+    "text_attempts": 1,
+    "vision_status": "unavailable",
+    "t02_fixture_calls": 0
+  },
+  "later": {
+    "run_id": "5744f3fc9f9e450ba7068e65d0622917",
+    "packet": {
+      "review": {
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T17:57:24Z",
+        "source_tag": "OSM_BENCHMARK",
+        "coordinates": {
+          "lat": 51.4809798,
+          "lon": -0.1384786
+        },
+        "object_refs": [],
+        "allowed_segments": [
+          {
+            "segment_id": "n1",
+            "visible_at_utc": "2025-08-24T11:50:45Z",
+            "event": "opened",
+            "text": "Crossing island removed - is this temporary or permanent?"
+          },
+          {
+            "segment_id": "n2",
+            "visible_at_utc": "2026-09-23T09:34:44Z",
+            "event": "closed",
+            "text": "no traffic island here, can see new asphalt"
+          },
+          {
+            "segment_id": "b1",
+            "visible_at_utc": "2026-09-23T10:55:16Z",
+            "event": "reopened",
+            "text": ""
+          },
+          {
+            "segment_id": "b2",
+            "visible_at_utc": "2026-09-23T10:57:17Z",
+            "event": "commented",
+            "text": "NE of the junctions with Cringle Street and Moat Street?"
+          },
+          {
+            "segment_id": "b3a",
+            "visible_at_utc": "2026-09-23T17:57:24Z",
+            "event": "commented",
+            "text": "road work"
+          },
+          {
+            "segment_id": "b3",
+            "visible_at_utc": "2026-09-23T17:57:24Z",
+            "event": "commented",
+            "text": "temporary pedestrian paths, so unsure what this will eventually become."
+          }
+        ],
+        "attachment_refs": [
+          {
+            "url": "https://streetcomplete.app/p/300607.jpg",
+            "status": "not_verified"
+          }
+        ],
+        "responder_context": {
+          "observation_capability": "unknown"
+        },
+        "asked_count": 0,
+        "input_fingerprint": "sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b"
+      },
+      "extraction": {
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T17:57:24Z",
+        "scope": "CROSSING",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "OTHER",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文描述待核实的现场变化",
+            "refs": [
+              {
+                "segment_id": "n1",
+                "quote": "Crossing island removed - is this temporary or permanent?"
+              }
+            ]
+          },
+          {
+            "id": "o2",
+            "kind": "WORKS_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提及施工或可见性线索",
+            "refs": [
+              {
+                "segment_id": "n2",
+                "quote": "no traffic island here, can see new asphalt"
+              }
+            ]
+          },
+          {
+            "id": "o6",
+            "kind": "NOTE_STATUS_EVENT",
+            "source_level": "STATUS_EVENT",
+            "summary": "历史状态变更",
+            "refs": [
+              {
+                "segment_id": "n2",
+                "quote": "no traffic island here"
+              }
+            ]
+          },
+          {
+            "id": "o3",
+            "kind": "NOTE_STATUS_EVENT",
+            "source_level": "STATUS_EVENT",
+            "summary": "历史状态变更",
+            "refs": [
+              {
+                "segment_id": "b1",
+                "quote": ""
+              }
+            ]
+          },
+          {
+            "id": "o4",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "b2",
+                "quote": "NE of the junctions with Cringle Street and Moat Street?"
+              }
+            ]
+          },
+          {
+            "id": "o5",
+            "kind": "WORKS_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提及施工或可见性线索",
+            "refs": [
+              {
+                "segment_id": "b3a",
+                "quote": "road work"
+              },
+              {
+                "segment_id": "b3",
+                "quote": "temporary pedestrian paths, so unsure what this will eventually become."
+              }
+            ]
+          }
+        ],
+        "visual_cues": [],
+        "obstruction_signal": true,
+        "unknowns": [
+          "nearby_identity",
+          "duration",
+          "attachment_content",
+          "final_layout",
+          "site_visibility"
+        ]
+      },
+      "candidate": null,
+      "signals": {
+        "evidence_status": "usable",
+        "direct_action": null,
+        "high_obstruction_risk": true,
+        "fallback_received": null
+      },
+      "decision": {
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T17:57:24Z",
+        "input_fingerprint": "sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b",
+        "state": "WAIT",
+        "reason_codes": [
+          "HIGH_OBSTRUCTION_RISK"
+        ],
+        "next_actions": [
+          "核对原标注点 5 米以内的设施位置与可见状态",
+          "沿相邻可达路段查找同一设施及临时过街位置，记录查找范围（大于 5 米且不超过 30 米）",
+          "从安全位置核对施工围挡、临时行人通道，记录视线覆盖与盲区，约定复核条件",
+          "对照历史记录，复核原图是否误录、变化是否持续，施工未结束时保留复查安排"
+        ],
+        "pending_actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "withdrawn_action_ids": [],
+        "question_id": null,
+        "branch_matrix": [],
+        "support_refs": [
+          "o1",
+          "o2",
+          "o4",
+          "o5"
+        ],
+        "visual_support_refs": []
+      },
+      "handoff": {
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T17:57:24Z",
+        "state": "WAIT",
+        "assignee_role": "可到场的 OSM 编辑者",
+        "target": "原报错点及其邻近过街位置",
+        "next_actions": [
+          "核对原标注点 5 米以内的设施位置与可见状态",
+          "沿相邻可达路段查找同一设施及临时过街位置，记录查找范围（大于 5 米且不超过 30 米）",
+          "从安全位置核对施工围挡、临时行人通道，记录视线覆盖与盲区，约定复核条件",
+          "对照历史记录，复核原图是否误录、变化是否持续，施工未结束时保留复查安排"
+        ],
+        "evidence": [
+          "n1",
+          "n2",
+          "b2",
+          "b3a",
+          "b3"
+        ],
+        "visual_evidence": [],
+        "completion_checks": [
+          "逐处留可回查位置、观察日期、设施状态和施工可见性"
+        ],
+        "unknowns": [
+          "附近同一设施是否存在",
+          "施工变化是否临时或持续"
+        ],
+        "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+        "reason_codes": [
+          "HIGH_OBSTRUCTION_RISK"
+        ],
+        "question": null
+      }
+    },
+    "proof": {
+      "pending_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "support_refs": [
+        "o1",
+        "o2",
+        "o4",
+        "o5"
+      ],
+      "links": [
+        {
+          "observation_id": "o1",
+          "segment_id": "n1",
+          "quote": "Crossing island removed - is this temporary or permanent?",
+          "visible_at_utc": "2025-08-24T11:50:45Z"
+        },
+        {
+          "observation_id": "o2",
+          "segment_id": "n2",
+          "quote": "no traffic island here, can see new asphalt",
+          "visible_at_utc": "2026-09-23T09:34:44Z"
+        },
+        {
+          "observation_id": "o4",
+          "segment_id": "b2",
+          "quote": "NE of the junctions with Cringle Street and Moat Street?",
+          "visible_at_utc": "2026-09-23T10:57:17Z"
+        },
+        {
+          "observation_id": "o5",
+          "segment_id": "b3a",
+          "quote": "road work",
+          "visible_at_utc": "2026-09-23T17:57:24Z"
+        },
+        {
+          "observation_id": "o5",
+          "segment_id": "b3",
+          "quote": "temporary pedestrian paths, so unsure what this will eventually become.",
+          "visible_at_utc": "2026-09-23T17:57:24Z"
+        }
+      ],
+      "visual_support_refs": [],
+      "error": null,
+      "field": null,
+      "attempts": 1,
+      "manual": false,
+      "distance_m": null
+    },
+    "plan": {
+      "note_id": 4927158,
+      "cutoff_utc": "2026-09-23T17:57:24Z",
+      "input_fingerprint": "sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b",
+      "rule_version": "crossing-rule-1.1",
+      "config_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+      "state": "WAIT",
+      "reason": "HIGH_OBSTRUCTION_RISK",
+      "gate": "OBSTRUCTION",
+      "high_obstruction_risk": true,
+      "risks": [
+        {
+          "reason": "TEMPORARY_PATH",
+          "observation_id": "o5",
+          "segment_id": "b3",
+          "cue_id": null
+        }
+      ],
+      "direct_refs": [],
+      "support_refs": [
+        "o1",
+        "o2",
+        "o4",
+        "o5"
+      ],
+      "lines": [
+        {
+          "action": "L0",
+          "cost": 1
+        },
+        {
+          "action": "LN",
+          "cost": 1
+        },
+        {
+          "action": "T",
+          "cost": 1
+        },
+        {
+          "action": "R",
+          "cost": 1
+        }
+      ],
+      "total_cost": 4,
+      "ranking": {
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T17:57:24Z",
+        "matrix_version": "matrix-1.0",
+        "source_tag": "OSM_BENCHMARK",
+        "input_fingerprint": "sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b",
+        "rule_version": "single-question-1.0",
+        "config_sha256": "sha256:5bdef2ec0c0840cb664bb8d317f0ffd1938b346378dc415c42a52d68e1923180",
+        "catalog_sha256": "sha256:09cee1247c00ce0d9ad729f0d44e6da8a0354394e0b5cf566f918afd3fc0e040",
+        "action_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+        "gate": "HIGH_OBSTRUCTION_RISK",
+        "asked_count": 0,
+        "candidate_hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "full_actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "total_cost": 4,
+        "scores": [],
+        "order": [],
+        "winner": null,
+        "reason": "HIGH_OBSTRUCTION_RISK",
+        "state": "WAIT",
+        "diagnostic": []
+      }
+    },
+    "draft": {
+      "handoff": {
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T17:57:24Z",
+        "state": "WAIT",
+        "assignee_role": "可到场的 OSM 编辑者",
+        "target": "原报错点及其邻近过街位置、Cringle Street／Moat Street 路口东北侧",
+        "next_actions": [
+          "核对原标注点 5 米以内的设施位置与可见状态",
+          "沿相邻可达路段查找同一设施及临时过街位置，记录查找范围（大于 5 米且不超过 30 米）",
+          "从安全位置核对施工围挡、临时行人通道，记录视线覆盖与盲区，约定复核条件",
+          "对照历史记录，复核原图是否误录、变化是否持续，施工未结束时保留复查安排",
+          "分别核对原点与Cringle Street／Moat Street 路口东北侧是否为同一过街设施，记录位置和观察日期"
+        ],
+        "evidence": [
+          "n1",
+          "n2",
+          "b2",
+          "b3a",
+          "b3"
+        ],
+        "visual_evidence": [],
+        "completion_checks": [
+          "逐处留可回查位置、观察日期、设施状态和施工可见性"
+        ],
+        "unknowns": [
+          "附近同一设施是否存在",
+          "施工变化是否临时或持续",
+          "Cringle Street／Moat Street 路口东北侧是否为同一设施",
+          "施工结束后的永久过街样态"
+        ],
+        "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+        "reason_codes": [
+          "HIGH_OBSTRUCTION_RISK"
+        ],
+        "question": null
+      },
+      "reviewer_note": ""
+    },
+    "revision": 1,
+    "draft_fingerprint": "sha256:101b1414dcd80f5f323ae97974579426d588d08b04edbee384ec168e0c2fd907",
+    "rule_version": "crossing-rule-1.1",
+    "prompt_version": "t01-1.0",
+    "text_attempts": 1,
+    "vision_status": "unavailable",
+    "t02_fixture_calls": 0
+  },
+  "diff": {
+    "changes": [
+      {
+        "field": "timeline",
+        "before": [
+          "n1",
+          "n2"
+        ],
+        "after": [
+          "n1",
+          "n2",
+          "b1",
+          "b2",
+          "b3a",
+          "b3"
+        ],
+        "reason": "按可见时间追加，空正文只进时间线",
+        "refs": [
+          "b1",
+          "b2",
+          "b3a",
+          "b3"
+        ]
+      },
+      {
+        "field": "evidence",
+        "before": [
+          "n1",
+          "n2"
+        ],
+        "after": [
+          "n1",
+          "n2",
+          "b2",
+          "b3a",
+          "b3"
+        ],
+        "reason": "仅保留已校验的现场主张与线索",
+        "refs": [
+          "b2",
+          "b3a",
+          "b3"
+        ]
+      },
+      {
+        "field": "observations",
+        "before": [
+          "o1",
+          "o2"
+        ],
+        "after": [
+          "o1",
+          "o2",
+          "o4",
+          "o5"
+        ],
+        "reason": "通过观察编号回查逐字引文",
+        "refs": [
+          "b2",
+          "b3a",
+          "b3"
+        ]
+      },
+      {
+        "field": "target",
+        "before": [
+          "原报错点及其邻近过街位置"
+        ],
+        "after": [
+          "原报错点及其邻近过街位置、Cringle Street／Moat Street 路口东北侧"
+        ],
+        "reason": "位置询问扩展待查范围，尚需核实对象",
+        "refs": [
+          "b2"
+        ]
+      },
+      {
+        "field": "risks",
+        "before": [],
+        "after": [
+          "TEMPORARY_PATH"
+        ],
+        "reason": "已有遮挡风险，未见不能直接排除设施",
+        "refs": [
+          "b3"
+        ]
+      },
+      {
+        "field": "unknowns",
+        "before": [
+          "附近同一设施是否存在",
+          "施工变化是否临时或持续"
+        ],
+        "after": [
+          "附近同一设施是否存在",
+          "施工变化是否临时或持续",
+          "Cringle Street／Moat Street 路口东北侧是否为同一设施",
+          "施工结束后的永久过街样态"
+        ],
+        "reason": "新增证据仍有未决事实",
+        "refs": [
+          "b2",
+          "b3a",
+          "b3"
+        ]
+      },
+      {
+        "field": "tasks",
+        "before": [
+          "核对原点与邻近过街设施",
+          "记录施工状态、视线与查找范围"
+        ],
+        "after": [
+          "核对原标注点 5 米以内的设施位置与可见状态",
+          "沿相邻可达路段查找同一设施及临时过街位置，记录查找范围（大于 5 米且不超过 30 米）",
+          "从安全位置核对施工围挡、临时行人通道，记录视线覆盖与盲区，约定复核条件",
+          "对照历史记录，复核原图是否误录、变化是否持续，施工未结束时保留复查安排",
+          "分别核对原点与Cringle Street／Moat Street 路口东北侧是否为同一过街设施，记录位置和观察日期"
+        ],
+        "reason": "按实际范围细化同类动作，去重计费",
+        "refs": [
+          "b2",
+          "b3a",
+          "b3"
+        ]
+      },
+      {
+        "field": "decision",
+        "before": [
+          "WAIT",
+          "KEY_BRANCH_UNVERIFIED"
+        ],
+        "after": [
+          "WAIT",
+          "HIGH_OBSTRUCTION_RISK"
+        ],
+        "reason": "依据与风险变化后重新判定",
+        "refs": [
+          "b2",
+          "b3a",
+          "b3"
+        ]
+      }
+    ],
+    "added_actions": [],
+    "retained_actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "withdrawn_actions": [],
+    "restored_actions": [],
+    "before_cost": 4,
+    "after_cost": 4,
+    "cost_delta": 0,
+    "inputs": [
+      "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b"
+    ],
+    "drafts": [
+      "sha256:f7e104665fe99893cc6df8c7a21a8558df28efc9005d69b607453c532f318b54",
+      "sha256:101b1414dcd80f5f323ae97974579426d588d08b04edbee384ec168e0c2fd907"
+    ]
+  },
+  "digest": "sha256:21d6ebd8fb62e08bceee4c4261febf0f2ce490cf44e0305ec99e34d6ff545650"
+}

@@ -1,0 +1,15 @@
+{
+  "draft": "sha256:6608b61f044b01be2a27dc4e0ccee471865a62278fef1fcb9996027bf78e6b00",
+  "confirmed": "sha256:2d3bb0fb22d8de40e9ad70d2cac58fd3e618529fe46aa78e3077664b85f2f7de",
+  "origin": "sha256:7d67510f9fdf3621ebba09bdec89e04da7fd30a6542a22d660d4c4fd00977447",
+  "prompt": "sha256:57cfefffc6cfe538695dbac28cba05fdcd0357d901c5964c9291819513aaf047",
+  "program": "sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e",
+  "approved": "sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e",
+  "rewrite": "sha256:ed00c12f8ef977eeb45727428bb47e209fa503814a2f33a8bdb0c73f9af3318d",
+  "public": {
+    "zh": "sha256:ef4872ffefd63492784d288f94186ca50b245bbbe9ca62f2727c28fe7d78ffcf",
+    "en": "sha256:f25517ebd99e8da11f9bae040570cb8f41145725f59aadea17fb6fd2b79367b5",
+    "markdown_zh": "sha256:90a13fa6d8c27ebe857f71c6ebacec47dd2a05ee179bbb2c1c9d812dd6398e32",
+    "markdown_en": "sha256:68c372319576c648085e3d12ec203834a725a3587c1372580a2c58a0ae5c767c"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "snapshot": {
+    "note_id": 5598799,
+    "cutoff_utc": "2026-10-24T21:28:09Z",
+    "source_tag": "OSM_BENCHMARK",
+    "coordinates": {
+      "lat": 51.5196896,
+      "lon": -0.0890307
+    },
+    "object_refs": [
+      "node/13246837222"
+    ],
+    "allowed_segments": [
+      {
+        "segment_id": "n1",
+        "visible_at_utc": "2026-10-24T21:28:09Z",
+        "event": "opened",
+        "text": "No crossing here"
+      }
+    ],
+    "attachment_refs": [
+      {
+        "url": "https://streetcomplete.app/p/380062.jpg",
+        "status": "not_verified"
+      }
+    ],
+    "responder_context": {
+      "observation_capability": "unknown"
+    },
+    "asked_count": 0,
+    "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113"
+  },
+  "extraction": {
+    "note_id": 5598799,
+    "cutoff_utc": "2026-10-24T21:28:09Z",
+    "scope": "CROSSING",
+    "observations": [
+      {
+        "id": "o1",
+        "kind": "REPORTED_ABSENCE",
+        "source_level": "REPORTER_CLAIM",
+        "summary": "报告者称原标注点位未见到过街点",
+        "refs": [
+          {
+            "segment_id": "n1",
+            "quote": "No crossing here"
+          }
+        ]
+      }
+    ],
+    "visual_cues": [],
+    "obstruction_signal": false,
+    "unknowns": [
+      "nearby_identity",
+      "site_visibility",
+      "duration",
+      "construction_status",
+      "attachment_content"
+    ]
+  },
+  "decision": {
+    "note_id": 5598799,
+    "cutoff_utc": "2026-10-24T21:28:09Z",
+    "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+    "state": "WAIT",
+    "reason_codes": [
+      "RESPONDER_UNVERIFIED"
+    ],
+    "next_actions": [
+      "复查原点，沿相邻路段查找同一设施",
+      "记录观察日期、施工遮挡与未查区域"
+    ],
+    "pending_actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "withdrawn_action_ids": [],
+    "question_id": null,
+    "branch_matrix": [],
+    "support_refs": [
+      "o1"
+    ],
+    "visual_support_refs": []
+  },
+  "approved": {
+    "note_id": 5598799,
+    "cutoff_utc": "2026-10-24T21:28:09Z",
+    "state": "WAIT",
+    "assignee_role": "可到场的 OSM 编辑者",
+    "target": "原标注点与沿街邻近位置",
+    "next_actions": [
+      "复查原点，沿相邻路段查找同一设施",
+      "记录观察日期、施工遮挡与未查区域"
+    ],
+    "evidence": [
+      "n1"
+    ],
+    "visual_evidence": [],
+    "completion_checks": [
+      "逐处留可回查位置、观察日期、设施状态和施工可见性"
+    ],
+    "unknowns": [
+      "报料者的观察范围",
+      "设施是否移位"
+    ],
+    "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+    "reason_codes": [
+      "RESPONDER_UNVERIFIED"
+    ],
+    "question": null
+  },
+  "flow": null,
+  "context": {
+    "scope": "base"
+  },
+  "version": "sha256:b14534472349a987b2855512ad46f1042751bc45d2d91308eb264335e7b3c671"
+}

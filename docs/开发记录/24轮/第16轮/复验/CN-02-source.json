@@ -1,0 +1,135 @@
+{
+  "snapshot": {
+    "note_id": "CN-02",
+    "cutoff_utc": "2026-12-10T02:20:00Z",
+    "source_tag": "DOMAIN_EXTENSION_DEMO",
+    "coordinates": {
+      "lat": 30.12345,
+      "lon": 120.12345
+    },
+    "object_refs": [],
+    "allowed_segments": [
+      {
+        "segment_id": "n1",
+        "visible_at_utc": "2026-12-10T02:20:00Z",
+        "event": "opened",
+        "text": "高校北门西侧路口，原标注点地面上只剩几段磨损的白色条纹。请到原点复核这里是否仍有人行过街设施。"
+      }
+    ],
+    "attachment_refs": [
+      {
+        "url": "fixtures/media/cn02-markings.svg",
+        "status": "verified"
+      }
+    ],
+    "responder_context": {
+      "observation_capability": "verified"
+    },
+    "asked_count": 0,
+    "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1"
+  },
+  "extraction": {
+    "note_id": "CN-02",
+    "cutoff_utc": "2026-12-10T02:20:00Z",
+    "scope": "CROSSING",
+    "observations": [
+      {
+        "id": "o1",
+        "kind": "POSITION_CLUE",
+        "source_level": "REPORTER_CLAIM",
+        "summary": "原文提供待核对的位置线索",
+        "refs": [
+          {
+            "segment_id": "n1",
+            "quote": "高校北门西侧路口"
+          }
+        ]
+      },
+      {
+        "id": "o2",
+        "kind": "OTHER",
+        "source_level": "REPORTER_CLAIM",
+        "summary": "原文描述待核实的现场变化",
+        "refs": [
+          {
+            "segment_id": "n1",
+            "quote": "只剩几段磨损的白色条纹"
+          }
+        ]
+      }
+    ],
+    "visual_cues": [
+      {
+        "cue_id": "v1",
+        "attachment_url": "fixtures/media/cn02-markings.svg",
+        "source_level": "VISUAL_CANDIDATE",
+        "finding_kind": "MARKING_TRACE",
+        "summary": "路面可见残留白色条纹，标线用途待核",
+        "obstruction_detected": false,
+        "confidence_band": "MEDIUM"
+      }
+    ],
+    "obstruction_signal": false,
+    "unknowns": [
+      "existence",
+      "attachment_content"
+    ]
+  },
+  "decision": {
+    "note_id": "CN-02",
+    "cutoff_utc": "2026-12-10T02:20:00Z",
+    "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+    "state": "DIRECT",
+    "reason_codes": [
+      "DIRECT_ACTION_IDENTIFIED"
+    ],
+    "next_actions": [
+      "到原点核对残留条纹与过街设施的对应关系"
+    ],
+    "pending_actions": [
+      "L0"
+    ],
+    "withdrawn_action_ids": [],
+    "question_id": null,
+    "branch_matrix": [],
+    "support_refs": [
+      "o1",
+      "o2"
+    ],
+    "visual_support_refs": [
+      "v1"
+    ]
+  },
+  "approved": {
+    "note_id": "CN-02",
+    "cutoff_utc": "2026-12-10T02:20:00Z",
+    "state": "DIRECT",
+    "assignee_role": "现场巡检员",
+    "target": "高校北门西侧原标注点",
+    "next_actions": [
+      "到原点核对残留条纹与过街设施的对应关系"
+    ],
+    "evidence": [
+      "n1"
+    ],
+    "visual_evidence": [
+      "v1"
+    ],
+    "completion_checks": [
+      "逐处留可回查位置、观察日期、设施状态和施工可见性"
+    ],
+    "unknowns": [
+      "现场设施是否仍在使用"
+    ],
+    "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+    "reason_codes": [
+      "DIRECT_ACTION_IDENTIFIED"
+    ],
+    "question": null
+  },
+  "flow": null,
+  "context": {
+    "scope": "base"
+  },
+  "version": "sha256:e54284769b63cc3862da5c9636c54bf9e559e0b7a6d99fa4ff2940049b11f6ac"
+}

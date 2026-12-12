@@ -1,0 +1,15 @@
+Chromium 131.0.6778.33
+PASS 1440 A WAIT n1 zh/en copy/jump 4 downloads
+PASS 1440 B WAIT b2 zh/en copy/jump 8 downloads
+PASS 1440 ask ASK n1 zh/en copy/jump 12 downloads
+PASS 1440 located PRIORITIZED n1 zh/en copy/jump 16 downloads
+PASS 1440 withdrawn WAIT n1 zh/en copy/jump 20 downloads
+PASS 1440 visual DIRECT v1 zh/en copy/jump 24 downloads
+PASS 1440 stale response, refresh, corrupt export recovery. External=0 page errors=0
+PASS 390 A WAIT n1 zh/en copy/jump 4 downloads
+PASS 390 B WAIT b2 zh/en copy/jump 8 downloads
+PASS 390 ask ASK n1 zh/en copy/jump 8 downloads
+PASS 390 located PRIORITIZED n1 zh/en copy/jump 8 downloads
+PASS 390 withdrawn WAIT n1 zh/en copy/jump 8 downloads
+PASS 390 visual DIRECT v1 zh/en copy/jump 8 downloads
+PASS 390 stale response, refresh, corrupt export recovery. External=0 page errors=0

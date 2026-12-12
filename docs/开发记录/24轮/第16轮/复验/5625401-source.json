@@ -1,0 +1,102 @@
+{
+  "snapshot": {
+    "note_id": 5625401,
+    "cutoff_utc": "2026-11-10T10:26:51Z",
+    "source_tag": "OSM_BENCHMARK",
+    "coordinates": {
+      "lat": 51.5341486,
+      "lon": -0.1627725
+    },
+    "object_refs": [],
+    "allowed_segments": [
+      {
+        "segment_id": "n1",
+        "visible_at_utc": "2026-11-10T10:26:51Z",
+        "event": "opened",
+        "text": "Is there a pedestrian crossing (with at least kerb modifications and/or tactile paving) on Avenue Road at its junction with Outer Circle?"
+      }
+    ],
+    "attachment_refs": [],
+    "responder_context": {
+      "observation_capability": "unknown"
+    },
+    "asked_count": 0,
+    "input_fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b"
+  },
+  "extraction": {
+    "note_id": 5625401,
+    "cutoff_utc": "2026-11-10T10:26:51Z",
+    "scope": "CROSSING",
+    "observations": [
+      {
+        "id": "o1",
+        "kind": "POSITION_CLUE",
+        "source_level": "REPORTER_CLAIM",
+        "summary": "原文提供待核对的位置线索",
+        "refs": [
+          {
+            "segment_id": "n1",
+            "quote": "on Avenue Road at its junction with Outer Circle"
+          }
+        ]
+      }
+    ],
+    "visual_cues": [],
+    "obstruction_signal": false,
+    "unknowns": [
+      "existence"
+    ]
+  },
+  "decision": {
+    "note_id": 5625401,
+    "cutoff_utc": "2026-11-10T10:26:51Z",
+    "input_fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+    "state": "DIRECT",
+    "reason_codes": [
+      "DIRECT_ACTION_IDENTIFIED"
+    ],
+    "next_actions": [
+      "到指定路口核对是否有人行过街设施并记录位置和覆盖范围"
+    ],
+    "pending_actions": [
+      "L0"
+    ],
+    "withdrawn_action_ids": [],
+    "question_id": null,
+    "branch_matrix": [],
+    "support_refs": [
+      "o1"
+    ],
+    "visual_support_refs": []
+  },
+  "approved": {
+    "note_id": 5625401,
+    "cutoff_utc": "2026-11-10T10:26:51Z",
+    "state": "DIRECT",
+    "assignee_role": "可到场的 OSM 编辑者",
+    "target": "Avenue Road 与 Outer Circle 交叉口",
+    "next_actions": [
+      "到指定路口核对是否有人行过街设施并记录位置和覆盖范围"
+    ],
+    "evidence": [
+      "n1"
+    ],
+    "visual_evidence": [],
+    "completion_checks": [
+      "逐处留可回查位置、观察日期、设施状态和施工可见性"
+    ],
+    "unknowns": [
+      "过街设施是否存在"
+    ],
+    "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+    "reason_codes": [
+      "DIRECT_ACTION_IDENTIFIED"
+    ],
+    "question": null
+  },
+  "flow": null,
+  "context": {
+    "scope": "base"
+  },
+  "version": "sha256:e45ffe55e36856a971d5ebc0e97bc15e03b5710c4e5729642239103e12f2de58"
+}

@@ -1,0 +1,57 @@
+{
+  "language": "zh",
+  "source": "OSM_BENCHMARK",
+  "input_fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+  "coordinates": {
+    "lat": 51.5341486,
+    "lon": -0.1627725
+  },
+  "objects": [],
+  "handoff": {
+    "note_id": 5625401,
+    "cutoff_utc": "2026-11-10T10:26:51Z",
+    "state": "DIRECT",
+    "assignee_role": "可到场的 OSM 编辑者",
+    "target": "Avenue Road 与 Outer Circle 交叉口",
+    "next_actions": [
+      "L0 · 到指定路口核对是否有人行过街设施并记录位置和覆盖范围 检查原标注点 5 米内的过街设施，记录其位置与状态。"
+    ],
+    "evidence": [
+      "n1"
+    ],
+    "visual_evidence": [],
+    "completion_checks": [
+      "逐处记录坐标或路口侧、观察日期、设施状态、施工遮挡和可见范围。未查区域单独标明，不能据此判定设施不存在。"
+    ],
+    "unknowns": [
+      "过街设施是否存在"
+    ],
+    "reopen_when": "取得可定位且有日期的现场记录后复核。遮挡未消除时，约定视线恢复后的复查时间。",
+    "reason_codes": [
+      "DIRECT_ACTION_IDENTIFIED"
+    ],
+    "question": null
+  },
+  "evidence_index": [
+    {
+      "segment_id": "n1",
+      "visible_at_utc": "2026-11-10T10:26:51Z",
+      "citations": [
+        {
+          "observation_id": "o1",
+          "quote": "on Avenue Road at its junction with Outer Circle"
+        }
+      ]
+    }
+  ],
+  "visual_index": [],
+  "drill_history": [],
+  "pending_actions": [
+    "L0"
+  ],
+  "total_cost": 1,
+  "asked_count": 0,
+  "revision": 1,
+  "confirmed": true,
+  "status_text": "交由现场人员核验，不发问。"
+}

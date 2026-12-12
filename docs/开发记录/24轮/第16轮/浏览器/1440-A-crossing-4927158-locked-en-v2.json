@@ -1,0 +1,75 @@
+{
+  "language": "en",
+  "source": "OSM_BENCHMARK",
+  "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+  "coordinates": {
+    "lat": 51.4809798,
+    "lon": -0.1384786
+  },
+  "objects": [],
+  "handoff": {
+    "note_id": 4927158,
+    "cutoff_utc": "2026-09-23T09:34:44Z",
+    "state": "WAIT",
+    "assignee_role": "OSM contributor able to visit the site",
+    "target": "Original report pin and nearby crossings",
+    "next_actions": [
+      "L0 · Check within 5 m of the pin and record the crossing location and condition. Check whether the pedestrian refuge island remains.",
+      "LN · Search for the same crossing more than 5 m and up to 30 m from the pin. Record the area covered.",
+      "T · From a safe position record works, temporary pedestrian paths, barriers, blind spots and unchecked areas.",
+      "R · Check for an original mapping error. Compare past locations and changes during works. Distinguish temporary diversions from lasting changes."
+    ],
+    "evidence": [
+      "n1",
+      "n2"
+    ],
+    "visual_evidence": [],
+    "completion_checks": [
+      "For each site record coordinates or junction side, date, facility condition, works, obstructions and visibility. Mark unchecked areas separately. They do not establish absence."
+    ],
+    "unknowns": [
+      "Whether the same facility is present nearby",
+      "Whether the changes during works will persist"
+    ],
+    "reopen_when": "Recheck once the date and location are recorded. If blocked, arrange a return when visibility improves.",
+    "reason_codes": [
+      "KEY_BRANCH_UNVERIFIED"
+    ],
+    "question": null
+  },
+  "evidence_index": [
+    {
+      "segment_id": "n1",
+      "visible_at_utc": "2025-08-24T11:50:45Z",
+      "citations": [
+        {
+          "observation_id": "o1",
+          "quote": "Crossing island removed - is this temporary or permanent?"
+        }
+      ]
+    },
+    {
+      "segment_id": "n2",
+      "visible_at_utc": "2026-09-23T09:34:44Z",
+      "citations": [
+        {
+          "observation_id": "o2",
+          "quote": "no traffic island here, can see new asphalt"
+        }
+      ]
+    }
+  ],
+  "visual_index": [],
+  "drill_history": [],
+  "pending_actions": [
+    "L0",
+    "LN",
+    "T",
+    "R"
+  ],
+  "total_cost": 4,
+  "asked_count": 0,
+  "revision": 2,
+  "confirmed": true,
+  "status_text": "Await manual verification. No further question."
+}

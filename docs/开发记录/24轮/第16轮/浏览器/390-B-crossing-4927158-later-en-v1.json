@@ -1,0 +1,110 @@
+{
+  "language": "en",
+  "source": "OSM_BENCHMARK",
+  "input_fingerprint": "sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b",
+  "coordinates": {
+    "lat": 51.4809798,
+    "lon": -0.1384786
+  },
+  "objects": [],
+  "handoff": {
+    "note_id": 4927158,
+    "cutoff_utc": "2026-09-23T17:57:24Z",
+    "state": "WAIT",
+    "assignee_role": "OSM contributor able to visit the site",
+    "target": "Original pin, nearby crossings and the area northeast of Cringle Street and Moat Street junction",
+    "next_actions": [
+      "L0 · Check within 5 m of the pin and record the crossing location and condition. Check whether the pedestrian refuge island remains.",
+      "LN · Search for the same crossing more than 5 m and up to 30 m from the pin. Record the area covered. Check whether the pin and northeast site refer to the same facility.",
+      "T · From a safe position record works, temporary pedestrian paths, barriers, blind spots and unchecked areas.",
+      "R · Check for an original mapping error. Compare past locations and changes during works. Distinguish temporary diversions from lasting changes."
+    ],
+    "evidence": [
+      "n1",
+      "n2",
+      "b2",
+      "b3a",
+      "b3"
+    ],
+    "visual_evidence": [],
+    "completion_checks": [
+      "For each site record coordinates or junction side, date, facility condition, works, obstructions and visibility. Mark unchecked areas separately. They do not establish absence."
+    ],
+    "unknowns": [
+      "Whether the same facility is present nearby",
+      "Whether the changes during works will persist",
+      "Whether this is the same facility northeast of Cringle Street and Moat Street junction",
+      "Permanent crossing layout after the works"
+    ],
+    "reopen_when": "Reopen with dated, locatable field evidence. If visibility remains limited, schedule a revisit when it clears.",
+    "reason_codes": [
+      "HIGH_OBSTRUCTION_RISK"
+    ],
+    "question": null
+  },
+  "evidence_index": [
+    {
+      "segment_id": "n1",
+      "visible_at_utc": "2025-08-24T11:50:45Z",
+      "citations": [
+        {
+          "observation_id": "o1",
+          "quote": "Crossing island removed - is this temporary or permanent?"
+        }
+      ]
+    },
+    {
+      "segment_id": "n2",
+      "visible_at_utc": "2026-09-23T09:34:44Z",
+      "citations": [
+        {
+          "observation_id": "o2",
+          "quote": "no traffic island here, can see new asphalt"
+        }
+      ]
+    },
+    {
+      "segment_id": "b2",
+      "visible_at_utc": "2026-09-23T10:57:17Z",
+      "citations": [
+        {
+          "observation_id": "o4",
+          "quote": "NE of the junctions with Cringle Street and Moat Street?"
+        }
+      ]
+    },
+    {
+      "segment_id": "b3a",
+      "visible_at_utc": "2026-09-23T17:57:24Z",
+      "citations": [
+        {
+          "observation_id": "o5",
+          "quote": "road work"
+        }
+      ]
+    },
+    {
+      "segment_id": "b3",
+      "visible_at_utc": "2026-09-23T17:57:24Z",
+      "citations": [
+        {
+          "observation_id": "o5",
+          "quote": "temporary pedestrian paths, so unsure what this will eventually become."
+        }
+      ]
+    }
+  ],
+  "visual_index": [],
+  "drill_history": [],
+  "pending_actions": [
+    "L0",
+    "LN",
+    "T",
+    "R"
+  ],
+  "total_cost": 4,
+  "asked_count": 0,
+  "revision": 1,
+  "confirmed": true,
+  "status_text": "Await manual verification. No further question."
+}

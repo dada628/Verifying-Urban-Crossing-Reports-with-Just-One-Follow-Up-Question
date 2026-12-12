@@ -1,0 +1,75 @@
+{
+  "language": "zh",
+  "source": "SYNTHETIC_DRILL",
+  "input_fingerprint": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+  "coordinates": {
+    "lat": 51.5196896,
+    "lon": -0.0890307
+  },
+  "objects": [
+    "node/13246837222"
+  ],
+  "handoff": {
+    "note_id": 5598799,
+    "cutoff_utc": "2026-10-24T21:28:09Z",
+    "state": "WAIT",
+    "assignee_role": "可到场的 OSM 编辑者",
+    "target": "原标注点与沿街邻近位置",
+    "next_actions": [
+      "L0 · 检查原标注点 5 米内的过街设施，记录其位置与状态。",
+      "LN · 在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。",
+      "T · 从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。",
+      "R · 复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+    ],
+    "evidence": [
+      "n1"
+    ],
+    "visual_evidence": [],
+    "completion_checks": [
+      "逐处记录坐标或路口侧、观察日期、设施状态、施工遮挡和可见范围。未查区域单独标明，不能据此判定设施不存在。",
+      "未获回复，保留全部核验。"
+    ],
+    "unknowns": [
+      "报料者的观察范围",
+      "设施是否移位"
+    ],
+    "reopen_when": "取得可定位且有日期的现场记录后复核。遮挡未消除时，约定视线恢复后的复查时间。",
+    "reason_codes": [
+      "NO_REPLY"
+    ],
+    "question": null
+  },
+  "evidence_index": [
+    {
+      "segment_id": "n1",
+      "visible_at_utc": "2026-10-24T21:28:09Z",
+      "citations": [
+        {
+          "observation_id": "o1",
+          "quote": "No crossing here"
+        }
+      ]
+    }
+  ],
+  "visual_index": [],
+  "drill_history": [
+    {
+      "visible_at_utc": "2026-10-25T21:28:10Z",
+      "kind": "NO_REPLY",
+      "quote": "",
+      "explanation": "未获回复，保留全部核验。",
+      "withdrawn": false
+    }
+  ],
+  "pending_actions": [
+    "L0",
+    "LN",
+    "T",
+    "R"
+  ],
+  "total_cost": 4,
+  "asked_count": 1,
+  "revision": 1,
+  "confirmed": true,
+  "status_text": "等待人工核验，不再追问。"
+}

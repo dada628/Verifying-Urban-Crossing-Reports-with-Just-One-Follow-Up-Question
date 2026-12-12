@@ -1,0 +1,83 @@
+{
+  "language": "en",
+  "source": "SYNTHETIC_DRILL",
+  "input_fingerprint": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+  "coordinates": {
+    "lat": 51.5196896,
+    "lon": -0.0890307
+  },
+  "objects": [
+    "node/13246837222"
+  ],
+  "handoff": {
+    "note_id": 5598799,
+    "cutoff_utc": "2026-10-24T21:28:09Z",
+    "state": "WAIT",
+    "assignee_role": "OSM contributor able to visit the site",
+    "target": "Map pin and nearby locations along the street",
+    "next_actions": [
+      "L0 · Check within 5 m of the pin and record the crossing location and condition.",
+      "LN · Search for the same crossing more than 5 m and up to 30 m from the pin. Record the area covered.",
+      "T · From a safe position record works, temporary pedestrian paths, barriers, blind spots and unchecked areas.",
+      "R · Check for an original mapping error. Compare past locations and changes during works. Distinguish temporary diversions from lasting changes."
+    ],
+    "evidence": [
+      "n1"
+    ],
+    "visual_evidence": [],
+    "completion_checks": [
+      "For each site record coordinates or junction side, date, facility condition, works, obstructions and visibility. Mark unchecked areas separately. They do not establish absence.",
+      "The reply concerns another facility. Keep all checks. The other facility is next to the intended one.",
+      "Withdraw priority for the previously reported location and restore nearby search LN."
+    ],
+    "unknowns": [
+      "Area actually checked by the reporter",
+      "Whether the facility moved"
+    ],
+    "reopen_when": "Reopen with dated, locatable field evidence. If visibility remains limited, schedule a revisit when it clears.",
+    "reason_codes": [
+      "WRONG_OBJECT"
+    ],
+    "question": null
+  },
+  "evidence_index": [
+    {
+      "segment_id": "n1",
+      "visible_at_utc": "2026-10-24T21:28:09Z",
+      "citations": [
+        {
+          "observation_id": "o1",
+          "quote": "No crossing here"
+        }
+      ]
+    }
+  ],
+  "visual_index": [],
+  "drill_history": [
+    {
+      "visible_at_utc": "2026-10-24T21:29:10Z",
+      "kind": "LOCATED",
+      "quote": "2026 年 10 月 24 日，我在标注点北侧找到同一路口的同一处过街点，定位是 51.5197896, -0.0890307。",
+      "explanation": "Prioritise checking the same facility at the reported position. Nearby search LN is discharged. 2026-10-24 · 51.5197896, -0.0890307 · north",
+      "withdrawn": true
+    },
+    {
+      "visible_at_utc": "2026-10-24T21:30:10Z",
+      "kind": "WRONG_OBJECT",
+      "quote": "现场确认是相邻另一处设施",
+      "explanation": "The reply concerns another facility. Keep all checks. The other facility is next to the intended one.",
+      "withdrawn": false
+    }
+  ],
+  "pending_actions": [
+    "L0",
+    "LN",
+    "T",
+    "R"
+  ],
+  "total_cost": 4,
+  "asked_count": 1,
+  "revision": 1,
+  "confirmed": true,
+  "status_text": "Await manual verification. No further question."
+}

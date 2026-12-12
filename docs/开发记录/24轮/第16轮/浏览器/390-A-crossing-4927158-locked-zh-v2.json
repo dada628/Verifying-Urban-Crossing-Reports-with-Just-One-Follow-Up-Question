@@ -1,0 +1,75 @@
+{
+  "language": "zh",
+  "source": "OSM_BENCHMARK",
+  "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+  "coordinates": {
+    "lat": 51.4809798,
+    "lon": -0.1384786
+  },
+  "objects": [],
+  "handoff": {
+    "note_id": 4927158,
+    "cutoff_utc": "2026-09-23T09:34:44Z",
+    "state": "WAIT",
+    "assignee_role": "可到场的 OSM 编辑者",
+    "target": "原报错点及其邻近过街位置",
+    "next_actions": [
+      "L0 · 检查原标注点 5 米内的过街设施，记录其位置与状态。 核对过街安全岛是否仍在。",
+      "LN · 在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。",
+      "T · 从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。",
+      "R · 复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+    ],
+    "evidence": [
+      "n1",
+      "n2"
+    ],
+    "visual_evidence": [],
+    "completion_checks": [
+      "逐处记录坐标或路口侧、观察日期、设施状态、施工遮挡和可见范围。未查区域单独标明，不能据此判定设施不存在。"
+    ],
+    "unknowns": [
+      "附近同一设施是否存在",
+      "施工变化是否临时或持续"
+    ],
+    "reopen_when": "有日期和位置记录后复核。仍有遮挡则约定视线恢复后的复查时间。",
+    "reason_codes": [
+      "KEY_BRANCH_UNVERIFIED"
+    ],
+    "question": null
+  },
+  "evidence_index": [
+    {
+      "segment_id": "n1",
+      "visible_at_utc": "2025-08-24T11:50:45Z",
+      "citations": [
+        {
+          "observation_id": "o1",
+          "quote": "Crossing island removed - is this temporary or permanent?"
+        }
+      ]
+    },
+    {
+      "segment_id": "n2",
+      "visible_at_utc": "2026-09-23T09:34:44Z",
+      "citations": [
+        {
+          "observation_id": "o2",
+          "quote": "no traffic island here, can see new asphalt"
+        }
+      ]
+    }
+  ],
+  "visual_index": [],
+  "drill_history": [],
+  "pending_actions": [
+    "L0",
+    "LN",
+    "T",
+    "R"
+  ],
+  "total_cost": 4,
+  "asked_count": 0,
+  "revision": 2,
+  "confirmed": true,
+  "status_text": "等待人工核验，不再追问。"
+}

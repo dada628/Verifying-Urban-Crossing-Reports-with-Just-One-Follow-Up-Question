@@ -1,0 +1,4 @@
+dd8261d ['-m', 'pytest', '-q', 'backend/tests/test_t04.py', '--tb=short'] 1 1 failed in 2.21s
+be62c9a ['scripts/verify_r16.py'] 0 PASS restart [40, 20] T04 offline only, simulated faults 25 network=sent=0 b847f1d62b2e8baf13b9c2f7265c88bf1fd86b175cd026a621febdd896fedda5
+be62c9a ['scripts/check_r16.py'] 0 PASS 20 snapshots, 40 sheets, 40 Markdown files
+be62c9a ['-m', 'pytest', '-q', 'backend/tests', '--tb=short'] 0 732 passed in 147.86s (0:02:27)
