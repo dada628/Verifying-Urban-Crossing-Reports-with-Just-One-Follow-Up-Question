@@ -1,0 +1,91 @@
+{
+  "round": "24轮 / 第01轮",
+  "date": "2026-12-12",
+  "branch": "main",
+  "base": "7b80edb5aaa6dd61f3eb65553101875ee08aad2f",
+  "implementation": "dda0d0d865b90370ca201b3b8ce4ad93e7c33e85",
+  "frontend_build": {
+    "commands": [
+      "npm.cmd --prefix frontend ci --no-fund --no-audit --prefer-offline --registry=https://registry.npmjs.org",
+      "npm.cmd --prefix frontend run build",
+      "npm.cmd --prefix frontend run typecheck"
+    ],
+    "exit_code": 0,
+    "output": "\nadded 54 packages in 29s\n\n> build\n> next build\n\n▲ Next.js 16.5.1 (Turbopack)\n✓ Running next.config.mjs took 44ms\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 2.2s\n  Running TypeScript ...\n\n  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.\n  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:\n\n  \t- allowJs was set to true\n\n  Finished TypeScript in 2.2s ...\n  Collecting page data using 4 workers ...\n  Generating static pages using 4 workers (0/3) ...\n✓ Generating static pages using 4 workers (3/3) in 146ms\n  Finalizing page optimization ...\n\nRoute (app)\n┌ ○ /\n└ ○ /_not-found\n\n\n○  (Static)  prerendered as static content\n\n\n> typecheck\n> tsc --noEmit\n\n"
+  },
+  "frontend": {
+    "command": "npm.cmd --prefix frontend run start",
+    "startup_output": "\n> start\n> next start --hostname 127.0.0.1\n\n▲ Next.js 16.5.1\n- Local:         http://127.0.0.1:3000\n- Network:       http://127.0.0.1:3000\n✓ Ready in 246ms\n✓ Running next.config.mjs took 35ms\n"
+  },
+  "backend": {
+    "command": "backend/.venv/Scripts/python.exe -m uvicorn main:app --app-dir backend --host 127.0.0.1 --port 8000",
+    "startup_output": "INFO:     Started server process [26896]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)"
+  },
+  "browser": {
+    "attempts": [
+      "Chromium 1091: Executable doesn't exist",
+      "Edge: Target page, context or browser has been closed",
+      "Chromium headless shell 1148"
+    ],
+    "command": "$env:NODE_PATH = npm.cmd root -g\n@'\nconst { chromium } = require(\"playwright\");\nconst assert = require(\"node:assert/strict\");\nconst path = require(\"node:path\");\n(async () => {\n  const browser = await chromium.launch({headless:true, executablePath:path.join(process.env.LOCALAPPDATA,\"ms-playwright/chromium_headless_shell-1148/chrome-win/headless_shell.exe\")});\n  try {\n    const page = await browser.newPage({ viewport: {width: 1440, height: 900}});\n    const external = [], errors = [];\n    page.on(\"pageerror\", error => errors.push(error.message));\n    await page.route(\"**/*\", route => {\n      const address = new URL(route.request().url());\n      if (address.hostname === \"127.0.0.1\") return route.continue();\n      external.push(address.hostname);\n      return route.abort();\n    });\n    await page.goto(\"http://127.0.0.1:3000/\");\n    await page.waitForSelector(\".leaflet-tooltip\", {timeout:10000});\n    assert.equal(await page.locator(\"article\").getAttribute(\"data-note-id\"), \"4927158\");\n    await page.screenshot({path:path.join(process.env.TEMP,'r01-workbench.png'),fullPage:true});\n    const items=page.locator(\"nav button\");\n    assert.equal(await items.count(),5);\n    for (const [i,id] of [\"4927158\",\"5598799\",\"5522687\",\"5587611\",\"5625401\"].entries()){\n      await items.nth(i).click();\n      await page.waitForSelector('article[data-note-id=\"'+id+'\"]');\n      assert.ok((await page.locator('nav [aria-current=\"true\"]').innerText()).includes(id));\n      assert.doesNotMatch(await page.locator('body').innerText(),/限行|方向|无障碍|标签争议|Cringle|Moat Street|temporary pedestrian paths|road work/i);\n      await page.waitForSelector(\".leaflet-tooltip\");\n      console.log(\"PASS\",id,await page.locator(\"article h1\").innerText(), await page.locator(\"article blockquote\").count());\n    }\n    await page.setViewportSize({width:390,height:844});\n    await items.first().click();\n    await page.locator(\"summary\").click();\n    await page.locator(\".recenter\").click();\n    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);\n    await page.screenshot({path:path.join(process.env.TEMP,'r01-narrow.png'),fullPage:true});\n    assert.deepEqual(errors,[]);\n    assert.deepEqual(external,[]);\n    console.log(\"PASS 1440x900 and 390x844, 0 external requests, 0 page errors\");\n  } finally { await browser.close(); }\n})().catch(error => {console.error(error);process.exitCode=1});\n'@ | node",
+    "exit_code": 0,
+    "output": "PASS 4927158 过街岛变动 2\nPASS 5598799 原位未见过街点 1\nPASS 5522687 过街点与路口偏移 1\nPASS 5587611 施工区域过街点 3\nPASS 5625401 路口过街设施核对 1\nPASS 1440x900 and 390x844, 0 external requests, 0 page errors\n"
+  },
+  "checks": [
+    {
+      "command": "backend/.venv/Scripts/python.exe -X utf8 scripts/verify_r01.py",
+      "exit_code": 0,
+      "output": "GET http://127.0.0.1:8000/api/health -> 200\r\n{\"status\":\"ok\",\"database\":\"sqlite\"}\r\nSQLite service_started 2026-12-12T10:13:44Z\r\nGET http://127.0.0.1:3000/ -> 200\r\nPASS #4927158 A | 2 visible segments | scope and future-text checks\r\n"
+    },
+    {
+      "command": "backend/.venv/Scripts/python.exe -m pip check",
+      "exit_code": 0,
+      "output": "No broken requirements found.\r\n"
+    },
+    {
+      "command": "npm.cmd --prefix frontend run typecheck",
+      "exit_code": 0,
+      "output": "\n> typecheck\n> tsc --noEmit\n\n"
+    },
+    {
+      "command": "node --test tests/crossing-contract.test.cjs tests/crossing-snapshot.test.cjs archive/road-notes/tests/engine.test.cjs",
+      "exit_code": 0,
+      "output": "✔ Frozen source and labels are usable offline and disjoint (4.1056ms)\n✔ Visibility of the later discussion cannot change an assessment (8.4568ms)\n✔ Direction, object, and proposed changes take distinct paths (1.7375ms)\n✔ An AI import keeps only the current note and traceable evidence (1.0019ms)\n✔ An unknown answer remains unresolved and exports a local review draft (0.653ms)\n✔ All benchmark totals can be recomputed from individual decisions (4.5344ms)\n✔ #4927158 A/B use the frozen fingerprints and include exactly the cutoff second (10.9355ms)\n✔ review input rejects null, missing fields, wrong note, invalid dates and coordinates, and extra fields (3.5035ms)\n✔ review input rejects duplicate evidence and enforces configurable limits (1.2731ms)\n✔ #4927158 A/B WAIT drafts preserve the visible evidence projection and original questions (8.3984ms)\n✔ extraction blocks cross-note and future references and distinguishes reopening from observation (2.736ms)\n✔ #5598799 Q1 keeps the original bilingual question and checks the two positive fixture branches (3.7464ms)\n✔ #5598799 Q1 partial fixture forces WAIT and boundary conditions do not allow another question (1.1892ms)\n✔ DIRECT allows human handoff with unknown site result; status never encodes confirmation (1.7887ms)\n✔ run audit uses explicit mode and version identity (0.4201ms)\n✔ frozen file hashes, official source metadata and original main-response hash match (14.6106ms)\n✔ offline source and ReviewInput files resolve five Notes and six declared cutoffs (11.7226ms)\n✔ #4927158 A includes the closing second and excludes the reopening and later text (0.7897ms)\n✔ #4927158 B adds the reopening and all four new cues at their public timestamps (0.5311ms)\n✔ #4927158 a re-fingerprinted B segment and B replay event are rejected at A (2.2822ms)\n✔ attachments are link-only at four Notes and removing links preserves #4927158 text and WAIT (4.281ms)\n✔ control Notes separate first-report evidence, later map edits, synthetic Q1 and no follow-up (6.9628ms)\n✔ development grouping keeps A/B together and excludes an audited cross-Note duplicate and out-of-scope reports (4.4127ms)\n✔ candidate query counts and holdout are tracked separately from any evaluation denominator (2.3216ms)\nℹ tests 24\nℹ suites 0\nℹ pass 24\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 513.16\n"
+    },
+    {
+      "command": "node archive/road-notes/tools/verify.js",
+      "exit_code": 0,
+      "output": "{\n  \"notes\": 111,\n  \"withDiscussion\": 80,\n  \"original\": {\n    \"total\": 38,\n    \"fixed\": 30,\n    \"adaptive\": 33,\n    \"falseReady\": 1\n  },\n  \"current\": {\n    \"total\": 38,\n    \"fixed\": 33,\n    \"adaptive\": 37,\n    \"falseReady\": 0\n  },\n  \"replayPilot\": {\n    \"total\": 9,\n    \"answerable\": 3,\n    \"fixed\": 3,\n    \"adaptive\": 3\n  },\n  \"transfer\": {\n    \"total\": 10,\n    \"fixed\": 9,\n    \"adaptive\": 10\n  }\n}\nPASS: fixtures, blind input, question/answer transitions, AI response validation\n"
+    },
+    {
+      "command": "git -c core.quotepath=false log -2 --format='%H %s' --name-status",
+      "exit_code": 0,
+      "output": "dda0d0d865b90370ca201b3b8ce4ad93e7c33e85 feat(r01): 锁定过街核验全栈基线并接入五案首轮工作台与 SQLite 健康检查\n\nA\t.agents/skills/chuanzhibei-crossing-finals/SKILL.md\nA\t.env.example\nA\t.gitattributes\nM\t.gitignore\nA\tAGENTS.md\nM\tREADME.md\nA\tbackend/main.py\nA\tbackend/requirements.in\nA\tbackend/requirements.lock\nA\tdocs/工程架构.md\nA\tdocs/必读/传智杯AI创新应用挑战赛-只补问一句过街点报错核验助手-国赛方案.md\nA\tdocs/必读/只补问一句-提示词.docx\nA\tfixtures/replay/4927158-A.json\nA\tfixtures/replay/5522687.json\nA\tfixtures/replay/5587611.json\nA\tfixtures/replay/5598799.json\nA\tfixtures/replay/5625401.json\nA\tfrontend/app/coordinate-map.tsx\nA\tfrontend/app/globals.css\nA\tfrontend/app/layout.tsx\nA\tfrontend/app/page.tsx\nA\tfrontend/next.config.mjs\nA\tfrontend/package-lock.json\nA\tfrontend/package.json\nA\tfrontend/postcss.config.mjs\nA\tfrontend/tsconfig.json\nM\tindex.html\nA\tscripts/verify_r01.py\n44974ab8c9dbb3f1a4ff321f563fe573ba15e1a3 chore(r01): 归档道路报错原型及既有工作区修订和回归数据\n\nA\tarchive/road-notes/README.md\nR100\tapp.js\tarchive/road-notes/app.js\nR100\tdata/labels.js\tarchive/road-notes/data/labels.js\nR100\tdata/map.js\tarchive/road-notes/data/map.js\nR100\tdata/notes.js\tarchive/road-notes/data/notes.js\nR100\tdata/replays.js\tarchive/road-notes/data/replays.js\nR100\tdata/transfer.js\tarchive/road-notes/data/transfer.js\nR088\tengine.js\tarchive/road-notes/engine.js\nR100\tevaluation.js\tarchive/road-notes/evaluation.js\nA\tarchive/road-notes/legacy.html\nR100\tpolicy.js\tarchive/road-notes/policy.js\nR100\tstyles.css\tarchive/road-notes/styles.css\nA\tarchive/road-notes/tests/engine.test.cjs\nR100\ttools/verify.js\tarchive/road-notes/tools/verify.js\n"
+    },
+    {
+      "command": "git diff --check 7b80edb HEAD",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "node --version",
+      "exit_code": 0,
+      "output": "v24.14.0\r\n"
+    },
+    {
+      "command": "backend/.venv/Scripts/python.exe --version",
+      "exit_code": 0,
+      "output": "Python 3.12.6\r\n"
+    },
+    {
+      "command": "npm.cmd --version",
+      "exit_code": 0,
+      "output": "11.9.0\n"
+    },
+    {
+      "command": "@'\nimport json,hashlib,subprocess,pathlib\nmanifest=json.loads(pathlib.Path('data/crossing/round-03/manifest.json').read_bytes())\nfor p in sorted(pathlib.Path('fixtures/replay').glob('*.json')):\n raw=subprocess.check_output(['git','show','HEAD:'+p.as_posix()])\n digest=hashlib.sha256(raw).hexdigest()\n assert digest==manifest['files']['review/'+p.name]['content_sha256']\n print(p.name, digest, 'PASS')\n'@ | py -3 -X utf8 -",
+      "exit_code": 0,
+      "output": "4927158-A.json 6bc150cc444531b6be6821ee9080e6e00d82f51ebe68b0f3dcc2cc3f4df58eba PASS\r\n5522687.json 0fbab8a737cc25ed0b82223fdb074e2d74a932daaeb630844b2299921465403c PASS\r\n5587611.json 9c7855c37aed0c723552855e5b5b746e9ad843f3e07f0a75240ebc29e248f0f2 PASS\r\n5598799.json 2f226da9cca14a1b3fd34160323022d820ef966996791a59ee6887e10aebf33b PASS\r\n5625401.json 1b3724eaf08bd60b6582a4da04998c164948c6b9fa5bf5a80c63e6a99b4a4d4a PASS\r\n"
+    }
+  ]
+}
