@@ -54,7 +54,7 @@ def handoff_policy(n, status, visual, plan):
     example = EXAMPLES[n]
     actions, target = list(example.actions), example.target
     if plan.state == "ASK":
-        actions = ["人工确认补问草稿，未发送前不消耗发问机会", *actions]
+        actions = ["人工核对草稿中的对象与范围，确认后再联系报料人", *actions]
     if plan.gate in ("EVIDENCE", "OBSTRUCTION") or (plan.state == "WAIT" and
             plan.gate == "CONTINUE" and plan.reason == "T02_NO_VALID_CANDIDATE"):
         limits = "施工围挡、临时行人通道"
