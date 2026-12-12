@@ -11,7 +11,7 @@ from pydantic import ValidationError
 from ..schemas import ReviewInput, VisualExtraction, canonical_json, input_fingerprint, sha256_json
 from ..schemas.common import Contract, Fingerprint, SnapshotKey, Utc
 from ..t01 import request_completion
-from .assets import MARKINGS, ROOT, SCAFFOLD, Skip, binding, local_image, public_image, remaining
+from .assets import MARKINGS, RASTERS, ROOT, SCAFFOLD, Skip, binding, local_image, public_image, remaining
 from .validation import SYSTEM, validate
 
 BUDGET = 3.0
@@ -58,7 +58,7 @@ def _run(review, text, live, fetch, deadline, record):
     elif live and fetch and ref.status == "not_verified":
         data, mime = public_image(ref.url, deadline), "image/jpeg"
     else:
-        raise Skip("PUBLIC_FETCH_DISABLED" if live else "NO_OFFLINE_IMAGE")
+        raise Skip("PUBLIC_FETCH_DISABLED" if live else "NO_CACHED_IMAGE")
     digest = sha256(data).hexdigest()
     metadata = dict(note_id=review.note_id, cutoff_utc=review.cutoff_utc, attachment_url=ref.url,
                     visible_at_utc=photo.visible_at_utc, text_summary=dict(scope=text.scope,
@@ -137,7 +137,19 @@ def combine(review, facts, report):
         raise ValueError("VISUAL_BINDING_MISMATCH")
     if report.output is None:
         return review, facts
-    url = review.attachment_refs[0].url
+    ref = review.attachment_refs[0]
+    url = ref.url
+    # Every permitted r03.1 attachment is linked from the opening report.
+    opening = next(s for s in review.allowed_segments if s.event == "opened")
+    if report.visible_at_utc != opening.visible_at_utc or not report.image_sha256:
+        raise ValueError("VISUAL_TIME_OR_DIGEST")
+    if url in RASTERS:
+        expected = "DOMAIN_DIAGRAM" if url == MARKINGS else "SYNTHETIC_DIAGRAM"
+        if report.origin != expected or report.image_sha256 != RASTERS[url][1]:
+            raise ValueError("VISUAL_ASSET_MISMATCH")
+    elif not (report.mode == "live_model" and report.origin == "PUBLIC_PHOTO"
+              and ref.status == "not_verified" and review.source_tag == "OSM_BENCHMARK"):
+        raise ValueError("VISUAL_SOURCE_MISMATCH")
     result = validate(report.output.model_dump_json(), review, url)
     if report.status != "verified" or report.visual_obstruction_signal != result.overall_obstruction_detected:
         raise ValueError("VISUAL_STATUS_MISMATCH")

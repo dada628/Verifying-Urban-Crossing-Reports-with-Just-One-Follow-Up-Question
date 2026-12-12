@@ -59,7 +59,7 @@ function VisualEvidence({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>vo
   const [broken,setBroken]=useState(false);
   return <div className="vision" data-visual={v.status}>
     <div className="photo"><Icon name="image"/>图像线索<span>{v.status==="absent"?"无附件 · 仅核对文本":
-      out?"离线夹具 · 待人工复核":v.reason==="NO_OFFLINE_IMAGE"?"公开链接 · 无离线缓存":"附件不可用"}</span></div>
+      out?"离线夹具 · 待人工复核":v.reason==="NO_CACHED_IMAGE"?"公开链接 · 无离线缓存":"附件不可用"}</span></div>
     {v.status==="unavailable" && <p className="fallback">图片暂不可用，已切换纯文本核验</p>}
     {out && <div className="visual-card">
       <div className="visual-head"><strong>{drill?"遮挡演练":"中文演练"} · 原创示意图</strong>
