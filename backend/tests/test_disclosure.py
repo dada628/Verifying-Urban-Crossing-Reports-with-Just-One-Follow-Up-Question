@@ -11,12 +11,11 @@ def test_no_receipt_no_bytes(local_db):
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from threading import Barrier
-from uuid import uuid4
 import json
 import sqlite3
 import pytest
 from unittest.mock import patch
-from scripts.verify_r15 import Client,CASE,OTHER,start,request,database,trigger
+from scripts.verify_r15 import Client,CASE,start,request,database
 from backend.app import disclosure
 from backend.app.snapshots import ROOT,Snapshots
 from backend.app.validator import text_input,Rejected

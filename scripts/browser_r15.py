@@ -63,7 +63,7 @@ def run(out):
             post("reveal",{})
             first=action("assess","审阅首判")
             initial=action("lock","锁定首判")
-            shot("locked")
+            shot("initial")
             txt=panel.locator("textarea")
             txt.fill("核")
             expect(panel.get_by_text("揭晓历史",exact=True)).to_have_count(0)
@@ -71,6 +71,7 @@ def run(out):
             post("reveal",form(initial))
             r=action("lock","锁定首判")
             assert initial["receipt"]["lock_id"]!=r["receipt"]["lock_id"]
+            shot("locked")
             other=post("assess",{},200,"5522687")
             foreign=post("lock",form(other),200,"5522687")
             for key,value in [("lock_id",foreign["receipt"]["lock_id"]),("rule_version","changed"),
@@ -93,6 +94,9 @@ def run(out):
             assert data["original"]==r["current"] and data["diff"]["cost_delta"]==0
             expect(panel).to_contain_text("东北侧")
             expect(panel).to_contain_text("永久过街样态")
+            panel.locator(".delta summary").click()
+            shot("overview")
+            panel.locator(".delta summary").click()
             shot("comparison")
             p.screenshot(path=out/f"page-{width}.png",full_page=True,animations="disabled")
             (out/f"result-{width}.json").write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n","utf8",newline="\n")

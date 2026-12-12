@@ -1,7 +1,6 @@
 """Session-bound assessment journal. Only an authorized current lock may enter history."""
 from contextlib import closing
 from datetime import datetime,timezone
-import json
 import sqlite3
 from uuid import uuid4
 
@@ -63,13 +62,18 @@ def current(db,scope,review):
     a=Assessment.model_validate_json(raw)
     check(fp==digest(a) and a.revision==rev and a.run_id==run,"ASSESSMENT_INVALID")
     validate(a,review)
+    registered=db.execute("""SELECT operation,result_hash FROM disclosure_audit
+        WHERE session_id=? AND note=? AND revision=? AND outcome='OK' ORDER BY id""",(*scope,rev)).fetchall()
+    check(registered and registered[0]==("assess",digest(view(a,None))),"REVISION_UNREGISTERED")
     row=db.execute("SELECT lock_id,receipt,digest FROM assessment_locks WHERE session_id=? AND note=? AND revision=?",
                    (*scope,rev)).fetchone()
     if not row:
+        check(not any(op=='lock' for op,_ in registered),'LOCK_INVALID')
         return a,None
     lock_id,data,seal=row
     r=AssessmentLockReceipt.model_validate_json(data)
     check(digest(r)==seal and r.lock_id==lock_id and r==receipt(a,scope[0],lock_id,r.locked_utc),"LOCK_INVALID")
+    check(('lock',digest(view(a,r))) in registered,'LOCK_UNREGISTERED')
     return a,r
 
 
@@ -89,6 +93,10 @@ def disclose(db,store,a,r):
     # No later snapshot, archive, cached disclosure or timeline has been opened above this line.
     b=history.extend(store,a.packet.review)
     cached=db.execute("SELECT document,digest FROM disclosures WHERE lock_id=?",(r.lock_id,)).fetchone()
+    logged=db.execute("""SELECT result_hash FROM disclosure_audit WHERE session_id=? AND note=? AND
+         revision=? AND operation='reveal' AND outcome='OK' ORDER BY id LIMIT 1""",
+         (r.session_id,str(r.note_id),r.revision)).fetchone()
+    check((cached is None and logged is None) or (cached and logged==(cached[1],)),"HISTORY_UNREGISTERED")
     if cached:
         result=RevealResult.model_validate_json(cached[0])
         check(digest(result)==cached[1] and result.original==a and result.receipt==r,"HISTORY_INVALID")
@@ -112,7 +120,7 @@ def execute(db,scope,op,body,eid,request_hash):
     store=Snapshots()
     review=store.initial(next(n for n in FIRST if str(n)==note))
     a,r=current(db,scope,review)
-    prior=db.execute("""SELECT session_id,note,operation,request_hash,revision FROM disclosure_audit
+    prior=db.execute("""SELECT session_id,note,operation,request_hash,revision,result_hash FROM disclosure_audit
                         WHERE event_id=? AND outcome='OK'""",(eid,)).fetchone()
     if prior:
         check(prior[:4]==(*scope,op,request_hash),"EVENT_ID_CONFLICT")
@@ -135,11 +143,12 @@ def execute(db,scope,op,body,eid,request_hash):
             req=(EditAssessment if op=="assess" else AssessmentLockRequest).model_validate(body)
         check(req.input_fingerprint==review.input_fingerprint,"INPUT_MISMATCH")
         if op=="assess" and prior:
-            return view(a,None),False
+            original=view(a,None)
+            return (original if digest(original)==prior[5] else view(a,r)),False
         check(req.expected_revision==a.revision,"STALE_REVISION")
         if op=="assess":
             if req.reviewer_note==a.draft.reviewer_note:
-                return view(a,r),False
+                return view(a,r),True
             draft=AssessmentDraft(handoff=a.packet.handoff,reviewer_note=req.reviewer_note)
             a=a.model_copy(update=dict(revision=a.revision+1,draft=draft,draft_fingerprint=digest(draft)))
         else:
