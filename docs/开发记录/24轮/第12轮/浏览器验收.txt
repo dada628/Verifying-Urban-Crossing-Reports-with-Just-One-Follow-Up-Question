@@ -1,0 +1,31 @@
+Chromium 131.0.6778.33
+PASS 4927158 WAIT RESPONDER_CAPABILITY_UNKNOWN [] rows 0
+PASS 5598799 WAIT RESPONDER_CAPABILITY_UNKNOWN [] rows 0
+PASS 5598799-drill ASK SELECTED ['q_location'] rows 13
+PASS CN-01 ASK SELECTED ['q_location'] rows 7
+PASS 5587611 WAIT HIGH_OBSTRUCTION_RISK [] rows 0
+PASS 5522687 DIRECT DIRECT_ACTION_IDENTIFIED [] rows 0
+PASS 5625401 DIRECT DIRECT_ACTION_IDENTIFIED [] rows 0
+PASS CN-02 DIRECT DIRECT_ACTION_IDENTIFIED [] rows 0
+PASS forged gain blocked and recovered
+PASS forged winner blocked and recovered
+PASS forged tier blocked and recovered
+PASS forged order blocked and recovered
+PASS forged difficulty blocked and recovered
+PASS forged fallback blocked and recovered
+PASS forged config blocked and recovered
+PASS forged scope blocked and recovered
+PASS forged diagnostic blocked and recovered
+PASS desktop, mobile 390px, no external calls or page errors
+PASS 7 branch conditions, formulas, evidence target, desktop and mobile
+PASS rejected name cleared and recovered
+PASS rejected condition cleared and recovered
+PASS rejected strategy cleared and recovered
+PASS rejected handler cleared and recovered
+PASS rejected question_id cleared and recovered
+PASS rejected catalog_id cleared and recovered
+PASS rejected evidence_refs cleared and recovered
+PASS rejected full_actions cleared and recovered
+PASS rejected total_cost cleared and recovered
+PASS rejected matrix_version cleared and recovered
+PASS rejected remaining_cost cleared and recovered

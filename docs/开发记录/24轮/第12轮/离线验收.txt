@@ -1,0 +1,93 @@
+OFFLINE socket guard enabled by R11 baseline. No answer is sent.
+4927158-A full L0+LN+T+R 4 order [] winner None
+5598799 full L0+LN+T+R 4 order [] winner None
+B1 diagnostic full L0+LN+T+R 4 order ['q_location'] winner q_location
+q_date NO_INFORMATIVE_GAIN min 0 difficulty 1 ['date'] safe True
+  DATE_ONLY INFORMATIVE L0+LN+T+R cost 4 gain 0 project
+  PARTIAL DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WEAK_NEGATIVE DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WRONG_OBJECT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  CONFLICT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  NO_REPLY DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+q_location QUALIFIED min 1 difficulty 3 ['date', 'identify_same_crossing', 'bound_search'] safe True
+  LOCATED INFORMATIVE L0+T+R cost 3 gain 1 project
+  BOUNDED_NEGATIVE INFORMATIVE L0+T+R cost 3 gain 1 project
+  PARTIAL DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WEAK_NEGATIVE DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WRONG_OBJECT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  CONFLICT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  NO_REPLY DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+5598799-drill full L0+LN+T+R 4 order ['q_location'] winner q_location
+q_location QUALIFIED min 1 difficulty 3 ['date', 'identify_same_crossing', 'bound_search'] safe True
+  LOCATED INFORMATIVE L0+T+R cost 3 gain 1 project
+  BOUNDED_NEGATIVE INFORMATIVE L0+T+R cost 3 gain 1 project
+  PARTIAL DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WEAK_NEGATIVE DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WRONG_OBJECT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  CONFLICT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  NO_REPLY DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+CN-01 full L0+LN+T+R 4 order ['q_location'] winner q_location
+q_location QUALIFIED min 1 difficulty 3 ['date', 'identify_same_crossing', 'bound_search'] safe True
+  LOCATED INFORMATIVE L0+T+R cost 3 gain 1 project
+  BOUNDED_NEGATIVE INFORMATIVE L0+T+R cost 3 gain 1 project
+  PARTIAL DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WEAK_NEGATIVE DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WRONG_OBJECT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  CONFLICT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  NO_REPLY DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+5587611 full L0+LN+T+R 4 order [] winner None
+5522687 full LN 1 order [] winner None
+5625401 full L0 1 order [] winner None
+CN-02 full L0 1 order [] winner None
+4927158-B full L0+LN+T+R 4 order [] winner None
+E2 rejected MISSING_REQUIRED_BRANCH DEGRADED_FALLBACK missing=['PARTIAL_SITE_OBSERVATION'] extra=[]
+E2 isolated full L0+LN+T+R 4 order [] winner None
+q_works HIGH_OBSTRUCTION_RISK min 1 difficulty 4 ['date', 'identify_same_crossing', 'bound_search', 'distinguish_temporary_route'] safe True
+  SAME_CROSSING_RELOCATED INFORMATIVE L0+T+R cost 3 gain 1 project
+  ORIGINAL_CROSSING_CONFIRMED INFORMATIVE LN+T+R cost 3 gain 1 project
+  PARTIAL_SITE_OBSERVATION DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  NO_REPLY DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WRONG_OR_UNRELATED DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  UNVERIFIABLE DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  CONFLICT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+PASS 9 views + B1/E2 diagnostic, 2 fixture calls, no network/sends/replies, E2 T02 calls 0
+PASS 1 4927158-A WAIT RESPONDER_CAPABILITY_UNKNOWN calls 0 asked 0 diff {}
+PASS 1 5598799 WAIT RESPONDER_CAPABILITY_UNKNOWN calls 0 asked 0 diff {}
+PASS 1 5598799-drill ASK SELECTED calls 1 asked 0 diff {}
+PASS 6 CN-01 ASK SELECTED calls 1 asked 0 diff {}
+PASS 4 5587611 WAIT HIGH_OBSTRUCTION_RISK calls 0 asked 0 diff {}
+PASS 1 5522687 DIRECT DIRECT_ACTION_IDENTIFIED calls 0 asked 0 diff {}
+PASS 1 5625401 DIRECT DIRECT_ACTION_IDENTIFIED calls 0 asked 0 diff {}
+PASS 6 CN-02 DIRECT DIRECT_ACTION_IDENTIFIED calls 0 asked 0 diff {}
+PASS 4 4927158-B WAIT HIGH_OBSTRUCTION_RISK calls 0 asked 0 diff {}
+PASS 2 wire-ordinary-partial WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-works-partial-site WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-no-info-field WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-no-fallback-field WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-empty WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-duplicate WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-unregistered WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-cross WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-promote WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-reverse WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 3 wire-date WAIT NO_ACTION_CHANGE calls 0 asked 0 diff {}
+PASS 3 wire-reserved WAIT RESERVED_DIAGNOSTIC_ID calls 0 asked 0 diff {}
+PASS 3 wire-forced WAIT INVALID_CANDIDATE calls 0 asked 0 diff {}
+PASS 3 wire-foreign WAIT INVALID_EVIDENCE_REFS calls 0 asked 0 diff {}
+PASS 1 RESPONDER_OBJECT_MISMATCH WAIT RESPONDER_OBJECT_MISMATCH calls 0 asked 0 diff {}
+PASS 1 RESPONDER_TIME_MISMATCH WAIT RESPONDER_TIME_MISMATCH calls 0 asked 0 diff {}
+PASS 1 RESPONDER_RANGE_INSUFFICIENT WAIT RESPONDER_RANGE_INSUFFICIENT calls 0 asked 0 diff {}
+PASS 1 RESPONDER_CAPABILITY_UNKNOWN WAIT RESPONDER_CAPABILITY_UNKNOWN calls 0 asked 0 diff {}
+PASS 1 NO_ANSWER_BUDGET WAIT NO_ANSWER_BUDGET calls 0 asked 1 diff {}
+PASS 3 Q2-alone WAIT NO_INFORMATIVE_GAIN calls 0 asked 0 diff {}
+PASS 3 B1 ASK ['NO_INFORMATIVE_GAIN', 'QUALIFIED'] calls 0 asked 0 diff {}
+PASS 4 E2-1 WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 4 E2-2 WAIT HIGH_OBSTRUCTION_RISK calls 0 asked 0 diff {}
+PASS 5 stability ASK ['QUALIFIED', 'QUALIFIED', 'QUALIFIED'] calls 0 asked 0 diff {}
+PASS stability 6 permutations and 32 shuffles, deduplicated cost 4
+PASS draw CN-01 ASK SELECTED scores 1
+PASS draw 4927158-A WAIT RESPONDER_CAPABILITY_UNKNOWN scores 0
+PASS isolated WAIT-diagnostic [('q_date', 0)]
+PASS isolated COVERAGE-WORKS-01 [('q_works', 1)]
+PASS isolated B1 [('q_date', 0), ('q_location', 1)]
+PASS {'groups': {1: 10, 2: 10, 3: 6, 4: 4, 5: 1, 6: 2}, 'assertions': 329, 'failures': [], 'calls': {'fixture_calls': 2, 'network_calls': 0, 'sent': 0}, 'rules': {'action_costs.json': '72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609', 'branch_catalogs.json': '09cee1247c00ce0d9ad729f0d44e6da8a0354394e0b5cf566f918afd3fc0e040', 'branch_matrix.json': '8b7328b70165637477fffbc27cd49f974ad66a77e6f0bd095c2a54c7730aeee0', 'ranking.json': '5bdef2ec0c0840cb664bb8d317f0ffd1938b346378dc415c42a52d68e1923180'}}

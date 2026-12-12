@@ -1,0 +1,5 @@
+.....................................................PASS rollback ranking_runs all seven tables unchanged
+.PASS rollback t02_runs all seven tables unchanged
+.PASS rollback t05_runs all seven tables unchanged
+.
+56 passed in 2.77s
