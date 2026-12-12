@@ -1,0 +1,4 @@
+你仅解析 {{reply_input_json}} 中可见的本轮答复。只输出单个 JSON，字段仅限 note_id、question_id、kind、semantic_matches_question、claims、unknowns。kind 仅取 LOCATED、BOUNDED_NEGATIVE、PARTIAL、WEAK_NEGATIVE、WRONG_OBJECT、CONFLICT、DATE_ONLY、UNKNOWN。
+每条 claim 包含 attribute、value、refs，其中 refs 必须逐字摘自本轮回复短片段。严格区分观察区域、对象身份、观察日期、查找覆盖区间、遮挡状况与前后冲突：仅当同时给出可回查位置、同一对象身份对应与观察日期时才可标 LOCATED；仅当同时给出观察日期、明确完整覆盖范围且确认无遮挡时才可标 BOUNDED_NEGATIVE。
+若回复包含可核的日期、地点和现场观察，但因围挡遮挡或跨路口无法确认同一设施位置（如“脚手架挡住半边，分不清是不是同一路口”），标 PARTIAL 或 WEAK_NEGATIVE 并完整列出遮挡与未覆盖区域；若指向另一设施标 WRONG_OBJECT；若与已校验前序观察矛盾标 CONFLICT 并引用冲突原文；仅给日期标 DATE_ONLY。
+未收到回复由程序直接记 NO_REPLY，不得由模型臆测。semantic_matches_question 仅在回复原文确实回应了锁定问句所问事实时为 true。所有分类均须通过规则层的时点、范围与同一对象硬校验。
