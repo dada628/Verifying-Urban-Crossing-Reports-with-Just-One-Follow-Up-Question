@@ -28,6 +28,27 @@ def local_db(tmp_path, monkeypatch):
     return db
 
 
+def test_g3_rejected_candidate_never_replaces_certified_a(local_db, monkeypatch):
+    initial = main.handoff("4927158", Response())
+    bad = initial.extraction.model_dump(mode="json")
+    b = json.loads((Path(__file__).parents[2]/"fixtures/t01/4927158-B.json").read_bytes())
+    row = next(o for o in b["output"]["observations"] if o["refs"][0]["segment_id"] == "b2")
+    bad["observations"].append(dict(row, id="o4"))
+    monkeypatch.setattr("backend.app.t01.fixture", lambda _: json.dumps(bad))
+    fallback = main.handoff("4927158", Response())
+    assert fallback.proof.error == "SEGMENT_NOT_VISIBLE_AT_CUTOFF"
+    assert fallback.proof.links == initial.proof.links and fallback.proof.attempts == 1
+    with closing(sqlite3.connect(local_db)) as db:
+        rows = db.execute("""select result, draft_json, proof_json, decision_json, audit_json
+            from evidence_runs join t01_runs using(run_id) order by evidence_runs.rowid""").fetchall()
+    assert [r[0] for r in rows] == ["ACCEPTED", "REJECTED"]
+    assert json.loads(rows[0][1]) == initial.handoff.model_dump(mode="json")
+    assert json.loads(rows[0][2]) == initial.proof.model_dump(mode="json")
+    assert json.loads(rows[1][1]) == fallback.handoff.model_dump(mode="json")
+    for record in rows:
+        assert '"b2"' not in str(record) and "Cringle Street" not in str(record)
+
+
 def test_upgrade_is_additive(local_db):
     with closing(sqlite3.connect(local_db)) as db:
         assert db.execute("select event from audit_events order by id").fetchall() == [

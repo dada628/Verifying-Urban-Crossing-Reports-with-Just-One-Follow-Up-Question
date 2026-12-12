@@ -4,7 +4,7 @@ from math import asin, cos, radians, sin, sqrt
 
 from pydantic import ValidationError
 
-from .schemas import ReviewInput, ReviewPacket, TextExtraction, VisualExtraction, canonical_json
+from .schemas import ReviewInput, ReviewPacket, TextExtraction, VisualCue, VisualExtraction, canonical_json
 from .schemas.common import Contract, Id, Utc
 from .schemas.decision import FULL_ACTIONS
 
@@ -188,6 +188,13 @@ def visual_input(review, raw, url):
     shape(body, set(VisualExtraction.model_fields), "$", controls)
     if type(body["visual_cues"]) is not list or len(body["visual_cues"]) > 7:
         raise Rejected("SCHEMA_INVALID", "visual_cues", 1)
+    for i, cue in enumerate(body["visual_cues"]):
+        shape(cue, set(VisualCue.model_fields), f"visual_cues[{i}]", controls)
+        if type(cue["obstruction_detected"]) is not bool or any(
+                type(cue[k]) is not str for k in VisualCue.model_fields if k != "obstruction_detected"):
+            raise Rejected("SCHEMA_INVALID", f"visual_cues[{i}]", 1)
+    if type(body["overall_obstruction_detected"]) is not bool:
+        raise Rejected("SCHEMA_INVALID", "overall_obstruction_detected", 1)
     if type(body["image_limitations"]) is not list or any(
             type(v) is not str or len(v) > 320 for v in body["image_limitations"]):
         raise Rejected("SCHEMA_INVALID", "image_limitations", 1)
@@ -239,6 +246,7 @@ def normalize(review, text):
                                 refs=[dict(segment_id=sid, quote=indexed[sid, True][0])])
     return TextExtraction.model_validate(dict(text.model_dump(), observations=list(result.values())))
 
+
 def approved_scope(review):
     """Select only signed-off inputs, including the separate diagram and degraded media."""
     from .snapshots import Snapshots
@@ -289,8 +297,11 @@ def certify(expected, packet, *, text, visual, actions, direct, issue=None, atte
         if text != manual_text(expected) or not issue or visual.output:
             raise Rejected("INVALID_FALLBACK", "extraction", 5)
     else:
-        # Canonical extracts have already passed the T01 boundary. Recheck the bound refs.
-        merge(text).check_against(expected)
+        checked = text_input(expected, text.model_dump_json())
+        if normalize(expected, checked) != text:
+            raise Rejected("INCOMPLETE_PROJECTION", "extraction.observations", 5)
+    if visual.output is None and (visual.status == "verified" or visual.visual_obstruction_signal):
+        raise Rejected("VISUAL_OVERCLAIM", "vision.status", 6)
     try:
         projected, facts = combine(expected, merge(text), visual)
     except (ValueError, IndexError, KeyError):
