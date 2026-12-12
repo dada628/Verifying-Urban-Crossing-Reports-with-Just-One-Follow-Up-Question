@@ -1,0 +1,9 @@
+Chromium 131.0.6778.33
+PASS 4927158 4 observations, exact links and UTC WAIT
+PASS CN-01 3 observations, exact links and UTC ASK
+PASS 5522687 1 observations, exact links and UTC DIRECT
+PASS 5587611 3 observations, exact links and UTC WAIT
+PASS 5598799 1 observations, exact links and UTC WAIT
+PASS 5625401 1 observations, exact links and UTC DIRECT
+PASS CN-02 2 observations, exact links and UTC DIRECT
+PASS same-key forged quote rejected, stale draft removed, retry restored A, mobile, external=0 page_errors=0
