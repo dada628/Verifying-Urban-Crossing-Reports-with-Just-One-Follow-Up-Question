@@ -1,0 +1,39 @@
+{
+  "handoff": {
+    "note_id": 4927158,
+    "cutoff_utc": "2026-09-23T17:57:24Z",
+    "state": "WAIT",
+    "assignee_role": "可到场的 OSM 编辑者",
+    "target": "原报错点及其邻近过街位置、Cringle Street／Moat Street 路口东北侧",
+    "next_actions": [
+      "核对原标注点 5 米以内的设施位置与可见状态",
+      "沿相邻可达路段查找同一设施及临时过街位置，记录查找范围（大于 5 米且不超过 30 米）",
+      "从安全位置核对施工围挡、临时行人通道，记录视线覆盖与盲区，约定复核条件",
+      "对照历史记录，复核原图是否误录、变化是否持续，施工未结束时保留复查安排",
+      "分别核对原点与Cringle Street／Moat Street 路口东北侧是否为同一过街设施，记录位置和观察日期"
+    ],
+    "evidence": [
+      "n1",
+      "n2",
+      "b2",
+      "b3a",
+      "b3"
+    ],
+    "visual_evidence": [],
+    "completion_checks": [
+      "逐处留可回查位置、观察日期、设施状态和施工可见性"
+    ],
+    "unknowns": [
+      "附近同一设施是否存在",
+      "施工变化是否临时或持续",
+      "Cringle Street／Moat Street 路口东北侧是否为同一设施",
+      "施工结束后的永久过街样态"
+    ],
+    "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+    "reason_codes": [
+      "HIGH_OBSTRUCTION_RISK"
+    ],
+    "question": null
+  },
+  "reviewer_note": ""
+}

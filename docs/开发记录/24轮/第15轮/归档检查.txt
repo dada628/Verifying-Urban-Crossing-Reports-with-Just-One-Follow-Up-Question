@@ -1,0 +1,46 @@
+首次归档核对沿用了上一轮摘要键 h14，下方为原始失败。修正为本轮 h15 后复核。
+
+Traceback (most recent call last):
+  File "<stdin>", line 21, in <module>
+KeyError: 'h14'
+
+@'
+from docx import Document
+from pathlib import Path
+import hashlib,re,subprocess,json
+d=Path('docs/开发记录/24轮/第15轮')
+log=json.loads((d/'运行证据.json').read_bytes())
+w=Path('docs/必读/只补问一句-提示词.docx')
+assert hashlib.sha256(w.read_bytes()).hexdigest()==log['manual_sha256']
+p=Document(w).paragraphs
+prompt=(d/'提示词.md').read_text('utf8')
+assert Path(r"./local\150ab985-0629-4c17-b7dc-cfa036f63b61\已粘贴的文本.txt").read_text('utf-8-sig').strip() in prompt
+for a,b in [(13,19),(203,213),(214,224),(393,399),(467,603),(663,671)]:
+ for i in range(a,b): assert p[i].text.rstrip() in prompt,i
+for f in [Path('docs/ai-evolution/R15.md'),d/'验收与开发记录.md',Path('README.md'),Path('docs/工程架构.md')]:
+ for u in re.findall(r'\]\((.*?)\)',f.read_text('utf8')):
+  assert u.startswith('http') or (f.parent/u).exists(),(f,u)
+for k,v in log.items():
+ if isinstance(v,dict) and 'exit_code' in v: assert v['exit_code']==int(k in ('red15','fault15')),k
+for k,name in {"pytest":"pytest","q15":"离线验收","ui15":"浏览器验收","test15":"专项测试","browserdb15":"回执核对","export15":"独立导出复跑","ind15":"独立复算"}.items():
+ assert log[k]['output'].strip().splitlines()==(d/(name+'.txt')).read_text('utf8').strip().splitlines(),k
+for f in d.glob('*/*'):
+ assert hashlib.sha256(f.read_bytes()).hexdigest() in log['h15']['output'],f
+ assert f.read_bytes()==subprocess.check_output(['git','show',':'+f.as_posix()]),f
+assert len(list(d.glob('*/*')))==29
+for w in ('390','1480'):
+ r=json.loads((d/f'浏览器/result-{w}.json').read_bytes())
+ assert r['receipt']['lock_id'] in log['ui15']['output'] and r['digest'] in json.loads(log['db15']['output'])
+ assert r['digest'] in log['browserdb15']['output']
+ assert r["diff"]==json.loads((d/"复验/diff.json").read_bytes())
+ for x in json.loads((d/f'浏览器/audit-{w}.json').read_bytes()):assert x['session_id']==r['receipt']['session_id']
+rows=json.loads((d/'复验/cases.json').read_bytes())
+assert len(rows)==34 and sum(len(r['checks']) for r in rows)==198 and all(not r['differences'] for r in rows)
+assert log['implementation']==subprocess.check_output(['git','rev-parse','7229172']).decode().strip()
+assert '690 passed' in log['pytest']['output'] and '690 passed' in log['export15']['output']
+assert '54 passed' in log['test15']['output'] and '62 passed' in log['test14']['output']
+assert '104 passed' in log['test13']['output'] and '329' in log['r12']['output']
+print("PASS original prompt and Word, links, logs, 29 files with SHA-256 and exact Git contents, both browser sessions, 34 cases / 198 checks and historical regressions")
+'@ | py -3 -X utf8 -
+
+PASS original prompt and Word, links, logs, 29 files with SHA-256 and exact Git contents, both browser sessions, 34 cases / 198 checks and historical regressions

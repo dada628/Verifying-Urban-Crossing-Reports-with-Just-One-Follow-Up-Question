@@ -1,0 +1,112 @@
+[
+  {
+    "path": "api/cases/4927158/reveal",
+    "method": "POST",
+    "status": 403
+  },
+  {
+    "path": "api/cases/4927158/assess",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "path": "api/cases/4927158/lock",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "path": "api/cases/4927158/assess",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "path": "api/cases/4927158/reveal",
+    "method": "POST",
+    "status": 403
+  },
+  {
+    "path": "api/cases/4927158/lock",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "path": "api/cases/5522687/assess",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "path": "api/cases/5522687/lock",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "path": "api/cases/4927158/reveal",
+    "method": "POST",
+    "status": 403
+  },
+  {
+    "path": "api/cases/4927158/reveal",
+    "method": "POST",
+    "status": 403
+  },
+  {
+    "path": "api/cases/4927158/reveal",
+    "method": "POST",
+    "status": 403
+  },
+  {
+    "path": "api/cases/4927158/assess",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "path": "api/cases/4927158/reveal",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "path": "api/cases/4927158/reveal",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "path": "api/cases/4927158/assess",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "path": "api/cases/4927158/assess",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "path": "api/cases/4927158/reveal",
+    "method": "POST",
+    "status": 403
+  },
+  {
+    "path": "api/cases/4927158/assess",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "path": "api/cases/4927158/lock",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "path": "api/cases/4927158/reveal",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "path": "api/cases/5522687/snapshot",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "path": "api/cases/5522687/handoff",
+    "method": "GET",
+    "status": 200
+  }
+]

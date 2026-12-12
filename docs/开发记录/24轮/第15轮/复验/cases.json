@@ -1,0 +1,3556 @@
+[
+  {
+    "id": "01-clean",
+    "case": "4927158",
+    "operation": "reveal",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {},
+    "session": "first",
+    "expected": [
+      403,
+      "SESSION_OR_CASE_REQUIRED"
+    ],
+    "actual": [
+      403,
+      "SESSION_OR_CASE_REQUIRED"
+    ],
+    "response_hash": "sha256:a7271a5f4a53e3707a4dbb59796e105b5ae2a41f407a3870a049e6efe03fba89",
+    "refusal": {
+      "detail": "SESSION_OR_CASE_REQUIRED"
+    },
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true,
+      "only_code": true,
+      "denial_logged": true,
+      "unchanged": true
+    },
+    "differences": [],
+    "audit": [
+      "",
+      "e8d7811fd60b4be68d4c0c584b637213",
+      "SESSION_OR_CASE_REQUIRED",
+      "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "assessment_locks": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "assessment_locks": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 1,
+        "digest": "sha256:d86cf97d13ec617e15fb96d8db49f217e44caf78c30812e67da7e971deb10622"
+      }
+    }
+  },
+  {
+    "id": "02-first",
+    "case": "4927158",
+    "operation": "assess",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {},
+    "session": "first",
+    "expected": [
+      200,
+      "OK"
+    ],
+    "actual": [
+      200,
+      "OK"
+    ],
+    "response_hash": "sha256:8ccf5d1b1b5a48517e18865cd48dce5b52257203b3a5beafc6e8a4531611e998",
+    "refusal": null,
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+      "d036fb0b194b4478b0a293455e0d54b8",
+      "OK",
+      "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "assessment_locks": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 1,
+        "digest": "sha256:d86cf97d13ec617e15fb96d8db49f217e44caf78c30812e67da7e971deb10622"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 1,
+        "digest": "sha256:9006ad444fc8279f9787487069af1ab563f7bae589dd023d63d0d4a87d76c0b1"
+      },
+      "assessment_locks": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 2,
+        "digest": "sha256:746a90c76de15c38d5b77e599563c2acd35b0ad230a7dd18e7abd5a8fca3b8a8"
+      }
+    }
+  },
+  {
+    "id": "03-before-lock",
+    "case": "4927158",
+    "operation": "reveal",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {},
+    "session": "first",
+    "expected": [
+      403,
+      "LOCK_REQUIRED"
+    ],
+    "actual": [
+      403,
+      "LOCK_REQUIRED"
+    ],
+    "response_hash": "sha256:1816930e6f0039f0ae3d1b995ce99be8800c3f03677eef6f040df404df371b6d",
+    "refusal": {
+      "detail": "LOCK_REQUIRED"
+    },
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true,
+      "only_code": true,
+      "denial_logged": true,
+      "unchanged": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+      "cb5d12e2af044c6e87e031ef63d9e31b",
+      "LOCK_REQUIRED",
+      "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 1,
+        "digest": "sha256:9006ad444fc8279f9787487069af1ab563f7bae589dd023d63d0d4a87d76c0b1"
+      },
+      "assessment_locks": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 2,
+        "digest": "sha256:746a90c76de15c38d5b77e599563c2acd35b0ad230a7dd18e7abd5a8fca3b8a8"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 1,
+        "digest": "sha256:9006ad444fc8279f9787487069af1ab563f7bae589dd023d63d0d4a87d76c0b1"
+      },
+      "assessment_locks": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 3,
+        "digest": "sha256:5e75a7657a584fade3f07176a373e927b0ab80338b1160a9ec2cf580bdada5d5"
+      }
+    }
+  },
+  {
+    "id": "04-lock-abort",
+    "case": "4927158",
+    "operation": "lock",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "8176da96dd0a4e3cb3ab7a95f5fe98e7",
+      "expected_revision": 1,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft": {
+        "handoff": {
+          "note_id": 4927158,
+          "cutoff_utc": "2026-09-23T09:34:44Z",
+          "state": "WAIT",
+          "assignee_role": "可到场的 OSM 编辑者",
+          "target": "原报错点及其邻近过街位置",
+          "next_actions": [
+            "核对原点与邻近过街设施",
+            "记录施工状态、视线与查找范围"
+          ],
+          "evidence": [
+            "n1",
+            "n2"
+          ],
+          "visual_evidence": [],
+          "completion_checks": [
+            "逐处留可回查位置、观察日期、设施状态和施工可见性"
+          ],
+          "unknowns": [
+            "附近同一设施是否存在",
+            "施工变化是否临时或持续"
+          ],
+          "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+          "reason_codes": [
+            "KEY_BRANCH_UNVERIFIED"
+          ],
+          "question": null
+        },
+        "reviewer_note": ""
+      }
+    },
+    "session": "first",
+    "expected": [
+      503,
+      "STORAGE_ERROR"
+    ],
+    "actual": [
+      503,
+      "STORAGE_ERROR"
+    ],
+    "response_hash": "sha256:f91c6f768e79d1345859cd8cbbd9a1e53ad280d2c47028bc5e01967320d003d1",
+    "refusal": {
+      "detail": "STORAGE_ERROR"
+    },
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true,
+      "only_code": true,
+      "denial_logged": true,
+      "unchanged": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+      "8176da96dd0a4e3cb3ab7a95f5fe98e7",
+      "STORAGE_ERROR",
+      "sha256:a034832d5a33c480f7284a7b90c970a6e7741377c4ba3b9e4e934b113c3e568e"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 1,
+        "digest": "sha256:9006ad444fc8279f9787487069af1ab563f7bae589dd023d63d0d4a87d76c0b1"
+      },
+      "assessment_locks": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 3,
+        "digest": "sha256:5e75a7657a584fade3f07176a373e927b0ab80338b1160a9ec2cf580bdada5d5"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 1,
+        "digest": "sha256:9006ad444fc8279f9787487069af1ab563f7bae589dd023d63d0d4a87d76c0b1"
+      },
+      "assessment_locks": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 4,
+        "digest": "sha256:00480d883c963501ef8835e65210963bf87317ca9c6c90f10ac189b0f9226ee4"
+      }
+    }
+  },
+  {
+    "id": "05-lock",
+    "case": "4927158",
+    "operation": "lock",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "8176da96dd0a4e3cb3ab7a95f5fe98e7",
+      "expected_revision": 1,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft": {
+        "handoff": {
+          "note_id": 4927158,
+          "cutoff_utc": "2026-09-23T09:34:44Z",
+          "state": "WAIT",
+          "assignee_role": "可到场的 OSM 编辑者",
+          "target": "原报错点及其邻近过街位置",
+          "next_actions": [
+            "核对原点与邻近过街设施",
+            "记录施工状态、视线与查找范围"
+          ],
+          "evidence": [
+            "n1",
+            "n2"
+          ],
+          "visual_evidence": [],
+          "completion_checks": [
+            "逐处留可回查位置、观察日期、设施状态和施工可见性"
+          ],
+          "unknowns": [
+            "附近同一设施是否存在",
+            "施工变化是否临时或持续"
+          ],
+          "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+          "reason_codes": [
+            "KEY_BRANCH_UNVERIFIED"
+          ],
+          "question": null
+        },
+        "reviewer_note": ""
+      }
+    },
+    "session": "first",
+    "expected": [
+      200,
+      "OK"
+    ],
+    "actual": [
+      200,
+      "OK"
+    ],
+    "response_hash": "sha256:8eba1344a86eabe4552e56fec5cc8f380c95a4fe7afa7987b9550344c82cf29e",
+    "refusal": null,
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+      "8176da96dd0a4e3cb3ab7a95f5fe98e7",
+      "OK",
+      "sha256:a034832d5a33c480f7284a7b90c970a6e7741377c4ba3b9e4e934b113c3e568e"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 1,
+        "digest": "sha256:9006ad444fc8279f9787487069af1ab563f7bae589dd023d63d0d4a87d76c0b1"
+      },
+      "assessment_locks": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 4,
+        "digest": "sha256:00480d883c963501ef8835e65210963bf87317ca9c6c90f10ac189b0f9226ee4"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 1,
+        "digest": "sha256:9006ad444fc8279f9787487069af1ab563f7bae589dd023d63d0d4a87d76c0b1"
+      },
+      "assessment_locks": {
+        "count": 1,
+        "digest": "sha256:2563fcac854e1c4a87a5b8ad69dab097d576a0a2d2902a1ffe8e7d046cf6ddba"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 5,
+        "digest": "sha256:fba5b3da92d7ccb33d86724c64a4040fc98660bb095775b4f55d0d2bd4037cab"
+      }
+    }
+  },
+  {
+    "id": "06-lock-retry",
+    "case": "4927158",
+    "operation": "lock",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "8176da96dd0a4e3cb3ab7a95f5fe98e7",
+      "expected_revision": 1,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft": {
+        "handoff": {
+          "note_id": 4927158,
+          "cutoff_utc": "2026-09-23T09:34:44Z",
+          "state": "WAIT",
+          "assignee_role": "可到场的 OSM 编辑者",
+          "target": "原报错点及其邻近过街位置",
+          "next_actions": [
+            "核对原点与邻近过街设施",
+            "记录施工状态、视线与查找范围"
+          ],
+          "evidence": [
+            "n1",
+            "n2"
+          ],
+          "visual_evidence": [],
+          "completion_checks": [
+            "逐处留可回查位置、观察日期、设施状态和施工可见性"
+          ],
+          "unknowns": [
+            "附近同一设施是否存在",
+            "施工变化是否临时或持续"
+          ],
+          "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+          "reason_codes": [
+            "KEY_BRANCH_UNVERIFIED"
+          ],
+          "question": null
+        },
+        "reviewer_note": ""
+      }
+    },
+    "session": "first",
+    "expected": [
+      200,
+      "OK"
+    ],
+    "actual": [
+      200,
+      "OK"
+    ],
+    "response_hash": "sha256:8eba1344a86eabe4552e56fec5cc8f380c95a4fe7afa7987b9550344c82cf29e",
+    "refusal": null,
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "no_write": true
+    },
+    "differences": [],
+    "audit": null,
+    "before": {
+      "assessment_versions": {
+        "count": 1,
+        "digest": "sha256:9006ad444fc8279f9787487069af1ab563f7bae589dd023d63d0d4a87d76c0b1"
+      },
+      "assessment_locks": {
+        "count": 1,
+        "digest": "sha256:2563fcac854e1c4a87a5b8ad69dab097d576a0a2d2902a1ffe8e7d046cf6ddba"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 5,
+        "digest": "sha256:fba5b3da92d7ccb33d86724c64a4040fc98660bb095775b4f55d0d2bd4037cab"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 1,
+        "digest": "sha256:9006ad444fc8279f9787487069af1ab563f7bae589dd023d63d0d4a87d76c0b1"
+      },
+      "assessment_locks": {
+        "count": 1,
+        "digest": "sha256:2563fcac854e1c4a87a5b8ad69dab097d576a0a2d2902a1ffe8e7d046cf6ddba"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 5,
+        "digest": "sha256:fba5b3da92d7ccb33d86724c64a4040fc98660bb095775b4f55d0d2bd4037cab"
+      }
+    }
+  },
+  {
+    "id": "07-id-conflict",
+    "case": "4927158",
+    "operation": "assess",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "8176da96dd0a4e3cb3ab7a95f5fe98e7",
+      "expected_revision": 1,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "reviewer_note": "核"
+    },
+    "session": "first",
+    "expected": [
+      403,
+      "EVENT_ID_CONFLICT"
+    ],
+    "actual": [
+      403,
+      "EVENT_ID_CONFLICT"
+    ],
+    "response_hash": "sha256:66e4cf640c6d722494f7d2b945f265ce53ccead00f85ff3f99614b36432c4aec",
+    "refusal": {
+      "detail": "EVENT_ID_CONFLICT"
+    },
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true,
+      "only_code": true,
+      "denial_logged": true,
+      "unchanged": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+      "8176da96dd0a4e3cb3ab7a95f5fe98e7",
+      "EVENT_ID_CONFLICT",
+      "sha256:1e05d926af3b1717ce5544b07bf3059932437401beee441d0fc80bd3c23eefc3"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 1,
+        "digest": "sha256:9006ad444fc8279f9787487069af1ab563f7bae589dd023d63d0d4a87d76c0b1"
+      },
+      "assessment_locks": {
+        "count": 1,
+        "digest": "sha256:2563fcac854e1c4a87a5b8ad69dab097d576a0a2d2902a1ffe8e7d046cf6ddba"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 5,
+        "digest": "sha256:fba5b3da92d7ccb33d86724c64a4040fc98660bb095775b4f55d0d2bd4037cab"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 1,
+        "digest": "sha256:9006ad444fc8279f9787487069af1ab563f7bae589dd023d63d0d4a87d76c0b1"
+      },
+      "assessment_locks": {
+        "count": 1,
+        "digest": "sha256:2563fcac854e1c4a87a5b8ad69dab097d576a0a2d2902a1ffe8e7d046cf6ddba"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 6,
+        "digest": "sha256:4d66bd67e0053fff1f9148aba890f835142989e34f3ca76fc90cfbd57a43f324"
+      }
+    }
+  },
+  {
+    "id": "08-one-char",
+    "case": "4927158",
+    "operation": "assess",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "6deb167c7ab34dc5b1620f73c551b67e",
+      "expected_revision": 1,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "reviewer_note": "核"
+    },
+    "session": "first",
+    "expected": [
+      200,
+      "OK"
+    ],
+    "actual": [
+      200,
+      "OK"
+    ],
+    "response_hash": "sha256:8639cdaf32b2f3b50610cf948f56781f9460af9898e33f6a54413b607c0b9cf4",
+    "refusal": null,
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+      "6deb167c7ab34dc5b1620f73c551b67e",
+      "OK",
+      "sha256:2c01d2d90f7ae9fa6d6977daa9021944a96f342363d044f951d6ec39649064bf"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 1,
+        "digest": "sha256:9006ad444fc8279f9787487069af1ab563f7bae589dd023d63d0d4a87d76c0b1"
+      },
+      "assessment_locks": {
+        "count": 1,
+        "digest": "sha256:2563fcac854e1c4a87a5b8ad69dab097d576a0a2d2902a1ffe8e7d046cf6ddba"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 6,
+        "digest": "sha256:4d66bd67e0053fff1f9148aba890f835142989e34f3ca76fc90cfbd57a43f324"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 2,
+        "digest": "sha256:d41ebf284aa8c09f2ac7456863e4745439a0848fe24a870d4e4fbe684fbf142f"
+      },
+      "assessment_locks": {
+        "count": 1,
+        "digest": "sha256:2563fcac854e1c4a87a5b8ad69dab097d576a0a2d2902a1ffe8e7d046cf6ddba"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 7,
+        "digest": "sha256:4bc438885bab5e7d11acfbd693487e2146da750c1e2c263783be522231324cf8"
+      }
+    }
+  },
+  {
+    "id": "09-edit-retry",
+    "case": "4927158",
+    "operation": "assess",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "6deb167c7ab34dc5b1620f73c551b67e",
+      "expected_revision": 1,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "reviewer_note": "核"
+    },
+    "session": "first",
+    "expected": [
+      200,
+      "OK"
+    ],
+    "actual": [
+      200,
+      "OK"
+    ],
+    "response_hash": "sha256:8639cdaf32b2f3b50610cf948f56781f9460af9898e33f6a54413b607c0b9cf4",
+    "refusal": null,
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "no_write": true
+    },
+    "differences": [],
+    "audit": null,
+    "before": {
+      "assessment_versions": {
+        "count": 2,
+        "digest": "sha256:d41ebf284aa8c09f2ac7456863e4745439a0848fe24a870d4e4fbe684fbf142f"
+      },
+      "assessment_locks": {
+        "count": 1,
+        "digest": "sha256:2563fcac854e1c4a87a5b8ad69dab097d576a0a2d2902a1ffe8e7d046cf6ddba"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 7,
+        "digest": "sha256:4bc438885bab5e7d11acfbd693487e2146da750c1e2c263783be522231324cf8"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 2,
+        "digest": "sha256:d41ebf284aa8c09f2ac7456863e4745439a0848fe24a870d4e4fbe684fbf142f"
+      },
+      "assessment_locks": {
+        "count": 1,
+        "digest": "sha256:2563fcac854e1c4a87a5b8ad69dab097d576a0a2d2902a1ffe8e7d046cf6ddba"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 7,
+        "digest": "sha256:4bc438885bab5e7d11acfbd693487e2146da750c1e2c263783be522231324cf8"
+      }
+    }
+  },
+  {
+    "id": "10-changed",
+    "case": "4927158",
+    "operation": "reveal",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "d81a36828d3b41c8bafb5a2e356b7030",
+      "expected_revision": 1,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft": {
+        "handoff": {
+          "note_id": 4927158,
+          "cutoff_utc": "2026-09-23T09:34:44Z",
+          "state": "WAIT",
+          "assignee_role": "可到场的 OSM 编辑者",
+          "target": "原报错点及其邻近过街位置",
+          "next_actions": [
+            "核对原点与邻近过街设施",
+            "记录施工状态、视线与查找范围"
+          ],
+          "evidence": [
+            "n1",
+            "n2"
+          ],
+          "visual_evidence": [],
+          "completion_checks": [
+            "逐处留可回查位置、观察日期、设施状态和施工可见性"
+          ],
+          "unknowns": [
+            "附近同一设施是否存在",
+            "施工变化是否临时或持续"
+          ],
+          "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+          "reason_codes": [
+            "KEY_BRANCH_UNVERIFIED"
+          ],
+          "question": null
+        },
+        "reviewer_note": ""
+      },
+      "receipt": {
+        "lock_id": "assessment-3a74264796c744d592efc042265e6871",
+        "session_id": "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+        "draft_fingerprint": "sha256:f7e104665fe99893cc6df8c7a21a8558df28efc9005d69b607453c532f318b54",
+        "rule_version": "crossing-rule-1.1",
+        "prompt_version": "t01-1.0",
+        "revision": 1,
+        "run_id": "c39cd2371db24d2ab4d6247d01a68437",
+        "locked_utc": "2026-12-12T20:51:32Z",
+        "record_hash": "sha256:9fa187742b8ca6a26940ee5fd7ca149f9c87bd77ae26490449f2d8f456478cf0",
+        "source_tag": "OSM_BENCHMARK",
+        "object_refs": []
+      }
+    },
+    "session": "first",
+    "expected": [
+      403,
+      "LOCK_REQUIRED"
+    ],
+    "actual": [
+      403,
+      "LOCK_REQUIRED"
+    ],
+    "response_hash": "sha256:1816930e6f0039f0ae3d1b995ce99be8800c3f03677eef6f040df404df371b6d",
+    "refusal": {
+      "detail": "LOCK_REQUIRED"
+    },
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true,
+      "only_code": true,
+      "denial_logged": true,
+      "unchanged": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+      "d81a36828d3b41c8bafb5a2e356b7030",
+      "LOCK_REQUIRED",
+      "sha256:3a91a074d802cb7d0f9f1f4b2f1967d4fd9b7332ddcdaa92958a3388c6b77cdd"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 2,
+        "digest": "sha256:d41ebf284aa8c09f2ac7456863e4745439a0848fe24a870d4e4fbe684fbf142f"
+      },
+      "assessment_locks": {
+        "count": 1,
+        "digest": "sha256:2563fcac854e1c4a87a5b8ad69dab097d576a0a2d2902a1ffe8e7d046cf6ddba"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 7,
+        "digest": "sha256:4bc438885bab5e7d11acfbd693487e2146da750c1e2c263783be522231324cf8"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 2,
+        "digest": "sha256:d41ebf284aa8c09f2ac7456863e4745439a0848fe24a870d4e4fbe684fbf142f"
+      },
+      "assessment_locks": {
+        "count": 1,
+        "digest": "sha256:2563fcac854e1c4a87a5b8ad69dab097d576a0a2d2902a1ffe8e7d046cf6ddba"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 8,
+        "digest": "sha256:0cfef779391f0c3523d790c0da85c9ec960a6b0c5a1f125a8e221b49a56ddd20"
+      }
+    }
+  },
+  {
+    "id": "11-relock",
+    "case": "4927158",
+    "operation": "lock",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "d60d57c888a04cea9f7db09774e38774",
+      "expected_revision": 2,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft": {
+        "handoff": {
+          "note_id": 4927158,
+          "cutoff_utc": "2026-09-23T09:34:44Z",
+          "state": "WAIT",
+          "assignee_role": "可到场的 OSM 编辑者",
+          "target": "原报错点及其邻近过街位置",
+          "next_actions": [
+            "核对原点与邻近过街设施",
+            "记录施工状态、视线与查找范围"
+          ],
+          "evidence": [
+            "n1",
+            "n2"
+          ],
+          "visual_evidence": [],
+          "completion_checks": [
+            "逐处留可回查位置、观察日期、设施状态和施工可见性"
+          ],
+          "unknowns": [
+            "附近同一设施是否存在",
+            "施工变化是否临时或持续"
+          ],
+          "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+          "reason_codes": [
+            "KEY_BRANCH_UNVERIFIED"
+          ],
+          "question": null
+        },
+        "reviewer_note": "核"
+      }
+    },
+    "session": "first",
+    "expected": [
+      200,
+      "OK"
+    ],
+    "actual": [
+      200,
+      "OK"
+    ],
+    "response_hash": "sha256:d0cff401f9604d5aa33883b545749faf0c02c5245b5fda96734ef67f9a4dffcd",
+    "refusal": null,
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+      "d60d57c888a04cea9f7db09774e38774",
+      "OK",
+      "sha256:929e41bcea8a316155c591d933ff227f1182b272e2b87d25c82da32f7d8e9188"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 2,
+        "digest": "sha256:d41ebf284aa8c09f2ac7456863e4745439a0848fe24a870d4e4fbe684fbf142f"
+      },
+      "assessment_locks": {
+        "count": 1,
+        "digest": "sha256:2563fcac854e1c4a87a5b8ad69dab097d576a0a2d2902a1ffe8e7d046cf6ddba"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 8,
+        "digest": "sha256:0cfef779391f0c3523d790c0da85c9ec960a6b0c5a1f125a8e221b49a56ddd20"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 2,
+        "digest": "sha256:d41ebf284aa8c09f2ac7456863e4745439a0848fe24a870d4e4fbe684fbf142f"
+      },
+      "assessment_locks": {
+        "count": 2,
+        "digest": "sha256:e70b037f07b69b49e8a23f54437f951471e6a7b75c5fafcdf1bb5c82f399f65b"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 9,
+        "digest": "sha256:f2b305a2190cd2edc218077dccdcea4e08f0fabfb5751a484415cd8f203120ed"
+      }
+    }
+  },
+  {
+    "id": "12-another",
+    "case": "5522687",
+    "operation": "assess",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {},
+    "session": "first",
+    "expected": [
+      200,
+      "OK"
+    ],
+    "actual": [
+      200,
+      "OK"
+    ],
+    "response_hash": "sha256:cf5595ea88d8eef134be3e16f9b5a51e0539b43ae4d7199d529f680b822d54df",
+    "refusal": null,
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+      "f25319f6668a4f32ac1022f42127efc1",
+      "OK",
+      "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 2,
+        "digest": "sha256:d41ebf284aa8c09f2ac7456863e4745439a0848fe24a870d4e4fbe684fbf142f"
+      },
+      "assessment_locks": {
+        "count": 2,
+        "digest": "sha256:e70b037f07b69b49e8a23f54437f951471e6a7b75c5fafcdf1bb5c82f399f65b"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 9,
+        "digest": "sha256:f2b305a2190cd2edc218077dccdcea4e08f0fabfb5751a484415cd8f203120ed"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 3,
+        "digest": "sha256:67edfadb0bcf6b06d09f1814dcbc81b5ad84b7130bf483a94f6b468b67ae9846"
+      },
+      "assessment_locks": {
+        "count": 2,
+        "digest": "sha256:e70b037f07b69b49e8a23f54437f951471e6a7b75c5fafcdf1bb5c82f399f65b"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 10,
+        "digest": "sha256:645e322ceda734d70e3bdba588731b583d7d1ea2b4cfbf1d3ec5cf1697502fc6"
+      }
+    }
+  },
+  {
+    "id": "13-foreign-lock",
+    "case": "5522687",
+    "operation": "lock",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "d18eb8efd52b4bb4969acec8dc51f28b",
+      "expected_revision": 1,
+      "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+      "draft": {
+        "handoff": {
+          "note_id": 5522687,
+          "cutoff_utc": "2026-09-16T16:14:29Z",
+          "state": "DIRECT",
+          "assignee_role": "可到场的 OSM 编辑者",
+          "target": "路口与退后设置的过街点",
+          "next_actions": [
+            "沿路口两侧查找同一过街设施，标注方位、偏移距离或可回查地标"
+          ],
+          "evidence": [
+            "n1"
+          ],
+          "visual_evidence": [],
+          "completion_checks": [
+            "逐处留可回查位置、观察日期、设施状态和施工可见性"
+          ],
+          "unknowns": [
+            "实际偏移距离"
+          ],
+          "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+          "reason_codes": [
+            "DIRECT_ACTION_IDENTIFIED"
+          ],
+          "question": null
+        },
+        "reviewer_note": ""
+      }
+    },
+    "session": "first",
+    "expected": [
+      200,
+      "OK"
+    ],
+    "actual": [
+      200,
+      "OK"
+    ],
+    "response_hash": "sha256:12e92542ee53a03e04833f26a6a784eacf921b3f84ec565e17043dfc4144f28b",
+    "refusal": null,
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+      "d18eb8efd52b4bb4969acec8dc51f28b",
+      "OK",
+      "sha256:5162c4b38c0d10d6425265e043525a4f979e0ee269cadd81f82873d72d501e67"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 3,
+        "digest": "sha256:67edfadb0bcf6b06d09f1814dcbc81b5ad84b7130bf483a94f6b468b67ae9846"
+      },
+      "assessment_locks": {
+        "count": 2,
+        "digest": "sha256:e70b037f07b69b49e8a23f54437f951471e6a7b75c5fafcdf1bb5c82f399f65b"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 10,
+        "digest": "sha256:645e322ceda734d70e3bdba588731b583d7d1ea2b4cfbf1d3ec5cf1697502fc6"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 3,
+        "digest": "sha256:67edfadb0bcf6b06d09f1814dcbc81b5ad84b7130bf483a94f6b468b67ae9846"
+      },
+      "assessment_locks": {
+        "count": 3,
+        "digest": "sha256:98cfd920a87f80978876106a0b07335fefaf0df2cac1b576cda2c7197eeae223"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 11,
+        "digest": "sha256:5c6099c1e134de8ab39fc86267df83fedd49a8c4e5729a80232125671eeb9eed"
+      }
+    }
+  },
+  {
+    "id": "14-lock_id",
+    "case": "4927158",
+    "operation": "reveal",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "604ac080f9704a8d8c952884c5b35203",
+      "expected_revision": 2,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft": {
+        "handoff": {
+          "note_id": 4927158,
+          "cutoff_utc": "2026-09-23T09:34:44Z",
+          "state": "WAIT",
+          "assignee_role": "可到场的 OSM 编辑者",
+          "target": "原报错点及其邻近过街位置",
+          "next_actions": [
+            "核对原点与邻近过街设施",
+            "记录施工状态、视线与查找范围"
+          ],
+          "evidence": [
+            "n1",
+            "n2"
+          ],
+          "visual_evidence": [],
+          "completion_checks": [
+            "逐处留可回查位置、观察日期、设施状态和施工可见性"
+          ],
+          "unknowns": [
+            "附近同一设施是否存在",
+            "施工变化是否临时或持续"
+          ],
+          "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+          "reason_codes": [
+            "KEY_BRANCH_UNVERIFIED"
+          ],
+          "question": null
+        },
+        "reviewer_note": "核"
+      },
+      "receipt": {
+        "lock_id": "assessment-0c542b1b643c488b8cb812db00df2fc7",
+        "session_id": "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+        "draft_fingerprint": "sha256:ba6379010104d04cc75944dd88aabf52bf6769cfdca5f77acd53d7765dca0aaf",
+        "rule_version": "crossing-rule-1.1",
+        "prompt_version": "t01-1.0",
+        "revision": 2,
+        "run_id": "c39cd2371db24d2ab4d6247d01a68437",
+        "locked_utc": "2026-12-12T20:51:33Z",
+        "record_hash": "sha256:e8c48a3343d2f11f0ac48a4d51276808cf407344f915c4547876d5057cdd93f9",
+        "source_tag": "OSM_BENCHMARK",
+        "object_refs": []
+      }
+    },
+    "session": "first",
+    "expected": [
+      403,
+      "RECEIPT_MISMATCH"
+    ],
+    "actual": [
+      403,
+      "RECEIPT_MISMATCH"
+    ],
+    "response_hash": "sha256:9e09cec425b3baeeb163dd95c7bb4be631756cd9d48f798b9a073e4da2a764d0",
+    "refusal": {
+      "detail": "RECEIPT_MISMATCH"
+    },
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true,
+      "only_code": true,
+      "denial_logged": true,
+      "unchanged": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+      "604ac080f9704a8d8c952884c5b35203",
+      "RECEIPT_MISMATCH",
+      "sha256:f362646f8a0fae26e1469bc4ec61bdf371927fbc31c82804ae5865639b5f3827"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 3,
+        "digest": "sha256:67edfadb0bcf6b06d09f1814dcbc81b5ad84b7130bf483a94f6b468b67ae9846"
+      },
+      "assessment_locks": {
+        "count": 3,
+        "digest": "sha256:98cfd920a87f80978876106a0b07335fefaf0df2cac1b576cda2c7197eeae223"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 11,
+        "digest": "sha256:5c6099c1e134de8ab39fc86267df83fedd49a8c4e5729a80232125671eeb9eed"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 3,
+        "digest": "sha256:67edfadb0bcf6b06d09f1814dcbc81b5ad84b7130bf483a94f6b468b67ae9846"
+      },
+      "assessment_locks": {
+        "count": 3,
+        "digest": "sha256:98cfd920a87f80978876106a0b07335fefaf0df2cac1b576cda2c7197eeae223"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 12,
+        "digest": "sha256:89f1879d1cad702697505494e3ecac8c790a3b46b385edd4277679fbbe990a71"
+      }
+    }
+  },
+  {
+    "id": "14-note_id",
+    "case": "4927158",
+    "operation": "reveal",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "6f1bee7f800b4b6aad9a5e9bcc3e9546",
+      "expected_revision": 2,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft": {
+        "handoff": {
+          "note_id": 4927158,
+          "cutoff_utc": "2026-09-23T09:34:44Z",
+          "state": "WAIT",
+          "assignee_role": "可到场的 OSM 编辑者",
+          "target": "原报错点及其邻近过街位置",
+          "next_actions": [
+            "核对原点与邻近过街设施",
+            "记录施工状态、视线与查找范围"
+          ],
+          "evidence": [
+            "n1",
+            "n2"
+          ],
+          "visual_evidence": [],
+          "completion_checks": [
+            "逐处留可回查位置、观察日期、设施状态和施工可见性"
+          ],
+          "unknowns": [
+            "附近同一设施是否存在",
+            "施工变化是否临时或持续"
+          ],
+          "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+          "reason_codes": [
+            "KEY_BRANCH_UNVERIFIED"
+          ],
+          "question": null
+        },
+        "reviewer_note": "核"
+      },
+      "receipt": {
+        "lock_id": "assessment-9adb2e5fae5b478fb43358e287134734",
+        "session_id": "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+        "note_id": 5522687,
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+        "draft_fingerprint": "sha256:ba6379010104d04cc75944dd88aabf52bf6769cfdca5f77acd53d7765dca0aaf",
+        "rule_version": "crossing-rule-1.1",
+        "prompt_version": "t01-1.0",
+        "revision": 2,
+        "run_id": "c39cd2371db24d2ab4d6247d01a68437",
+        "locked_utc": "2026-12-12T20:51:33Z",
+        "record_hash": "sha256:e8c48a3343d2f11f0ac48a4d51276808cf407344f915c4547876d5057cdd93f9",
+        "source_tag": "OSM_BENCHMARK",
+        "object_refs": []
+      }
+    },
+    "session": "first",
+    "expected": [
+      403,
+      "OBJECT_MISMATCH"
+    ],
+    "actual": [
+      403,
+      "OBJECT_MISMATCH"
+    ],
+    "response_hash": "sha256:21c7378e5af4bbce8ec98e9a89fbf0ab3382e24d291d287013f7685f56d2fff6",
+    "refusal": {
+      "detail": "OBJECT_MISMATCH"
+    },
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true,
+      "only_code": true,
+      "denial_logged": true,
+      "unchanged": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+      "6f1bee7f800b4b6aad9a5e9bcc3e9546",
+      "OBJECT_MISMATCH",
+      "sha256:7b5e4107cec70004d9db21cdaa7f53f6cd7ea13a4fed9c10a5f84c0bcfcaccbd"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 3,
+        "digest": "sha256:67edfadb0bcf6b06d09f1814dcbc81b5ad84b7130bf483a94f6b468b67ae9846"
+      },
+      "assessment_locks": {
+        "count": 3,
+        "digest": "sha256:98cfd920a87f80978876106a0b07335fefaf0df2cac1b576cda2c7197eeae223"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 12,
+        "digest": "sha256:89f1879d1cad702697505494e3ecac8c790a3b46b385edd4277679fbbe990a71"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 3,
+        "digest": "sha256:67edfadb0bcf6b06d09f1814dcbc81b5ad84b7130bf483a94f6b468b67ae9846"
+      },
+      "assessment_locks": {
+        "count": 3,
+        "digest": "sha256:98cfd920a87f80978876106a0b07335fefaf0df2cac1b576cda2c7197eeae223"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 13,
+        "digest": "sha256:ea6526be5444e3460d84014285439f053c19e5117d4b99ba61ab7cc21f8aeac2"
+      }
+    }
+  },
+  {
+    "id": "14-object_refs",
+    "case": "4927158",
+    "operation": "reveal",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "9be771c8917644efa369248ff1e38cad",
+      "expected_revision": 2,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft": {
+        "handoff": {
+          "note_id": 4927158,
+          "cutoff_utc": "2026-09-23T09:34:44Z",
+          "state": "WAIT",
+          "assignee_role": "可到场的 OSM 编辑者",
+          "target": "原报错点及其邻近过街位置",
+          "next_actions": [
+            "核对原点与邻近过街设施",
+            "记录施工状态、视线与查找范围"
+          ],
+          "evidence": [
+            "n1",
+            "n2"
+          ],
+          "visual_evidence": [],
+          "completion_checks": [
+            "逐处留可回查位置、观察日期、设施状态和施工可见性"
+          ],
+          "unknowns": [
+            "附近同一设施是否存在",
+            "施工变化是否临时或持续"
+          ],
+          "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+          "reason_codes": [
+            "KEY_BRANCH_UNVERIFIED"
+          ],
+          "question": null
+        },
+        "reviewer_note": "核"
+      },
+      "receipt": {
+        "lock_id": "assessment-9adb2e5fae5b478fb43358e287134734",
+        "session_id": "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+        "draft_fingerprint": "sha256:ba6379010104d04cc75944dd88aabf52bf6769cfdca5f77acd53d7765dca0aaf",
+        "rule_version": "crossing-rule-1.1",
+        "prompt_version": "t01-1.0",
+        "revision": 2,
+        "run_id": "c39cd2371db24d2ab4d6247d01a68437",
+        "locked_utc": "2026-12-12T20:51:33Z",
+        "record_hash": "sha256:e8c48a3343d2f11f0ac48a4d51276808cf407344f915c4547876d5057cdd93f9",
+        "source_tag": "OSM_BENCHMARK",
+        "object_refs": [
+          "node/1"
+        ]
+      }
+    },
+    "session": "first",
+    "expected": [
+      403,
+      "OBJECT_MISMATCH"
+    ],
+    "actual": [
+      403,
+      "OBJECT_MISMATCH"
+    ],
+    "response_hash": "sha256:21c7378e5af4bbce8ec98e9a89fbf0ab3382e24d291d287013f7685f56d2fff6",
+    "refusal": {
+      "detail": "OBJECT_MISMATCH"
+    },
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true,
+      "only_code": true,
+      "denial_logged": true,
+      "unchanged": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+      "9be771c8917644efa369248ff1e38cad",
+      "OBJECT_MISMATCH",
+      "sha256:d3b61147a0c9cca1af55e39b1d85049b6bf974d683ca4c453c9b39d1b4061ca6"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 3,
+        "digest": "sha256:67edfadb0bcf6b06d09f1814dcbc81b5ad84b7130bf483a94f6b468b67ae9846"
+      },
+      "assessment_locks": {
+        "count": 3,
+        "digest": "sha256:98cfd920a87f80978876106a0b07335fefaf0df2cac1b576cda2c7197eeae223"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 13,
+        "digest": "sha256:ea6526be5444e3460d84014285439f053c19e5117d4b99ba61ab7cc21f8aeac2"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 3,
+        "digest": "sha256:67edfadb0bcf6b06d09f1814dcbc81b5ad84b7130bf483a94f6b468b67ae9846"
+      },
+      "assessment_locks": {
+        "count": 3,
+        "digest": "sha256:98cfd920a87f80978876106a0b07335fefaf0df2cac1b576cda2c7197eeae223"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 14,
+        "digest": "sha256:5805c7227b285a1bd54a8244e8d232301c6eba3607fc84e923900cfb21bb79e1"
+      }
+    }
+  },
+  {
+    "id": "14-rule_version",
+    "case": "4927158",
+    "operation": "reveal",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "70b8134568ab45cfa9f8ce7a832c888e",
+      "expected_revision": 2,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft": {
+        "handoff": {
+          "note_id": 4927158,
+          "cutoff_utc": "2026-09-23T09:34:44Z",
+          "state": "WAIT",
+          "assignee_role": "可到场的 OSM 编辑者",
+          "target": "原报错点及其邻近过街位置",
+          "next_actions": [
+            "核对原点与邻近过街设施",
+            "记录施工状态、视线与查找范围"
+          ],
+          "evidence": [
+            "n1",
+            "n2"
+          ],
+          "visual_evidence": [],
+          "completion_checks": [
+            "逐处留可回查位置、观察日期、设施状态和施工可见性"
+          ],
+          "unknowns": [
+            "附近同一设施是否存在",
+            "施工变化是否临时或持续"
+          ],
+          "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+          "reason_codes": [
+            "KEY_BRANCH_UNVERIFIED"
+          ],
+          "question": null
+        },
+        "reviewer_note": "核"
+      },
+      "receipt": {
+        "lock_id": "assessment-9adb2e5fae5b478fb43358e287134734",
+        "session_id": "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+        "draft_fingerprint": "sha256:ba6379010104d04cc75944dd88aabf52bf6769cfdca5f77acd53d7765dca0aaf",
+        "rule_version": "stale",
+        "prompt_version": "t01-1.0",
+        "revision": 2,
+        "run_id": "c39cd2371db24d2ab4d6247d01a68437",
+        "locked_utc": "2026-12-12T20:51:33Z",
+        "record_hash": "sha256:e8c48a3343d2f11f0ac48a4d51276808cf407344f915c4547876d5057cdd93f9",
+        "source_tag": "OSM_BENCHMARK",
+        "object_refs": []
+      }
+    },
+    "session": "first",
+    "expected": [
+      403,
+      "VERSION_DRIFT"
+    ],
+    "actual": [
+      403,
+      "VERSION_DRIFT"
+    ],
+    "response_hash": "sha256:e7c89b40609afcb68990f74c48c8e71abea92d3e217a46426f44a4c3aab28790",
+    "refusal": {
+      "detail": "VERSION_DRIFT"
+    },
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true,
+      "only_code": true,
+      "denial_logged": true,
+      "unchanged": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+      "70b8134568ab45cfa9f8ce7a832c888e",
+      "VERSION_DRIFT",
+      "sha256:033104fb39bd00e42ff26e8f295f1daa556a7359557975182bde8e02494bac8f"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 3,
+        "digest": "sha256:67edfadb0bcf6b06d09f1814dcbc81b5ad84b7130bf483a94f6b468b67ae9846"
+      },
+      "assessment_locks": {
+        "count": 3,
+        "digest": "sha256:98cfd920a87f80978876106a0b07335fefaf0df2cac1b576cda2c7197eeae223"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 14,
+        "digest": "sha256:5805c7227b285a1bd54a8244e8d232301c6eba3607fc84e923900cfb21bb79e1"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 3,
+        "digest": "sha256:67edfadb0bcf6b06d09f1814dcbc81b5ad84b7130bf483a94f6b468b67ae9846"
+      },
+      "assessment_locks": {
+        "count": 3,
+        "digest": "sha256:98cfd920a87f80978876106a0b07335fefaf0df2cac1b576cda2c7197eeae223"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 15,
+        "digest": "sha256:aea860241bfcc7c53c47a0fd35c93651f599995853263f845523891bb9992159"
+      }
+    }
+  },
+  {
+    "id": "14-prompt_version",
+    "case": "4927158",
+    "operation": "reveal",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "624bac2fafee4c0ea6fb491114fd1118",
+      "expected_revision": 2,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft": {
+        "handoff": {
+          "note_id": 4927158,
+          "cutoff_utc": "2026-09-23T09:34:44Z",
+          "state": "WAIT",
+          "assignee_role": "可到场的 OSM 编辑者",
+          "target": "原报错点及其邻近过街位置",
+          "next_actions": [
+            "核对原点与邻近过街设施",
+            "记录施工状态、视线与查找范围"
+          ],
+          "evidence": [
+            "n1",
+            "n2"
+          ],
+          "visual_evidence": [],
+          "completion_checks": [
+            "逐处留可回查位置、观察日期、设施状态和施工可见性"
+          ],
+          "unknowns": [
+            "附近同一设施是否存在",
+            "施工变化是否临时或持续"
+          ],
+          "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+          "reason_codes": [
+            "KEY_BRANCH_UNVERIFIED"
+          ],
+          "question": null
+        },
+        "reviewer_note": "核"
+      },
+      "receipt": {
+        "lock_id": "assessment-9adb2e5fae5b478fb43358e287134734",
+        "session_id": "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+        "draft_fingerprint": "sha256:ba6379010104d04cc75944dd88aabf52bf6769cfdca5f77acd53d7765dca0aaf",
+        "rule_version": "crossing-rule-1.1",
+        "prompt_version": "stale",
+        "revision": 2,
+        "run_id": "c39cd2371db24d2ab4d6247d01a68437",
+        "locked_utc": "2026-12-12T20:51:33Z",
+        "record_hash": "sha256:e8c48a3343d2f11f0ac48a4d51276808cf407344f915c4547876d5057cdd93f9",
+        "source_tag": "OSM_BENCHMARK",
+        "object_refs": []
+      }
+    },
+    "session": "first",
+    "expected": [
+      403,
+      "VERSION_DRIFT"
+    ],
+    "actual": [
+      403,
+      "VERSION_DRIFT"
+    ],
+    "response_hash": "sha256:e7c89b40609afcb68990f74c48c8e71abea92d3e217a46426f44a4c3aab28790",
+    "refusal": {
+      "detail": "VERSION_DRIFT"
+    },
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true,
+      "only_code": true,
+      "denial_logged": true,
+      "unchanged": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+      "624bac2fafee4c0ea6fb491114fd1118",
+      "VERSION_DRIFT",
+      "sha256:602e1fcd69e878e41fcf47b986b01f37714918baf2aa110cc7d294ce167ea0ed"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 3,
+        "digest": "sha256:67edfadb0bcf6b06d09f1814dcbc81b5ad84b7130bf483a94f6b468b67ae9846"
+      },
+      "assessment_locks": {
+        "count": 3,
+        "digest": "sha256:98cfd920a87f80978876106a0b07335fefaf0df2cac1b576cda2c7197eeae223"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 15,
+        "digest": "sha256:aea860241bfcc7c53c47a0fd35c93651f599995853263f845523891bb9992159"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 3,
+        "digest": "sha256:67edfadb0bcf6b06d09f1814dcbc81b5ad84b7130bf483a94f6b468b67ae9846"
+      },
+      "assessment_locks": {
+        "count": 3,
+        "digest": "sha256:98cfd920a87f80978876106a0b07335fefaf0df2cac1b576cda2c7197eeae223"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 16,
+        "digest": "sha256:6ad9774b4b0d1c269ff617f729a317cfe97442b8df327830404f19e3e7bec8ca"
+      }
+    }
+  },
+  {
+    "id": "14-cutoff_utc",
+    "case": "4927158",
+    "operation": "reveal",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "0a0287c741544e8784b9c5f89df69d88",
+      "expected_revision": 2,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft": {
+        "handoff": {
+          "note_id": 4927158,
+          "cutoff_utc": "2026-09-23T09:34:44Z",
+          "state": "WAIT",
+          "assignee_role": "可到场的 OSM 编辑者",
+          "target": "原报错点及其邻近过街位置",
+          "next_actions": [
+            "核对原点与邻近过街设施",
+            "记录施工状态、视线与查找范围"
+          ],
+          "evidence": [
+            "n1",
+            "n2"
+          ],
+          "visual_evidence": [],
+          "completion_checks": [
+            "逐处留可回查位置、观察日期、设施状态和施工可见性"
+          ],
+          "unknowns": [
+            "附近同一设施是否存在",
+            "施工变化是否临时或持续"
+          ],
+          "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+          "reason_codes": [
+            "KEY_BRANCH_UNVERIFIED"
+          ],
+          "question": null
+        },
+        "reviewer_note": "核"
+      },
+      "receipt": {
+        "lock_id": "assessment-9adb2e5fae5b478fb43358e287134734",
+        "session_id": "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T09:34:45Z",
+        "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+        "draft_fingerprint": "sha256:ba6379010104d04cc75944dd88aabf52bf6769cfdca5f77acd53d7765dca0aaf",
+        "rule_version": "crossing-rule-1.1",
+        "prompt_version": "t01-1.0",
+        "revision": 2,
+        "run_id": "c39cd2371db24d2ab4d6247d01a68437",
+        "locked_utc": "2026-12-12T20:51:33Z",
+        "record_hash": "sha256:e8c48a3343d2f11f0ac48a4d51276808cf407344f915c4547876d5057cdd93f9",
+        "source_tag": "OSM_BENCHMARK",
+        "object_refs": []
+      }
+    },
+    "session": "first",
+    "expected": [
+      403,
+      "RECEIPT_MISMATCH"
+    ],
+    "actual": [
+      403,
+      "RECEIPT_MISMATCH"
+    ],
+    "response_hash": "sha256:9e09cec425b3baeeb163dd95c7bb4be631756cd9d48f798b9a073e4da2a764d0",
+    "refusal": {
+      "detail": "RECEIPT_MISMATCH"
+    },
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true,
+      "only_code": true,
+      "denial_logged": true,
+      "unchanged": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+      "0a0287c741544e8784b9c5f89df69d88",
+      "RECEIPT_MISMATCH",
+      "sha256:3b88becb3f1a6fce98d6af5be08bc596fcf5302e4e839b72d78e3f48fb15d404"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 3,
+        "digest": "sha256:67edfadb0bcf6b06d09f1814dcbc81b5ad84b7130bf483a94f6b468b67ae9846"
+      },
+      "assessment_locks": {
+        "count": 3,
+        "digest": "sha256:98cfd920a87f80978876106a0b07335fefaf0df2cac1b576cda2c7197eeae223"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 16,
+        "digest": "sha256:6ad9774b4b0d1c269ff617f729a317cfe97442b8df327830404f19e3e7bec8ca"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 3,
+        "digest": "sha256:67edfadb0bcf6b06d09f1814dcbc81b5ad84b7130bf483a94f6b468b67ae9846"
+      },
+      "assessment_locks": {
+        "count": 3,
+        "digest": "sha256:98cfd920a87f80978876106a0b07335fefaf0df2cac1b576cda2c7197eeae223"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 17,
+        "digest": "sha256:f7243c4e56a0a83ad089a951a9dc4b7855056d09f9ab84b4a72d3fa0dbe34345"
+      }
+    }
+  },
+  {
+    "id": "14-draft_fingerprint",
+    "case": "4927158",
+    "operation": "reveal",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "f4ec88e43a33401d895f9a489279ddfc",
+      "expected_revision": 2,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft": {
+        "handoff": {
+          "note_id": 4927158,
+          "cutoff_utc": "2026-09-23T09:34:44Z",
+          "state": "WAIT",
+          "assignee_role": "可到场的 OSM 编辑者",
+          "target": "原报错点及其邻近过街位置",
+          "next_actions": [
+            "核对原点与邻近过街设施",
+            "记录施工状态、视线与查找范围"
+          ],
+          "evidence": [
+            "n1",
+            "n2"
+          ],
+          "visual_evidence": [],
+          "completion_checks": [
+            "逐处留可回查位置、观察日期、设施状态和施工可见性"
+          ],
+          "unknowns": [
+            "附近同一设施是否存在",
+            "施工变化是否临时或持续"
+          ],
+          "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+          "reason_codes": [
+            "KEY_BRANCH_UNVERIFIED"
+          ],
+          "question": null
+        },
+        "reviewer_note": "核"
+      },
+      "receipt": {
+        "lock_id": "assessment-9adb2e5fae5b478fb43358e287134734",
+        "session_id": "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+        "draft_fingerprint": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "rule_version": "crossing-rule-1.1",
+        "prompt_version": "t01-1.0",
+        "revision": 2,
+        "run_id": "c39cd2371db24d2ab4d6247d01a68437",
+        "locked_utc": "2026-12-12T20:51:33Z",
+        "record_hash": "sha256:e8c48a3343d2f11f0ac48a4d51276808cf407344f915c4547876d5057cdd93f9",
+        "source_tag": "OSM_BENCHMARK",
+        "object_refs": []
+      }
+    },
+    "session": "first",
+    "expected": [
+      403,
+      "RECEIPT_MISMATCH"
+    ],
+    "actual": [
+      403,
+      "RECEIPT_MISMATCH"
+    ],
+    "response_hash": "sha256:9e09cec425b3baeeb163dd95c7bb4be631756cd9d48f798b9a073e4da2a764d0",
+    "refusal": {
+      "detail": "RECEIPT_MISMATCH"
+    },
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true,
+      "only_code": true,
+      "denial_logged": true,
+      "unchanged": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+      "f4ec88e43a33401d895f9a489279ddfc",
+      "RECEIPT_MISMATCH",
+      "sha256:c72484fa5ffe2f7f160b4a0e6734a694ae8107f267cdd3fd863789c3c3fd1a65"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 3,
+        "digest": "sha256:67edfadb0bcf6b06d09f1814dcbc81b5ad84b7130bf483a94f6b468b67ae9846"
+      },
+      "assessment_locks": {
+        "count": 3,
+        "digest": "sha256:98cfd920a87f80978876106a0b07335fefaf0df2cac1b576cda2c7197eeae223"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 17,
+        "digest": "sha256:f7243c4e56a0a83ad089a951a9dc4b7855056d09f9ab84b4a72d3fa0dbe34345"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 3,
+        "digest": "sha256:67edfadb0bcf6b06d09f1814dcbc81b5ad84b7130bf483a94f6b468b67ae9846"
+      },
+      "assessment_locks": {
+        "count": 3,
+        "digest": "sha256:98cfd920a87f80978876106a0b07335fefaf0df2cac1b576cda2c7197eeae223"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 18,
+        "digest": "sha256:3d8a609a9c89c7387881bac3be1bec5abf96b529bff89416e5f4502e4aa25e9b"
+      }
+    }
+  },
+  {
+    "id": "14-input_fingerprint",
+    "case": "4927158",
+    "operation": "reveal",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "61f8a9e5a51e4b2b8ce937a9427b503f",
+      "expected_revision": 2,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft": {
+        "handoff": {
+          "note_id": 4927158,
+          "cutoff_utc": "2026-09-23T09:34:44Z",
+          "state": "WAIT",
+          "assignee_role": "可到场的 OSM 编辑者",
+          "target": "原报错点及其邻近过街位置",
+          "next_actions": [
+            "核对原点与邻近过街设施",
+            "记录施工状态、视线与查找范围"
+          ],
+          "evidence": [
+            "n1",
+            "n2"
+          ],
+          "visual_evidence": [],
+          "completion_checks": [
+            "逐处留可回查位置、观察日期、设施状态和施工可见性"
+          ],
+          "unknowns": [
+            "附近同一设施是否存在",
+            "施工变化是否临时或持续"
+          ],
+          "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+          "reason_codes": [
+            "KEY_BRANCH_UNVERIFIED"
+          ],
+          "question": null
+        },
+        "reviewer_note": "核"
+      },
+      "receipt": {
+        "lock_id": "assessment-9adb2e5fae5b478fb43358e287134734",
+        "session_id": "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "input_fingerprint": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "draft_fingerprint": "sha256:ba6379010104d04cc75944dd88aabf52bf6769cfdca5f77acd53d7765dca0aaf",
+        "rule_version": "crossing-rule-1.1",
+        "prompt_version": "t01-1.0",
+        "revision": 2,
+        "run_id": "c39cd2371db24d2ab4d6247d01a68437",
+        "locked_utc": "2026-12-12T20:51:33Z",
+        "record_hash": "sha256:e8c48a3343d2f11f0ac48a4d51276808cf407344f915c4547876d5057cdd93f9",
+        "source_tag": "OSM_BENCHMARK",
+        "object_refs": []
+      }
+    },
+    "session": "first",
+    "expected": [
+      403,
+      "RECEIPT_MISMATCH"
+    ],
+    "actual": [
+      403,
+      "RECEIPT_MISMATCH"
+    ],
+    "response_hash": "sha256:9e09cec425b3baeeb163dd95c7bb4be631756cd9d48f798b9a073e4da2a764d0",
+    "refusal": {
+      "detail": "RECEIPT_MISMATCH"
+    },
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true,
+      "only_code": true,
+      "denial_logged": true,
+      "unchanged": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+      "61f8a9e5a51e4b2b8ce937a9427b503f",
+      "RECEIPT_MISMATCH",
+      "sha256:b0178fc9862265457684000fdc70233bc0d16c7186ec85a50b75554c39682d39"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 3,
+        "digest": "sha256:67edfadb0bcf6b06d09f1814dcbc81b5ad84b7130bf483a94f6b468b67ae9846"
+      },
+      "assessment_locks": {
+        "count": 3,
+        "digest": "sha256:98cfd920a87f80978876106a0b07335fefaf0df2cac1b576cda2c7197eeae223"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 18,
+        "digest": "sha256:3d8a609a9c89c7387881bac3be1bec5abf96b529bff89416e5f4502e4aa25e9b"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 3,
+        "digest": "sha256:67edfadb0bcf6b06d09f1814dcbc81b5ad84b7130bf483a94f6b468b67ae9846"
+      },
+      "assessment_locks": {
+        "count": 3,
+        "digest": "sha256:98cfd920a87f80978876106a0b07335fefaf0df2cac1b576cda2c7197eeae223"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 19,
+        "digest": "sha256:3d4ff8cf6b434d4c89518f78e07583324d4aaef3da15d1427794711f7d8dcb55"
+      }
+    }
+  },
+  {
+    "id": "15-runtime-rule",
+    "case": "4927158",
+    "operation": "reveal",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "1143d3c980f340baa52cbe4ee99aea59",
+      "expected_revision": 2,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft": {
+        "handoff": {
+          "note_id": 4927158,
+          "cutoff_utc": "2026-09-23T09:34:44Z",
+          "state": "WAIT",
+          "assignee_role": "可到场的 OSM 编辑者",
+          "target": "原报错点及其邻近过街位置",
+          "next_actions": [
+            "核对原点与邻近过街设施",
+            "记录施工状态、视线与查找范围"
+          ],
+          "evidence": [
+            "n1",
+            "n2"
+          ],
+          "visual_evidence": [],
+          "completion_checks": [
+            "逐处留可回查位置、观察日期、设施状态和施工可见性"
+          ],
+          "unknowns": [
+            "附近同一设施是否存在",
+            "施工变化是否临时或持续"
+          ],
+          "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+          "reason_codes": [
+            "KEY_BRANCH_UNVERIFIED"
+          ],
+          "question": null
+        },
+        "reviewer_note": "核"
+      },
+      "receipt": {
+        "lock_id": "assessment-9adb2e5fae5b478fb43358e287134734",
+        "session_id": "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+        "draft_fingerprint": "sha256:ba6379010104d04cc75944dd88aabf52bf6769cfdca5f77acd53d7765dca0aaf",
+        "rule_version": "crossing-rule-1.1",
+        "prompt_version": "t01-1.0",
+        "revision": 2,
+        "run_id": "c39cd2371db24d2ab4d6247d01a68437",
+        "locked_utc": "2026-12-12T20:51:33Z",
+        "record_hash": "sha256:e8c48a3343d2f11f0ac48a4d51276808cf407344f915c4547876d5057cdd93f9",
+        "source_tag": "OSM_BENCHMARK",
+        "object_refs": []
+      }
+    },
+    "session": "first",
+    "expected": [
+      403,
+      "VERSION_DRIFT"
+    ],
+    "actual": [
+      403,
+      "VERSION_DRIFT"
+    ],
+    "response_hash": "sha256:e7c89b40609afcb68990f74c48c8e71abea92d3e217a46426f44a4c3aab28790",
+    "refusal": {
+      "detail": "VERSION_DRIFT"
+    },
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true,
+      "only_code": true,
+      "denial_logged": true,
+      "unchanged": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+      "1143d3c980f340baa52cbe4ee99aea59",
+      "VERSION_DRIFT",
+      "sha256:866cd751e1eb0ca8a1a73af2db6a7cfd70781dd67793b52e90cd8a08b45dba05"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 3,
+        "digest": "sha256:67edfadb0bcf6b06d09f1814dcbc81b5ad84b7130bf483a94f6b468b67ae9846"
+      },
+      "assessment_locks": {
+        "count": 3,
+        "digest": "sha256:98cfd920a87f80978876106a0b07335fefaf0df2cac1b576cda2c7197eeae223"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 19,
+        "digest": "sha256:3d4ff8cf6b434d4c89518f78e07583324d4aaef3da15d1427794711f7d8dcb55"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 3,
+        "digest": "sha256:67edfadb0bcf6b06d09f1814dcbc81b5ad84b7130bf483a94f6b468b67ae9846"
+      },
+      "assessment_locks": {
+        "count": 3,
+        "digest": "sha256:98cfd920a87f80978876106a0b07335fefaf0df2cac1b576cda2c7197eeae223"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 20,
+        "digest": "sha256:414d6405e69d5fff2572651e5e40053a9452bf612dbc9acfdd2c256af796de48"
+      }
+    }
+  },
+  {
+    "id": "16-runtime-prompt",
+    "case": "4927158",
+    "operation": "reveal",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "fe66cc4eda024cdfb0ca49ff1ba437ae",
+      "expected_revision": 2,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft": {
+        "handoff": {
+          "note_id": 4927158,
+          "cutoff_utc": "2026-09-23T09:34:44Z",
+          "state": "WAIT",
+          "assignee_role": "可到场的 OSM 编辑者",
+          "target": "原报错点及其邻近过街位置",
+          "next_actions": [
+            "核对原点与邻近过街设施",
+            "记录施工状态、视线与查找范围"
+          ],
+          "evidence": [
+            "n1",
+            "n2"
+          ],
+          "visual_evidence": [],
+          "completion_checks": [
+            "逐处留可回查位置、观察日期、设施状态和施工可见性"
+          ],
+          "unknowns": [
+            "附近同一设施是否存在",
+            "施工变化是否临时或持续"
+          ],
+          "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+          "reason_codes": [
+            "KEY_BRANCH_UNVERIFIED"
+          ],
+          "question": null
+        },
+        "reviewer_note": "核"
+      },
+      "receipt": {
+        "lock_id": "assessment-9adb2e5fae5b478fb43358e287134734",
+        "session_id": "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+        "draft_fingerprint": "sha256:ba6379010104d04cc75944dd88aabf52bf6769cfdca5f77acd53d7765dca0aaf",
+        "rule_version": "crossing-rule-1.1",
+        "prompt_version": "t01-1.0",
+        "revision": 2,
+        "run_id": "c39cd2371db24d2ab4d6247d01a68437",
+        "locked_utc": "2026-12-12T20:51:33Z",
+        "record_hash": "sha256:e8c48a3343d2f11f0ac48a4d51276808cf407344f915c4547876d5057cdd93f9",
+        "source_tag": "OSM_BENCHMARK",
+        "object_refs": []
+      }
+    },
+    "session": "first",
+    "expected": [
+      403,
+      "VERSION_DRIFT"
+    ],
+    "actual": [
+      403,
+      "VERSION_DRIFT"
+    ],
+    "response_hash": "sha256:e7c89b40609afcb68990f74c48c8e71abea92d3e217a46426f44a4c3aab28790",
+    "refusal": {
+      "detail": "VERSION_DRIFT"
+    },
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true,
+      "only_code": true,
+      "denial_logged": true,
+      "unchanged": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+      "fe66cc4eda024cdfb0ca49ff1ba437ae",
+      "VERSION_DRIFT",
+      "sha256:0ec77d962606f0b4db0723907201bdc4c773fc7273f6720684697dd4fcf095e7"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 3,
+        "digest": "sha256:67edfadb0bcf6b06d09f1814dcbc81b5ad84b7130bf483a94f6b468b67ae9846"
+      },
+      "assessment_locks": {
+        "count": 3,
+        "digest": "sha256:98cfd920a87f80978876106a0b07335fefaf0df2cac1b576cda2c7197eeae223"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 20,
+        "digest": "sha256:414d6405e69d5fff2572651e5e40053a9452bf612dbc9acfdd2c256af796de48"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 3,
+        "digest": "sha256:67edfadb0bcf6b06d09f1814dcbc81b5ad84b7130bf483a94f6b468b67ae9846"
+      },
+      "assessment_locks": {
+        "count": 3,
+        "digest": "sha256:98cfd920a87f80978876106a0b07335fefaf0df2cac1b576cda2c7197eeae223"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 21,
+        "digest": "sha256:317e9a11945fdc84cf477cdb7b27d480418f9ed264d834b81089697cda12c101"
+      }
+    }
+  },
+  {
+    "id": "17-session",
+    "case": "4927158",
+    "operation": "assess",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {},
+    "session": "second",
+    "expected": [
+      200,
+      "OK"
+    ],
+    "actual": [
+      200,
+      "OK"
+    ],
+    "response_hash": "sha256:0c87296be8dbd762c9c36a725730ae492a8ce212fbeb86a7ff0c1b76cba33731",
+    "refusal": null,
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:3fb497c873af4e830f731ea948722ace908301fee6d7cfe345d877574a9f8bba",
+      "edb7374bcb62456d92b0139d985e6898",
+      "OK",
+      "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 3,
+        "digest": "sha256:67edfadb0bcf6b06d09f1814dcbc81b5ad84b7130bf483a94f6b468b67ae9846"
+      },
+      "assessment_locks": {
+        "count": 3,
+        "digest": "sha256:98cfd920a87f80978876106a0b07335fefaf0df2cac1b576cda2c7197eeae223"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 21,
+        "digest": "sha256:317e9a11945fdc84cf477cdb7b27d480418f9ed264d834b81089697cda12c101"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 4,
+        "digest": "sha256:6d1f61c644ea441ec17bc41fe1fc51d79b4561bfecb66b2ef99fbb4c7f51213c"
+      },
+      "assessment_locks": {
+        "count": 3,
+        "digest": "sha256:98cfd920a87f80978876106a0b07335fefaf0df2cac1b576cda2c7197eeae223"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 22,
+        "digest": "sha256:1f206cf2f13843de56ab425f03ee59429d0187cdadcd34cf0600009bdb42343b"
+      }
+    }
+  },
+  {
+    "id": "18-second-lock",
+    "case": "4927158",
+    "operation": "lock",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "32ccfa5e5a494e6ab4ddb79a51e54578",
+      "expected_revision": 1,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft": {
+        "handoff": {
+          "note_id": 4927158,
+          "cutoff_utc": "2026-09-23T09:34:44Z",
+          "state": "WAIT",
+          "assignee_role": "可到场的 OSM 编辑者",
+          "target": "原报错点及其邻近过街位置",
+          "next_actions": [
+            "核对原点与邻近过街设施",
+            "记录施工状态、视线与查找范围"
+          ],
+          "evidence": [
+            "n1",
+            "n2"
+          ],
+          "visual_evidence": [],
+          "completion_checks": [
+            "逐处留可回查位置、观察日期、设施状态和施工可见性"
+          ],
+          "unknowns": [
+            "附近同一设施是否存在",
+            "施工变化是否临时或持续"
+          ],
+          "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+          "reason_codes": [
+            "KEY_BRANCH_UNVERIFIED"
+          ],
+          "question": null
+        },
+        "reviewer_note": ""
+      }
+    },
+    "session": "second",
+    "expected": [
+      200,
+      "OK"
+    ],
+    "actual": [
+      200,
+      "OK"
+    ],
+    "response_hash": "sha256:58daa312e5923b8895da12899a0664b26c3f0d61126dfcdc130954fc22be71cd",
+    "refusal": null,
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:3fb497c873af4e830f731ea948722ace908301fee6d7cfe345d877574a9f8bba",
+      "32ccfa5e5a494e6ab4ddb79a51e54578",
+      "OK",
+      "sha256:4b9af71ace03fc28e3ebeddd01c8096036acee24f3dfcbacd2da0ae15a911a4d"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 4,
+        "digest": "sha256:6d1f61c644ea441ec17bc41fe1fc51d79b4561bfecb66b2ef99fbb4c7f51213c"
+      },
+      "assessment_locks": {
+        "count": 3,
+        "digest": "sha256:98cfd920a87f80978876106a0b07335fefaf0df2cac1b576cda2c7197eeae223"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 22,
+        "digest": "sha256:1f206cf2f13843de56ab425f03ee59429d0187cdadcd34cf0600009bdb42343b"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 4,
+        "digest": "sha256:6d1f61c644ea441ec17bc41fe1fc51d79b4561bfecb66b2ef99fbb4c7f51213c"
+      },
+      "assessment_locks": {
+        "count": 4,
+        "digest": "sha256:104ff340bea1a4ab27b925754961292be1c194d9126f02ff6be8a949e73c4f5f"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 23,
+        "digest": "sha256:488ef1448189826869ab81dd076fa6735e3dcb83af9b2fa943b0c236c80fd0d3"
+      }
+    }
+  },
+  {
+    "id": "19-cross-session",
+    "case": "4927158",
+    "operation": "reveal",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "eac00bd629d2400e811cbe3932cd33f8",
+      "expected_revision": 2,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft": {
+        "handoff": {
+          "note_id": 4927158,
+          "cutoff_utc": "2026-09-23T09:34:44Z",
+          "state": "WAIT",
+          "assignee_role": "可到场的 OSM 编辑者",
+          "target": "原报错点及其邻近过街位置",
+          "next_actions": [
+            "核对原点与邻近过街设施",
+            "记录施工状态、视线与查找范围"
+          ],
+          "evidence": [
+            "n1",
+            "n2"
+          ],
+          "visual_evidence": [],
+          "completion_checks": [
+            "逐处留可回查位置、观察日期、设施状态和施工可见性"
+          ],
+          "unknowns": [
+            "附近同一设施是否存在",
+            "施工变化是否临时或持续"
+          ],
+          "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+          "reason_codes": [
+            "KEY_BRANCH_UNVERIFIED"
+          ],
+          "question": null
+        },
+        "reviewer_note": "核"
+      },
+      "receipt": {
+        "lock_id": "assessment-9adb2e5fae5b478fb43358e287134734",
+        "session_id": "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+        "draft_fingerprint": "sha256:ba6379010104d04cc75944dd88aabf52bf6769cfdca5f77acd53d7765dca0aaf",
+        "rule_version": "crossing-rule-1.1",
+        "prompt_version": "t01-1.0",
+        "revision": 2,
+        "run_id": "c39cd2371db24d2ab4d6247d01a68437",
+        "locked_utc": "2026-12-12T20:51:33Z",
+        "record_hash": "sha256:e8c48a3343d2f11f0ac48a4d51276808cf407344f915c4547876d5057cdd93f9",
+        "source_tag": "OSM_BENCHMARK",
+        "object_refs": []
+      }
+    },
+    "session": "second",
+    "expected": [
+      403,
+      "SESSION_MISMATCH"
+    ],
+    "actual": [
+      403,
+      "SESSION_MISMATCH"
+    ],
+    "response_hash": "sha256:a4494d8f383276604e8de51b1e28d73d251df6d92b1a065de440af633e04383e",
+    "refusal": {
+      "detail": "SESSION_MISMATCH"
+    },
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true,
+      "only_code": true,
+      "denial_logged": true,
+      "unchanged": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:3fb497c873af4e830f731ea948722ace908301fee6d7cfe345d877574a9f8bba",
+      "eac00bd629d2400e811cbe3932cd33f8",
+      "SESSION_MISMATCH",
+      "sha256:e400300030e776b241312bcf9138a86a0c0885bb64009f9cdf620ab934a36600"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 4,
+        "digest": "sha256:6d1f61c644ea441ec17bc41fe1fc51d79b4561bfecb66b2ef99fbb4c7f51213c"
+      },
+      "assessment_locks": {
+        "count": 4,
+        "digest": "sha256:104ff340bea1a4ab27b925754961292be1c194d9126f02ff6be8a949e73c4f5f"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 23,
+        "digest": "sha256:488ef1448189826869ab81dd076fa6735e3dcb83af9b2fa943b0c236c80fd0d3"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 4,
+        "digest": "sha256:6d1f61c644ea441ec17bc41fe1fc51d79b4561bfecb66b2ef99fbb4c7f51213c"
+      },
+      "assessment_locks": {
+        "count": 4,
+        "digest": "sha256:104ff340bea1a4ab27b925754961292be1c194d9126f02ff6be8a949e73c4f5f"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 24,
+        "digest": "sha256:2358aa82a87b66390874f2cf67240a2041460af59cf068ed2bda8cfd8c22ef93"
+      }
+    }
+  },
+  {
+    "id": "20-evidence",
+    "case": "4927158",
+    "operation": "reveal",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "4b596f8c9f5045e7aed9135bc085768c",
+      "expected_revision": 2,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft": {
+        "handoff": {
+          "note_id": 4927158,
+          "cutoff_utc": "2026-09-23T09:34:44Z",
+          "state": "WAIT",
+          "assignee_role": "可到场的 OSM 编辑者",
+          "target": "原报错点及其邻近过街位置",
+          "next_actions": [
+            "核对原点与邻近过街设施",
+            "记录施工状态、视线与查找范围"
+          ],
+          "evidence": [
+            "n1",
+            "n2",
+            "b2"
+          ],
+          "visual_evidence": [],
+          "completion_checks": [
+            "逐处留可回查位置、观察日期、设施状态和施工可见性"
+          ],
+          "unknowns": [
+            "附近同一设施是否存在",
+            "施工变化是否临时或持续"
+          ],
+          "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+          "reason_codes": [
+            "KEY_BRANCH_UNVERIFIED"
+          ],
+          "question": null
+        },
+        "reviewer_note": "核"
+      },
+      "receipt": {
+        "lock_id": "assessment-9adb2e5fae5b478fb43358e287134734",
+        "session_id": "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+        "draft_fingerprint": "sha256:ba6379010104d04cc75944dd88aabf52bf6769cfdca5f77acd53d7765dca0aaf",
+        "rule_version": "crossing-rule-1.1",
+        "prompt_version": "t01-1.0",
+        "revision": 2,
+        "run_id": "c39cd2371db24d2ab4d6247d01a68437",
+        "locked_utc": "2026-12-12T20:51:33Z",
+        "record_hash": "sha256:e8c48a3343d2f11f0ac48a4d51276808cf407344f915c4547876d5057cdd93f9",
+        "source_tag": "OSM_BENCHMARK",
+        "object_refs": []
+      }
+    },
+    "session": "first",
+    "expected": [
+      403,
+      "DRAFT_MISMATCH"
+    ],
+    "actual": [
+      403,
+      "DRAFT_MISMATCH"
+    ],
+    "response_hash": "sha256:4fd169c71648167d5588009c8a15ea87ae1b02ec53b3752b927902154b6323ed",
+    "refusal": {
+      "detail": "DRAFT_MISMATCH"
+    },
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true,
+      "only_code": true,
+      "denial_logged": true,
+      "unchanged": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+      "4b596f8c9f5045e7aed9135bc085768c",
+      "DRAFT_MISMATCH",
+      "sha256:7c7487642aff213d82ec73819d57c331105aa8e75452df6ed38bd0028059150a"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 4,
+        "digest": "sha256:6d1f61c644ea441ec17bc41fe1fc51d79b4561bfecb66b2ef99fbb4c7f51213c"
+      },
+      "assessment_locks": {
+        "count": 4,
+        "digest": "sha256:104ff340bea1a4ab27b925754961292be1c194d9126f02ff6be8a949e73c4f5f"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 24,
+        "digest": "sha256:2358aa82a87b66390874f2cf67240a2041460af59cf068ed2bda8cfd8c22ef93"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 4,
+        "digest": "sha256:6d1f61c644ea441ec17bc41fe1fc51d79b4561bfecb66b2ef99fbb4c7f51213c"
+      },
+      "assessment_locks": {
+        "count": 4,
+        "digest": "sha256:104ff340bea1a4ab27b925754961292be1c194d9126f02ff6be8a949e73c4f5f"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 25,
+        "digest": "sha256:eee9f1ba4d957426f9b6b34218f2ff3d5180340d5f64b2d1cc57be7220243908"
+      }
+    }
+  },
+  {
+    "id": "20-next_actions",
+    "case": "4927158",
+    "operation": "reveal",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "d790ede6503e429788abebd0b61fe2d8",
+      "expected_revision": 2,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft": {
+        "handoff": {
+          "note_id": 4927158,
+          "cutoff_utc": "2026-09-23T09:34:44Z",
+          "state": "WAIT",
+          "assignee_role": "可到场的 OSM 编辑者",
+          "target": "原报错点及其邻近过街位置",
+          "next_actions": [
+            "核对原点与邻近过街设施"
+          ],
+          "evidence": [
+            "n1",
+            "n2"
+          ],
+          "visual_evidence": [],
+          "completion_checks": [
+            "逐处留可回查位置、观察日期、设施状态和施工可见性"
+          ],
+          "unknowns": [
+            "附近同一设施是否存在",
+            "施工变化是否临时或持续"
+          ],
+          "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+          "reason_codes": [
+            "KEY_BRANCH_UNVERIFIED"
+          ],
+          "question": null
+        },
+        "reviewer_note": "核"
+      },
+      "receipt": {
+        "lock_id": "assessment-9adb2e5fae5b478fb43358e287134734",
+        "session_id": "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+        "draft_fingerprint": "sha256:ba6379010104d04cc75944dd88aabf52bf6769cfdca5f77acd53d7765dca0aaf",
+        "rule_version": "crossing-rule-1.1",
+        "prompt_version": "t01-1.0",
+        "revision": 2,
+        "run_id": "c39cd2371db24d2ab4d6247d01a68437",
+        "locked_utc": "2026-12-12T20:51:33Z",
+        "record_hash": "sha256:e8c48a3343d2f11f0ac48a4d51276808cf407344f915c4547876d5057cdd93f9",
+        "source_tag": "OSM_BENCHMARK",
+        "object_refs": []
+      }
+    },
+    "session": "first",
+    "expected": [
+      403,
+      "DRAFT_MISMATCH"
+    ],
+    "actual": [
+      403,
+      "DRAFT_MISMATCH"
+    ],
+    "response_hash": "sha256:4fd169c71648167d5588009c8a15ea87ae1b02ec53b3752b927902154b6323ed",
+    "refusal": {
+      "detail": "DRAFT_MISMATCH"
+    },
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true,
+      "only_code": true,
+      "denial_logged": true,
+      "unchanged": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+      "d790ede6503e429788abebd0b61fe2d8",
+      "DRAFT_MISMATCH",
+      "sha256:da3e4e62b497350730c1bce446f426339d33e8cacfeafe907759cc9379d06777"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 4,
+        "digest": "sha256:6d1f61c644ea441ec17bc41fe1fc51d79b4561bfecb66b2ef99fbb4c7f51213c"
+      },
+      "assessment_locks": {
+        "count": 4,
+        "digest": "sha256:104ff340bea1a4ab27b925754961292be1c194d9126f02ff6be8a949e73c4f5f"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 25,
+        "digest": "sha256:eee9f1ba4d957426f9b6b34218f2ff3d5180340d5f64b2d1cc57be7220243908"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 4,
+        "digest": "sha256:6d1f61c644ea441ec17bc41fe1fc51d79b4561bfecb66b2ef99fbb4c7f51213c"
+      },
+      "assessment_locks": {
+        "count": 4,
+        "digest": "sha256:104ff340bea1a4ab27b925754961292be1c194d9126f02ff6be8a949e73c4f5f"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 26,
+        "digest": "sha256:6fea1c3471dfdb68d07d01d0f359848cd96d79c0ac3751cdc29aaeddc1f8f545"
+      }
+    }
+  },
+  {
+    "id": "20-unknowns",
+    "case": "4927158",
+    "operation": "reveal",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "f1efae3962634dff93a7002b4582b832",
+      "expected_revision": 2,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft": {
+        "handoff": {
+          "note_id": 4927158,
+          "cutoff_utc": "2026-09-23T09:34:44Z",
+          "state": "WAIT",
+          "assignee_role": "可到场的 OSM 编辑者",
+          "target": "原报错点及其邻近过街位置",
+          "next_actions": [
+            "核对原点与邻近过街设施",
+            "记录施工状态、视线与查找范围"
+          ],
+          "evidence": [
+            "n1",
+            "n2"
+          ],
+          "visual_evidence": [],
+          "completion_checks": [
+            "逐处留可回查位置、观察日期、设施状态和施工可见性"
+          ],
+          "unknowns": [
+            "附近同一设施是否存在"
+          ],
+          "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+          "reason_codes": [
+            "KEY_BRANCH_UNVERIFIED"
+          ],
+          "question": null
+        },
+        "reviewer_note": "核"
+      },
+      "receipt": {
+        "lock_id": "assessment-9adb2e5fae5b478fb43358e287134734",
+        "session_id": "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+        "draft_fingerprint": "sha256:ba6379010104d04cc75944dd88aabf52bf6769cfdca5f77acd53d7765dca0aaf",
+        "rule_version": "crossing-rule-1.1",
+        "prompt_version": "t01-1.0",
+        "revision": 2,
+        "run_id": "c39cd2371db24d2ab4d6247d01a68437",
+        "locked_utc": "2026-12-12T20:51:33Z",
+        "record_hash": "sha256:e8c48a3343d2f11f0ac48a4d51276808cf407344f915c4547876d5057cdd93f9",
+        "source_tag": "OSM_BENCHMARK",
+        "object_refs": []
+      }
+    },
+    "session": "first",
+    "expected": [
+      403,
+      "DRAFT_MISMATCH"
+    ],
+    "actual": [
+      403,
+      "DRAFT_MISMATCH"
+    ],
+    "response_hash": "sha256:4fd169c71648167d5588009c8a15ea87ae1b02ec53b3752b927902154b6323ed",
+    "refusal": {
+      "detail": "DRAFT_MISMATCH"
+    },
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true,
+      "only_code": true,
+      "denial_logged": true,
+      "unchanged": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+      "f1efae3962634dff93a7002b4582b832",
+      "DRAFT_MISMATCH",
+      "sha256:1dddb1d36d09fcf1d597982d1d5df80240c3a98f8875804f1398526466db4d48"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 4,
+        "digest": "sha256:6d1f61c644ea441ec17bc41fe1fc51d79b4561bfecb66b2ef99fbb4c7f51213c"
+      },
+      "assessment_locks": {
+        "count": 4,
+        "digest": "sha256:104ff340bea1a4ab27b925754961292be1c194d9126f02ff6be8a949e73c4f5f"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 26,
+        "digest": "sha256:6fea1c3471dfdb68d07d01d0f359848cd96d79c0ac3751cdc29aaeddc1f8f545"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 4,
+        "digest": "sha256:6d1f61c644ea441ec17bc41fe1fc51d79b4561bfecb66b2ef99fbb4c7f51213c"
+      },
+      "assessment_locks": {
+        "count": 4,
+        "digest": "sha256:104ff340bea1a4ab27b925754961292be1c194d9126f02ff6be8a949e73c4f5f"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 27,
+        "digest": "sha256:e7b69f700b065a61e77d891a252077d64a39a15015874816c37caf2cfcb15506"
+      }
+    }
+  },
+  {
+    "id": "21-stale",
+    "case": "4927158",
+    "operation": "reveal",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "cfb7a4504269437f9b72e9290e12af5c",
+      "expected_revision": 1,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft": {
+        "handoff": {
+          "note_id": 4927158,
+          "cutoff_utc": "2026-09-23T09:34:44Z",
+          "state": "WAIT",
+          "assignee_role": "可到场的 OSM 编辑者",
+          "target": "原报错点及其邻近过街位置",
+          "next_actions": [
+            "核对原点与邻近过街设施",
+            "记录施工状态、视线与查找范围"
+          ],
+          "evidence": [
+            "n1",
+            "n2"
+          ],
+          "visual_evidence": [],
+          "completion_checks": [
+            "逐处留可回查位置、观察日期、设施状态和施工可见性"
+          ],
+          "unknowns": [
+            "附近同一设施是否存在",
+            "施工变化是否临时或持续"
+          ],
+          "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+          "reason_codes": [
+            "KEY_BRANCH_UNVERIFIED"
+          ],
+          "question": null
+        },
+        "reviewer_note": ""
+      },
+      "receipt": {
+        "lock_id": "assessment-3a74264796c744d592efc042265e6871",
+        "session_id": "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+        "draft_fingerprint": "sha256:f7e104665fe99893cc6df8c7a21a8558df28efc9005d69b607453c532f318b54",
+        "rule_version": "crossing-rule-1.1",
+        "prompt_version": "t01-1.0",
+        "revision": 1,
+        "run_id": "c39cd2371db24d2ab4d6247d01a68437",
+        "locked_utc": "2026-12-12T20:51:32Z",
+        "record_hash": "sha256:9fa187742b8ca6a26940ee5fd7ca149f9c87bd77ae26490449f2d8f456478cf0",
+        "source_tag": "OSM_BENCHMARK",
+        "object_refs": []
+      }
+    },
+    "session": "first",
+    "expected": [
+      403,
+      "RECEIPT_MISMATCH"
+    ],
+    "actual": [
+      403,
+      "RECEIPT_MISMATCH"
+    ],
+    "response_hash": "sha256:9e09cec425b3baeeb163dd95c7bb4be631756cd9d48f798b9a073e4da2a764d0",
+    "refusal": {
+      "detail": "RECEIPT_MISMATCH"
+    },
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true,
+      "only_code": true,
+      "denial_logged": true,
+      "unchanged": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+      "cfb7a4504269437f9b72e9290e12af5c",
+      "RECEIPT_MISMATCH",
+      "sha256:47847dc83ed7bc0ba32f3077d8ad3032f65566febe8e6faf24a678dd479d78ba"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 4,
+        "digest": "sha256:6d1f61c644ea441ec17bc41fe1fc51d79b4561bfecb66b2ef99fbb4c7f51213c"
+      },
+      "assessment_locks": {
+        "count": 4,
+        "digest": "sha256:104ff340bea1a4ab27b925754961292be1c194d9126f02ff6be8a949e73c4f5f"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 27,
+        "digest": "sha256:e7b69f700b065a61e77d891a252077d64a39a15015874816c37caf2cfcb15506"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 4,
+        "digest": "sha256:6d1f61c644ea441ec17bc41fe1fc51d79b4561bfecb66b2ef99fbb4c7f51213c"
+      },
+      "assessment_locks": {
+        "count": 4,
+        "digest": "sha256:104ff340bea1a4ab27b925754961292be1c194d9126f02ff6be8a949e73c4f5f"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 28,
+        "digest": "sha256:bda937d05aab83cd4996d3a2cb744226d2949499bcc02950b2702271737cdb8d"
+      }
+    }
+  },
+  {
+    "id": "22-abort",
+    "case": "4927158",
+    "operation": "reveal",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "b880bbebd7084513af05602a970cfa5b",
+      "expected_revision": 2,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft": {
+        "handoff": {
+          "note_id": 4927158,
+          "cutoff_utc": "2026-09-23T09:34:44Z",
+          "state": "WAIT",
+          "assignee_role": "可到场的 OSM 编辑者",
+          "target": "原报错点及其邻近过街位置",
+          "next_actions": [
+            "核对原点与邻近过街设施",
+            "记录施工状态、视线与查找范围"
+          ],
+          "evidence": [
+            "n1",
+            "n2"
+          ],
+          "visual_evidence": [],
+          "completion_checks": [
+            "逐处留可回查位置、观察日期、设施状态和施工可见性"
+          ],
+          "unknowns": [
+            "附近同一设施是否存在",
+            "施工变化是否临时或持续"
+          ],
+          "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+          "reason_codes": [
+            "KEY_BRANCH_UNVERIFIED"
+          ],
+          "question": null
+        },
+        "reviewer_note": "核"
+      },
+      "receipt": {
+        "lock_id": "assessment-9adb2e5fae5b478fb43358e287134734",
+        "session_id": "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+        "draft_fingerprint": "sha256:ba6379010104d04cc75944dd88aabf52bf6769cfdca5f77acd53d7765dca0aaf",
+        "rule_version": "crossing-rule-1.1",
+        "prompt_version": "t01-1.0",
+        "revision": 2,
+        "run_id": "c39cd2371db24d2ab4d6247d01a68437",
+        "locked_utc": "2026-12-12T20:51:33Z",
+        "record_hash": "sha256:e8c48a3343d2f11f0ac48a4d51276808cf407344f915c4547876d5057cdd93f9",
+        "source_tag": "OSM_BENCHMARK",
+        "object_refs": []
+      }
+    },
+    "session": "first",
+    "expected": [
+      503,
+      "STORAGE_ERROR"
+    ],
+    "actual": [
+      503,
+      "STORAGE_ERROR"
+    ],
+    "response_hash": "sha256:f91c6f768e79d1345859cd8cbbd9a1e53ad280d2c47028bc5e01967320d003d1",
+    "refusal": {
+      "detail": "STORAGE_ERROR"
+    },
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true,
+      "only_code": true,
+      "denial_logged": true,
+      "unchanged": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+      "b880bbebd7084513af05602a970cfa5b",
+      "STORAGE_ERROR",
+      "sha256:bd8412c14b1d66ed10046951a101790a8d6809e1f98c1a0fec5f20c037d39766"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 4,
+        "digest": "sha256:6d1f61c644ea441ec17bc41fe1fc51d79b4561bfecb66b2ef99fbb4c7f51213c"
+      },
+      "assessment_locks": {
+        "count": 4,
+        "digest": "sha256:104ff340bea1a4ab27b925754961292be1c194d9126f02ff6be8a949e73c4f5f"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 28,
+        "digest": "sha256:bda937d05aab83cd4996d3a2cb744226d2949499bcc02950b2702271737cdb8d"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 4,
+        "digest": "sha256:6d1f61c644ea441ec17bc41fe1fc51d79b4561bfecb66b2ef99fbb4c7f51213c"
+      },
+      "assessment_locks": {
+        "count": 4,
+        "digest": "sha256:104ff340bea1a4ab27b925754961292be1c194d9126f02ff6be8a949e73c4f5f"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 29,
+        "digest": "sha256:51c3b9ee437043e18883b04d37628cc358aa795ca23fc245904f7dc850a73743"
+      }
+    }
+  },
+  {
+    "id": "23-recovered",
+    "case": "4927158",
+    "operation": "reveal",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "b880bbebd7084513af05602a970cfa5b",
+      "expected_revision": 2,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft": {
+        "handoff": {
+          "note_id": 4927158,
+          "cutoff_utc": "2026-09-23T09:34:44Z",
+          "state": "WAIT",
+          "assignee_role": "可到场的 OSM 编辑者",
+          "target": "原报错点及其邻近过街位置",
+          "next_actions": [
+            "核对原点与邻近过街设施",
+            "记录施工状态、视线与查找范围"
+          ],
+          "evidence": [
+            "n1",
+            "n2"
+          ],
+          "visual_evidence": [],
+          "completion_checks": [
+            "逐处留可回查位置、观察日期、设施状态和施工可见性"
+          ],
+          "unknowns": [
+            "附近同一设施是否存在",
+            "施工变化是否临时或持续"
+          ],
+          "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+          "reason_codes": [
+            "KEY_BRANCH_UNVERIFIED"
+          ],
+          "question": null
+        },
+        "reviewer_note": "核"
+      },
+      "receipt": {
+        "lock_id": "assessment-9adb2e5fae5b478fb43358e287134734",
+        "session_id": "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+        "draft_fingerprint": "sha256:ba6379010104d04cc75944dd88aabf52bf6769cfdca5f77acd53d7765dca0aaf",
+        "rule_version": "crossing-rule-1.1",
+        "prompt_version": "t01-1.0",
+        "revision": 2,
+        "run_id": "c39cd2371db24d2ab4d6247d01a68437",
+        "locked_utc": "2026-12-12T20:51:33Z",
+        "record_hash": "sha256:e8c48a3343d2f11f0ac48a4d51276808cf407344f915c4547876d5057cdd93f9",
+        "source_tag": "OSM_BENCHMARK",
+        "object_refs": []
+      }
+    },
+    "session": "first",
+    "expected": [
+      200,
+      "OK"
+    ],
+    "actual": [
+      200,
+      "OK"
+    ],
+    "response_hash": "sha256:88d43f11ad5354fcf282104826c8532e9ae7d0eb17119869676ee39e2efbcff7",
+    "refusal": null,
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "journal": true
+    },
+    "differences": [],
+    "audit": [
+      "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+      "b880bbebd7084513af05602a970cfa5b",
+      "OK",
+      "sha256:bd8412c14b1d66ed10046951a101790a8d6809e1f98c1a0fec5f20c037d39766"
+    ],
+    "before": {
+      "assessment_versions": {
+        "count": 4,
+        "digest": "sha256:6d1f61c644ea441ec17bc41fe1fc51d79b4561bfecb66b2ef99fbb4c7f51213c"
+      },
+      "assessment_locks": {
+        "count": 4,
+        "digest": "sha256:104ff340bea1a4ab27b925754961292be1c194d9126f02ff6be8a949e73c4f5f"
+      },
+      "disclosures": {
+        "count": 0,
+        "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "disclosure_audit": {
+        "count": 29,
+        "digest": "sha256:51c3b9ee437043e18883b04d37628cc358aa795ca23fc245904f7dc850a73743"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 4,
+        "digest": "sha256:6d1f61c644ea441ec17bc41fe1fc51d79b4561bfecb66b2ef99fbb4c7f51213c"
+      },
+      "assessment_locks": {
+        "count": 4,
+        "digest": "sha256:104ff340bea1a4ab27b925754961292be1c194d9126f02ff6be8a949e73c4f5f"
+      },
+      "disclosures": {
+        "count": 1,
+        "digest": "sha256:8907043e8131ca07b7dfcc6d02c1d9f80f911f1a96eb5165a25db07578e91b33"
+      },
+      "disclosure_audit": {
+        "count": 30,
+        "digest": "sha256:17973eace3d4cb8ff0cc4c034f5b819d2ac19b8c0df8d8c25d36902e697f434b"
+      }
+    }
+  },
+  {
+    "id": "24-reveal-retry",
+    "case": "4927158",
+    "operation": "reveal",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {
+      "event_id": "b880bbebd7084513af05602a970cfa5b",
+      "expected_revision": 2,
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft": {
+        "handoff": {
+          "note_id": 4927158,
+          "cutoff_utc": "2026-09-23T09:34:44Z",
+          "state": "WAIT",
+          "assignee_role": "可到场的 OSM 编辑者",
+          "target": "原报错点及其邻近过街位置",
+          "next_actions": [
+            "核对原点与邻近过街设施",
+            "记录施工状态、视线与查找范围"
+          ],
+          "evidence": [
+            "n1",
+            "n2"
+          ],
+          "visual_evidence": [],
+          "completion_checks": [
+            "逐处留可回查位置、观察日期、设施状态和施工可见性"
+          ],
+          "unknowns": [
+            "附近同一设施是否存在",
+            "施工变化是否临时或持续"
+          ],
+          "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+          "reason_codes": [
+            "KEY_BRANCH_UNVERIFIED"
+          ],
+          "question": null
+        },
+        "reviewer_note": "核"
+      },
+      "receipt": {
+        "lock_id": "assessment-9adb2e5fae5b478fb43358e287134734",
+        "session_id": "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+        "draft_fingerprint": "sha256:ba6379010104d04cc75944dd88aabf52bf6769cfdca5f77acd53d7765dca0aaf",
+        "rule_version": "crossing-rule-1.1",
+        "prompt_version": "t01-1.0",
+        "revision": 2,
+        "run_id": "c39cd2371db24d2ab4d6247d01a68437",
+        "locked_utc": "2026-12-12T20:51:33Z",
+        "record_hash": "sha256:e8c48a3343d2f11f0ac48a4d51276808cf407344f915c4547876d5057cdd93f9",
+        "source_tag": "OSM_BENCHMARK",
+        "object_refs": []
+      }
+    },
+    "session": "first",
+    "expected": [
+      200,
+      "OK"
+    ],
+    "actual": [
+      200,
+      "OK"
+    ],
+    "response_hash": "sha256:88d43f11ad5354fcf282104826c8532e9ae7d0eb17119869676ee39e2efbcff7",
+    "refusal": null,
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true,
+      "no_write": true
+    },
+    "differences": [],
+    "audit": null,
+    "before": {
+      "assessment_versions": {
+        "count": 4,
+        "digest": "sha256:6d1f61c644ea441ec17bc41fe1fc51d79b4561bfecb66b2ef99fbb4c7f51213c"
+      },
+      "assessment_locks": {
+        "count": 4,
+        "digest": "sha256:104ff340bea1a4ab27b925754961292be1c194d9126f02ff6be8a949e73c4f5f"
+      },
+      "disclosures": {
+        "count": 1,
+        "digest": "sha256:8907043e8131ca07b7dfcc6d02c1d9f80f911f1a96eb5165a25db07578e91b33"
+      },
+      "disclosure_audit": {
+        "count": 30,
+        "digest": "sha256:17973eace3d4cb8ff0cc4c034f5b819d2ac19b8c0df8d8c25d36902e697f434b"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 4,
+        "digest": "sha256:6d1f61c644ea441ec17bc41fe1fc51d79b4561bfecb66b2ef99fbb4c7f51213c"
+      },
+      "assessment_locks": {
+        "count": 4,
+        "digest": "sha256:104ff340bea1a4ab27b925754961292be1c194d9126f02ff6be8a949e73c4f5f"
+      },
+      "disclosures": {
+        "count": 1,
+        "digest": "sha256:8907043e8131ca07b7dfcc6d02c1d9f80f911f1a96eb5165a25db07578e91b33"
+      },
+      "disclosure_audit": {
+        "count": 30,
+        "digest": "sha256:17973eace3d4cb8ff0cc4c034f5b819d2ac19b8c0df8d8c25d36902e697f434b"
+      }
+    }
+  },
+  {
+    "id": "25-reread",
+    "case": "4927158",
+    "operation": "assess",
+    "source": "OSM_BENCHMARK / controlled ASGI",
+    "request": {},
+    "session": "first",
+    "expected": [
+      200,
+      "OK"
+    ],
+    "actual": [
+      200,
+      "OK"
+    ],
+    "response_hash": "sha256:d0cff401f9604d5aa33883b545749faf0c02c5245b5fda96734ef67f9a4dffcd",
+    "refusal": null,
+    "checks": {
+      "status": true,
+      "reason": true,
+      "no_early_history": true
+    },
+    "differences": [],
+    "audit": null,
+    "before": {
+      "assessment_versions": {
+        "count": 4,
+        "digest": "sha256:6d1f61c644ea441ec17bc41fe1fc51d79b4561bfecb66b2ef99fbb4c7f51213c"
+      },
+      "assessment_locks": {
+        "count": 4,
+        "digest": "sha256:104ff340bea1a4ab27b925754961292be1c194d9126f02ff6be8a949e73c4f5f"
+      },
+      "disclosures": {
+        "count": 1,
+        "digest": "sha256:8907043e8131ca07b7dfcc6d02c1d9f80f911f1a96eb5165a25db07578e91b33"
+      },
+      "disclosure_audit": {
+        "count": 30,
+        "digest": "sha256:17973eace3d4cb8ff0cc4c034f5b819d2ac19b8c0df8d8c25d36902e697f434b"
+      }
+    },
+    "after": {
+      "assessment_versions": {
+        "count": 4,
+        "digest": "sha256:6d1f61c644ea441ec17bc41fe1fc51d79b4561bfecb66b2ef99fbb4c7f51213c"
+      },
+      "assessment_locks": {
+        "count": 4,
+        "digest": "sha256:104ff340bea1a4ab27b925754961292be1c194d9126f02ff6be8a949e73c4f5f"
+      },
+      "disclosures": {
+        "count": 1,
+        "digest": "sha256:8907043e8131ca07b7dfcc6d02c1d9f80f911f1a96eb5165a25db07578e91b33"
+      },
+      "disclosure_audit": {
+        "count": 30,
+        "digest": "sha256:17973eace3d4cb8ff0cc4c034f5b819d2ac19b8c0df8d8c25d36902e697f434b"
+      }
+    }
+  }
+]

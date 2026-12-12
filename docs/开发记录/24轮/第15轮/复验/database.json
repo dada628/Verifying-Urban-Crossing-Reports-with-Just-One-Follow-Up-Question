@@ -1,0 +1,18 @@
+{
+  "assessment_versions": {
+    "count": 4,
+    "digest": "sha256:6d1f61c644ea441ec17bc41fe1fc51d79b4561bfecb66b2ef99fbb4c7f51213c"
+  },
+  "assessment_locks": {
+    "count": 4,
+    "digest": "sha256:104ff340bea1a4ab27b925754961292be1c194d9126f02ff6be8a949e73c4f5f"
+  },
+  "disclosures": {
+    "count": 1,
+    "digest": "sha256:8907043e8131ca07b7dfcc6d02c1d9f80f911f1a96eb5165a25db07578e91b33"
+  },
+  "disclosure_audit": {
+    "count": 30,
+    "digest": "sha256:17973eace3d4cb8ff0cc4c034f5b819d2ac19b8c0df8d8c25d36902e697f434b"
+  }
+}

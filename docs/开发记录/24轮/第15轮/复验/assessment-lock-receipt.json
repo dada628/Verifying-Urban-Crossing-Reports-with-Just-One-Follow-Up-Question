@@ -1,0 +1,16 @@
+{
+  "lock_id": "assessment-9adb2e5fae5b478fb43358e287134734",
+  "session_id": "sha256:d5ba2d6efb93d37272c6b027a84f406b4ee2c8b2f7946f84b8ee2c4729b6e7b8",
+  "note_id": 4927158,
+  "cutoff_utc": "2026-09-23T09:34:44Z",
+  "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+  "draft_fingerprint": "sha256:ba6379010104d04cc75944dd88aabf52bf6769cfdca5f77acd53d7765dca0aaf",
+  "rule_version": "crossing-rule-1.1",
+  "prompt_version": "t01-1.0",
+  "revision": 2,
+  "run_id": "c39cd2371db24d2ab4d6247d01a68437",
+  "locked_utc": "2026-12-12T20:51:33Z",
+  "record_hash": "sha256:e8c48a3343d2f11f0ac48a4d51276808cf407344f915c4547876d5057cdd93f9",
+  "source_tag": "OSM_BENCHMARK",
+  "object_refs": []
+}

@@ -1,0 +1,15 @@
+1480 15 assessment-a48d48082a1e47378e2e80542230081f sha256:5185a465ab290fd40f5256f4fbfc8f4ee64b928872e0830e23c9e337116a2645
+390 15 assessment-e8d8077c0d9741a28a383ccb14429773 sha256:f208ffec7cd33b56834de9547d7d777c0af64d4a824570eec47cf9247245bf2c
+physical tables 19
+anonymous rejection {'id': 49, 'created_utc': '2026-12-12T20:52:06Z', 'event_id': '664959a31e8a4d8087ecf57f15b9199f', 'session_id': '', 'note': '4927158', 'operation': 'reveal', 'request_hash': 'sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a', 'outcome': 'SESSION_OR_CASE_REQUIRED', 'revision': None, 'result_hash': None}
+real workflow database 12
+current {'text_attempts': 1, 'vision_status': 'unavailable', 't02_fixture_calls': 0, 'draft_fingerprint': 'sha256:f7e104665fe99893cc6df8c7a21a8558df28efc9005d69b607453c532f318b54'}
+original {'text_attempts': 1, 'vision_status': 'unavailable', 't02_fixture_calls': 0, 'draft_fingerprint': 'sha256:ba6379010104d04cc75944dd88aabf52bf6769cfdca5f77acd53d7765dca0aaf'}
+later {'text_attempts': 1, 'vision_status': 'unavailable', 't02_fixture_calls': 0, 'draft_fingerprint': 'sha256:101b1414dcd80f5f323ae97974579426d588d08b04edbee384ec168e0c2fd907'}
+committed source digests
+fixtures/replay/4927158-A.json 6bc150cc444531b6be6821ee9080e6e00d82f51ebe68b0f3dcc2cc3f4df58eba
+fixtures/cases/dev_benchmarks/4927158.json fd9f4d155a3b68aa27f7035cabf6f1c47034628c94648502880379e4866071b9
+fixtures/cases/dev_benchmarks/4927158-B.json 5e894b08163b0d9332fc66dca32615bc5fd125a90b33d38c531e6668a9abc006
+fixtures/t01/4927158-A.json f7ad6c610912f69bb993bcd3da5799cbb654929dfbdac9440b5dea3659a89a30
+fixtures/t01/4927158-B.json 960cbdfc00669618320718a1e3025c95b19f94ecba8f46cdd8ffaaf07e15ea6c
+rules/action_costs.json 72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609

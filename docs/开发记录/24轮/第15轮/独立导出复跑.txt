@@ -1,0 +1,5 @@
+6ab58fa ['-m', 'pytest', '-q', 'backend/tests/test_disclosure.py', '--tb=short'] 1 1 failed in 1.40s
+04f9d1b ['-m', 'pytest', '-q', 'backend/tests/test_disclosure.py', '--tb=short', '-k', 'rehashed or noop'] 1 2 failed, 52 deselected in 2.23s
+7229172 ['scripts/verify_r15.py'] 0 PASS offline pipeline invocations 5 network=sent=0
+7229172 ['scripts/check_r15.py'] 0 PASS 34 cases, diff 8 fields, 4/4 changes, WAIT 4 → WAIT 4
+7229172 ['-m', 'pytest', '-q', 'backend/tests', '--tb=short'] 0 690 passed in 115.94s (0:01:55)

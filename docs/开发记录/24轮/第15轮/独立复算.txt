@@ -1,0 +1,4 @@
+PASS historical A2 sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e
+PASS A sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5 sha256:ba6379010104d04cc75944dd88aabf52bf6769cfdca5f77acd53d7765dca0aaf ['o1', 'o2'] ['n1', 'n2']
+PASS B sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b sha256:101b1414dcd80f5f323ae97974579426d588d08b04edbee384ec168e0c2fd907 ['o1', 'o2', 'o4', 'o5'] ['n1', 'n2', 'b2', 'b3a', 'b3']
+PASS 34 cases, diff 8 fields, 4/4 changes, WAIT 4 → WAIT 4

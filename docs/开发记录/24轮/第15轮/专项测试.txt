@@ -1,0 +1,6 @@
+.....................................lock lock [200, 200] {'assessment_versions': 1, 'assessment_locks': 1, 'disclosures': 0, 'disclosure_audit': 3}
+.assess assess [200, 403] {'assessment_versions': 2, 'assessment_locks': 1, 'disclosures': 0, 'disclosure_audit': 4}
+.reveal reveal [200, 200] {'assessment_versions': 1, 'assessment_locks': 1, 'disclosures': 1, 'disclosure_audit': 4}
+.assess reveal [200, 200] {'assessment_versions': 2, 'assessment_locks': 1, 'disclosures': 1, 'disclosure_audit': 4}
+..............
+54 passed in 21.85s

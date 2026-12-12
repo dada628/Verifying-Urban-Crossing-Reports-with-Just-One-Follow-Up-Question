@@ -1,0 +1,31 @@
+{
+  "handoff": {
+    "note_id": 4927158,
+    "cutoff_utc": "2026-09-23T09:34:44Z",
+    "state": "WAIT",
+    "assignee_role": "可到场的 OSM 编辑者",
+    "target": "原报错点及其邻近过街位置",
+    "next_actions": [
+      "核对原点与邻近过街设施",
+      "记录施工状态、视线与查找范围"
+    ],
+    "evidence": [
+      "n1",
+      "n2"
+    ],
+    "visual_evidence": [],
+    "completion_checks": [
+      "逐处留可回查位置、观察日期、设施状态和施工可见性"
+    ],
+    "unknowns": [
+      "附近同一设施是否存在",
+      "施工变化是否临时或持续"
+    ],
+    "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+    "reason_codes": [
+      "KEY_BRANCH_UNVERIFIED"
+    ],
+    "question": null
+  },
+  "reviewer_note": "核"
+}
