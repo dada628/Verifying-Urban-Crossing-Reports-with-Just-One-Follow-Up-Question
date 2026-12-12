@@ -125,7 +125,7 @@ export default function CoordinateMap(p:Props){
   return <div className="survey" data-scope={p.scope} data-source={fallback?"svg":street?"osm":"grid"}
     data-map={status} data-sector={expanded?"expanded":east?"east":"around"} data-pending={p.pending.join(",")}>
     <div className="map-frame">
-      <div key={source+retry} ref={root} className="coordinate-map" aria-label="地理核验范围，方向键平移，加减键缩放" aria-hidden={fallback} inert={fallback}/>
+      <div key={source+retry} ref={root} className="coordinate-map" aria-label="地理核验范围，上下左右键平移，加减键缩放" aria-hidden={fallback} inert={fallback}/>
       {fallback&&<>
         <Diagram area={g} data={p} zoom={zoom}/>
         <div className="svg-zoom">{[1,-1].map(k=><button key={k} aria-label={k>0?"放大":"缩小"}

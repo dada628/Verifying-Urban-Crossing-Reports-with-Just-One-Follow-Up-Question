@@ -47,7 +47,7 @@ async def lifespan(app: FastAPI):
         connection.executescript((SQL.parent / "009_workflow.sql").read_text(encoding="utf-8"))
         connection.executescript((SQL.parent / "disclosure/010_assessment.sql").read_text(encoding="utf-8"))
         connection.executescript((SQL.parent / "disclosure/011_transfer.sql").read_text(encoding="utf-8"))
-        connection.executescript((SQL.parent / "012_stream.sql").read_text(encoding="utf-8"))
+        connection.executescript((SQL.parent / "streaming/012_stream.sql").read_text(encoding="utf-8"))
         connection.execute("INSERT INTO audit_events (event) VALUES (?)", ("service_started",))
     yield
 

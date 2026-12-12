@@ -2,7 +2,7 @@
 .pipeline summary{padding:12px 14px;font-size:14px;font-weight:650;cursor:pointer;color:#183960;border-radius:9px;background:#f0f6fe}
 .pipeline summary small{float:right;font-weight:500;color:#385679}
 .pipeline-body{padding:10px 14px}
-.pipeline ol{list-style:none;margin:0;padding:0}
+.pipeline ul{list-style:none;margin:0;padding:0}
 .pipeline li{display:grid;grid-template-columns:21px minmax(0,1fr) auto;gap:8px;position:relative;padding:6px 0;font-size:13px;line-height:1.55}
 .pipeline li:not(:last-child):before{position:absolute;content:"";left:10px;top:25px;bottom:-8px;border-left:1px solid #c8d8ea}
 .pipeline li time{color:#4e6280;font:12px/21px Consolas,monospace}

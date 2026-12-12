@@ -15,7 +15,7 @@ function Gate({view:v}:{view:View}){
     "候选未通过校验","可解收益不足","唯一问句已选，尚未发送"];
   return <div className="gates" data-gate-stop={stop}>
     <strong>{reasons[stop]}</strong>
-    <div>{["证据","无直核","无遮挡风险","观察资格","预算","目录覆盖","收益"].map((name,i)=>
+    <div>{["证据","无直核","无高遮挡","观察资格","预算","目录覆盖","收益"].map((name,i)=>
       <span key={i} data-outcome={i<stop?"completed":i===stop?"blocked":"skipped"}>
         {i<stop?"✓ ":i===stop?"! ":"– "}{name}</span>)}</div>
     <small>{gate.reason} · T02 夹具 {v.t02.fixture_calls} 次 · 在线 {v.t02.network_calls} 次</small>
@@ -32,7 +32,7 @@ export function Pipeline({rows,view}:{rows:StageEvent[];view?:View}){
   return <details className="pipeline" open data-run={rows[0]?.run_id}>
     <summary>AI 透明流水线 <small>{view?"已核对":"正在接收"} · {done}/6</small></summary>
     <div className="pipeline-body">
-      <ol aria-live="polite">{stages.map((k,i)=>{
+      <ul aria-live="polite">{stages.map((k,i)=>{
         const e=rows[i*2+1]??rows[i*2],status=e?.status??"pending";
         return <li key={k} data-outcome={status} data-step={k}>
           <span className="signal" aria-hidden>{icon[status]}</span>
@@ -46,7 +46,7 @@ export function Pipeline({rows,view}:{rows:StageEvent[];view?:View}){
             </div>}
           </div><time>{e&&status!=="started"?e.elapsed_ms.toFixed(2)+" ms":"—"}</time>
         </li>;
-      })}</ol>
+      })}</ul>
       {view&&<Gate view={view}/>}
     </div>
   </details>;
