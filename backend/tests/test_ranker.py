@@ -1,7 +1,6 @@
 """R11 production cutoffs, diagnostics, and persistence checks."""
 import json
 import sqlite3
-from copy import deepcopy
 from itertools import permutations
 from time import monotonic
 from unittest.mock import Mock

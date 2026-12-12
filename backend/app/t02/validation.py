@@ -125,7 +125,10 @@ def validate(raw, payload):
                     accepted.append(q)
                     seen.add(q.missing_fact)
         except ValidationError as exc:
-            codes = {item["type"] for item in exc.errors(include_input=False)}
+            errors = exc.errors(include_input=False)
+            codes = {item["type"] for item in errors}
+            if any(e["loc"][:1] in (("informative_branches",), ("fallback_branches",)) for e in errors):
+                codes.add("MISSING_REQUIRED_BRANCH")
             code = next((c for c in ("MISSING_REQUIRED_BRANCH", "QUESTION_NOT_SINGLE", "UNKNOWN_CATALOG",
                                      "CATALOG_MISMATCH") if c in codes), "INVALID_CANDIDATE")
         checks.append(Check(index=index, code=code))
