@@ -4,7 +4,9 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.m3_sampling import draw
+from scripts.m3_sampling import draw, SEED
+from random import Random
+from itertools import permutations
 from scripts.reprice_r11 import compute, require
 
 FULL = ["L0","LN","T","R"]
@@ -70,6 +72,22 @@ def inspect(out):
         pool[key] = dict(input_fingerprint=plan["input_fingerprint"],state=plan["state"],reason=plan["reason"],
                          winner=plan["winner"],actions=calc["full_actions"],cost=calc["total_cost"],
                          production=[hand(s) for s in calc["scores"]])
+    trial = read("stability")
+    cases = trial["candidates"]
+    seqs = list(permutations(cases))
+    gen = Random(SEED)
+    for _ in range(32):
+        seq = list(cases)
+        gen.shuffle(seq)
+        seqs.append(seq)
+    checks = trial["details"]["checks"]
+    require(len(checks)==len(seqs),"STABILITY_COUNT")
+    for seq,chk in zip(seqs,checks):
+        comp = compute(seq,FULL+["LN"],["o1"],matrix_version="matrix-1.0")
+        require([q["question_id"] for q in seq]==chk["sequence"] and comp["scores"]==trial["scores"]
+                and comp["order"]==chk["order"]==["b","z","a_works"]
+                and comp["total_cost"]==chk["unique_cost"]==4, "STABILITY")
+    print("PASS stability 6 permutations and 32 shuffles, deduplicated cost 4")
     result = draw(summary)
     for sample in result["samples"].values():
         sample["fingerprints"] = {k:pool[k]["input_fingerprint"] for k in sample["pool"]}

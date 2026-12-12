@@ -1,6 +1,5 @@
 """M3 six-group regression. Assertions stay outside production inputs and the question pool."""
 from argparse import ArgumentParser
-from copy import deepcopy
 from hashlib import sha256
 from itertools import permutations
 import json
@@ -76,6 +75,9 @@ def production(out, rows):
                           verified=t["gate"]["verified"],minimum=hand(s)["min_informative_gain"],
                           control_absent="q_date" not in canonical_json([p,t]))
             expected.update(matrix_identical=True,verified=True,minimum=1,control_absent=True)
+        if key=="5598799":
+            expected["capability"]="unknown"
+            actual["capability"]=r["responder_context"]["observation_capability"]
         if key=="5598799-drill":
             expected.update(same_site=True,separate=True,capability="verified_on_site")
             actual.update(same_site=all(r[k]==original[k] for k in ("allowed_segments","coordinates","object_refs",
@@ -143,7 +145,7 @@ def gates(rows,ctx,p):
             t = t02.generate(review,p.extraction,"m3",monotonic()+3)
             _,q,plan = route(review,p.extraction,t02=t,run_id="m3")
         c = context("5598799-drill",review.model_dump(mode="json"),t.model_dump(mode="json"))
-        c.update(mode="SYNTHETIC_GATE",fixture_calls=t.fixture_calls,network_calls=t.network_calls,sent=t.sent)
+        c.update(preflight=plan.gate,mode="SYNTHETIC_GATE",fixture_calls=t.fixture_calls,network_calls=t.network_calls,sent=t.sent)
         record(rows,1,code,c,[],[],dict(state="WAIT",reason=code,cost=4,actions=FULL,calls=0,asked=doc["asked_count"],
                scores=0,winner=None),dict(state=plan.state,reason=plan.ranking.reason,cost=plan.total_cost,
                actions=plan.ranking.full_actions,calls=spy.call_count,asked=plan.ranking.asked_count,
@@ -175,8 +177,8 @@ def compare_cases(out, rows):
                 actions=result["full_actions"],cost=result["total_cost"]))
     combo = b1["computed"]
     record(rows,3,"B1",ctx,[q1,q2],combo["scores"],
-           dict(state="ASK",order=["q_location"],minimums=[0,1],cost=4,actions=FULL),
-           dict(state=resolve_state(p.review,p.extraction,p.signals,p.candidate)[0],order=combo["order"],
+           dict(state="ASK",reason=["NO_INFORMATIVE_GAIN","QUALIFIED"],order=["q_location"],minimums=[0,1],cost=4,actions=FULL),
+           dict(state=resolve_state(p.review,p.extraction,p.signals,p.candidate)[0],order=combo["order"],reason=[s["reason"] for s in combo["scores"]],
                 minimums=[s["min_informative_gain"] for s in combo["scores"]],cost=combo["total_cost"],
                 actions=combo["full_actions"]))
     site = context("COVERAGE-WORKS-01",e2["review"],e2["production_gate"])
@@ -218,9 +220,9 @@ def compare_cases(out, rows):
         rejected = str(exc)
     else:
         rejected = None
-    record(rows,5,"stability",ctx,trio,ref,dict(state="ASK",order=["b","z","a_works"],actions=FULL,cost=4,
+    record(rows,5,"stability",ctx,trio,ref,dict(state="ASK",reason=["QUALIFIED"]*3,order=["b","z","a_works"],actions=FULL,cost=4,
            permutations=6,shuffles=32,identical=True,duplicate_id="DUPLICATE_ID"),
-           dict(state="ASK" if order else "WAIT",order=order,actions=comp["full_actions"],cost=comp["total_cost"],
+           dict(state="ASK" if order else "WAIT",reason=[s["reason"] for s in ref],order=order,actions=comp["full_actions"],cost=comp["total_cost"],
                 permutations=len({tuple(c["sequence"]) for c in checks[:6]}),shuffles=len(checks)-6,
                 identical=all(c["order"]==order and c["all_matrices_equal"] and c["unique_cost"]==4 for c in checks),
                 duplicate_id=rejected),seed=str(SEED),checks=checks)
@@ -229,6 +231,7 @@ def compare_cases(out, rows):
 def main(out):
     if not __debug__:
         raise RuntimeError("run without -O")
+    print("OFFLINE socket guard enabled by R11 baseline. No answer is sent.")
     baseline(out)
     rows = []
     try:
@@ -240,6 +243,8 @@ def main(out):
             save(out,state,get(out,selection["selected"]))
     finally:
         save(out,"cases",rows)
+    # Isolate the exact argument set for external recomputation of the stability experiment.
+    save(out,"stability",rows[-1])
     failed = [r["id"] for r in rows if not r["passed"]]
     rules = Path(__file__).resolve().parents[1]/"rules"
     summary = dict(groups={k:sum(r["group"]==k for r in rows) for k in range(1,7)},
