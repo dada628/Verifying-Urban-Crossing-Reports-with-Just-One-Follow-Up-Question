@@ -32,11 +32,16 @@ def drill(store):
     return SnapshotBuilder(history).build(seed.cutoff_utc)
 
 
+def approved_drill(store, review):
+    from ..t02.gate import observer_drill
+    return observer_drill(store) if review.note_id == 5598799 else drill(store)
+
+
 def binding(review: ReviewInput):
     from ..snapshots import Snapshots
 
     store = Snapshots()
-    approved = drill(store) if review.source_tag == "SYNTHETIC_DRILL" else store.initial(review.note_id)
+    approved = approved_drill(store, review) if review.source_tag == "SYNTHETIC_DRILL" else store.initial(review.note_id)
     # A locked B may re-use A's attachment. Inspect only the pinned digest and A's
     # original linkage, never open history or manufacture access to B here.
     if (review.note_id == 4927158 and review.input_fingerprint == store.manifest["later_fingerprint"]

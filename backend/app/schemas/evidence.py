@@ -37,7 +37,7 @@ class Attachment(Contract):
 
 
 class Responder(Contract):
-    observation_capability: Literal["unknown", "verified", "unavailable"]
+    observation_capability: Literal["unknown", "verified", "verified_on_site", "unavailable"]
 
 
 class ReviewInput(SnapshotKey):

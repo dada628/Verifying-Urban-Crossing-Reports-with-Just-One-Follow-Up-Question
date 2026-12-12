@@ -1,0 +1,43 @@
+{
+  "cat_nearby_location_1.0": {
+    "missing_fact": "nearby_identity_location",
+    "INFORMATIVE": [
+      "LOCATED",
+      "BOUNDED_NEGATIVE"
+    ],
+    "DEGRADED_FALLBACK": [
+      "PARTIAL",
+      "WEAK_NEGATIVE",
+      "WRONG_OBJECT",
+      "CONFLICT",
+      "NO_REPLY"
+    ]
+  },
+  "cat_date_1.0": {
+    "missing_fact": "observation_date",
+    "INFORMATIVE": [
+      "DATE_ONLY"
+    ],
+    "DEGRADED_FALLBACK": [
+      "PARTIAL",
+      "WEAK_NEGATIVE",
+      "WRONG_OBJECT",
+      "CONFLICT",
+      "NO_REPLY"
+    ]
+  },
+  "cat_works_location_1.0": {
+    "missing_fact": "works_location",
+    "INFORMATIVE": [
+      "SAME_CROSSING_RELOCATED",
+      "ORIGINAL_CROSSING_CONFIRMED"
+    ],
+    "DEGRADED_FALLBACK": [
+      "PARTIAL_SITE_OBSERVATION",
+      "NO_REPLY",
+      "WRONG_OR_UNRELATED",
+      "UNVERIFIABLE",
+      "CONFLICT"
+    ]
+  }
+}

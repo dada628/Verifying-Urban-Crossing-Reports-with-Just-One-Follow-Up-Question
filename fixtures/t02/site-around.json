@@ -1,0 +1,22 @@
+{
+  "evidence_id": "site-around",
+  "provenance": "模拟观察者在首报时亲历该路口，能辨认同一过街设施，仅证明观察能力，不预设结果。",
+  "observer_id": "site-around-observer",
+  "on_site": true,
+  "can_identify": true,
+  "object_refs": [
+    "node/13246837222"
+  ],
+  "coordinates": {
+    "lat": 51.5196896,
+    "lon": -0.0890307
+  },
+  "sector": "around",
+  "radius_m": 30,
+  "observed_at": "2026-10-24T21:28:09Z",
+  "visible_at": "2026-10-24T21:28:09Z",
+  "input_fingerprint": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+  "source_tag": "SYNTHETIC_DRILL",
+  "note_id": 5598799,
+  "cutoff_utc": "2026-10-24T21:28:09Z"
+}

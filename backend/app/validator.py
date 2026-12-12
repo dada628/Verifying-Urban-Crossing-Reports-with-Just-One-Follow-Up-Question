@@ -252,13 +252,13 @@ def normalize(review, text):
 def approved_scope(review):
     """Select only signed-off inputs, including the separate diagram and degraded media."""
     from .snapshots import Snapshots
-    from .t05.assets import drill
+    from .t05.assets import approved_drill
     store = Snapshots()
     if review.note_id == 4927158 and review.input_fingerprint == store.manifest["later_fingerprint"]:
         # A caller must already have the complete, digest-matched B. Never open B here.
         return bind(ReviewInput.model_validate(review), review)
     if review.source_tag == "SYNTHETIC_DRILL":
-        return bind(drill(store), review)
+        return bind(approved_drill(store, review), review)
     unavailable = {ref.url for ref in review.attachment_refs if ref.status == "unavailable"}
     return bind(store.initial(review.note_id, unavailable=unavailable), review)
 

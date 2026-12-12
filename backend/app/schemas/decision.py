@@ -135,9 +135,12 @@ def resolve_state(review: ReviewInput, extraction: Extraction, signals: RuleSign
     if review.asked_count:
         return "WAIT", "NO_ANSWER_BUDGET"
     if candidate is None:
+        if (review.responder_context.observation_capability == "unknown"
+                and any(o.kind == "REPORTED_ABSENCE" for o in extraction.observations)):
+            return "WAIT", "RESPONDER_UNVERIFIED"
         return "WAIT", "KEY_BRANCH_UNVERIFIED"
     require(set(candidate.evidence_refs) <= observations, "UNKNOWN_OBSERVATION", "候选引用越界")
-    if review.responder_context.observation_capability != "verified":
+    if review.responder_context.observation_capability not in ("verified", "verified_on_site"):
         return "WAIT", "RESPONDER_UNVERIFIED"
     if min_informative_gain(evaluate(candidate)) < 1:
         return "WAIT", "NO_INFORMATIVE_GAIN"

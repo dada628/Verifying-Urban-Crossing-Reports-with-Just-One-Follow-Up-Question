@@ -1,0 +1,20 @@
+{
+  "evidence_id": "site-east",
+  "provenance": "模拟观察者在首报时亲历该路口，能辨认同一过街设施，仅证明观察能力，不预设结果。",
+  "observer_id": "site-east-observer",
+  "on_site": true,
+  "can_identify": true,
+  "object_refs": [],
+  "coordinates": {
+    "lat": 31.23456,
+    "lon": 121.45678
+  },
+  "sector": "east",
+  "radius_m": 30,
+  "observed_at": "2026-12-10T01:05:00Z",
+  "visible_at": "2026-12-10T01:05:00Z",
+  "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+  "source_tag": "DOMAIN_EXTENSION_DEMO",
+  "note_id": "CN-01",
+  "cutoff_utc": "2026-12-10T01:05:00Z"
+}
