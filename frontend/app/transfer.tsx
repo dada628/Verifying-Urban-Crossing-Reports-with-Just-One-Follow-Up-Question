@@ -2,11 +2,13 @@ import {useEffect,useRef,useState} from "react";
 import type {TransferCommand,TransferView} from "../src/types/contracts";
 import {digest} from "./reply-panel";
 
-type Props={route:string; context:Omit<TransferCommand,"operation">; fingerprint:string};
+import type {Language} from "./reply-panel";
+type Props={language?:Language;route:string; context:Omit<TransferCommand,"operation">; fingerprint:string};
 
-export default function Transfer({route,context,fingerprint}:Props){
+export default function Transfer({route,context,fingerprint,language}:Props){
   const [v,setV]=useState<TransferView|null>(null);
-  const [en,setEn]=useState(false);
+  const [local,toggle]=useState(false);
+  const {en,setEn}=language??{en:local,setEn:toggle};
   const [busy,setBusy]=useState(false);
   const [notice,setNotice]=useState("");
   const pending=useRef<AbortController|null>(null);

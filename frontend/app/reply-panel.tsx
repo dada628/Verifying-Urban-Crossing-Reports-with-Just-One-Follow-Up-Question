@@ -58,9 +58,10 @@ function Result({data,view}:{data:ReplyView;view:View}) {
   </section>;
 }
 
-export default function ReplyPanel({view,route}:{view:View;route:string}) {
+export type Language={en:boolean;setEn:(value:boolean)=>void};
+export default function ReplyPanel({view,route,en,setEn}:{view:View;route:string}&Language) {
   const q=view.handoff.question!;
-  const [en,setEn]=useState(false);
+
   const [lock,setLock]=useState<LockedQuestion|null>(null);
   const [text,setText]=useState("");
   const [data,setData]=useState<ReplyView|null>(null);
@@ -97,10 +98,10 @@ export default function ReplyPanel({view,route}:{view:View;route:string}) {
       setLock(null);
     } finally {clearTimeout(timer); setBusy(false);}
   }
-  return <div className="question">
+  return <div className="question" data-question={q.question_id}>
     <strong>唯一补问草稿 · 未发送</strong>
     <div hidden={en}><p>{q.zh}</p>{q.input_hints_zh.map(t=><p className="hint" key={t}>{t}</p>)}</div>
-    <details onToggle={e=>setEn(e.currentTarget.open)}><summary>{en?"切换中文":"English · 英文问句与填答提示"}</summary>
+    <details open={en} onToggle={e=>setEn(e.currentTarget.open)}><summary>{en?"切换中文":"English · 英文问句与填答提示"}</summary>
       <p lang="en">{q.en}</p>{q.input_hints_en.map(t=><p className="hint" lang="en" key={t}>{t}</p>)}</details>
     <div className="reply-lab">
       {error && <p role="alert">{error}</p>}

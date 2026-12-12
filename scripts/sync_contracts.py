@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from pydantic import TypeAdapter
+from backend.app.workflow.examples import SampleSet
 from backend.app.streaming import StageEvent
 from backend.app.workflow.machine import WorkflowView
 from backend.app.t04.contracts import TransferView,TransferCommand
@@ -25,7 +26,7 @@ from backend.app.schemas import (
 )
 
 TARGET = Path(__file__).resolve().parents[1] / "frontend/src/types/contracts.ts"
-ROOTS = (StageEvent | TransferView | TransferCommand | AssessmentView | AssessmentLockRequest | EditAssessment | RevealRequest | RevealResult | WorkflowView | ReplyView | Submission | LockRequest | ReviewPacket | QuestionCandidates | ReplyExtraction | TextExtraction |
+ROOTS = (SampleSet | StageEvent | TransferView | TransferCommand | AssessmentView | AssessmentLockRequest | EditAssessment | RevealRequest | RevealResult | WorkflowView | ReplyView | Submission | LockRequest | ReviewPacket | QuestionCandidates | ReplyExtraction | TextExtraction |
          VisualExtraction | ReplayEvent | LockReceipt | RunAudit | VisualReport | Proof | ActionPlan | T02View)
 
 

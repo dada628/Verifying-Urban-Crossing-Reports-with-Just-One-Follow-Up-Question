@@ -13,6 +13,7 @@ from backend.app.disclosure.contracts import AssessmentView,RevealResult
 from pydantic import BaseModel, ConfigDict
 from backend.app.snapshots import Snapshots
 from backend.app import workflow as workflows
+from backend.app.workflow.examples import SampleSet, samples
 from backend.app.workflow.machine import Command, WorkflowView
 from backend.app import t03
 from backend.app.t03.binding import Blocked, authorize, drill_event, issue
@@ -282,6 +283,15 @@ def workflow(case_id: str, request: Command, response: Response) -> WorkflowView
 @app.get("/api/cases/{case_id}/workflow/{workflow_id}")
 def workflow_history(case_id: str, workflow_id: str, response: Response) -> WorkflowView:
     return workflow_request(case_id,response,workflow_id=workflow_id)
+
+
+@app.get("/api/cases/{case_id}/workflow/{workflow_id}/samples")
+def drill_samples(case_id: str, workflow_id: str, response: Response) -> SampleSet:
+    flow = workflow_request(case_id, response, workflow_id=workflow_id)
+    try:
+        return samples(flow)
+    except Blocked:
+        raise HTTPException(409, "NOT_IN_DRILL") from None
 
 
 def journal(case_id,request,response,op,body):

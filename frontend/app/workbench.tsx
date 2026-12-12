@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import {Pipeline} from "./pipeline";
+import type {StageEvent,ReviewInput} from "../src/types/contracts";
 import {useDesk} from "./evidence-desk";
 import Disclosure from "./disclosure";
 import Transfer from "./transfer";
@@ -166,6 +168,7 @@ function Qualification({view,toggle}:{view:View;toggle:()=>void}) {
 }
 
 function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
+  const [en,setEn]=useState(false);
   const desk=useDesk(view);
   const {snapshot:s,handoff:h,plan,actions,b,status,last}=desk;
   const {lat,lon}=s.coordinates;
@@ -221,6 +224,7 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
       <div className="state"><div><b>{phase}</b><strong>{title}</strong><small>{price} 项待核</small></div>
         <p>{status?last?.withdrawal?"已撤回旧依据，恢复完整核验。":status.reason:causes[h.reason_codes[0]]}</p></div>
       {dual&&<a className="review-entry" href="#review-lock">{b?"查看首判与历史对照":desk.seal.stage+" · 进入审阅"} <Icon name="arrow"/></a>}
+      {!b&&!status&&<Pipeline rows={view.trace} view={view}/>}
       {opened&&!status&&!b&&<ActionLedger view={view}/>}
       {(b||status)&&<div className="current-plan">
         <b>当前待核 · 成本 {price}</b>
@@ -236,7 +240,7 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
       {opened && !status && <div className="draft">
         <h2>人工核验草稿{!b&&<button className="copy" onClick={copy}><Icon name="copy"/>{copied||"复制草稿"}</button>}</h2>
         <dl><dt>接手人</dt><dd>{h.assignee_role}</dd><dt>核验范围</dt><dd>{h.target}</dd></dl>
-        {h.question && <ReplyPanel view={view} route={routeId(entry)}/>}
+        {h.question && <ReplyPanel en={en} setEn={setEn} view={view} route={routeId(entry)}/>}
         <h3>下一步动作</h3>
         <ol>{h.next_actions.map((a,i)=><li key={a}><span>{i+1}</span>{a}</li>)}</ol>
         <h3>完成判据</h3>
@@ -254,7 +258,7 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
           {view.vision.image_sha256 && <code>{view.vision.image_sha256}</code>}
         </details>}
       </div>}
-    {h.question && <Workflow view={view} route={routeId(entry)} onFlow={desk.setFlow}/>}
+    {h.question && <Workflow language={{en,setEn}} view={view} route={routeId(entry)} onFlow={desk.setFlow}/>}
       {!dual&&!h.question&&<div className="paper-area"><Transfer route={routeId(entry)} context={{scope:"base"}} fingerprint={view.snapshot.input_fingerprint}/></div>}
     </aside>
     {dual&&<Disclosure view={view} update={desk.setSeal}/>}
@@ -265,15 +269,19 @@ export default function Workbench({entries,initial,issue}:{entries:Entry[];initi
   const [entry,setEntry]=useState<Entry|undefined>(entries[0]);
   const [view,setView]=useState(initial);
   const [error,setError]=useState(issue);
+  const [rows,progress]=useState<StageEvent[]>([]);
+  const [frozen,preserve]=useState<ReviewInput|null>(null);
   const request=useRef<AbortController|null>(null);
   useEffect(()=>()=>request.current?.abort(),[]);
   async function select(next:Entry) {
     request.current?.abort();
     const current=new AbortController();
     request.current=current;
+    progress([]); preserve(null);
     setEntry(next); setView(null); setError("");
     try {
-      const data=await read(next,current.signal);
+      const data=await read(next,current.signal,x=>{if(!current.signal.aborted) progress(x);},
+        s=>{if(!current.signal.aborted) preserve(s);});
       if(!current.signal.aborted) setView(data);
     } catch(e) {if(!current.signal.aborted) setError(message(e));}
   }
@@ -301,6 +309,12 @@ export default function Workbench({entries,initial,issue}:{entries:Entry[];initi
       }}/> :
         <div className="notice" role={error?"alert":"status"}>
           <h2>{entry?"#"+entry.case_id:"案例目录"}　{error?"读取失败":"正在读取快照与草稿…"}</h2>
+          {!error&&entry&&<><Pipeline rows={rows}/><button onClick={()=>{
+            request.current?.abort();progress([]);setError("已取消本轮核验。");
+          }}>取消本轮核验</button></>}
+          {error&&frozen&&<div className="raw-safe"><b>仅保留已核快照 · 转人工核验</b>
+            <p>核对原位、邻近范围、现场时段与施工遮挡。暂不采纳本次计算结果。</p>
+            {frozen.allowed_segments.map(x=><p key={x.segment_id}>{x.visible_at_utc}　{x.text}</p>)}</div>}
           {error && <><p>{error}</p><button onClick={()=>entry?select(entry):location.reload()}>重新读取</button></>}
         </div>}
     </main>

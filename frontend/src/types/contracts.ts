@@ -523,6 +523,13 @@ export interface RunAudit {
   data_snapshot: string;
 }
 
+export interface SampleSet {
+  workflow_id: string;
+  input_fingerprint: string;
+  source: string;
+  texts: Array<string>;
+}
+
 export interface Score {
   question_id: string;
   catalog_id: string;

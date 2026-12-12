@@ -1,3 +1,5 @@
+import {stream, verifyTrace} from "./stage-stream";
+import type {StageEvent} from "../src/types/contracts";
 import {digest} from "./digest";
 import {validPin} from "./geography";
 import { matchesRanking } from "./ranking";
@@ -6,7 +8,7 @@ import { actionRules, configHash, t02Rules, type T02View, type ActionPlan } from
 
 type Badge = { source_tag: ReviewInput["source_tag"]; mode: "offline_replay" };
 export type Entry = Badge & {case_id: string; checkpoint: string; title: string};
-export type View = {snapshot: ReviewInput; handoff: Handoff; extraction: TextExtraction; vision: VisualReport; proof:Proof; plan:ActionPlan; t02:T02View; draft_fingerprint: string; cache_key: string};
+export type View = {trace:StageEvent[]; snapshot: ReviewInput; handoff: Handoff; extraction: TextExtraction; vision: VisualReport; proof:Proof; plan:ActionPlan; t02:T02View; draft_fingerprint: string; cache_key: string};
 
 function matchesGate(s:ReviewInput,h:Handoff,a:ActionPlan,r:T02View,t:TextExtraction) {
   const g=r?.gate, proof=g?.proof, same=(x:unknown,y:unknown)=>JSON.stringify(x)===JSON.stringify(y);
@@ -102,10 +104,10 @@ function matchesImage(s: ReviewInput, h: Handoff, v: VisualReport) {
       s.attachment_refs.some(a=>a.status==="verified" && a.url===cue.attachment_url));
 }
 
-async function get<T>(route: string, signal?: AbortSignal): Promise<T> {
+async function get<T>(route: string, signal?: AbortSignal,run?:string): Promise<T> {
   const base = typeof window === "undefined" ? "http://127.0.0.1:8000" : "";
   const res = await fetch(base + "/api/cases" + route, {
-    cache: "no-store", signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(8000)]) : AbortSignal.timeout(8000),
+    headers:run?{"X-Review-Run":run}:undefined, cache: "no-store", signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(8000)]) : AbortSignal.timeout(8000),
   });
   if (!res.ok) {
     const data = await res.json().catch(() => ({}));
@@ -120,12 +122,20 @@ export async function list() {
   return items;
 }
 
-export async function read(entry: Entry, signal?: AbortSignal): Promise<View> {
+export async function read(entry: Entry, signal?: AbortSignal, update?:(rows:StageEvent[])=>void,
+                           frozen?:(s:ReviewInput)=>void): Promise<View> {
   const path = "/" + encodeURIComponent(routeId(entry));
-  const [a,b] = await Promise.all([
-    get<Badge & {snapshot: ReviewInput; cache_key: string}>(path + "/snapshot",signal),
-    get<Badge & Omit<View,"snapshot"> & {input_fingerprint: string}>(path + "/handoff",signal),
-  ]);
+  const a=await get<Badge & {snapshot: ReviewInput; cache_key: string}>(path+"/snapshot",signal);
+  const {input_fingerprint:fp,source_tag:tag,...rest}=a.snapshot;
+  if (!a.snapshot.allowed_segments.length) throw Error("EMPTY_SNAPSHOT");
+  if (String(rest.note_id)!==entry.case_id||tag!==entry.source_tag||!validPin(rest.coordinates)||
+    rest.allowed_segments.some(x=>x.visible_at_utc>rest.cutoff_utc)||
+    await digest(tag==="OSM_BENCHMARK"?rest:{...rest,source_tag:tag})!==fp) throw Error("MISMATCH");
+  frozen?.(a.snapshot);
+  const timeout=AbortSignal.timeout(12000);
+  const trace=await stream(typeof window==="undefined"?"http://127.0.0.1:8000":"",routeId(entry),a.snapshot,
+    signal?AbortSignal.any([signal,timeout]):timeout,update);
+  const b=await get<Badge & Omit<View,"snapshot"|"trace"> & {input_fingerprint:string}>(path+"/handoff",signal,trace[0].run_id);
   const s = a.snapshot, h = b.handoff, t = b.extraction;
   if (!s.allowed_segments.length) throw new Error("EMPTY_SNAPSHOT");
   const {source_tag,input_fingerprint,...body}=s;
@@ -143,11 +153,14 @@ export async function read(entry: Entry, signal?: AbortSignal): Promise<View> {
       !h.evidence.every(id => s.allowed_segments.some(segment => segment.segment_id === id))) {
     throw new Error("MISMATCH");
   }
-  return {snapshot:s, handoff:h, extraction:t, vision:b.vision, proof:b.proof, plan:b.plan, t02:b.t02, draft_fingerprint:b.draft_fingerprint,cache_key:a.cache_key};
+  const view={trace,snapshot:s, handoff:h, extraction:t, vision:b.vision, proof:b.proof, plan:b.plan, t02:b.t02, draft_fingerprint:b.draft_fingerprint,cache_key:a.cache_key};
+  verifyTrace(trace,view);
+  return view;
 }
 
 export function message(error: unknown) {
   switch (error instanceof Error ? error.message : "") {
+    case "INTERRUPTED": return "核验流中断。请保留原文，重新读取后再使用核验结果。";
     case "EMPTY_CATALOG": return "暂无可用案例，请检查案例目录后重试。";
     case "EMPTY_SNAPSHOT": return "当前截点没有可读原文，请检查快照后重试。";
     case "SNAPSHOT_MISSING": return "未找到本地快照。请恢复对应的冻结文件后重试，或切换其他案例。";

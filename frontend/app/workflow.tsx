@@ -1,6 +1,7 @@
 import Transfer from "./transfer";
 import {useEffect,useRef,useState} from "react";
-import type {Command,LockedQuestion,WorkflowView} from "../src/types/contracts";
+import type {Language} from "./reply-panel";
+import type {SampleSet,Command,LockedQuestion,WorkflowView} from "../src/types/contracts";
 import type {View} from "./read";
 import {canonical,digest} from "./reply-panel";
 
@@ -58,7 +59,27 @@ async function valid(w:WorkflowView,view:View,id:string,posted?:Command) {
   return true;
 }
 
-export default function Workflow({view,route,onFlow}:{view:View;route:string;onFlow:(v:WorkflowView|null)=>void}) {
+function Choices({url,fingerprint,id,fill,disabled}:{url:string;fingerprint:string;id:string;fill:(text:string)=>void;disabled:boolean}){
+  const [sample,set]=useState<SampleSet|null>(null);
+  const [error,fail]=useState(false);
+  useEffect(()=>{
+    const ctrl=new AbortController();
+    fetch(url+"/"+encodeURIComponent(id)+"/samples",{cache:"no-store",signal:ctrl.signal})
+      .then(r=>r.json()).then((data:SampleSet)=>{
+        if(data.workflow_id!==id||data.input_fingerprint!==fingerprint||![5,6].includes(data.texts?.length)||
+          !data.texts.every(t=>typeof t==="string"&&t.length<=1200))throw Error();
+        if(!ctrl.signal.aborted)set(data);
+      }).catch(()=>{if(!ctrl.signal.aborted)fail(true);});
+    return ()=>ctrl.abort();
+  },[url,id,fingerprint]);
+  const labels=["准确定位","完整覆盖未见",sample?.texts.length===6?"围挡部分观察":"脚手架遮挡","错对象","与首报冲突","脚手架遮挡"];
+  return <div>{sample?<><small>{sample.source} · 仅填入，可改写后提交</small>
+    <div className="choices">{sample.texts.map((t,i)=>
+      <button key={i} disabled={disabled} onClick={()=>fill(t)}>{labels[i]}</button>)}</div></>:
+    <small>{error?"样例暂不可用，仍可手动输入":"读取演练样例…"}</small>}</div>;
+}
+
+export default function Workflow({view,route,onFlow,language}:{language:Language;view:View;route:string;onFlow:(v:WorkflowView|null)=>void}) {
   const root="/api/cases/"+encodeURIComponent(route);
   const storage="r14-"+view.snapshot.input_fingerprint;
   const [flow,setFlow]=useState<WorkflowView|null>(null);
@@ -107,7 +128,7 @@ export default function Workflow({view,route,onFlow}:{view:View;route:string;onF
   }
   const supplemental=s?.phase==="PRIORITIZED";
   return <div className="flow" aria-busy={busy} data-phase={s?.phase} data-version={s?.version}>
-    <div className="flow-title"><b>连续核验演练</b><small>本地模拟 · 无外发</small></div>
+    <div className="flow-title"><b>连续核验演练 · 回复沙箱</b><small>本地模拟 · 无外发</small></div>
     {!s && <p>从上方未发送的问句建立独立时间线。单条试算不会写入此流程。</p>}
     {error && <p role="alert">{error}</p>}
     {flow && latest && s && <>
@@ -115,6 +136,11 @@ export default function Workflow({view,route,onFlow}:{view:View;route:string;onF
       <div className="flow-bill"><strong>{s.total_cost}</strong> 项待核
         {s.full_actions.map(a=><span key={a} data-active={s.pending_actions.includes(a)}>{a}</span>)}</div>
       {s.priority_id && <p>优先核验 · {s.reason==="LOCATED"?"按回复点位核查同一设施":"仅在已查范围内记录未见"}，暂时核销 LN。</p>}
+      {s.phase==="WAIT"&&<div className="guard-result" role="status" data-conflict={["WRONG_OBJECT","CONFLICT"].includes(s.reason)}>
+        <b>{s.reason==="WRONG_OBJECT"?"目标不符":s.reason==="CONFLICT"?"证据冲突":"证据不足"} · {s.reason}</b>
+        <p>{latest.withdrawal?"撤回旧优先项，恢复 LN":"未收窄范围，保留全部动作"}。已用一次发问预算，转人工。</p>
+        <code>withdrawn_action_ids = {JSON.stringify(s.withdrawn_action_ids)}</code>
+      </div>}
       {latest.withdrawal && <div className="restore"><b>已撤回优先项 · 恢复 LN</b>
         <p>{s.reason==="WRONG_OBJECT"?"新证据指向另一处设施。":"新证据不足以维持优先项。"}原答复不再用于缩小范围。</p>
         <a href={"#ev-"+latest.withdrawal.old_reply_id}>查看旧依据</a>
@@ -126,9 +152,12 @@ export default function Workflow({view,route,onFlow}:{view:View;route:string;onF
         {t.event.reply && <><code>{t.state.reason}</code><blockquote id={"ev-"+t.event.reply.result.reply_id} tabIndex={-1}>
           {t.event.command.text??"模拟截止时间内未获答复"}</blockquote></>}
       </div>)}</div>
-      {(s.phase==="AWAITING_REPLY" || supplemental) && <textarea aria-label="流程证据" disabled={busy}
+      {(s.phase==="AWAITING_REPLY" || supplemental) && <>
+        <p>{supplemental?"同一流程追加反证 · 不再发问":"演练回复 · 不计入实答"}</p>
+        <Choices key={s.workflow_id} id={s.workflow_id} url={root+"/workflow"} fingerprint={s.input_fingerprint} fill={setText} disabled={busy}/>
+        <textarea aria-label="流程证据" disabled={busy}
         placeholder={supplemental?"输入复核发现的反证，无须再次发问":"粘贴本轮答复，包含日期和地点"} value={text}
-        rows={3} maxLength={1200} onChange={e=>setText(e.target.value)}/>}
+        rows={3} maxLength={1200} onChange={e=>setText(e.target.value)}/></>}
       {s.phase==="LOCKED" && <button disabled={busy} onClick={()=>submit("SIMULATE_SEND")}>模拟发问一次</button>}
       {s.phase==="AWAITING_REPLY" && <>
         <button disabled={busy||!text.trim()} onClick={()=>submit("ANSWER")}>接收流程答复</button>
@@ -140,11 +169,11 @@ export default function Workflow({view,route,onFlow}:{view:View;route:string;onF
         <button className="quiet" disabled={busy} onClick={()=>submit("RETRY")}>重送末次事件</button>
       </details>
     </>}
-    {!busy&&!error&&!saved&&!s&&<Transfer route={route} context={{scope:"base"}} fingerprint={view.snapshot.input_fingerprint}/>}
+    {!busy&&!error&&!saved&&!s&&<Transfer language={language} route={route} context={{scope:"base"}} fingerprint={view.snapshot.input_fingerprint}/>}
     {!busy && latest&&s&&(s.phase==="WAIT"||s.phase==="PRIORITIZED")&&<Transfer key={latest.state_hash} route={route}
       context={{scope:"flow",workflow_id:s.workflow_id,state_hash:latest.state_hash}} fingerprint={s.input_fingerprint}/>}
     {busy && <p role="status">正在核对版本和原文…</p>}
-    {(!s || s.phase==="WAIT") && <button disabled={busy} onClick={()=>submit("LOCK")}>新建演练并锁定</button>}
+    {(!s || s.phase==="WAIT" || supplemental) && <button disabled={busy} onClick={()=>submit("LOCK")}>新建演练并锁定</button>}
     {saved && <button className="quiet" disabled={busy} onClick={()=>submit("READ")}>读取演练记录</button>}
   </div>;
 }
