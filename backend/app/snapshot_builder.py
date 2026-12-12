@@ -15,7 +15,9 @@ class Stamp(Contract):
     source_tag: SourceTag = Field(strict=False)
     occurred_at_utc: Utc | None
     visible_at_utc: Utc | None
-    captured_at_utc: Utc
+    captured_at_utc: Utc | None
+    # Lower bound copied from the digest-checked publication, before any time normalization.
+    publication_floor_utc: Utc | None = None
 
 
 class Quote(Contract):
@@ -80,9 +82,11 @@ class SnapshotBuilder:
             return False
         if row.visible_at_utc is not None and row.visible_at_utc > cutoff:
             return False
-        if row.visible_at_utc is None or row.occurred_at_utc is None:
+        if row.visible_at_utc is None or row.occurred_at_utc is None or row.captured_at_utc is None:
             self.pending[key] = "TIME_UNKNOWN"
             return False
+        if row.publication_floor_utc is not None and row.visible_at_utc < row.publication_floor_utc:
+            raise ValueError("SOURCE_TIME_MISMATCH")
         if not row.occurred_at_utc <= row.visible_at_utc <= row.captured_at_utc:
             raise ValueError("EVENT_TIME_ORDER")
         return True

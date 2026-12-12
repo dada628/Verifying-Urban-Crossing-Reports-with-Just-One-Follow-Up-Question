@@ -19,7 +19,7 @@ FIRST_VERSIONS = {5598799: ("node/13246837222", 2, "2026-05-16T02:11:59Z"),
 
 def stamp(review, when, captured):
     # Public event timestamps are publication times. No earlier field observation time is inferred.
-    return dict(note_id=review.note_id, source_tag=review.source_tag,
+    return dict(note_id=review.note_id, source_tag=review.source_tag, publication_floor_utc=when,
                 occurred_at_utc=when, visible_at_utc=when, captured_at_utc=captured)
 
 
