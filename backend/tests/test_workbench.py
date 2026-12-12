@@ -1,0 +1,84 @@
+"""M1 database upgrade and deterministic initial-case endpoints."""
+import asyncio
+import json
+import sqlite3
+from contextlib import closing
+from pathlib import Path
+
+import pytest
+from fastapi import HTTPException, Response
+
+from backend import main
+from backend.app.schemas import input_fingerprint
+
+
+@pytest.fixture
+def local_db(tmp_path, monkeypatch):
+    db = tmp_path / "audit.sqlite3"
+    monkeypatch.setattr(main, "DATABASE", db)
+    with closing(sqlite3.connect(db)) as con, con:
+        con.execute("CREATE TABLE audit_events(id INTEGER PRIMARY KEY, occurred_at_utc TEXT, event TEXT)")
+        con.execute("INSERT INTO audit_events(event) VALUES ('r01')")
+
+    async def cycle():
+        async with main.lifespan(main.app):
+            assert main.health().status == "ok"
+    asyncio.run(cycle())
+    asyncio.run(cycle())
+    return db
+
+
+def test_upgrade_is_additive(local_db):
+    with closing(sqlite3.connect(local_db)) as db:
+        assert db.execute("select event from audit_events order by id").fetchall() == [
+            ("r01",), ("service_started",), ("service_started",)]
+        for table in ("review_runs", "lock_receipts"):
+            assert db.execute(f"select count(*) from {table}").fetchone() == (0,)
+
+
+@pytest.mark.parametrize("case,state", [
+    ("4927158", "WAIT"), ("5598799", "WAIT"), ("5522687", "DIRECT"), ("5587611", "WAIT"),
+    ("5625401", "DIRECT"), ("CN-01", "ASK"), ("CN-02", "DIRECT")])
+def test_snapshots_and_audit(local_db, case, state):
+    entries = main.catalog()
+    assert len(entries) == 7 and entries[0].case_id == "4927158"
+    entry = next(e for e in entries if e.case_id == case)
+    view = main.snapshot(case, Response())
+    result = main.handoff(case, Response())
+    assert result == main.handoff(case, Response())
+    assert view.mode == entry.mode == result.mode == "offline_replay"
+    assert view.source_tag == entry.source_tag == result.source_tag
+    s, h = view.snapshot, result.handoff
+    assert h.state == state and s.cutoff_utc == h.cutoff_utc and str(h.note_id) == case
+    assert input_fingerprint(s.model_dump(mode="json")) == result.input_fingerprint == s.input_fingerprint
+    assert result.draft_fingerprint == h.draft_fingerprint
+    assert h.evidence == [a.segment_id for a in s.allowed_segments]
+    assert bool(h.question) == (state == "ASK")
+    if case == "4927158":
+        assert h.model_dump() == json.loads((Path(__file__).parent / "data/t04.json").read_bytes())
+    payload = view.model_dump_json() + result.model_dump_json() + str(entries)
+    for later in ("Cringle Street", "Moat Street", "temporary pedestrian paths", "东边被挡住看不清"):
+        assert later not in payload
+    with closing(sqlite3.connect(local_db)) as db:
+        assert db.execute("select note_id,state,draft_fingerprint from review_runs").fetchall() == [
+            (case, state, h.draft_fingerprint)] * 2
+        assert db.execute("select count(*) from lock_receipts").fetchone() == (0,)
+
+
+@pytest.mark.parametrize("key", ["4927158-B", "CN-01-reply", "4694596", "0", "../"])
+def test_no_hidden_inputs(key):
+    for method in (main.handoff, main.snapshot):
+        with pytest.raises(HTTPException) as err:
+            method(key, Response())
+        assert err.value.status_code == 404
+
+
+@pytest.mark.parametrize("error,code", [(FileNotFoundError, "SNAPSHOT_MISSING"), (ValueError, "SNAPSHOT_INVALID")])
+def test_snapshot_failure_preserves_privacy(error, code, monkeypatch):
+    def fail(*args):
+        raise error("private path")
+    monkeypatch.setattr(main.Snapshots, "initial", fail)
+    for method in (main.handoff, main.snapshot):
+        with pytest.raises(HTTPException) as err:
+            method("CN-01", Response())
+        assert err.value.status_code == 503 and err.value.detail == code

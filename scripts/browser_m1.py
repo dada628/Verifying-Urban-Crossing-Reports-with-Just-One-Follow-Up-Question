@@ -118,6 +118,30 @@ def run(playwright, shots, exported):
     verify("CN-01")
     page.evaluate("window.scrollTo(0,0)")
     capture("05-mobile")
+    # Hold the first response to inspect loading, then let a newer case win.
+    waiting = []
+    page.route("**/api/cases/4927158/snapshot", lambda route: waiting.append(route))
+    page.get_by_label("切换案例").select_option("4927158")
+    expect(page.locator("main [role=status]")).to_contain_text("正在读取")
+    expect(page.locator("aside")).to_have_count(0)
+    page.get_by_label("切换案例").select_option("CN-02")
+    expect(page.locator('article[data-note-id="CN-02"]')).to_be_visible()
+    assert len(waiting) == 1
+    waiting[0].continue_()
+    page.unroute("**/api/cases/4927158/snapshot")
+    page.wait_for_load_state("networkidle")
+    verify("CN-02")
+    # Exercise defensive rendering for an empty payload without modifying files.
+    empty = get("/CN-01/snapshot")
+    empty["snapshot"]["allowed_segments"] = []
+    page.route("**/api/cases/CN-01/snapshot", lambda r: r.fulfill(json=empty))
+    page.get_by_label("切换案例").select_option("CN-01")
+    expect(page.locator("main [role=alert]")).to_contain_text("没有可读原文")
+    expect(page.locator("article, aside")).to_have_count(0)
+    page.unroute("**/api/cases/CN-01/snapshot")
+    page.get_by_text("重新读取", exact=True).click()
+    verify("CN-01")
+    print("PASS delayed response, switch cancellation, empty data rejected, retry")
     assert not errors and not external, (errors, external)
     print("PASS clipboard, references, zoom, recenter, mobile, external=0 page_errors=0")
     browser.close()

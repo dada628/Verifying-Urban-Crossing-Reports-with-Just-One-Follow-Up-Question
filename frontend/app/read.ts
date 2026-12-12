@@ -29,13 +29,13 @@ export async function read(entry: Entry, signal?: AbortSignal): Promise<View> {
     get<Badge & {handoff: Handoff; input_fingerprint: string; draft_fingerprint: string}>(path + "/handoff",signal),
   ]);
   const s = a.snapshot, h = b.handoff;
+  if (!s.allowed_segments.length) throw new Error("EMPTY_SNAPSHOT");
   if (String(s.note_id) !== entry.case_id || s.note_id !== h.note_id || s.cutoff_utc !== h.cutoff_utc ||
       s.input_fingerprint !== b.input_fingerprint || s.source_tag !== entry.source_tag ||
       [a,b,entry].some(x => x.mode !== "offline_replay" || x.source_tag !== s.source_tag) ||
       !h.evidence.every(id => s.allowed_segments.some(segment => segment.segment_id === id))) {
     throw new Error("MISMATCH");
   }
-  if (!s.allowed_segments.length) throw new Error("EMPTY_SNAPSHOT");
   return {snapshot:s, handoff:h, draft_fingerprint:b.draft_fingerprint};
 }
 
