@@ -172,6 +172,8 @@ class Extraction(SnapshotKey):
         require(self.cutoff_utc == review.cutoff_utc, "CUTOFF_MISMATCH", "抽取截点不符")
         segments = {s.segment_id: s for s in review.allowed_segments}
         for obs in self.observations:
+            require(not VERDICT.search(obs.summary) and not VERDICT.search(re.sub(r"\s+", "", obs.summary)),
+                    "UNSUPPORTED_VERDICT", "观察不得越权定案")
             for ref in obs.refs:
                 segment = segments.get(ref.segment_id)
                 require(segment is not None, "SEGMENT_NOT_VISIBLE_AT_CUTOFF", ref.segment_id)

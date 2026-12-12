@@ -1,0 +1,55 @@
+{
+  "text_fingerprint": "sha256:b40e89f36e0d76ac52138748c985bcec51a3e717501e76de39b68b5b5863a3b8",
+  "output": {
+    "note_id": 5587611,
+    "cutoff_utc": "2026-10-19T10:30:37Z",
+    "scope": "CROSSING",
+    "observations": [
+      {
+        "id": "o1",
+        "kind": "REPORTED_ABSENCE",
+        "source_level": "REPORTER_CLAIM",
+        "summary": "报告者称原标注点位未见到过街点",
+        "refs": [
+          {
+            "segment_id": "n1",
+            "quote": "Crossing does not exist"
+          }
+        ]
+      },
+      {
+        "id": "o2",
+        "kind": "WORKS_CLUE",
+        "source_level": "REPORTER_CLAIM",
+        "summary": "原文提及施工或可见性线索",
+        "refs": [
+          {
+            "segment_id": "n2a",
+            "quote": "scaffolding over the pavement on the south side"
+          }
+        ]
+      },
+      {
+        "id": "o3",
+        "kind": "WORKS_CLUE",
+        "source_level": "REPORTER_CLAIM",
+        "summary": "原文提及施工或可见性线索",
+        "refs": [
+          {
+            "segment_id": "n2b",
+            "quote": "I can't see any markings"
+          }
+        ]
+      }
+    ],
+    "obstruction_hint": true,
+    "unknowns": [
+      "nearby_identity",
+      "site_visibility",
+      "duration",
+      "construction_status",
+      "attachment_content",
+      "existence"
+    ]
+  }
+}

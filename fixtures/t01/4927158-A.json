@@ -1,0 +1,64 @@
+{
+  "text_fingerprint": "sha256:c67818f3d757c9c332cdd2737023336e0b3f4ff5812ff60a831730aa171f98cb",
+  "output": {
+    "note_id": 4927158,
+    "cutoff_utc": "2026-09-23T09:34:44Z",
+    "scope": "CROSSING",
+    "observations": [
+      {
+        "id": "o1",
+        "kind": "OTHER",
+        "source_level": "REPORTER_CLAIM",
+        "summary": "原文描述待核实的现场变化",
+        "refs": [
+          {
+            "segment_id": "n1",
+            "quote": "Crossing island removed"
+          }
+        ]
+      },
+      {
+        "id": "o2",
+        "kind": "OTHER",
+        "source_level": "REPORTER_CLAIM",
+        "summary": "原文描述待核实的现场变化",
+        "refs": [
+          {
+            "segment_id": "n2",
+            "quote": "no traffic island here"
+          }
+        ]
+      },
+      {
+        "id": "o3",
+        "kind": "WORKS_CLUE",
+        "source_level": "REPORTER_CLAIM",
+        "summary": "原文提及施工或可见性线索",
+        "refs": [
+          {
+            "segment_id": "n2",
+            "quote": "new asphalt"
+          }
+        ]
+      },
+      {
+        "id": "o4",
+        "kind": "NOTE_STATUS_EVENT",
+        "source_level": "STATUS_EVENT",
+        "summary": "历史状态变更",
+        "refs": [
+          {
+            "segment_id": "n2",
+            "quote": "no traffic island here"
+          }
+        ]
+      }
+    ],
+    "obstruction_hint": false,
+    "unknowns": [
+      "nearby_identity",
+      "duration",
+      "attachment_content"
+    ]
+  }
+}

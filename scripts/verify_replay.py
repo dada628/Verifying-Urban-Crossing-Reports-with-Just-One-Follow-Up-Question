@@ -67,8 +67,12 @@ def verify(out=None):
         rule = replay(review).review
         transport = main.snapshot(str(n), Response())
         wire = model_payload(review)
-        require(wire == canonical_json(rule).encode() == canonical_json(audit).encode()
-                == canonical_json(transport.snapshot).encode(), "CONSUMER_DRIFT")
+        require(canonical_json(review) == canonical_json(rule) == canonical_json(audit)
+                == canonical_json(transport.snapshot), "CONSUMER_DRIFT")
+        expected_wire = {key: review.model_dump(mode="json")[key] for key in
+                         ("note_id", "cutoff_utc", "coordinates", "object_refs", "allowed_segments")}
+        expected_wire["attachment_refs"] = [{"status": a.status} for a in review.attachment_refs]
+        require(wire == canonical_json(expected_wire).encode(), "T01_PROJECTION_DRIFT")
         require(not builder.pending, "UNEXPECTED_PENDING")
         require(cache_key(audit) == transport.cache_key == cache_key(rule), "KEY_DRIFT")
         print("PASS shared model/rule/evaluation/API", n, review.source_tag.value, review.input_fingerprint)

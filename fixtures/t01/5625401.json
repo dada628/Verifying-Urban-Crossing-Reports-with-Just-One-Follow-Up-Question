@@ -1,0 +1,26 @@
+{
+  "text_fingerprint": "sha256:2679994f948ff9ee67b04f4063dfbb5a2b05980dac64b7e6f7268988ce3dba29",
+  "output": {
+    "note_id": 5625401,
+    "cutoff_utc": "2026-11-10T10:26:51Z",
+    "scope": "CROSSING",
+    "observations": [
+      {
+        "id": "o1",
+        "kind": "POSITION_CLUE",
+        "source_level": "REPORTER_CLAIM",
+        "summary": "原文提供待核对的位置线索",
+        "refs": [
+          {
+            "segment_id": "n1",
+            "quote": "on Avenue Road at its junction with Outer Circle"
+          }
+        ]
+      }
+    ],
+    "obstruction_hint": false,
+    "unknowns": [
+      "existence"
+    ]
+  }
+}

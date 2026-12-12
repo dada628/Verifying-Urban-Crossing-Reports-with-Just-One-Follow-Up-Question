@@ -1,7 +1,9 @@
 """M1 deterministic examples. Text and rules are explicitly curated for the frozen first views."""
 from dataclasses import dataclass
 
-from .schemas import (Decision, Extraction, Handoff, QuestionCandidate, ReviewInput, ReviewPacket,
+from .t01 import extract
+from .t01.validation import merge
+from .schemas import (Decision, Handoff, QuestionCandidate, ReviewInput, ReviewPacket,
                       RuleSignals, evaluate, resolve_state)
 from .schemas.decision import Action, FULL_ACTIONS, Question
 
@@ -52,16 +54,13 @@ def location_question(chinese):
         fallback_branches=["PARTIAL", "WEAK_NEGATIVE", "WRONG_OBJECT", "CONFLICT", "NO_REPLY"])
 
 
-def replay(review: ReviewInput) -> ReviewPacket:
+def replay(review: ReviewInput, *, audit=None, data_snapshot="r03.1") -> ReviewPacket:
     n = review.note_id
     example = EXAMPLES[n]
     key = dict(note_id=n, cutoff_utc=review.cutoff_utc)
-    observations = [dict(id=f"o{i}", kind="WORKS_CLUE" if example.obstruction and i > 1 else "POSITION_CLUE",
-                         source_level="REPORTER_CLAIM", summary=s.text,
-                         refs=[dict(segment_id=s.segment_id, quote=s.text)])
-                    for i, s in enumerate(review.allowed_segments, 1) if s.text.strip()]
-    facts = Extraction(**key, scope="CROSSING", observations=observations, visual_cues=[],
-                       obstruction_signal=example.obstruction, unknowns=list(example.unknowns))
+    facts = merge(extract(review, audit={} if audit is None else audit, data_snapshot=data_snapshot))
+    support = [o for o in facts.observations if not o.timeline_only]
+    segments = {ref.segment_id for o in support for ref in o.refs}
     rules = RuleSignals(evidence_status="usable", direct_action=example.direct,
                         high_obstruction_risk=example.obstruction, fallback_received=None)
     q = location_question(n == "CN-01") if n in (5598799, "CN-01") else None
@@ -71,10 +70,10 @@ def replay(review: ReviewInput) -> ReviewPacket:
     decision = Decision(**shared, input_fingerprint=review.input_fingerprint,
                         pending_actions=[example.direct] if example.direct else list(FULL_ACTIONS),
                         withdrawn_action_ids=[], question_id=question.question_id if question else None,
-                        branch_matrix=evaluate(q) if q else [], support_refs=[o.id for o in facts.observations],
+                        branch_matrix=evaluate(q) if q else [], support_refs=[o.id for o in support],
                         visual_support_refs=[])
     draft = Handoff(**shared, assignee_role="现场巡检员" if isinstance(n, str) else "可到场的 OSM 编辑者",
-                    target=example.target, evidence=[o.refs[0].segment_id for o in facts.observations],
+                    target=example.target, evidence=[s.segment_id for s in review.allowed_segments if s.segment_id in segments],
                     visual_evidence=[], completion_checks=["逐处留可回查位置、观察日期、设施状态和施工可见性"],
-                    unknowns=facts.unknowns, reopen_when="收到可核验的地点、对象及观察时间后复核", question=question)
+                    unknowns=list(example.unknowns), reopen_when="收到可核验的地点、对象及观察时间后复核", question=question)
     return ReviewPacket(review=review, extraction=facts, candidate=q, signals=rules, decision=decision, handoff=draft)

@@ -68,8 +68,12 @@ def cache_key(review: ReviewInput, model_mode: Mode = "offline_replay") -> str:
 
 
 def model_payload(review: ReviewInput) -> bytes:
-    """Pre-model wire payload. The model has no access to the archive or audit metadata."""
-    return canonical_json(ReviewInput.model_validate(review)).encode("utf-8")
+    """T01 receives the six approved fields. No link, identity or decision context."""
+    data = ReviewInput.model_validate(review).model_dump(mode="json", include={
+        "note_id", "cutoff_utc", "coordinates", "object_refs", "allowed_segments", "attachment_refs",
+    })
+    data["attachment_refs"] = [{"status": ref["status"]} for ref in data["attachment_refs"]]
+    return canonical_json(data).encode("utf-8")
 
 
 class SnapshotBuilder:
