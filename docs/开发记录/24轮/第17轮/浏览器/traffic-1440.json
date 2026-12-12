@@ -1,0 +1,636 @@
+{
+  "width": 1440,
+  "checks": [
+    "A scoped DOM/AX/storage/cache keys and 11 responses clean",
+    "relocked scoped DOM/AX/storage/cache keys and 26 responses clean",
+    "Tab Enter Space Shift+Tab edit relock reveal + authorized NE sector and diff + return",
+    "five scope-bound jumps, B transfer, return focus, edit and bilingual downloads",
+    "8 anonymous tile attempts blocked before network, SVG then grid",
+    "4 -> 3 -> 4, priority removed; no second question",
+    "works, eastern range, three observation refs, visual candidate + keyboard tab switch",
+    "aborted and stalled local tiles, retry",
+    "swap rejected and recovered",
+    "invalid rejected and recovered",
+    "future rejected and recovered",
+    "foreign rejected and recovered",
+    "image unavailable retry and missing SVG renderer API fallback"
+  ],
+  "errors": [],
+  "chromium": "131.0.6778.33",
+  "traffic": [
+    {
+      "path": "/",
+      "method": "GET",
+      "status": 200,
+      "kind": "document"
+    },
+    {
+      "path": "/_next/static/chunks/1_jfbqdne1jo7.css",
+      "method": "GET",
+      "status": 200,
+      "kind": "stylesheet"
+    },
+    {
+      "path": "/_next/static/chunks/3ql17kx6npuq5.js",
+      "method": "GET",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/_next/static/chunks/2ue9g90-vntr8.js",
+      "method": "GET",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+      "method": "GET",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/_next/static/chunks/29ffsldaooz14.js",
+      "method": "GET",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/_next/static/chunks/258s1l28bk-bf.js",
+      "method": "GET",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/_next/static/chunks/10qnhdcm0c053.js",
+      "method": "GET",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/_next/static/chunks/3d6ih_8t6kyw5.js",
+      "method": "GET",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/_next/static/chunks/3hcf3krk-2lic.js",
+      "method": "GET",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/survey-grid.svg",
+      "method": "GET",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/",
+      "method": "GET",
+      "status": 200,
+      "kind": "document"
+    },
+    {
+      "path": "/_next/static/chunks/1_jfbqdne1jo7.css",
+      "method": "GET",
+      "status": 200,
+      "kind": "stylesheet"
+    },
+    {
+      "path": "/_next/static/chunks/3ql17kx6npuq5.js",
+      "method": "GET",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+      "method": "GET",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/_next/static/chunks/29ffsldaooz14.js",
+      "method": "GET",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/_next/static/chunks/258s1l28bk-bf.js",
+      "method": "GET",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/_next/static/chunks/10qnhdcm0c053.js",
+      "method": "GET",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/_next/static/chunks/2ue9g90-vntr8.js",
+      "method": "GET",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/_next/static/chunks/3d6ih_8t6kyw5.js",
+      "method": "GET",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/_next/static/chunks/3hcf3krk-2lic.js",
+      "method": "GET",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/survey-grid.svg",
+      "method": "GET",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/api/cases/4927158/assess",
+      "method": "POST",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/4927158/lock",
+      "method": "POST",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/4927158/assess",
+      "method": "POST",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/4927158/lock",
+      "method": "POST",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/4927158/reveal",
+      "method": "POST",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/survey-grid.svg",
+      "method": "GET",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/survey-grid.svg",
+      "method": "GET",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/survey-grid.svg",
+      "method": "GET",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/survey-grid.svg",
+      "method": "GET",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/api/cases/4927158/transfer",
+      "method": "POST",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/4927158/transfer",
+      "method": "POST",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/4927158/transfer",
+      "method": "POST",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/4927158/transfer",
+      "method": "POST",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/4927158/transfer",
+      "method": "POST",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/survey-grid.svg",
+      "method": "GET",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/survey-grid.svg",
+      "method": "GET",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/api/cases/5598799/snapshot",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/5598799/handoff",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/survey-grid.svg",
+      "method": "GET",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/api/cases/5598799-drill/snapshot",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/5598799-drill/handoff",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/survey-grid.svg",
+      "method": "GET",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/api/cases/5598799-drill/reply-lock",
+      "method": "POST",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/5598799-drill/workflow",
+      "method": "POST",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/5598799-drill/workflow",
+      "method": "POST",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/5598799-drill/workflow",
+      "method": "POST",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/survey-grid.svg",
+      "method": "GET",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/api/cases/5598799-drill/workflow",
+      "method": "POST",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/survey-grid.svg",
+      "method": "GET",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/api/cases/5587611/snapshot",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/5587611/handoff",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/survey-grid.svg",
+      "method": "GET",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/api/cases/CN-01/snapshot",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/CN-01/handoff",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/survey-grid.svg",
+      "method": "GET",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/api/cases/CN-02/snapshot",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/CN-02/handoff",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/CN-02/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74",
+      "method": "GET",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/survey-grid.svg",
+      "method": "GET",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/api/cases/5522687/snapshot",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/5522687/handoff",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/survey-grid.svg",
+      "method": "GET",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/api/cases/5625401/snapshot",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/5625401/handoff",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/4927158/snapshot",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/4927158/handoff",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/4927158/snapshot",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/4927158/handoff",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/survey-grid.svg",
+      "method": "GET",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/api/cases/4927158/snapshot",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/4927158/handoff",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/4927158/snapshot",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/4927158/handoff",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/survey-grid.svg",
+      "method": "GET",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/api/cases/4927158/snapshot",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/4927158/handoff",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/4927158/snapshot",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/4927158/handoff",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/survey-grid.svg",
+      "method": "GET",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/api/cases/4927158/snapshot",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/4927158/handoff",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/4927158/snapshot",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/4927158/handoff",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/survey-grid.svg",
+      "method": "GET",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/api/cases/CN-02/snapshot",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/api/cases/CN-02/handoff",
+      "method": "GET",
+      "status": 200,
+      "kind": "fetch"
+    },
+    {
+      "path": "/survey-grid.svg",
+      "method": "GET",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/api/cases/CN-02/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74",
+      "method": "GET",
+      "status": 200,
+      "kind": "image"
+    },
+    {
+      "path": "/",
+      "method": "GET",
+      "status": 200,
+      "kind": "document"
+    },
+    {
+      "path": "/_next/static/chunks/1_jfbqdne1jo7.css",
+      "method": "GET",
+      "status": 200,
+      "kind": "stylesheet"
+    },
+    {
+      "path": "/_next/static/chunks/3ql17kx6npuq5.js",
+      "method": "GET",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+      "method": "GET",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/_next/static/chunks/29ffsldaooz14.js",
+      "method": "GET",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/_next/static/chunks/258s1l28bk-bf.js",
+      "method": "GET",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/_next/static/chunks/10qnhdcm0c053.js",
+      "method": "GET",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/_next/static/chunks/2ue9g90-vntr8.js",
+      "method": "GET",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/_next/static/chunks/3d6ih_8t6kyw5.js",
+      "method": "GET",
+      "status": 200,
+      "kind": "script"
+    },
+    {
+      "path": "/_next/static/chunks/3hcf3krk-2lic.js",
+      "method": "GET",
+      "status": 200,
+      "kind": "script"
+    }
+  ],
+  "blocked": [
+    "https://tile.openstreetmap.org/19/261941/174400.png",
+    "https://tile.openstreetmap.org/19/261942/174400.png",
+    "https://tile.openstreetmap.org/19/261941/174401.png",
+    "https://tile.openstreetmap.org/19/261942/174401.png",
+    "https://tile.openstreetmap.org/19/261940/174400.png",
+    "https://tile.openstreetmap.org/19/261943/174400.png",
+    "https://tile.openstreetmap.org/19/261940/174401.png",
+    "https://tile.openstreetmap.org/19/261943/174401.png"
+  ],
+  "external_sent": 0,
+  "model_live": 0,
+  "lock_id": "assessment-3091430dd34b4ee4aaba839e9148d43d",
+  "digest": "sha256:20b8dd796f9339ecc9340284afc2b54b413b97399f7d864138c147573bf44f94"
+}

@@ -1,0 +1,38 @@
+(node:37292) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of ./dev-cache/temp/workbench-m1-p4wa7kc2/frontend/app/geography.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to ./project001\dev-cache\temp\workbench-m1-p4wa7kc2\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS 51.4809798 inner 121 vertices max radial error (m) 7.2e-10
+PASS 51.4809798 outer 121 vertices max radial error (m) 1.7e-09
+PASS 51.4809798 east 61 vertices max radial error (m) 1.7e-09
+PASS 51.4809798 eastPin 61 vertices max radial error (m) 7.2e-10
+PASS 51.4809798 quadrant 31 vertices max radial error (m) 1.7e-09
+PASS 31.23456 inner 121 vertices max radial error (m) 6.96e-10
+PASS 31.23456 outer 121 vertices max radial error (m) 8.55e-10
+PASS 31.23456 east 61 vertices max radial error (m) 8.55e-10
+PASS 31.23456 eastPin 61 vertices max radial error (m) 6.96e-10
+PASS 31.23456 quadrant 31 vertices max radial error (m) 8.55e-10
+PASS -67 inner 121 vertices max radial error (m) 2.63e-09
+PASS -67 outer 121 vertices max radial error (m) 1.34e-09
+PASS -67 east 61 vertices max radial error (m) 1.34e-09
+PASS -67 eastPin 61 vertices max radial error (m) 2.63e-09
+PASS -67 quadrant 31 vertices max radial error (m) 1.34e-09
+PASS substitutions rejected 5 boundary classes ['L0', 'L0', 'LN', 'LN', 'LN', None]
+Using existing workbench
+PASS 1280 A scoped DOM/AX/storage/cache keys and 11 responses clean
+KEY .review-entry 首判未锁定 · 进入审阅  Enter
+KEY .seal-actions button:first-child 审阅首判 Space
+KEY .seal-actions button:first-child 锁定首判 Enter
+KEY .disclosure textarea  End
+KEY .seal-actions button:first-child 保存新版本 Space
+KEY .seal-actions button:first-child 锁定首判 Enter
+PASS 1280 relocked scoped DOM/AX/storage/cache keys and 26 responses clean
+KEY .seal-actions button:first-child 揭晓历史 Enter
+KEY .draft .refs a[href="#B-b2"] b2 Enter
+KEY .go-back ↩ 返回草稿 Space
+PASS 1280 Tab Enter Space Shift+Tab edit relock reveal + authorized NE sector and diff + return
+PASS 1280 five scope-bound jumps, B transfer, return focus, edit and bilingual downloads
+PASS 1280 6 anonymous tile attempts blocked before network, SVG then grid
+PASS 1280 4 -> 3 -> 4, priority removed; no second question
+PASS 1280 works, eastern range, three observation refs, visual candidate + keyboard tab switch
+PASS R17 interaction and geometry suite

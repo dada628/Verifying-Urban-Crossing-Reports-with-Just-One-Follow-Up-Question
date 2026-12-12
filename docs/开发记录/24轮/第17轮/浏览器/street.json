@@ -1,0 +1,41 @@
+{
+  "source": "osm",
+  "requests": [
+    {
+      "path": "/19/262002/174305.png",
+      "request": "anonymous",
+      "referrer": "http://127.0.0.1:3000/",
+      "result": 200
+    },
+    {
+      "path": "/19/262002/174306.png",
+      "request": "anonymous",
+      "referrer": "http://127.0.0.1:3000/",
+      "result": 200
+    },
+    {
+      "path": "/19/262001/174305.png",
+      "request": "anonymous",
+      "referrer": "http://127.0.0.1:3000/",
+      "result": 200
+    },
+    {
+      "path": "/19/262003/174305.png",
+      "request": "anonymous",
+      "referrer": "http://127.0.0.1:3000/",
+      "result": 200
+    },
+    {
+      "path": "/19/262001/174306.png",
+      "request": "anonymous",
+      "referrer": "http://127.0.0.1:3000/",
+      "result": 200
+    },
+    {
+      "path": "/19/262003/174306.png",
+      "request": "anonymous",
+      "referrer": "http://127.0.0.1:3000/",
+      "result": 200
+    }
+  ]
+}

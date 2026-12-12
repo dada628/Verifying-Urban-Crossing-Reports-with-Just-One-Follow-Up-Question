@@ -1,0 +1,8 @@
+PASS SQLite integrity and foreign key check
+t02_runs (1237, 507, 0)
+t03_runs (252, 232, 0)
+[('offline_replay', 1567)]
+PASS matching lock / disclosure digest and confirmed download 1440 13 Counter({200: 100}) 8
+PASS matching lock / disclosure digest and confirmed download 1280 7 Counter({200: 60}) 6
+PASS matching lock / disclosure digest and confirmed download 390 7 Counter({200: 58}) 4
+PASS 3 scopes

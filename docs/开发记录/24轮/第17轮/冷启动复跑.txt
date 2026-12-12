@@ -1,0 +1,102 @@
+(node:25044) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of ./frontend/app/geography.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to ./传智杯数智创新与AI应用挑战赛1\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.mjs took 31ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 233ms
+  Running TypeScript ...
+  Finished TypeScript in 1728ms ...
+  Collecting page data using 4 workers ...
+  Generating static pages using 4 workers (0/2) ...
+✓ Generating static pages using 4 workers (2/2) in 123ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+└ ○ /_not-found
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+INFO:     Started server process [38536]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:56548 - "GET /api/health HTTP/1.1" 200 OK
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 220ms
+✓ Running next.config.mjs took 28ms
+INFO:     127.0.0.1:56552 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56553 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56554 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56552 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56553 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56554 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+PASS 51.4809798 inner 121 vertices max radial error (m) 7.2e-10
+PASS 51.4809798 outer 121 vertices max radial error (m) 1.7e-09
+PASS 51.4809798 east 61 vertices max radial error (m) 1.7e-09
+PASS 51.4809798 eastPin 61 vertices max radial error (m) 7.2e-10
+PASS 51.4809798 quadrant 31 vertices max radial error (m) 1.7e-09
+PASS 31.23456 inner 121 vertices max radial error (m) 6.96e-10
+PASS 31.23456 outer 121 vertices max radial error (m) 8.55e-10
+PASS 31.23456 east 61 vertices max radial error (m) 8.55e-10
+PASS 31.23456 eastPin 61 vertices max radial error (m) 6.96e-10
+PASS 31.23456 quadrant 31 vertices max radial error (m) 8.55e-10
+PASS -67 inner 121 vertices max radial error (m) 2.63e-09
+PASS -67 outer 121 vertices max radial error (m) 1.34e-09
+PASS -67 east 61 vertices max radial error (m) 1.34e-09
+PASS -67 eastPin 61 vertices max radial error (m) 2.63e-09
+PASS -67 quadrant 31 vertices max radial error (m) 1.34e-09
+PASS substitutions rejected 5 boundary classes ['L0', 'L0', 'LN', 'LN', 'LN', None]
+PASS 390 A scoped DOM/AX/storage/cache keys and 11 responses clean
+INFO:     127.0.0.1:56552 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56553 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56554 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+KEY .review-entry 首判未锁定 · 进入审阅  Enter
+KEY .seal-actions button:first-child 审阅首判 Space
+INFO:     127.0.0.1:56574 - "POST /api/cases/4927158/assess HTTP/1.1" 200 OK
+KEY .seal-actions button:first-child 锁定首判 Enter
+INFO:     127.0.0.1:56574 - "POST /api/cases/4927158/lock HTTP/1.1" 200 OK
+KEY .disclosure textarea  End
+KEY .seal-actions button:first-child 保存新版本 Space
+INFO:     127.0.0.1:56574 - "POST /api/cases/4927158/assess HTTP/1.1" 200 OK
+KEY .seal-actions button:first-child 锁定首判 Enter
+INFO:     127.0.0.1:56574 - "POST /api/cases/4927158/lock HTTP/1.1" 200 OK
+PASS 390 relocked scoped DOM/AX/storage/cache keys and 26 responses clean
+KEY .seal-actions button:first-child 揭晓历史 Enter
+INFO:     127.0.0.1:56574 - "POST /api/cases/4927158/reveal HTTP/1.1" 200 OK
+KEY .draft .refs a[href="#B-b2"] b2 Enter
+KEY .go-back ↩ 返回草稿 Space
+PASS 390 Tab Enter Space Shift+Tab edit relock reveal + authorized NE sector and diff + return
+INFO:     127.0.0.1:56574 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56574 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56574 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56574 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56574 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+PASS 390 five scope-bound jumps, B transfer, return focus, edit and bilingual downloads
+PASS 390 4 anonymous tile attempts blocked before network, SVG then grid
+INFO:     127.0.0.1:56574 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51826 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51826 - "GET /api/cases/5598799-drill/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56574 - "GET /api/cases/5598799-drill/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56574 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56574 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56574 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56574 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56574 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+PASS 390 4 -> 3 -> 4, priority removed; no second question
+INFO:     127.0.0.1:56574 - "GET /api/cases/5587611/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51826 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51826 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56574 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56574 - "GET /api/cases/CN-02/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51826 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51826 - "GET /api/cases/CN-02/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 200 OK
+PASS 390 works, eastern range, three observation refs, visual candidate + keyboard tab switch
+PASS R17 interaction and geometry suite
