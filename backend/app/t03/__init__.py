@@ -28,13 +28,26 @@ def messages(event):
 
 def fixture(event):
     """Deterministic lexical stub. Its deliberately optimistic claims are always rechecked."""
-    kind,matched,_,spans,unknowns,_=observe(event)
+    _,_,_,spans,unknowns,_=observe(event)
     keys={s.attribute for s in spans}
-    if kind not in ("WRONG_OBJECT","CONFLICT","UNKNOWN"):
-        if "coordinates" in keys:
-            kind="LOCATED"
-        elif {"negative","extent","visibility"}<=keys:
-            kind="BOUNDED_NEGATIVE"
+    # Deliberately loose candidate based only on available attributes, before scope checks.
+    if "wrong_object" in keys:
+        kind="WRONG_OBJECT"
+    elif "conflict" in keys:
+        kind="CONFLICT"
+    elif "negative" in keys and "extent" in keys:
+        kind="BOUNDED_NEGATIVE"
+    elif {"coordinates","offset"} & keys:
+        kind="LOCATED"
+    elif {"obstruction","gap"} & keys:
+        kind="PARTIAL"
+    elif "negative" in keys:
+        kind="WEAK_NEGATIVE"
+    elif "date" in keys:
+        kind="DATE_ONLY"
+    else:
+        kind="UNKNOWN"
+    matched=kind not in ("WRONG_OBJECT","DATE_ONLY","UNKNOWN")
     return canonical_json(dict(note_id=event.note_id,question_id=event.question_id,kind=kind,
         semantic_matches_question=matched,unknowns=unknowns,
         claims=[dict(attribute=s.attribute,value=s.quote,refs=[dict(segment_id=s.segment_id,quote=s.quote)])
