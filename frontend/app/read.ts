@@ -1,3 +1,4 @@
+import { matchesRanking } from "./ranking";
 import type { ReviewInput, Handoff, TextExtraction, VisualReport, Proof } from "../src/types/contracts";
 import { actionRules, configHash, t02Rules, type T02View, type ActionPlan } from "../src/types/contracts";
 
@@ -26,9 +27,9 @@ function matchesGate(s:ReviewInput,h:Handoff,a:ActionPlan,r:T02View,t:TextExtrac
       new Set(r.candidates.map(q=>q.question_id)).size!==r.candidates.length ||
       new Set(r.candidates.map(q=>q.missing_fact)).size!==r.candidates.length) return false;
   if (r.candidates.length===0) return !h.question && h.state==="WAIT";
-  const candidate=r.candidates[0], draft=h.question;
-  if (r.fixture_calls!==1 || !r.output_hash || !!draft!==(r.candidates.length===1) ||
-      (draft && (draft.question_id!==candidate.question_id || draft.zh!==candidate.zh || draft.en!==candidate.en ||
+  const candidate=r.candidates.find(q=>q.question_id===a.ranking?.winner), draft=h.question;
+  if (r.fixture_calls!==1 || !r.output_hash || !!draft!==!!candidate ||
+      (draft && (!candidate || draft.question_id!==candidate.question_id || draft.zh!==candidate.zh || draft.en!==candidate.en ||
       !same(draft.input_hints_zh,candidate.input_hints_zh) || !same(draft.input_hints_en,candidate.input_hints_en)))) return false;
   const required=t.observations.filter(o=>o.kind==="REPORTED_ABSENCE" || o.kind==="WORKS_CLUE" ||
     (o.kind==="POSITION_CLUE" && o.refs.some(x=>x.quote.includes("往东")))).map(o=>o.id);
@@ -131,7 +132,7 @@ export async function read(entry: Entry, signal?: AbortSignal): Promise<View> {
         seg.segment_id === ref.segment_id && (ref.quote.trim() ? seg.text.includes(ref.quote) :
           o.kind === "NOTE_STATUS_EVENT" && !seg.text && !ref.quote && ["closed","reopened"].includes(seg.event))))) ||
       !matchesChain(s,h,t,b.proof) || !matchesImage(s,h,b.vision) || !matchesPlan(s,h,b.proof,b.vision,t,b.plan) ||
-      !matchesGate(s,h,b.plan,b.t02,t) || !a.cache_key || a.cache_key !== b.cache_key ||
+      !matchesGate(s,h,b.plan,b.t02,t) || !matchesRanking(b.plan,b.t02) || !a.cache_key || a.cache_key !== b.cache_key ||
       s.input_fingerprint !== b.input_fingerprint || s.source_tag !== entry.source_tag ||
       [a,b,entry].some(x => x.mode !== "offline_replay" || x.source_tag !== s.source_tag) ||
       !h.evidence.every(id => s.allowed_segments.some(segment => segment.segment_id === id))) {

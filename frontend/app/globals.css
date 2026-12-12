@@ -145,3 +145,25 @@ footer{padding-bottom:20px;flex-wrap:wrap}
  time{font-size:12px}.legend{gap:8px}.offline small{display:none}
  .location h2 small{font-size:12px}footer{display:block;text-align:center}footer a{display:block}
 }
+
+.ranking{margin:12px 0 20px;padding:13px 16px;border:1px solid #cee2de;border-radius:10px;color:#274a49;font-size:14px;overflow-wrap:anywhere}
+.ranking summary{font-weight:650;color:#145c54}
+.ranking summary span,.rank-header span{float:right;font-size:12px;color:#236359}
+.ranking p{margin:9px 0 4px;line-height:1.55}
+.ranking small{font-size:12px;color:#4e6a70}
+.ranking a{margin-left:5px;color:#076257;text-decoration:underline}
+.rank-matrix{margin:14px 0;border-top:1px solid #dae6e5;padding-top:13px}
+.rank-header{font-size:15px}
+.rank-header span{background:#e4f5ef;padding:2px 8px;border-radius:6px;font-weight:600}
+.rank-matrix[data-id=q_date] .rank-header span{background:#fcf0df;color:#82551d}
+.rank-matrix table{margin-top:10px;border-collapse:collapse;width:100%;font-size:13px;text-align:left}
+.rank-matrix :is(td,th){padding:6px 3px;border-bottom:1px solid #dfebe8}
+.rank-matrix :is(td,th):nth-last-child(-n+2){text-align:center}
+.rank-matrix th{background:#eef4f5;color:#465f64}
+.rank-matrix tr[data-tier=INFORMATIVE]{color:#066656;font-weight:600;background:#f0faf6}
+@media(max-width:600px){
+ .ranking{margin:12px 0;padding:12px;background:white}
+ .rank-matrix table{font-size:12px;table-layout:fixed}
+ .rank-matrix th:first-child{width:30%}
+ .rank-matrix th:nth-child(3){width:28%}
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { RankPanel } from "./rank-panel";
 import CoordinateMap from "./coordinate-map";
 import { read, routeId, message, type Entry, type View } from "./read";
 import { stateLabels } from "../src/types/state-labels";
@@ -191,6 +192,7 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
       <TextEvidence key={view.cache_key} view={view}/>
       <VisualEvidence entry={entry} view={view} toggle={toggle}/>
       <Qualification view={view} toggle={toggle}/>
+      {opened && <RankPanel view={view}/>}
       {opened && <ActionLedger view={view}/>}
       <div className="location">
         <h2><Icon name="pin"/>{demo?"模拟坐标":"报错坐标"}<small>{lat}, {lon}</small></h2>
