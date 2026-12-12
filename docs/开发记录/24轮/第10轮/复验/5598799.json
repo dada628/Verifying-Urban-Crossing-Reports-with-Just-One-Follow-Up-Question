@@ -1,0 +1,343 @@
+{
+  "packet": {
+    "review": {
+      "note_id": 5598799,
+      "cutoff_utc": "2026-10-24T21:28:09Z",
+      "source_tag": "OSM_BENCHMARK",
+      "coordinates": {
+        "lat": 51.5196896,
+        "lon": -0.0890307
+      },
+      "object_refs": [
+        "node/13246837222"
+      ],
+      "allowed_segments": [
+        {
+          "segment_id": "n1",
+          "visible_at_utc": "2026-10-24T21:28:09Z",
+          "event": "opened",
+          "text": "No crossing here"
+        }
+      ],
+      "attachment_refs": [
+        {
+          "url": "https://streetcomplete.app/p/380062.jpg",
+          "status": "not_verified"
+        }
+      ],
+      "responder_context": {
+        "observation_capability": "unknown"
+      },
+      "asked_count": 0,
+      "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113"
+    },
+    "extraction": {
+      "note_id": 5598799,
+      "cutoff_utc": "2026-10-24T21:28:09Z",
+      "scope": "CROSSING",
+      "observations": [
+        {
+          "id": "o1",
+          "kind": "REPORTED_ABSENCE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "报告者称原标注点位未见到过街点",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "No crossing here"
+            }
+          ]
+        }
+      ],
+      "visual_cues": [],
+      "obstruction_signal": false,
+      "unknowns": [
+        "nearby_identity",
+        "site_visibility",
+        "duration",
+        "construction_status",
+        "attachment_content"
+      ]
+    },
+    "candidate": null,
+    "signals": {
+      "evidence_status": "usable",
+      "direct_action": null,
+      "high_obstruction_risk": false,
+      "fallback_received": null
+    },
+    "decision": {
+      "note_id": 5598799,
+      "cutoff_utc": "2026-10-24T21:28:09Z",
+      "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+      "state": "WAIT",
+      "reason_codes": [
+        "RESPONDER_UNVERIFIED"
+      ],
+      "next_actions": [
+        "复查原点，沿相邻路段查找同一设施",
+        "记录观察日期、施工遮挡与未查区域"
+      ],
+      "pending_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "withdrawn_action_ids": [],
+      "question_id": null,
+      "branch_matrix": [],
+      "support_refs": [
+        "o1"
+      ],
+      "visual_support_refs": []
+    },
+    "handoff": {
+      "note_id": 5598799,
+      "cutoff_utc": "2026-10-24T21:28:09Z",
+      "state": "WAIT",
+      "assignee_role": "可到场的 OSM 编辑者",
+      "target": "原标注点与沿街邻近位置",
+      "next_actions": [
+        "复查原点，沿相邻路段查找同一设施",
+        "记录观察日期、施工遮挡与未查区域"
+      ],
+      "evidence": [
+        "n1"
+      ],
+      "visual_evidence": [],
+      "completion_checks": [
+        "逐处留可回查位置、观察日期、设施状态和施工可见性"
+      ],
+      "unknowns": [
+        "报料者的观察范围",
+        "设施是否移位"
+      ],
+      "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+      "reason_codes": [
+        "RESPONDER_UNVERIFIED"
+      ],
+      "question": null
+    }
+  },
+  "audit": {
+    "run_id": "0d1dcc61cbd341888d5a74483010aceb",
+    "model_mode": "offline_replay",
+    "text_model_id": null,
+    "vision_model_id": null,
+    "prompt_version": "t01-1.0",
+    "rule_version": "crossing-rule-1.1",
+    "data_snapshot": "r03.1",
+    "transport_attempted": false,
+    "started_utc": "2026-12-12T15:17:50.784352+00:00",
+    "note_id": 5598799,
+    "cutoff_utc": "2026-10-24T21:28:09Z",
+    "source_tag": "OSM_BENCHMARK",
+    "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+    "payload_hash": "sha256:cfcb71efc966516d31c58029cbc59dac1139baba5562f1589b673619063191cb",
+    "prompt_hash": "sha256:87290682595dc6f1e875cf6ba2082e09bb8bc93d30822f6e8ad0e37659dfe227",
+    "result": "ACCEPTED",
+    "output_hash": "sha256:7fae82c15b493e7d3c4e504e21f639234f9bba39b4c5ee8fa7802a6223a643de",
+    "locations": [
+      {
+        "id": "o1",
+        "segment_id": "n1",
+        "event": "opened",
+        "visible_at_utc": "2026-10-24T21:28:09Z",
+        "quote": "No crossing here",
+        "start": 0,
+        "end": 16,
+        "timeline_only": false
+      }
+    ],
+    "output": {
+      "note_id": 5598799,
+      "cutoff_utc": "2026-10-24T21:28:09Z",
+      "scope": "CROSSING",
+      "observations": [
+        {
+          "id": "o1",
+          "kind": "REPORTED_ABSENCE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "报告者称原标注点位未见到过街点",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "No crossing here"
+            }
+          ]
+        }
+      ],
+      "obstruction_hint": false,
+      "unknowns": [
+        "nearby_identity",
+        "site_visibility",
+        "duration",
+        "construction_status",
+        "attachment_content"
+      ]
+    },
+    "elapsed_ms": 0,
+    "attempts": [
+      {
+        "prompt_hash": "sha256:87290682595dc6f1e875cf6ba2082e09bb8bc93d30822f6e8ad0e37659dfe227",
+        "output_hash": "sha256:7fae82c15b493e7d3c4e504e21f639234f9bba39b4c5ee8fa7802a6223a643de",
+        "transport_attempted": false
+      }
+    ],
+    "wire_output": {
+      "note_id": 5598799,
+      "cutoff_utc": "2026-10-24T21:28:09Z",
+      "scope": "CROSSING",
+      "observations": [
+        {
+          "id": "o1",
+          "kind": "REPORTED_ABSENCE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "报告者称原标注点位未见到过街点",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "No crossing here"
+            }
+          ]
+        }
+      ],
+      "obstruction_hint": false,
+      "unknowns": [
+        "nearby_identity",
+        "site_visibility",
+        "duration",
+        "construction_status",
+        "attachment_content"
+      ]
+    },
+    "wire_locations": [
+      {
+        "id": "o1",
+        "segment_id": "n1",
+        "event": "opened",
+        "visible_at_utc": "2026-10-24T21:28:09Z",
+        "quote": "No crossing here",
+        "start": 0,
+        "end": 16,
+        "timeline_only": false
+      }
+    ],
+    "vision": {
+      "run_id": "0d1dcc61cbd341888d5a74483010aceb",
+      "transport_attempted": false,
+      "vision_model_id": null,
+      "visible_at_utc": "2026-10-24T21:28:09Z",
+      "prompt_version": "t05-1.0",
+      "elapsed_ms": 0,
+      "fallback_code": "VISUAL_DEGRADED_TEXT_ONLY",
+      "report": {
+        "note_id": 5598799,
+        "cutoff_utc": "2026-10-24T21:28:09Z",
+        "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+        "source_tag": "OSM_BENCHMARK",
+        "mode": "offline_replay",
+        "origin": "PUBLIC_LINK",
+        "status": "unavailable",
+        "reason": "NO_CACHED_IMAGE",
+        "visible_at_utc": "2026-10-24T21:28:09Z",
+        "image_sha256": null,
+        "output": null,
+        "visual_obstruction_signal": false
+      }
+    },
+    "t02": {
+      "gate": {
+        "note_id": 5598799,
+        "cutoff_utc": "2026-10-24T21:28:09Z",
+        "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+        "source_tag": "OSM_BENCHMARK",
+        "declared": {
+          "observation_capability": "unknown"
+        },
+        "sector": "around",
+        "radius_m": 30,
+        "window_start": "2026-10-24T21:28:09Z",
+        "proof": null,
+        "verified": false,
+        "reason": "RESPONDER_CAPABILITY_UNKNOWN",
+        "asked_count": 0,
+        "remaining": 1
+      },
+      "mode": "offline_replay",
+      "prompt_version": "t02-1.0",
+      "catalog_hash": "sha256:09cee1247c00ce0d9ad729f0d44e6da8a0354394e0b5cf566f918afd3fc0e040",
+      "prompt_hash": null,
+      "output_hash": null,
+      "fixture_calls": 0,
+      "network_calls": 0,
+      "sent": 0,
+      "replies": 0,
+      "candidates": [],
+      "checks": [],
+      "run_id": "0d1dcc61cbd341888d5a74483010aceb"
+    },
+    "plan": {
+      "note_id": 5598799,
+      "cutoff_utc": "2026-10-24T21:28:09Z",
+      "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+      "rule_version": "crossing-rule-1.1",
+      "config_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+      "state": "WAIT",
+      "reason": "RESPONDER_UNVERIFIED",
+      "gate": "CONTINUE",
+      "high_obstruction_risk": false,
+      "risks": [],
+      "direct_refs": [],
+      "support_refs": [
+        "o1"
+      ],
+      "lines": [
+        {
+          "action": "L0",
+          "cost": 1
+        },
+        {
+          "action": "LN",
+          "cost": 1
+        },
+        {
+          "action": "T",
+          "cost": 1
+        },
+        {
+          "action": "R",
+          "cost": 1
+        }
+      ],
+      "total_cost": 4
+    },
+    "proof": {
+      "pending_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "support_refs": [
+        "o1"
+      ],
+      "links": [
+        {
+          "observation_id": "o1",
+          "segment_id": "n1",
+          "quote": "No crossing here",
+          "visible_at_utc": "2026-10-24T21:28:09Z"
+        }
+      ],
+      "visual_support_refs": [],
+      "error": null,
+      "field": null,
+      "attempts": 1,
+      "manual": false,
+      "distance_m": 0.007
+    }
+  },
+  "draft_fingerprint": "sha256:4aedeb04b93ce19f4461d2a11fd1a185f4e8415f244afc263980a02cd278f90b"
+}

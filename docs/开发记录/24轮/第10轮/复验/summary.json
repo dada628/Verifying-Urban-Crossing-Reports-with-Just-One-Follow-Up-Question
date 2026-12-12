@@ -1,0 +1,101 @@
+[
+  {
+    "case": "4927158-A",
+    "source": "OSM_BENCHMARK",
+    "capability": "unknown",
+    "reason": "RESPONDER_CAPABILITY_UNKNOWN",
+    "state": "WAIT",
+    "calls": 0,
+    "asked": 0,
+    "cost": 4,
+    "draft": "sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e"
+  },
+  {
+    "case": "5598799",
+    "source": "OSM_BENCHMARK",
+    "capability": "unknown",
+    "reason": "RESPONDER_CAPABILITY_UNKNOWN",
+    "state": "WAIT",
+    "calls": 0,
+    "asked": 0,
+    "cost": 4,
+    "draft": "sha256:4aedeb04b93ce19f4461d2a11fd1a185f4e8415f244afc263980a02cd278f90b"
+  },
+  {
+    "case": "5598799-drill",
+    "source": "SYNTHETIC_DRILL",
+    "capability": "verified_on_site",
+    "reason": "ELIGIBLE",
+    "state": "ASK",
+    "calls": 1,
+    "asked": 0,
+    "cost": 4,
+    "draft": "sha256:7c8c7cb332294fcc4e033af4a993e4442eee1b055241251a6447d803bb856aee"
+  },
+  {
+    "case": "CN-01",
+    "source": "DOMAIN_EXTENSION_DEMO",
+    "capability": "verified",
+    "reason": "ELIGIBLE",
+    "state": "ASK",
+    "calls": 1,
+    "asked": 0,
+    "cost": 4,
+    "draft": "sha256:a63db3df66fe0e63e2fad1f47ff621a3c46751b3b654087c05d980da9ebd3301"
+  },
+  {
+    "case": "5587611",
+    "source": "OSM_BENCHMARK",
+    "capability": "unknown",
+    "reason": "HIGH_OBSTRUCTION_RISK",
+    "state": "WAIT",
+    "calls": 0,
+    "asked": 0,
+    "cost": 4,
+    "draft": "sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8"
+  },
+  {
+    "case": "5522687",
+    "source": "OSM_BENCHMARK",
+    "capability": "unknown",
+    "reason": "DIRECT_ACTION_IDENTIFIED",
+    "state": "DIRECT",
+    "calls": 0,
+    "asked": 0,
+    "cost": 1,
+    "draft": "sha256:3033e7bc1defbab4f47a84f142bd4b3825ee5d2785d773c872ab31cd3e77bd93"
+  },
+  {
+    "case": "5625401",
+    "source": "OSM_BENCHMARK",
+    "capability": "unknown",
+    "reason": "DIRECT_ACTION_IDENTIFIED",
+    "state": "DIRECT",
+    "calls": 0,
+    "asked": 0,
+    "cost": 1,
+    "draft": "sha256:dcfee2bd20c66428cbdda6080daa31030ccaac70b69e03f28bcd09b1e1460633"
+  },
+  {
+    "case": "CN-02",
+    "source": "DOMAIN_EXTENSION_DEMO",
+    "capability": "verified",
+    "reason": "DIRECT_ACTION_IDENTIFIED",
+    "state": "DIRECT",
+    "calls": 0,
+    "asked": 0,
+    "cost": 1,
+    "draft": "sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a"
+  },
+  {
+    "case": "4927158-B",
+    "source": "OSM_BENCHMARK",
+    "capability": "unknown",
+    "reason": "HIGH_OBSTRUCTION_RISK",
+    "state": "WAIT",
+    "calls": 0,
+    "asked": 0,
+    "cost": 4,
+    "draft": "sha256:dcd09873315c4ccc38e585f03ae6983d3cab5e69a69a8f7ef9055f638f179019"
+  }
+]

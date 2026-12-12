@@ -1,0 +1,16 @@
+Chromium 131.0.6778.33
+PASS 4927158 RESPONDER_CAPABILITY_UNKNOWN fixture 0 sent 0
+PASS 5598799 RESPONDER_CAPABILITY_UNKNOWN fixture 0 sent 0
+PASS 5598799-drill ELIGIBLE fixture 1 sent 0
+PASS 5598799 RESPONDER_CAPABILITY_UNKNOWN fixture 0 sent 0
+PASS CN-01 ELIGIBLE fixture 1 sent 0
+PASS 5587611 HIGH_OBSTRUCTION_RISK fixture 0 sent 0
+PASS 5522687 DIRECT_ACTION_IDENTIFIED fixture 0 sent 0
+PASS 5625401 DIRECT_ACTION_IDENTIFIED fixture 0 sent 0
+PASS CN-02 DIRECT_ACTION_IDENTIFIED fixture 0 sent 0
+PASS rejected gate and recovered
+PASS rejected hints and recovered
+PASS rejected budget and recovered
+PASS rejected refs and recovered
+PASS rejected branch and recovered
+PASS mobile, zero page errors, zero external requests
