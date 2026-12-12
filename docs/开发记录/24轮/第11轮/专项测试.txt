@@ -1,0 +1,4 @@
+...PASS Q1 min=1 Q2 min=0; five fallback rows each retain 4
+..PASS 6 permutations -> b,z,a_works
+.......................................
+44 passed in 2.48s

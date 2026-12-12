@@ -1,0 +1,345 @@
+{
+  "inputs": {
+    "candidates": [],
+    "full": [
+      "L0"
+    ],
+    "evidence": [
+      "o1"
+    ]
+  },
+  "computed": {
+    "full_actions": [
+      "L0"
+    ],
+    "total_cost": 1,
+    "scores": [],
+    "order": [],
+    "winner": null
+  },
+  "packet": {
+    "review": {
+      "note_id": 5625401,
+      "cutoff_utc": "2026-11-10T10:26:51Z",
+      "source_tag": "OSM_BENCHMARK",
+      "coordinates": {
+        "lat": 51.5341486,
+        "lon": -0.1627725
+      },
+      "object_refs": [],
+      "allowed_segments": [
+        {
+          "segment_id": "n1",
+          "visible_at_utc": "2026-11-10T10:26:51Z",
+          "event": "opened",
+          "text": "Is there a pedestrian crossing (with at least kerb modifications and/or tactile paving) on Avenue Road at its junction with Outer Circle?"
+        }
+      ],
+      "attachment_refs": [],
+      "responder_context": {
+        "observation_capability": "unknown"
+      },
+      "asked_count": 0,
+      "input_fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b"
+    },
+    "extraction": {
+      "note_id": 5625401,
+      "cutoff_utc": "2026-11-10T10:26:51Z",
+      "scope": "CROSSING",
+      "observations": [
+        {
+          "id": "o1",
+          "kind": "POSITION_CLUE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提供待核对的位置线索",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "on Avenue Road at its junction with Outer Circle"
+            }
+          ]
+        }
+      ],
+      "visual_cues": [],
+      "obstruction_signal": false,
+      "unknowns": [
+        "existence"
+      ]
+    },
+    "candidate": null,
+    "signals": {
+      "evidence_status": "usable",
+      "direct_action": "L0",
+      "high_obstruction_risk": false,
+      "fallback_received": null
+    },
+    "decision": {
+      "note_id": 5625401,
+      "cutoff_utc": "2026-11-10T10:26:51Z",
+      "input_fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+      "state": "DIRECT",
+      "reason_codes": [
+        "DIRECT_ACTION_IDENTIFIED"
+      ],
+      "next_actions": [
+        "到指定路口核对是否有人行过街设施并记录位置和覆盖范围"
+      ],
+      "pending_actions": [
+        "L0"
+      ],
+      "withdrawn_action_ids": [],
+      "question_id": null,
+      "branch_matrix": [],
+      "support_refs": [
+        "o1"
+      ],
+      "visual_support_refs": []
+    },
+    "handoff": {
+      "note_id": 5625401,
+      "cutoff_utc": "2026-11-10T10:26:51Z",
+      "state": "DIRECT",
+      "assignee_role": "可到场的 OSM 编辑者",
+      "target": "Avenue Road 与 Outer Circle 交叉口",
+      "next_actions": [
+        "到指定路口核对是否有人行过街设施并记录位置和覆盖范围"
+      ],
+      "evidence": [
+        "n1"
+      ],
+      "visual_evidence": [],
+      "completion_checks": [
+        "逐处留可回查位置、观察日期、设施状态和施工可见性"
+      ],
+      "unknowns": [
+        "过街设施是否存在"
+      ],
+      "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+      "reason_codes": [
+        "DIRECT_ACTION_IDENTIFIED"
+      ],
+      "question": null
+    }
+  },
+  "audit": {
+    "run_id": "ef356450ad834ab584399aa2d0e47a02",
+    "model_mode": "offline_replay",
+    "text_model_id": null,
+    "vision_model_id": null,
+    "prompt_version": "t01-1.0",
+    "rule_version": "crossing-rule-1.1",
+    "data_snapshot": "r03.1",
+    "transport_attempted": false,
+    "started_utc": "2026-12-12T15:45:23.777350+00:00",
+    "note_id": 5625401,
+    "cutoff_utc": "2026-11-10T10:26:51Z",
+    "source_tag": "OSM_BENCHMARK",
+    "input_fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+    "payload_hash": "sha256:0d343e39d466477fdb7c0d2a34c01da8894d2281c1e381e355c1785c26fc9448",
+    "prompt_hash": "sha256:7adee3e0b750f463732bba77f5a4318797deb67a9da9c6edf3711b2236ffb852",
+    "result": "ACCEPTED",
+    "output_hash": "sha256:bf67d1082d9f84f9c2d1dd32f21a4d65a38eb838e18321d2194145d0cdc785f6",
+    "locations": [
+      {
+        "id": "o1",
+        "segment_id": "n1",
+        "event": "opened",
+        "visible_at_utc": "2026-11-10T10:26:51Z",
+        "quote": "on Avenue Road at its junction with Outer Circle",
+        "start": 88,
+        "end": 136,
+        "timeline_only": false
+      }
+    ],
+    "output": {
+      "note_id": 5625401,
+      "cutoff_utc": "2026-11-10T10:26:51Z",
+      "scope": "CROSSING",
+      "observations": [
+        {
+          "id": "o1",
+          "kind": "POSITION_CLUE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提供待核对的位置线索",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "on Avenue Road at its junction with Outer Circle"
+            }
+          ]
+        }
+      ],
+      "obstruction_hint": false,
+      "unknowns": [
+        "existence"
+      ]
+    },
+    "elapsed_ms": 0,
+    "attempts": [
+      {
+        "prompt_hash": "sha256:7adee3e0b750f463732bba77f5a4318797deb67a9da9c6edf3711b2236ffb852",
+        "output_hash": "sha256:bf67d1082d9f84f9c2d1dd32f21a4d65a38eb838e18321d2194145d0cdc785f6",
+        "transport_attempted": false
+      }
+    ],
+    "wire_output": {
+      "note_id": 5625401,
+      "cutoff_utc": "2026-11-10T10:26:51Z",
+      "scope": "CROSSING",
+      "observations": [
+        {
+          "id": "o1",
+          "kind": "POSITION_CLUE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提供待核对的位置线索",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "on Avenue Road at its junction with Outer Circle"
+            }
+          ]
+        }
+      ],
+      "obstruction_hint": false,
+      "unknowns": [
+        "existence"
+      ]
+    },
+    "wire_locations": [
+      {
+        "id": "o1",
+        "segment_id": "n1",
+        "event": "opened",
+        "visible_at_utc": "2026-11-10T10:26:51Z",
+        "quote": "on Avenue Road at its junction with Outer Circle",
+        "start": 88,
+        "end": 136,
+        "timeline_only": false
+      }
+    ],
+    "vision": {
+      "run_id": "ef356450ad834ab584399aa2d0e47a02",
+      "transport_attempted": false,
+      "vision_model_id": null,
+      "prompt_version": "t05-1.0",
+      "elapsed_ms": 0,
+      "fallback_code": null,
+      "report": {
+        "note_id": 5625401,
+        "cutoff_utc": "2026-11-10T10:26:51Z",
+        "input_fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+        "source_tag": "OSM_BENCHMARK",
+        "mode": "offline_replay",
+        "origin": "NO_ATTACHMENT",
+        "status": "absent",
+        "reason": "NO_ATTACHMENT",
+        "visible_at_utc": null,
+        "image_sha256": null,
+        "output": null,
+        "visual_obstruction_signal": false
+      }
+    },
+    "t02": {
+      "gate": {
+        "note_id": 5625401,
+        "cutoff_utc": "2026-11-10T10:26:51Z",
+        "input_fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+        "source_tag": "OSM_BENCHMARK",
+        "declared": {
+          "observation_capability": "unknown"
+        },
+        "sector": "around",
+        "radius_m": 30,
+        "window_start": "2026-11-10T10:26:51Z",
+        "proof": null,
+        "verified": false,
+        "reason": "DIRECT_ACTION_IDENTIFIED",
+        "asked_count": 0,
+        "remaining": 1
+      },
+      "mode": "offline_replay",
+      "prompt_version": "t02-1.0",
+      "catalog_hash": "sha256:09cee1247c00ce0d9ad729f0d44e6da8a0354394e0b5cf566f918afd3fc0e040",
+      "prompt_hash": null,
+      "output_hash": null,
+      "fixture_calls": 0,
+      "network_calls": 0,
+      "sent": 0,
+      "replies": 0,
+      "candidates": [],
+      "checks": [],
+      "run_id": "ef356450ad834ab584399aa2d0e47a02"
+    },
+    "plan": {
+      "note_id": 5625401,
+      "cutoff_utc": "2026-11-10T10:26:51Z",
+      "input_fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+      "rule_version": "crossing-rule-1.1",
+      "config_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+      "state": "DIRECT",
+      "reason": "DIRECT_ACTION_IDENTIFIED",
+      "gate": "DIRECT",
+      "high_obstruction_risk": false,
+      "risks": [],
+      "direct_refs": [
+        "o1"
+      ],
+      "support_refs": [
+        "o1"
+      ],
+      "lines": [
+        {
+          "action": "L0",
+          "cost": 1
+        }
+      ],
+      "total_cost": 1,
+      "ranking": {
+        "note_id": 5625401,
+        "cutoff_utc": "2026-11-10T10:26:51Z",
+        "source_tag": "OSM_BENCHMARK",
+        "input_fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+        "rule_version": "single-question-1.0",
+        "config_sha256": "sha256:5bdef2ec0c0840cb664bb8d317f0ffd1938b346378dc415c42a52d68e1923180",
+        "catalog_sha256": "sha256:09cee1247c00ce0d9ad729f0d44e6da8a0354394e0b5cf566f918afd3fc0e040",
+        "action_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+        "gate": "DIRECT_ACTION_IDENTIFIED",
+        "asked_count": 0,
+        "candidate_hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "full_actions": [
+          "L0"
+        ],
+        "total_cost": 1,
+        "scores": [],
+        "order": [],
+        "winner": null,
+        "reason": "DIRECT_ACTION_IDENTIFIED",
+        "state": "DIRECT",
+        "diagnostic": []
+      }
+    },
+    "proof": {
+      "pending_actions": [
+        "L0"
+      ],
+      "support_refs": [
+        "o1"
+      ],
+      "links": [
+        {
+          "observation_id": "o1",
+          "segment_id": "n1",
+          "quote": "on Avenue Road at its junction with Outer Circle",
+          "visible_at_utc": "2026-11-10T10:26:51Z"
+        }
+      ],
+      "visual_support_refs": [],
+      "error": null,
+      "field": null,
+      "attempts": 1,
+      "manual": false,
+      "distance_m": null
+    }
+  },
+  "draft_fingerprint": "sha256:dcfee2bd20c66428cbdda6080daa31030ccaac70b69e03f28bcd09b1e1460633"
+}

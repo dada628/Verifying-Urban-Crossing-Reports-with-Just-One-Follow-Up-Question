@@ -1,0 +1,377 @@
+{
+  "mode": "SYNTHETIC_DIAGNOSTIC",
+  "review": {
+    "note_id": "CN-1101",
+    "cutoff_utc": "2026-12-10T08:00:00Z",
+    "source_tag": "SYNTHETIC_DRILL",
+    "coordinates": {
+      "lat": 31.2,
+      "lon": 121.4
+    },
+    "object_refs": [],
+    "allowed_segments": [
+      {
+        "segment_id": "site",
+        "visible_at_utc": "2026-12-10T08:00:00Z",
+        "event": "opened",
+        "text": "施工围挡遮住原点，行人沿临时行人绕行通道绕行"
+      }
+    ],
+    "attachment_refs": [],
+    "responder_context": {
+      "observation_capability": "verified_on_site"
+    },
+    "asked_count": 0,
+    "input_fingerprint": "sha256:0d864640d95d9550fe61d514c6e82f474ee7d94fefa20e3c47d43ce786098a08"
+  },
+  "site": {
+    "note_id": "CN-1101",
+    "cutoff_utc": "2026-12-10T08:00:00Z",
+    "input_fingerprint": "sha256:0d864640d95d9550fe61d514c6e82f474ee7d94fefa20e3c47d43ce786098a08",
+    "evidence_id": "works-site",
+    "provenance": "E2 合成到场条件",
+    "source_tag": "SYNTHETIC_DRILL",
+    "observer_id": "simulated",
+    "on_site": true,
+    "can_identify": true,
+    "object_refs": [],
+    "coordinates": {
+      "lat": 31.2,
+      "lon": 121.4
+    },
+    "sector": "around",
+    "radius_m": 30,
+    "observed_at": "2026-12-10T08:00:00Z",
+    "visible_at": "2026-12-10T08:00:00Z"
+  },
+  "extraction": {
+    "note_id": "CN-1101",
+    "cutoff_utc": "2026-12-10T08:00:00Z",
+    "scope": "CROSSING",
+    "observations": [
+      {
+        "id": "o1",
+        "kind": "WORKS_CLUE",
+        "source_level": "REPORTER_CLAIM",
+        "summary": "原文提及施工或可见性线索",
+        "refs": [
+          {
+            "segment_id": "site",
+            "quote": "施工围挡遮住原点，行人沿临时行人绕行通道绕行"
+          }
+        ]
+      }
+    ],
+    "visual_cues": [],
+    "obstruction_signal": true,
+    "unknowns": [
+      "position",
+      "site_visibility"
+    ]
+  },
+  "production_gate": {
+    "gate": {
+      "note_id": "CN-1101",
+      "cutoff_utc": "2026-12-10T08:00:00Z",
+      "input_fingerprint": "sha256:0d864640d95d9550fe61d514c6e82f474ee7d94fefa20e3c47d43ce786098a08",
+      "source_tag": "SYNTHETIC_DRILL",
+      "declared": {
+        "observation_capability": "verified_on_site"
+      },
+      "sector": "around",
+      "radius_m": 30,
+      "window_start": "2026-12-10T08:00:00Z",
+      "proof": null,
+      "verified": false,
+      "reason": "HIGH_OBSTRUCTION_RISK",
+      "asked_count": 0,
+      "remaining": 1
+    },
+    "mode": "offline_replay",
+    "prompt_version": "t02-1.0",
+    "catalog_hash": "sha256:09cee1247c00ce0d9ad729f0d44e6da8a0354394e0b5cf566f918afd3fc0e040",
+    "prompt_hash": null,
+    "output_hash": null,
+    "fixture_calls": 0,
+    "network_calls": 0,
+    "sent": 0,
+    "replies": 0,
+    "candidates": [],
+    "checks": [],
+    "run_id": "works"
+  },
+  "plan": {
+    "note_id": "CN-1101",
+    "cutoff_utc": "2026-12-10T08:00:00Z",
+    "input_fingerprint": "sha256:0d864640d95d9550fe61d514c6e82f474ee7d94fefa20e3c47d43ce786098a08",
+    "rule_version": "crossing-rule-1.1",
+    "config_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+    "state": "WAIT",
+    "reason": "HIGH_OBSTRUCTION_RISK",
+    "gate": "OBSTRUCTION",
+    "high_obstruction_risk": true,
+    "risks": [
+      {
+        "reason": "BARRIER",
+        "observation_id": "o1",
+        "segment_id": "site",
+        "cue_id": null
+      },
+      {
+        "reason": "TEMPORARY_PATH",
+        "observation_id": "o1",
+        "segment_id": "site",
+        "cue_id": null
+      }
+    ],
+    "direct_refs": [],
+    "support_refs": [
+      "o1"
+    ],
+    "lines": [
+      {
+        "action": "L0",
+        "cost": 1
+      },
+      {
+        "action": "LN",
+        "cost": 1
+      },
+      {
+        "action": "T",
+        "cost": 1
+      },
+      {
+        "action": "R",
+        "cost": 1
+      }
+    ],
+    "total_cost": 4,
+    "ranking": {
+      "note_id": "CN-1101",
+      "cutoff_utc": "2026-12-10T08:00:00Z",
+      "source_tag": "SYNTHETIC_DRILL",
+      "input_fingerprint": "sha256:0d864640d95d9550fe61d514c6e82f474ee7d94fefa20e3c47d43ce786098a08",
+      "rule_version": "single-question-1.0",
+      "config_sha256": "sha256:5bdef2ec0c0840cb664bb8d317f0ffd1938b346378dc415c42a52d68e1923180",
+      "catalog_sha256": "sha256:09cee1247c00ce0d9ad729f0d44e6da8a0354394e0b5cf566f918afd3fc0e040",
+      "action_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+      "gate": "HIGH_OBSTRUCTION_RISK",
+      "asked_count": 0,
+      "candidate_hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "full_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "total_cost": 4,
+      "scores": [],
+      "order": [],
+      "winner": null,
+      "reason": "HIGH_OBSTRUCTION_RISK",
+      "state": "WAIT",
+      "diagnostic": []
+    }
+  },
+  "rejected": {
+    "input": {
+      "question_id": "q_works",
+      "zh": "施工期间，这个路口同一处过街设施的实际位置在哪里？",
+      "en": "Where is the same crossing at this junction during construction?",
+      "input_hints_zh": [
+        "找到同一处过街点时，标出坐标或写明路口哪一侧与附近地标，并注明观察日期。",
+        "未找到时，注明观察日期、已查路侧或路段及有无遮挡。只写实际看过的范围，标明未看清区域。"
+      ],
+      "input_hints_en": [
+        "If found, give coordinates or the junction side and nearby landmark, with the observation date.",
+        "If not found, give the observation date, side or stretch checked and any obstructions. Describe only the area you saw and mark any areas you could not see."
+      ],
+      "missing_fact": "works_location",
+      "catalog_id": "cat_works_location_1.0",
+      "responder_requirement": "首报时亲历同一路口及邻近路段",
+      "evidence_refs": [
+        "o1"
+      ],
+      "informative_branches": [
+        "SAME_CROSSING_RELOCATED",
+        "ORIGINAL_CROSSING_CONFIRMED"
+      ],
+      "fallback_branches": [
+        "NO_REPLY",
+        "WRONG_OR_UNRELATED",
+        "UNVERIFIABLE",
+        "CONFLICT"
+      ]
+    },
+    "reason": "MISSING_REQUIRED_BRANCH DEGRADED_FALLBACK missing=['PARTIAL_SITE_OBSERVATION'] extra=[]",
+    "score": null,
+    "winner": null
+  },
+  "inputs": {
+    "candidates": [
+      {
+        "question_id": "q_works",
+        "zh": "施工期间，这个路口同一处过街设施的实际位置在哪里？",
+        "en": "Where is the same crossing at this junction during construction?",
+        "input_hints_zh": [
+          "找到同一处过街点时，标出坐标或写明路口哪一侧与附近地标，并注明观察日期。",
+          "未找到时，注明观察日期、已查路侧或路段及有无遮挡。只写实际看过的范围，标明未看清区域。"
+        ],
+        "input_hints_en": [
+          "If found, give coordinates or the junction side and nearby landmark, with the observation date.",
+          "If not found, give the observation date, side or stretch checked and any obstructions. Describe only the area you saw and mark any areas you could not see."
+        ],
+        "missing_fact": "works_location",
+        "catalog_id": "cat_works_location_1.0",
+        "responder_requirement": "首报时亲历同一路口及邻近路段",
+        "evidence_refs": [
+          "o1"
+        ],
+        "informative_branches": [
+          "SAME_CROSSING_RELOCATED",
+          "ORIGINAL_CROSSING_CONFIRMED"
+        ],
+        "fallback_branches": [
+          "PARTIAL_SITE_OBSERVATION",
+          "NO_REPLY",
+          "WRONG_OR_UNRELATED",
+          "UNVERIFIABLE",
+          "CONFLICT"
+        ]
+      }
+    ],
+    "full": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "evidence": [
+      "o1"
+    ],
+    "blocked": "HIGH_OBSTRUCTION_RISK"
+  },
+  "computed": {
+    "full_actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "total_cost": 4,
+    "scores": [
+      {
+        "question_id": "q_works",
+        "missing_fact": "works_location",
+        "catalog_id": "cat_works_location_1.0",
+        "evidence_refs": [
+          "o1"
+        ],
+        "difficulty_features": [
+          "date",
+          "identify_same_crossing",
+          "bound_search",
+          "distinguish_temporary_route"
+        ],
+        "difficulty": 4,
+        "min_informative_gain": 1,
+        "fallback_safe": true,
+        "branch_matrix": [
+          {
+            "branch_id": "SAME_CROSSING_RELOCATED",
+            "tier": "INFORMATIVE",
+            "handler": "project",
+            "remaining_actions": [
+              "L0",
+              "T",
+              "R"
+            ],
+            "remaining_cost": 3,
+            "gain": 1
+          },
+          {
+            "branch_id": "ORIGINAL_CROSSING_CONFIRMED",
+            "tier": "INFORMATIVE",
+            "handler": "project",
+            "remaining_actions": [
+              "LN",
+              "T",
+              "R"
+            ],
+            "remaining_cost": 3,
+            "gain": 1
+          },
+          {
+            "branch_id": "PARTIAL_SITE_OBSERVATION",
+            "tier": "DEGRADED_FALLBACK",
+            "handler": "retain_all",
+            "remaining_actions": [
+              "L0",
+              "LN",
+              "T",
+              "R"
+            ],
+            "remaining_cost": 4,
+            "gain": 0
+          },
+          {
+            "branch_id": "NO_REPLY",
+            "tier": "DEGRADED_FALLBACK",
+            "handler": "retain_all",
+            "remaining_actions": [
+              "L0",
+              "LN",
+              "T",
+              "R"
+            ],
+            "remaining_cost": 4,
+            "gain": 0
+          },
+          {
+            "branch_id": "WRONG_OR_UNRELATED",
+            "tier": "DEGRADED_FALLBACK",
+            "handler": "retain_all",
+            "remaining_actions": [
+              "L0",
+              "LN",
+              "T",
+              "R"
+            ],
+            "remaining_cost": 4,
+            "gain": 0
+          },
+          {
+            "branch_id": "UNVERIFIABLE",
+            "tier": "DEGRADED_FALLBACK",
+            "handler": "retain_all",
+            "remaining_actions": [
+              "L0",
+              "LN",
+              "T",
+              "R"
+            ],
+            "remaining_cost": 4,
+            "gain": 0
+          },
+          {
+            "branch_id": "CONFLICT",
+            "tier": "DEGRADED_FALLBACK",
+            "handler": "retain_all",
+            "remaining_actions": [
+              "L0",
+              "LN",
+              "T",
+              "R"
+            ],
+            "remaining_cost": 4,
+            "gain": 0
+          }
+        ],
+        "reason": "HIGH_OBSTRUCTION_RISK"
+      }
+    ],
+    "order": [],
+    "winner": null
+  }
+}
