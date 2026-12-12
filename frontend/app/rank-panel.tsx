@@ -1,17 +1,13 @@
 import type {View} from "./read";
 import type {Score} from "../src/types/contracts";
 
-const labels:Record<string,string>={
-  LOCATED:"同一设施已定位",BOUNDED_NEGATIVE:"完整覆盖后未见",PARTIAL:"仅部分可见",
-  WEAK_NEGATIVE:"笼统称未见",WRONG_OBJECT:"目标不符",CONFLICT:"信息冲突",NO_REPLY:"没有回复",
-  DATE_ONLY:"仅补充日期",SAME_CROSSING_RELOCATED:"同一设施移位",ORIGINAL_CROSSING_CONFIRMED:"确认仍在原点",
-  PARTIAL_SITE_OBSERVATION:"部分现场观察",WRONG_OR_UNRELATED:"对象无关",UNVERIFIABLE:"无法核实",
-};
+import {useState} from "react";
 const features:Record<string,string>={date:"日期",identify_same_crossing:"辨认设施",bound_search:"查找范围",
   distinguish_temporary_route:"分辨临时通道"};
 
 function Matrix({s,view,control}:{s:Score;view:View;control:boolean}) {
   const rank=view.plan.ranking!;
+  const [expanded,toggle]=useState(false);
   const selected=!control && rank.winner===s.question_id;
   return <div className="rank-matrix" data-id={s.question_id}>
     <div className="rank-header">
@@ -22,10 +18,16 @@ function Matrix({s,view,control}:{s:Score;view:View;control:boolean}) {
     <small>{s.question_id}　{ s.difficulty_features.map(k=>features[k]).join(" ＋ ") }　依据
       {s.evidence_refs.map(id=><a key={id} href={"#ref-"+view.proof.links.find(l=>l.observation_id===id)?.segment_id}>{id}</a>)}
     </small>
+    {control && <p>仅补日期，仍需核完全部动作。最低收益未达到 1。</p>}
+    <button className="conditions" type="button" aria-expanded={expanded} onClick={()=>toggle(!expanded)}>
+      {expanded?"收起":"展开"}成立条件与成本复算
+    </button>
     <table aria-label={s.question_id+" 假设分支"}>
       <thead><tr><th>假设答复</th><th>层级</th><th>剩余动作</th><th>成本</th><th>收益</th></tr></thead>
       <tbody>{s.branch_matrix.map(b=><tr key={b.branch_id} data-tier={b.tier} title={b.branch_id}>
-        <td>{labels[b.branch_id]}</td><td>{b.tier==="INFORMATIVE"?"可解":"回退"}</td>
+        <td>{b.name}{expanded && <div className="assumption">
+          {b.condition}<strong>{b.strategy} · {b.total_cost} − {b.remaining_cost} = {b.gain}</strong>
+        </div>}</td><td>{b.tier==="INFORMATIVE"?"可解":"回退"}</td>
         <td>{b.remaining_actions.join(" · ")}</td><td>{b.remaining_cost}</td><td>{b.gain}</td>
       </tr>)}</tbody>
     </table>
@@ -43,6 +45,6 @@ export function RankPanel({view}:{view:View}) {
       {r.diagnostic.map(s=><Matrix key={"control-"+s.question_id} s={s} view={view} control/>)}
       <p>优先取最低收益较高者，同分依次比较较低难度和问句编号。</p>
     </> : <p>未执行候选排序。{r.reason}</p>}
-    <small>{r.rule_version} · {r.reason}</small>
+    <small>{r.rule_version} · {r.matrix_version} · {r.reason}</small>
   </details>;
 }

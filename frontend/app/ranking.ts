@@ -1,4 +1,4 @@
-import {rankRules,configHash,t02Rules,type ActionPlan,type Score,type T02View} from "../src/types/contracts";
+import {matrixRules,rankRules,configHash,t02Rules,type ActionPlan,type Score,type T02View} from "../src/types/contracts";
 
 const same=(x:unknown,y:unknown)=>JSON.stringify(x)===JSON.stringify(y);
 const {catalogs,rules}=rankRules;
@@ -17,7 +17,12 @@ function validScore(s:Score,a:ActionPlan) {
     const drop=fallback?null:rules.discharge[row.branch_id as keyof typeof rules.discharge];
     const expected=a.lines.filter(item=>item.action!==drop);
     const cost=expected.reduce((v,item)=>v+item.cost,0);
-    if (row.tier!==(fallback?"DEGRADED_FALLBACK":"INFORMATIVE") ||
+    const meta=matrixRules.branches[row.branch_id as keyof typeof matrixRules.branches];
+    if (!meta || row.name!==meta.name || row.condition!==meta.condition || row.strategy!==meta.strategy ||
+        row.matrix_version!==matrixRules.version || row.rule_version!==matrixRules.rule_version ||
+        row.question_id!==s.question_id || row.catalog_id!==s.catalog_id ||
+        !same(row.evidence_refs,s.evidence_refs) || row.total_cost!==a.total_cost ||
+        !same(row.full_actions,a.lines.map(x=>x.action)) || row.tier!==(fallback?"DEGRADED_FALLBACK":"INFORMATIVE") ||
         row.handler!==(fallback?"retain_all":"project") ||
         !same(row.remaining_actions,expected.map(x=>x.action)) ||
         row.remaining_cost!==cost || row.gain!==a.total_cost-cost) return false;
@@ -29,7 +34,7 @@ function validScore(s:Score,a:ActionPlan) {
 
 export function matchesRanking(a:ActionPlan,t:T02View) {
   const rank=a.ranking;
-  if (!rank || rank.input_fingerprint!==a.input_fingerprint || rank.note_id!==a.note_id ||
+  if (!rank || rank.matrix_version!==matrixRules.version || rank.input_fingerprint!==a.input_fingerprint || rank.note_id!==a.note_id ||
       rank.cutoff_utc!==a.cutoff_utc || rank.source_tag!==t.gate.source_tag ||
       rank.action_sha256!==configHash || rank.catalog_sha256!==t02Rules.digest ||
       rank.config_sha256!==rankRules.digest || rank.rule_version!==rules.version ||

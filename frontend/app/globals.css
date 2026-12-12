@@ -167,3 +167,14 @@ footer{padding-bottom:20px;flex-wrap:wrap}
  .rank-matrix th:first-child{width:30%}
  .rank-matrix th:nth-child(3){width:28%}
 }
+
+.rank-matrix .conditions{display:block;margin:10px 0 4px;padding:5px 9px;font-size:13px;color:#125b53;background:#f4faf9;border:1px solid #b6d7d2;border-radius:6px}
+.rank-matrix .conditions:hover{background:#e5f5ef}
+.rank-matrix .assumption{max-width:19em;margin:4px 0;font-size:12px;font-weight:400;color:#485d66;line-height:1.55}
+.assumption strong{display:block;margin-top:4px;color:#285c56}
+.rank-matrix table:has(.assumption) th:first-child{width:46%}
+@media(max-width:600px){
+ .rank-matrix table:has(.assumption) th:first-child{width:39%}
+ .rank-matrix table:has(.assumption) th:nth-child(3){width:21%}
+ .rank-matrix table:has(.assumption) td{vertical-align:top}
+}
