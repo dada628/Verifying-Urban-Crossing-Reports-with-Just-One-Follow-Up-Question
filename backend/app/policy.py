@@ -29,7 +29,7 @@ EXAMPLES = {
     5625401: Example("路口过街设施核对", "Avenue Road 与 Outer Circle 交叉口",
                      ("到指定路口核对是否有人行过街设施并记录位置和覆盖范围",), ("过街设施是否存在",)),
     "CN-01": Example("地铁口过街改道", "地铁 3 号口南侧及标注点以东 30 米内",
-                     ("请报料人补充同一设施的位置和观察日期", "回复前保留原点、东侧和施工情况的核验范围"),
+                     ("核对原点与东侧同一设施的位置", "记录观察日期、视线与施工情况"),
                      ("斑马线是否移位", "原点与东侧的可见范围")),
     "CN-02": Example("高校路口标线磨损", "高校北门西侧原标注点",
                      ("到原点核对残留条纹与过街设施的对应关系",), ("现场设施是否仍在使用",)),
@@ -53,7 +53,10 @@ def location_question(chinese):
 def handoff_policy(n, status, visual, plan):
     example = EXAMPLES[n]
     actions, target = list(example.actions), example.target
-    if plan.gate in ("EVIDENCE", "OBSTRUCTION") or (plan.state == "WAIT" and n == "CN-01"):
+    if plan.state == "ASK":
+        actions = ["人工确认补问草稿，未发送前不消耗发问机会", *actions]
+    if plan.gate in ("EVIDENCE", "OBSTRUCTION") or (plan.state == "WAIT" and
+            plan.gate == "CONTINUE" and plan.reason == "T02_NO_VALID_CANDIDATE"):
         limits = "施工围挡、临时行人通道"
         if any(item.reason == "SCAFFOLD" for item in plan.risks):
             limits = "脚手架、施工围挡"

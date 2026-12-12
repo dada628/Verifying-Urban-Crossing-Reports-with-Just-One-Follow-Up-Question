@@ -1,5 +1,6 @@
 """Only server-pinned, time-visible attestations can qualify an observer."""
 from hashlib import sha256
+import re
 from pathlib import Path
 from typing import Literal
 
@@ -80,6 +81,25 @@ def verify_site(r, identity, proof, sector, start):
     return "ELIGIBLE"
 
 
+def safe_projection(r, facts):
+    from ..t01.validation import UNKNOWN, SUMMARIES
+    from ..validator import text_input
+    from ..schemas import canonical_json
+    if not set(facts.unknowns) <= UNKNOWN or any(
+            not re.fullmatch(r"o[1-9][0-9]*", o.id) or o.summary != SUMMARIES.get(o.kind)
+            for o in facts.observations):
+        return False
+    # The general projection can include merged timeline observations. A site-authorized
+    # location request must also pass the original wire checks before any adapter runs.
+    if r.input_fingerprint in PINS:
+        raw = facts.model_dump(exclude={"visual_cues", "obstruction_signal"})
+        try:
+            text_input(r, canonical_json(dict(raw, obstruction_hint=facts.obstruction_signal)))
+        except ValueError:
+            return False
+    return True
+
+
 class AnswerabilityGate:
     @staticmethod
     def check(review, facts, stage):
@@ -90,7 +110,9 @@ class AnswerabilityGate:
         prior = {"DIRECT": "DIRECT_ACTION_IDENTIFIED", "OBSTRUCTION": "HIGH_OBSTRUCTION_RISK",
                  "EVIDENCE": "EVIDENCE_BLOCKED"}
         proof = None
-        if stage in prior:
+        if stage == "EVIDENCE" or not safe_projection(r, facts):
+            reason = "EVIDENCE_BLOCKED"
+        elif stage in prior:
             reason = prior[stage]
         elif stage != "CONTINUE" or facts.scope != "CROSSING" or not any(
                 not o.timeline_only for o in facts.observations):

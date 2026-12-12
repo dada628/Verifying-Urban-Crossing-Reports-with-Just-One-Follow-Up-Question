@@ -11,6 +11,7 @@ const causes: Record<string,string> = {
   EVIDENCE_DEGRADED: "抽取未通过校验，已保留当前截点的可信原文。",
   EVIDENCE_CONFLICT: "图文线索存在差异，请人工核对拍摄时间、位置和视角。",
   KEY_BRANCH_UNVERIFIED: "原位未见过街岛，附近设施与变化原因仍需核实。",
+  T02_NO_VALID_CANDIDATE: "暂无可用补问，请按完整范围人工核验。",
   RESPONDER_UNVERIFIED: "报料人的现场观察范围未核实，暂不追问。",
   HIGH_OBSTRUCTION_RISK: "现场存在遮挡风险，保留全部核验动作。",
   DIRECT_ACTION_IDENTIFIED: "已有明确的现场核查地点，可交由人工复核。",
@@ -140,7 +141,7 @@ function Qualification({view,toggle}:{view:View;toggle:()=>void}) {
     RESPONDER_RANGE_INSUFFICIENT:"观察范围不足", RESPONDER_OBJECT_MISMATCH:"目标对象不一致",
     RESPONDER_TIME_MISMATCH:"观察时段不符",
   };
-  return <section className="qualification" data-reason={g.reason}>
+  return <div className="qualification" data-reason={g.reason}>
     <h2>观察资格<small>已发问 {g.asked_count} / 1</small></h2>
     <p>{explanations[g.reason]}　·　内部候选 {r.candidates.length} 条</p>
     {g.proof && <p>模拟到场 · {g.sector==="east"?"东侧":"周边"} {g.radius_m} 米　<Time utc={g.proof.observed_at}/></p>}
@@ -151,7 +152,7 @@ function Qualification({view,toggle}:{view:View;toggle:()=>void}) {
     <small>离线生成 {r.fixture_calls} 次　在线调用 {r.network_calls} 次　收到答复 {r.replies} 条</small>
     {g.note_id===5598799 && <button className="switch-vision" onClick={toggle}>
       {g.source_tag==="SYNTHETIC_DRILL"?"返回公开原案":"查看合格观察者演练"}</button>}
-  </section>;
+  </div>;
 }
 
 function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {

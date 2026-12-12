@@ -40,6 +40,8 @@ def messages(gate, facts):
     if gate.reason != "ELIGIBLE" or not gate.verified or gate.asked_count or facts.obstruction_signal:
         raise ValueError("T02_BLOCKED")
     # Project typed features, never forward raw text, attachment links, replies or labels.
+    if (gate.note_id, gate.cutoff_utc) != (facts.note_id, facts.cutoff_utc):
+        raise ValueError("T02_SCOPE_MISMATCH")
     observations = [dict(id=o.id, kind=o.kind, east=o.kind == "POSITION_CLUE" and
                          any("往东" in ref.quote for ref in o.refs))
                     for o in facts.observations if not o.timeline_only]
@@ -47,7 +49,7 @@ def messages(gate, facts):
                    source_tag=gate.source_tag, sector=gate.sector, radius_m=gate.radius_m,
                    verified_on_site=gate.verified, asked_count=gate.asked_count, observations=observations,
                    unknowns=facts.unknowns, actions=list(FULL_ACTIONS), rule_version=VERSION,
-                   high_obstruction_risk=False, catalogs=catalogs())
+                   high_obstruction_risk=facts.obstruction_signal, catalogs=catalogs())
     grammar = dict(forms=options(payload), input_hints_zh=ZH, input_hints_en=EN)
     system = TEMPLATE.replace("{{candidate_input_json}}", "下一条用户 JSON")
     system += "\n仅使用许可句对与对应提示，按 refs 绑定证据，requirement 原样填入 responder_requirement。无匹配时不拟问。"
@@ -117,7 +119,11 @@ def recheck(review, facts, stage, data, run_id):
     payload, prompt = messages(gate, facts)
     accepted = receipt.candidates
     body = canonical_json(dict(note_id=review.note_id, candidates=[q.model_dump() for q in accepted]))
-    if (receipt.prompt_hash != sha256_json(prompt) or not receipt.checks
+    if (receipt.prompt_hash != sha256_json(prompt) or not 1 <= len(receipt.checks) <= 3
+            or (receipt.output_hash and not receipt.fixture_calls + receipt.network_calls)
+            or (not receipt.output_hash and (receipt.checks[0].index != -1 or len(receipt.checks) != 1))
+            or (receipt.checks[0].index != -1 and [c.index for c in receipt.checks] != list(range(len(receipt.checks))))
+            or (receipt.checks[0].index == -1 and (accepted or len(receipt.checks) != 1))
             or sum(c.code == "ACCEPTED" for c in receipt.checks) != len(accepted)
             or (accepted and (not receipt.output_hash or receipt.fixture_calls + receipt.network_calls != 1))
             or validate(body, payload)[0] != accepted):
