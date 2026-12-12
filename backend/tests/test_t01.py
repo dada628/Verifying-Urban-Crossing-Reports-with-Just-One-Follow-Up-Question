@@ -236,3 +236,27 @@ def test_simulated_transport_no_network(monkeypatch, mode):
     assert len(requests) == 1 and requests[0]["messages"] == t01.messages(review)
     assert set(json.loads(requests[0]["messages"][1]["content"])) == WIRE
     assert "stub-only" not in str(audit)
+
+@pytest.mark.parametrize("omit", ["claims", "construction", "attachment", "id"])
+def test_no_silent_evidence_loss_or_decision_in_id(omit):
+    review = Snapshots().initial(4927158 if omit == "claims" else 5598799)
+    obj = t01.extract(review, audit={}, data_snapshot="r03.1").model_dump()
+    if omit == "claims":
+        obj.update(scope="OUT_OF_SCOPE", observations=[obj["observations"][-1]])
+    elif omit == "id":
+        obj["observations"][0]["id"] = "DIRECT"
+    else:
+        obj["unknowns"].remove("construction_status" if omit == "construction" else "attachment_content")
+    with pytest.raises(ValueError):
+        validate(review, json.dumps(obj))
+
+
+def test_real_question_shell_is_kept_out_of_the_claim():
+    raw = json.loads(Snapshots().checked("cases/dev_benchmarks/5598799.json"))
+    review = drill(raw["comments"][0]["text"])
+    obj = example()
+    assert validate(review, json.dumps(obj)).observations[0].refs[0].quote == "No crossing here"
+    obj["observations"][0]["refs"][0]["quote"] = review.allowed_segments[0].text
+    with pytest.raises(ValueError):
+        validate(review, json.dumps(obj))
+    assert "191000665" not in t01.messages(Snapshots().initial(5598799))[1]["content"]
