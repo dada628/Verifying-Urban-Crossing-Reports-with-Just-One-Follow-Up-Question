@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 from .t01 import extract
 from .t01.validation import merge
-from .t05 import CAUTION, assess, combine
+from .t05 import CAUTION, assess, combine, VisualReport
 from .schemas import (Decision, Handoff, QuestionCandidate, ReviewInput, ReviewPacket,
                       RuleSignals, evaluate, resolve_state)
 from .schemas.decision import Action, FULL_ACTIONS, Question
@@ -62,9 +62,19 @@ def replay(review: ReviewInput, *, audit=None, data_snapshot="r03.1", live_visio
     audit = {} if audit is None else audit
     text = extract(review, audit=audit, data_snapshot=data_snapshot)
     vision = dict(run_id=audit["run_id"])
-    visual = assess(review, text, audit=vision, live=live_vision, fetch=fetch)
+    facts = merge(text)
+    try:
+        visual = assess(review, text, audit=vision, live=live_vision, fetch=fetch)
+        if visual.model_dump(mode="json") != vision.get("report"):
+            raise ValueError("VISUAL_AUDIT_MISMATCH")
+        review, facts = combine(review, facts, visual)
+    except (ValueError, RuntimeError, OSError):
+        # The image is optional. A rejected merge must not drop the validated T01 packet.
+        visual = VisualReport(**key, input_fingerprint=review.input_fingerprint,
+                              source_tag=review.source_tag.value, mode="live_model" if live_vision else "offline_replay",
+                              origin="UNVERIFIED", status="unavailable", reason="VISUAL_MERGE_REJECTED")
+        vision.update(fallback_code="VISUAL_DEGRADED_TEXT_ONLY", report=visual.model_dump(mode="json"))
     audit["vision"] = vision
-    review, facts = combine(review, merge(text), visual)
     cue_ids = [cue.cue_id for cue in facts.visual_cues]
     support = [o for o in facts.observations if not o.timeline_only]
     segments = {ref.segment_id for o in support for ref in o.refs}

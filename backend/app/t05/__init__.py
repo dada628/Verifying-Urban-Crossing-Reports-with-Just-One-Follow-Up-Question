@@ -15,14 +15,14 @@ from .assets import MARKINGS, RASTERS, ROOT, SCAFFOLD, Skip, binding, local_imag
 from .validation import SYSTEM, validate
 
 BUDGET = 3.0
-CAUTION = "现场注意事项：图像存在盲区，请到场核对未覆盖区域，保留原有核验动作。"
+CAUTION = "现场注意事项　图像存在盲区，请到场核对未覆盖区域，保留原有核验动作。"
 
 
 class VisualReport(SnapshotKey):
     input_fingerprint: Fingerprint
     source_tag: str
     mode: Literal["offline_replay", "live_model"]
-    origin: Literal["NO_ATTACHMENT", "PUBLIC_LINK", "PUBLIC_PHOTO", "DOMAIN_DIAGRAM", "SYNTHETIC_DIAGRAM"]
+    origin: Literal["NO_ATTACHMENT", "PUBLIC_LINK", "PUBLIC_PHOTO", "DOMAIN_DIAGRAM", "SYNTHETIC_DIAGRAM", "UNVERIFIED"]
     status: Literal["absent", "unavailable", "verified"]
     reason: str
     visible_at_utc: Utc | None = None

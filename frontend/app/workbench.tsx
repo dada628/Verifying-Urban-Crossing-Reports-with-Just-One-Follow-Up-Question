@@ -71,7 +71,7 @@ function VisualEvidence({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>vo
         {out.visual_cues.map(c=><p id={"cue-"+c.cue_id} key={c.cue_id} tabIndex={-1}>
           <b>{c.cue_id} · 视觉候选</b>　{c.summary}</p>)}
         <small>局限　{out.image_limitations.join("、")}</small>
-        <small>截点内可见　<Time utc={v.visible_at_utc!}/></small>
+        <small>演练设定可见时间　<Time utc={v.visible_at_utc!}/></small>
       </div>
     </div>}
     {entry.case_id==="5587611" && <button className="switch-vision" onClick={toggle}>
@@ -124,7 +124,8 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
           <details><summary>填答提示与英文原意</summary>{h.question.input_hints_zh.map(t=><p key={t}>{t}</p>)}<p lang="en">{h.question.en}</p></details></div>}
         <h3>下一步动作</h3>
         <ol>{h.next_actions.map((a,i)=><li key={a}><span>{i+1}</span>{a}</li>)}</ol>
-        <h3>完成判据</h3><p>{h.completion_checks.join("、")}</p>
+        <h3>完成判据</h3>
+        {h.completion_checks.map(check=><p key={check} className={check.startsWith("现场注意事项")?"field-note":undefined}>{check}</p>)}
         <h3>未确认项</h3><p>{h.unknowns.join("、")}</p>
         <h3>重开条件</h3><p>{h.reopen_when}</p>
         <div className="refs">原文依据 {h.evidence.map(id=><a href={"#ref-"+id} key={id}>{id}</a>)}</div>

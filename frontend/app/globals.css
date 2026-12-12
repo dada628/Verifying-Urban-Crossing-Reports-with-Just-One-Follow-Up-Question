@@ -72,6 +72,8 @@ footer{padding-bottom:20px;flex-wrap:wrap}
  article,.draft,.state{padding:18px}.notice{grid-column:1/-1}
 }
 
+.draft .field-note{border-left:3px solid #df9d41;background:#fff7e9;color:#854812;padding:9px 12px;margin-top:10px;font-size:14px;line-height:1.65}
+
 .vision{margin-bottom:18px}
 .fallback,.visual-body small{display:block;color:#586e74;line-height:1.65;font-size:13px}
 .fallback{background:#f3f6f7;padding:7px 12px;border-radius:7px}

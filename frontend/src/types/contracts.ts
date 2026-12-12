@@ -220,7 +220,7 @@ export interface VisualReport {
   input_fingerprint: string;
   source_tag: string;
   mode: "offline_replay" | "live_model";
-  origin: "NO_ATTACHMENT" | "PUBLIC_LINK" | "PUBLIC_PHOTO" | "DOMAIN_DIAGRAM" | "SYNTHETIC_DIAGRAM";
+  origin: "NO_ATTACHMENT" | "PUBLIC_LINK" | "PUBLIC_PHOTO" | "DOMAIN_DIAGRAM" | "SYNTHETIC_DIAGRAM" | "UNVERIFIED";
   status: "absent" | "unavailable" | "verified";
   reason: string;
   visible_at_utc?: string | null;
