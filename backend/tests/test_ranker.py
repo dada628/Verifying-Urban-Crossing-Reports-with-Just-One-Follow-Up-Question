@@ -246,3 +246,19 @@ def test_sqlite_rank_and_atomic_failure(local_db):
     with sqlite3.connect(local_db) as db:
         for table in ("review_runs","evidence_runs","action_runs","t01_runs","t02_runs","t05_runs","ranking_runs"):
             assert db.execute("select count(*) from "+table).fetchone()==(1,)
+
+
+def test_reserved_diagnostic_id_is_never_a_winner(scene,monkeypatch):
+    p,a=scene
+    bad=dict(p.candidate.model_dump(), question_id="q_date")
+    monkeypatch.setattr(t02,"fixture",lambda _:canonical_json(dict(note_id=p.review.note_id,candidates=[bad])))
+    result=replay(p.review,audit=a)
+    assert result.decision.question_id is None and result.handoff.state=="WAIT"
+    assert a["t02"]["checks"][0]["code"]=="RESERVED_DIAGNOSTIC_ID"
+    assert not a["plan"]["ranking"]["diagnostic"]
+
+
+def test_repeated_action_cannot_inflate_matrix(scene):
+    scores,_=ranker.compare([scene[0].candidate],["L0","LN","T","R","LN"],["o1"])
+    assert scores[0].min_informative_gain==1
+    assert scores[0].branch_matrix[2].remaining_actions==["L0","LN","T","R"]
