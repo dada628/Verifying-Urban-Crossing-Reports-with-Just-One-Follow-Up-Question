@@ -23,6 +23,56 @@ export interface ActionPlan {
   ranking: Ranking | null;
 }
 
+export interface Assessment {
+  run_id: string;
+  packet: ReviewPacket;
+  proof: Proof;
+  plan: ActionPlan;
+  draft: AssessmentDraft;
+  revision: number;
+  draft_fingerprint: string;
+  rule_version: string;
+  prompt_version: string;
+  text_attempts: number;
+  vision_status: string;
+  t02_fixture_calls: number;
+}
+
+export interface AssessmentDraft {
+  handoff: Handoff;
+  reviewer_note: string;
+}
+
+export interface AssessmentLockReceipt {
+  lock_id: string;
+  session_id: string;
+  note_id: number | string;
+  cutoff_utc: string;
+  input_fingerprint: string;
+  draft_fingerprint: string;
+  rule_version: string;
+  prompt_version: string;
+  revision: number;
+  run_id: string;
+  locked_utc: string;
+  record_hash: string;
+  source_tag: string;
+  object_refs: Array<string>;
+}
+
+export interface AssessmentLockRequest {
+  event_id: string;
+  expected_revision: number;
+  input_fingerprint: string;
+  draft: AssessmentDraft;
+}
+
+export interface AssessmentView {
+  current: Assessment;
+  receipt: AssessmentLockReceipt | null;
+  digest: string;
+}
+
 export interface Attachment {
   url: string;
   status: "not_verified" | "verified" | "unavailable";
@@ -92,6 +142,21 @@ export interface Decision {
   visual_support_refs: Array<string>;
 }
 
+export interface Difference {
+  field: string;
+  before: Array<string>;
+  after: Array<string>;
+  reason: string;
+  refs: Array<string>;
+}
+
+export interface EditAssessment {
+  event_id: string;
+  expected_revision: number;
+  input_fingerprint: string;
+  reviewer_note: string;
+}
+
 export interface EvidenceRef {
   segment_id: string;
   quote: string;
@@ -121,6 +186,19 @@ export interface Handoff {
   reopen_when: string;
   reason_codes: Array<string>;
   question: Question | null;
+}
+
+export interface HistoryDiff {
+  changes: Array<Difference>;
+  added_actions: Array<string>;
+  retained_actions: Array<string>;
+  withdrawn_actions: Array<string>;
+  restored_actions: Array<string>;
+  before_cost: number;
+  after_cost: number;
+  cost_delta: number;
+  inputs: Array<string>;
+  drafts: Array<string>;
 }
 
 export interface Link {
@@ -344,6 +422,22 @@ export interface ReplyView {
 
 export interface Responder {
   observation_capability: "unknown" | "verified" | "verified_on_site" | "unavailable";
+}
+
+export interface RevealRequest {
+  event_id: string;
+  expected_revision: number;
+  input_fingerprint: string;
+  draft: AssessmentDraft;
+  receipt: AssessmentLockReceipt;
+}
+
+export interface RevealResult {
+  receipt: AssessmentLockReceipt;
+  original: Assessment;
+  later: Assessment;
+  diff: HistoryDiff;
+  digest: string;
 }
 
 export interface ReviewInput {

@@ -6,6 +6,7 @@ from pathlib import Path
 
 from pydantic import TypeAdapter
 from backend.app.workflow.machine import WorkflowView
+from backend.app.disclosure.contracts import AssessmentView, AssessmentLockRequest, EditAssessment, RevealRequest, RevealResult
 from backend.app.t03.contracts import ReplyView, Submission, LockRequest
 from backend.app.t05 import VisualReport
 from backend.app.t02 import T02View
@@ -22,7 +23,7 @@ from backend.app.schemas import (
 )
 
 TARGET = Path(__file__).resolve().parents[1] / "frontend/src/types/contracts.ts"
-ROOTS = (WorkflowView | ReplyView | Submission | LockRequest | ReviewPacket | QuestionCandidates | ReplyExtraction | TextExtraction |
+ROOTS = (AssessmentView | AssessmentLockRequest | EditAssessment | RevealRequest | RevealResult | WorkflowView | ReplyView | Submission | LockRequest | ReviewPacket | QuestionCandidates | ReplyExtraction | TextExtraction |
          VisualExtraction | ReplayEvent | LockReceipt | RunAudit | VisualReport | Proof | ActionPlan | T02View)
 
 
