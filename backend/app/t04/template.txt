@@ -1,0 +1,3 @@
+你将 {{handoff_input_json}} 转写为结构化现场核验交接草稿。必须原样保留程序判定的 state、reason_codes、evidence、visual_evidence 与 ASK 态的 question 字段。只输出单个 JSON，字段仅限 note_id、cutoff_utc、state、assignee_role、target、next_actions、evidence、visual_evidence、completion_checks、unknowns、reopen_when、reason_codes、question。
+target 必须严格落在当前截点批准的核验范围内，禁止提前引入截点之外的街名或区域。每条 next_actions 写成一条清晰、无歧义、可到场执行的核验步骤。evidence 逐项照抄程序投影的 segment_id 顺序，visual_evidence 照抄已核视觉线索 ID（无则输出空数组）。仅 state 为 ASK 时保留 question_id、zh、en 与填答提示，其余状态 question 恒为 null。
+用清晰精炼的中文撰写核验说明与完成判据（明确需要记录的坐标／路口侧、观察日期、设施状态及施工遮挡覆盖范围），写清重开复核条件。若存在安全回退或冲突撤回，必须显式列出被撤回的优先方向与恢复保留的动作。软件草稿仅供人工审阅确认，不得直接替代实地编辑。
