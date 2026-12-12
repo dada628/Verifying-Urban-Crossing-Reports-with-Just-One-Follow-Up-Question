@@ -3,6 +3,7 @@ from dataclasses import dataclass
 
 from .t01 import extract
 from .t01.validation import merge
+from .t05 import CAUTION, assess, combine
 from .schemas import (Decision, Handoff, QuestionCandidate, ReviewInput, ReviewPacket,
                       RuleSignals, evaluate, resolve_state)
 from .schemas.decision import Action, FULL_ACTIONS, Question
@@ -54,15 +55,22 @@ def location_question(chinese):
         fallback_branches=["PARTIAL", "WEAK_NEGATIVE", "WRONG_OBJECT", "CONFLICT", "NO_REPLY"])
 
 
-def replay(review: ReviewInput, *, audit=None, data_snapshot="r03.1") -> ReviewPacket:
+def replay(review: ReviewInput, *, audit=None, data_snapshot="r03.1", live_vision=False, fetch=False) -> ReviewPacket:
     n = review.note_id
     example = EXAMPLES[n]
     key = dict(note_id=n, cutoff_utc=review.cutoff_utc)
-    facts = merge(extract(review, audit={} if audit is None else audit, data_snapshot=data_snapshot))
+    audit = {} if audit is None else audit
+    text = extract(review, audit=audit, data_snapshot=data_snapshot)
+    vision = dict(run_id=audit["run_id"])
+    visual = assess(review, text, audit=vision, live=live_vision, fetch=fetch)
+    audit["vision"] = vision
+    review, facts = combine(review, merge(text), visual)
+    cue_ids = [cue.cue_id for cue in facts.visual_cues]
     support = [o for o in facts.observations if not o.timeline_only]
     segments = {ref.segment_id for o in support for ref in o.refs}
     rules = RuleSignals(evidence_status="usable", direct_action=example.direct,
-                        high_obstruction_risk=example.obstruction, fallback_received=None)
+                        high_obstruction_risk=example.obstruction or visual.visual_obstruction_signal,
+                        fallback_received=None)
     q = location_question(n == "CN-01") if n in (5598799, "CN-01") else None
     state, reason = resolve_state(review, facts, rules, q)
     shared = dict(**key, state=state, next_actions=list(example.actions), reason_codes=[reason])
@@ -71,9 +79,12 @@ def replay(review: ReviewInput, *, audit=None, data_snapshot="r03.1") -> ReviewP
                         pending_actions=[example.direct] if example.direct else list(FULL_ACTIONS),
                         withdrawn_action_ids=[], question_id=question.question_id if question else None,
                         branch_matrix=evaluate(q) if q else [], support_refs=[o.id for o in support],
-                        visual_support_refs=[])
+                        visual_support_refs=cue_ids)
+    checks = ["逐处留可回查位置、观察日期、设施状态和施工可见性"]
+    if visual.visual_obstruction_signal:
+        checks.append(CAUTION)
     draft = Handoff(**shared, assignee_role="现场巡检员" if isinstance(n, str) else "可到场的 OSM 编辑者",
                     target=example.target, evidence=[s.segment_id for s in review.allowed_segments if s.segment_id in segments],
-                    visual_evidence=[], completion_checks=["逐处留可回查位置、观察日期、设施状态和施工可见性"],
+                    visual_evidence=cue_ids, completion_checks=checks,
                     unknowns=list(example.unknowns), reopen_when="收到可核验的地点、对象及观察时间后复核", question=question)
     return ReviewPacket(review=review, extraction=facts, candidate=q, signals=rules, decision=decision, handoff=draft)
