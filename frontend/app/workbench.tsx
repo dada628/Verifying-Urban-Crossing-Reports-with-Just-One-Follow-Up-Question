@@ -41,10 +41,10 @@ function TextEvidence({view}:{view:View}) {
   const {snapshot,extraction:t}=view;
   return <details className="t01">
     <summary>逐字核对 · {t.observations.length} 条观察
-      <span>{t.obstruction_hint ? "有遮挡线索" : "未提及明确遮挡"}</span>
+      <span>{t.obstruction_hint ? "有遮挡线索" : view.proof.manual ? "遮挡情况待核" : "未提及明确遮挡"}</span>
     </summary>
     {t.observations.map(o=><div key={o.id} data-kind={o.kind}>
-      <b>{o.id} · {levels[o.source_level]}</b>　{kinds[o.kind]}
+      <b>{o.id} · {levels[o.source_level]}</b>　{view.proof.manual ? "冻结原文，待人工核验" : kinds[o.kind]}
       {o.refs.map((ref,i)=>{
         const seg=snapshot.allowed_segments.find(s=>s.segment_id===ref.segment_id)!;
         return <a href={"#ref-"+seg.segment_id} key={i}>

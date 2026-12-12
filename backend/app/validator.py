@@ -263,14 +263,17 @@ def approved_scope(review):
 
 def manual_text(review):
     """Only re-project verified raw text. Preserve no model prose, IDs or suggestions."""
+    from .t01.validation import OBSTRUCTION
     observations = []
+    blocked = False
     for s in review.allowed_segments:
         if s.event in ("hidden", "recorded_edit", "reopened") or not s.text.strip():
             continue
+        blocked |= bool(OBSTRUCTION.search(s.text))
         observations.append(dict(id=f"o{len(observations)+1}", kind="OTHER", source_level="REPORTER_CLAIM",
                                  summary="冻结原文，待人工核验", refs=[dict(segment_id=s.segment_id, quote=s.text)]))
     return TextExtraction(note_id=review.note_id, cutoff_utc=review.cutoff_utc, scope="UNKNOWN",
-                          observations=observations, obstruction_hint=False,
+                          observations=observations, obstruction_hint=blocked,
                           unknowns=["nearby_identity", "site_visibility", "construction_status"])
 
 
