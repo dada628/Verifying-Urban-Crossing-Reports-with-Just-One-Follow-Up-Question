@@ -14,7 +14,7 @@ const causes: Record<string,string> = {
   RESPONDER_UNVERIFIED: "报料人的现场观察范围未核实，暂不追问。",
   HIGH_OBSTRUCTION_RISK: "现场存在遮挡风险，保留全部核验动作。",
   DIRECT_ACTION_IDENTIFIED: "已有明确的现场核查地点，可交由人工复核。",
-  QUESTION_WORTH_ASKING: "位置仍不明确，向近期到场的报料人补问一次。",
+  QUESTION_WORTH_ASKING: "观察资格通过，已拟好一条位置补问，等待人工确认。",
 };
 const icons = {
   queue:"M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3",
@@ -131,6 +131,29 @@ function ActionLedger({view}:{view:View}) {
   </div>;
 }
 
+function Qualification({view,toggle}:{view:View;toggle:()=>void}) {
+  const r=view.t02, g=r.gate;
+  const explanations:Record<string,string>={
+    ELIGIBLE:"已核对演练凭据", RESPONDER_CAPABILITY_UNKNOWN:"缺少本人到场依据",
+    HIGH_OBSTRUCTION_RISK:"遮挡风险高，暂停补问", DIRECT_ACTION_IDENTIFIED:"已有明确动作，跳过补问",
+    EVIDENCE_BLOCKED:"证据待人工复核", NO_ANSWER_BUDGET:"发问次数已用尽",
+    RESPONDER_RANGE_INSUFFICIENT:"观察范围不足", RESPONDER_OBJECT_MISMATCH:"目标对象不一致",
+    RESPONDER_TIME_MISMATCH:"观察时段不符",
+  };
+  return <section className="qualification" data-reason={g.reason}>
+    <h2>观察资格<small>已发问 {g.asked_count} / 1</small></h2>
+    <p>{explanations[g.reason]}　·　内部候选 {r.candidates.length} 条</p>
+    {g.proof && <p>模拟到场 · {g.sector==="east"?"东侧":"周边"} {g.radius_m} 米　<Time utc={g.proof.observed_at}/></p>}
+    <code>{g.reason}</code>
+    {r.candidates.map(q=><p key={q.question_id}>{q.question_id} · 校验通过　{q.evidence_refs.map(id=>
+      <a key={id} href={"#ref-"+view.proof.links.find(l=>l.observation_id===id)?.segment_id}>{id}</a>)}</p>)}
+    {r.checks.filter(c=>c.code!=="ACCEPTED").map(c=><code key={c.index}>已拦截 · {c.code}</code>)}
+    <small>离线生成 {r.fixture_calls} 次　在线调用 {r.network_calls} 次　收到答复 {r.replies} 条</small>
+    {g.note_id===5598799 && <button className="switch-vision" onClick={toggle}>
+      {g.source_tag==="SYNTHETIC_DRILL"?"返回公开原案":"查看合格观察者演练"}</button>}
+  </section>;
+}
+
 function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
   const {snapshot:s,handoff:h}=view;
   const {lat,lon}=s.coordinates;
@@ -140,7 +163,9 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
   async function copy() {
     try {
       await navigator.clipboard.writeText(["#"+entry.case_id, entry.source_tag,entry.mode,h.cutoff_utc,
-        h.state+" · "+stateLabels[h.state],view.proof.error,h.assignee_role,h.target,h.question?.zh,...h.next_actions,
+        h.state+" · "+stateLabels[h.state],view.proof.error,h.assignee_role,h.target,
+        ...(h.question?["补问草稿 · 未发送",h.question.zh,...h.question.input_hints_zh,h.question.en,...h.question.input_hints_en]:[]),
+        ...h.next_actions,
         "待核工作量 "+view.plan.total_cost+" 单元 · "+view.plan.rule_version+" · "+view.plan.reason,
         ...view.plan.lines.map(l=>l.action+" "+task(l)+" × "+l.cost),
         ...view.plan.risks.map(r=>riskNames[r.reason]+" · "+(r.cue_id??r.segment_id)),
@@ -164,6 +189,7 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
         </section>)}</div>
       <TextEvidence key={view.cache_key} view={view}/>
       <VisualEvidence entry={entry} view={view} toggle={toggle}/>
+      <Qualification view={view} toggle={toggle}/>
       {opened && <ActionLedger view={view}/>}
       <div className="location">
         <h2><Icon name="pin"/>{demo?"模拟坐标":"报错坐标"}<small>{lat}, {lon}</small></h2>
@@ -184,8 +210,10 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
       {opened && <div className="draft">
         <h2>人工核验草稿<button className="copy" onClick={copy}><Icon name="copy"/>{copied||"复制草稿"}</button></h2>
         <dl><dt>接手人</dt><dd>{h.assignee_role}</dd><dt>核验范围</dt><dd>{h.target}</dd></dl>
-        {h.question && <div className="question"><strong>唯一补问</strong><p>{h.question.zh}</p>
-          <details><summary>填答提示与英文原意</summary>{h.question.input_hints_zh.map(t=><p key={t}>{t}</p>)}<p lang="en">{h.question.en}</p></details></div>}
+        {h.question && <div className="question"><strong>唯一补问草稿 · 未发送</strong><p>{h.question.zh}</p>
+          {h.question.input_hints_zh.map(t=><p className="hint" key={t}>{t}</p>)}
+          <details><summary>英文问句与填答提示</summary><p lang="en">{h.question.en}</p>
+            {h.question.input_hints_en.map(t=><p className="hint" lang="en" key={t}>{t}</p>)}</details></div>}
         <h3>下一步动作</h3>
         <ol>{h.next_actions.map((a,i)=><li key={a}><span>{i+1}</span>{a}</li>)}</ol>
         <h3>完成判据</h3>
@@ -241,9 +269,9 @@ export default function Workbench({entries,initial,issue}:{entries:Entry[];initi
             </button>)}</div>)}
       </nav>
       {entry && view ? <Detail key={routeId(entry)} entry={entry} view={view} toggle={()=>{
-        const original=entries.find(x=>x.case_id==="5587611")!;
+        const original=entries.find(x=>x.case_id===entry.case_id)!;
         select(entry.source_tag==="SYNTHETIC_DRILL" ? original :
-          {...original,source_tag:"SYNTHETIC_DRILL",title:"施工遮挡 · 独立演练"});
+          {...original,source_tag:"SYNTHETIC_DRILL",title:entry.case_id==="5598799"?"观察资格 · 合成演练":"施工遮挡 · 独立演练"});
       }}/> :
         <div className="notice" role={error?"alert":"status"}>
           <h2>{entry?"#"+entry.case_id:"案例目录"}　{error?"读取失败":"正在读取快照与草稿…"}</h2>

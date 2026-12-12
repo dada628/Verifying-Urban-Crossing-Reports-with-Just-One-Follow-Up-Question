@@ -1,9 +1,44 @@
 import type { ReviewInput, Handoff, TextExtraction, VisualReport, Proof } from "../src/types/contracts";
-import { actionRules, configHash, type ActionPlan } from "../src/types/contracts";
+import { actionRules, configHash, t02Rules, type T02View, type ActionPlan } from "../src/types/contracts";
 
 type Badge = { source_tag: ReviewInput["source_tag"]; mode: "offline_replay" };
 export type Entry = Badge & {case_id: string; checkpoint: string; title: string};
-export type View = {snapshot: ReviewInput; handoff: Handoff; extraction: TextExtraction; vision: VisualReport; proof:Proof; plan:ActionPlan; draft_fingerprint: string; cache_key: string};
+export type View = {snapshot: ReviewInput; handoff: Handoff; extraction: TextExtraction; vision: VisualReport; proof:Proof; plan:ActionPlan; t02:T02View; draft_fingerprint: string; cache_key: string};
+
+function matchesGate(s:ReviewInput,h:Handoff,a:ActionPlan,r:T02View,t:TextExtraction) {
+  const g=r?.gate, proof=g?.proof, same=(x:unknown,y:unknown)=>JSON.stringify(x)===JSON.stringify(y);
+  if (!g || r.mode!=="offline_replay" || r.network_calls!==0 || r.sent!==0 || r.replies!==0 ||
+      r.catalog_hash!==t02Rules.digest || g.input_fingerprint!==s.input_fingerprint ||
+      g.source_tag!==s.source_tag || g.cutoff_utc!==s.cutoff_utc || g.note_id!==s.note_id ||
+      g.asked_count!==s.asked_count || g.remaining!==1-s.asked_count || !same(g.declared,s.responder_context)) return false;
+  const prior={EVIDENCE:"EVIDENCE_BLOCKED",DIRECT:"DIRECT_ACTION_IDENTIFIED",OBSTRUCTION:"HIGH_OBSTRUCTION_RISK",CONTINUE:""}[a.gate];
+  if ((prior && g.reason!==prior) || (g.reason==="ELIGIBLE")!==!!(g.verified && g.remaining && !prior)) return false;
+  if (g.reason!=="ELIGIBLE") return !h.question && !r.candidates.length && !r.fixture_calls && !r.prompt_hash && !r.checks.length;
+  const east=t.observations.some(o=>o.kind==="POSITION_CLUE" && o.refs.some(x=>x.quote.includes("往东")));
+  if (!proof || !proof.on_site || !proof.can_identify || proof.observed_at<g.window_start ||
+      proof.observed_at>proof.visible_at || proof.visible_at>s.cutoff_utc || proof.note_id!==s.note_id ||
+      proof.cutoff_utc!==s.cutoff_utc || proof.source_tag!==s.source_tag || proof.input_fingerprint!==s.input_fingerprint ||
+      !["verified","verified_on_site"].includes(g.declared.observation_capability) ||
+      !same(proof.coordinates,s.coordinates) || !same(proof.object_refs,s.object_refs) ||
+      g.sector!==(east?"east":"around") || (proof.sector!=="around" && proof.sector!==g.sector) ||
+      proof.radius_m<g.radius_m || g.radius_m!==30 || !r.prompt_hash || r.candidates.length>3 ||
+      r.checks.filter(x=>x.code==="ACCEPTED").length!==r.candidates.length ||
+      new Set(r.candidates.map(q=>q.question_id)).size!==r.candidates.length ||
+      new Set(r.candidates.map(q=>q.missing_fact)).size!==r.candidates.length) return false;
+  if (r.candidates.length===0) return !h.question && h.state==="WAIT";
+  const candidate=r.candidates[0], draft=h.question;
+  if (r.fixture_calls!==1 || !r.output_hash || !!draft!==(r.candidates.length===1) ||
+      (draft && (draft.question_id!==candidate.question_id || draft.zh!==candidate.zh || draft.en!==candidate.en ||
+      !same(draft.input_hints_zh,candidate.input_hints_zh) || !same(draft.input_hints_en,candidate.input_hints_en)))) return false;
+  const required=t.observations.filter(o=>o.kind==="REPORTED_ABSENCE" || o.kind==="WORKS_CLUE" ||
+    (o.kind==="POSITION_CLUE" && o.refs.some(x=>x.quote.includes("往东")))).map(o=>o.id);
+  return r.candidates.every(q=>q.evidence_refs.length===required.length &&
+    required.every(id=>q.evidence_refs.includes(id) && a.support_refs.includes(id)) &&
+    same(q.input_hints_zh,t02Rules.zh) && same(q.input_hints_en,t02Rules.en) &&
+    t02Rules.forms.some(f=>f.sector===g.sector && f.catalog===q.catalog_id && f.missing_fact===q.missing_fact &&
+      f.zh===q.zh && f.en===q.en && same([...f.INFORMATIVE].sort(),[...q.informative_branches].sort()) &&
+      same([...f.DEGRADED_FALLBACK].sort(),[...q.fallback_branches].sort())));
+}
 
 function matchesPlan(s:ReviewInput,h:Handoff,p:Proof,v:VisualReport,t:TextExtraction,a:ActionPlan) {
   if (!a || a.rule_version!==actionRules.rule_version || a.config_sha256!==configHash ||
@@ -46,7 +81,7 @@ function matchesChain(s:ReviewInput,h:Handoff,t:TextExtraction,p:Proof) {
 }
 
 export function routeId(entry: Entry) {
-  return entry.source_tag === "SYNTHETIC_DRILL" ? "5587611-drill" : entry.case_id;
+  return entry.source_tag === "SYNTHETIC_DRILL" ? entry.case_id+"-drill" : entry.case_id;
 }
 
 function matchesImage(s: ReviewInput, h: Handoff, v: VisualReport) {
@@ -96,13 +131,13 @@ export async function read(entry: Entry, signal?: AbortSignal): Promise<View> {
         seg.segment_id === ref.segment_id && (ref.quote.trim() ? seg.text.includes(ref.quote) :
           o.kind === "NOTE_STATUS_EVENT" && !seg.text && !ref.quote && ["closed","reopened"].includes(seg.event))))) ||
       !matchesChain(s,h,t,b.proof) || !matchesImage(s,h,b.vision) || !matchesPlan(s,h,b.proof,b.vision,t,b.plan) ||
-      !a.cache_key || a.cache_key !== b.cache_key ||
+      !matchesGate(s,h,b.plan,b.t02,t) || !a.cache_key || a.cache_key !== b.cache_key ||
       s.input_fingerprint !== b.input_fingerprint || s.source_tag !== entry.source_tag ||
       [a,b,entry].some(x => x.mode !== "offline_replay" || x.source_tag !== s.source_tag) ||
       !h.evidence.every(id => s.allowed_segments.some(segment => segment.segment_id === id))) {
     throw new Error("MISMATCH");
   }
-  return {snapshot:s, handoff:h, extraction:t, vision:b.vision, proof:b.proof, plan:b.plan, draft_fingerprint:b.draft_fingerprint,cache_key:a.cache_key};
+  return {snapshot:s, handoff:h, extraction:t, vision:b.vision, proof:b.proof, plan:b.plan, t02:b.t02, draft_fingerprint:b.draft_fingerprint,cache_key:a.cache_key};
 }
 
 export function message(error: unknown) {

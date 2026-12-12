@@ -59,6 +59,13 @@ li{display:flex;gap:9px;margin-top:8px}
 li span{background:#ddf4ec;border-radius:50%;min-width:22px;height:22px;text-align:center;color:#076655;font-weight:600}
 .question{margin-top:14px;background:#f0f5ff;padding:13px 15px;border-radius:8px;color:#244e90}
 .question p{margin-top:6px}.question summary{font-size:13px;margin-top:8px}
+.qualification{margin:16px 0;padding:15px 17px;border-radius:10px;background:#f3f7f7;overflow-wrap:anywhere;color:#385556}
+.qualification h2{margin:0 0 8px;font-size:16px;display:flex;align-items:center;justify-content:space-between}
+.qualification p{font-size:14px;line-height:1.65;margin:4px 0}
+.qualification code,.qualification small{display:block;font-size:12px;color:#50666d;margin-top:5px}
+.qualification a{color:#12695d;padding:0 5px;text-decoration:underline}
+.qualification[data-reason=ELIGIBLE]{background:#e9f7f2}
+.question .hint{font-size:13px;line-height:1.6;color:#385174;padding-left:10px;border-left:2px solid #b6caf0}
 .refs{margin-top:17px;color:#546e76;font-size:13px}
 .trace{border-top:1px solid #e3eaea;margin-top:16px;padding-top:14px;overflow-wrap:anywhere}
 .trace p{margin-top:8px}.trace code{font-size:12px}
