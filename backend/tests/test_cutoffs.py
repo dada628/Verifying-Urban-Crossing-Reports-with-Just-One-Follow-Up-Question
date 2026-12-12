@@ -192,3 +192,19 @@ def test_cache_key_dimensions():
 def test_no_report_before_publication():
     with pytest.raises(ValueError, match="NO_VISIBLE_REPORT"):
         SnapshotBuilder(audit_history(Snapshots(), 4927158)).build("2025-08-24T11:50:44Z")
+
+
+def test_backdating_both_clocks_cannot_publish_c4():
+    history = audit_history(Snapshots(), 4927158)
+    comment = next(c for c in history.comments if c.source_id == "c4")
+    comment.occurred_at_utc = comment.visible_at_utc = A
+    with pytest.raises(ValueError, match="SOURCE_TIME_MISMATCH"):
+        SnapshotBuilder(history).build(A)
+
+
+def test_unknown_capture_time_is_pending():
+    history = audit_history(Snapshots(), 4927158)
+    history.photos[0].captured_at_utc = None
+    builder = SnapshotBuilder(history)
+    assert not builder.build(A).attachment_refs
+    assert builder.pending[history.photos[0].attachment.url] == "TIME_UNKNOWN"
