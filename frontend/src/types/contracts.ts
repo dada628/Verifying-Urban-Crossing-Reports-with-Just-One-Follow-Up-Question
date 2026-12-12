@@ -114,6 +114,7 @@ export interface Observation {
 }
 
 export interface Proof {
+  pending_actions: Array<"L0" | "LN" | "T" | "R">;
   support_refs: Array<string>;
   links: Array<Link>;
   visual_support_refs: Array<string>;

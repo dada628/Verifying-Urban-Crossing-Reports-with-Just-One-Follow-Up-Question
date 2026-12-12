@@ -144,6 +144,7 @@ def check_plan(packet, audit, proof):
             or candidate != packet.candidate or plan.support_refs != proof.support_refs
             or proof.manual != (audit["result"] == "REJECTED")
             or plan.state != packet.decision.state or plan.reason != packet.decision.reason_codes[0]
+            or proof.pending_actions != packet.decision.pending_actions
             or [line.action for line in plan.lines] != packet.decision.pending_actions):
         raise ValueError("ACTION_PLAN_MISMATCH")
     return plan

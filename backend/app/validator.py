@@ -6,7 +6,7 @@ from pydantic import ValidationError
 
 from .schemas import ReviewInput, ReviewPacket, TextExtraction, VisualCue, VisualExtraction, canonical_json
 from .schemas.common import Contract, Id, Utc
-from .schemas.decision import FULL_ACTIONS
+from .schemas.decision import Actions, FULL_ACTIONS
 from .action_costs import spatial_action
 
 
@@ -27,6 +27,7 @@ class Link(Contract):
 
 
 class Proof(Contract):
+    pending_actions: Actions
     support_refs: list[Id]
     links: list[Link]
     visual_support_refs: list[Id]
@@ -344,7 +345,7 @@ def certify(expected, packet, *, text, visual, actions, direct, issue=None, atte
         ReviewPacket.model_validate(packet)
     except ValueError:
         raise Rejected("DECISION_OVERRIDE", "decision", 5) from None
-    return Proof(support_refs=decision.support_refs, links=links, visual_support_refs=cues,
+    return Proof(pending_actions=required, support_refs=decision.support_refs, links=links, visual_support_refs=cues,
                  error=issue["code"] if issue else None, field=issue["path"] if issue else None,
                  attempts=attempts, manual=manual, distance_m=distance_m)
 

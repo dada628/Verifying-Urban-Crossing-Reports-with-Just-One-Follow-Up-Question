@@ -102,7 +102,7 @@ const [origin,nearby]=actionRules.actions;
 function task(line:ActionLine) {
   const unit=actionRules.actions.find(u=>u.id===line.action)!;
   const scope = unit.id==="L0" ? "（≤ "+origin.max_m+" 米）" :
-    unit.id==="LN" ? "（>"+origin.max_m+" 至 "+nearby.max_m+" 米）" : "";
+    unit.id==="LN" ? "（大于 "+origin.max_m+" 米，至多 "+nearby.max_m+" 米）" : "";
   return unit.task+scope;
 }
 
@@ -111,7 +111,7 @@ function ActionLedger({view}:{view:View}) {
   const gates={DIRECT:"核验地点明确",OBSTRUCTION:"遮挡风险高，暂缓补问",
     EVIDENCE:p.manual?"抽取失效，转人工":"图文冲突，转人工",CONTINUE:"进入补问条件检查"};
   const refs=a.direct_refs.length ? a.direct_refs : a.support_refs;
-  return <section className="ledger" data-gate={a.gate}>
+  return <div className="ledger" data-gate={a.gate}>
     <h2><Icon name="queue"/>核验动作<small>合计 <b>{a.total_cost}</b> 个工作单元</small></h2>
     {a.lines.map(l=><div className="unit" key={l.action} data-action={l.action}>
       <code>{l.action}</code><span>{task(l)}</span><strong>× {l.cost}</strong>
@@ -128,7 +128,7 @@ function ActionLedger({view}:{view:View}) {
       <p>{a.lines.map(l=>l.action+" × "+l.cost).join(" + ")} = {a.total_cost}。同一动作只计一次，数值表示核验工作量。</p>
       <code>{a.reason}</code><code>{a.config_sha256}</code>
     </details>
-  </section>;
+  </div>;
 }
 
 function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {

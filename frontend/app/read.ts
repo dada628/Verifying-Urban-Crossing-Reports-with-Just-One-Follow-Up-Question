@@ -14,7 +14,8 @@ function matchesPlan(s:ReviewInput,h:Handoff,p:Proof,v:VisualReport,t:TextExtrac
   const stage = p.manual || p.error==="EVIDENCE_CONFLICT" ? "EVIDENCE" :
     direct ? "DIRECT" : a.high_obstruction_risk ? "OBSTRUCTION" : "CONTINUE";
   const ids=a.lines.map(x=>x.action);
-  return a.gate===stage && (stage!=="OBSTRUCTION" || (h.state==="WAIT" && a.reason==="HIGH_OBSTRUCTION_RISK")) &&
+  return JSON.stringify(ids)===JSON.stringify(p.pending_actions) &&
+    a.gate===stage && (stage!=="OBSTRUCTION" || (h.state==="WAIT" && a.reason==="HIGH_OBSTRUCTION_RISK")) &&
     (direct ? ids.length===1 && ["L0","LN"].includes(ids[0]) :
       JSON.stringify(ids)===JSON.stringify(actionRules.actions.map(u=>u.id))) &&
     a.lines.every(l=>actionRules.actions.some(u=>u.id===l.action && u.cost===l.cost)) &&
