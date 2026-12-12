@@ -1,16 +1,18 @@
-"""M1 deterministic examples. Text and rules are explicitly curated for the frozen first views."""
+"""Replay validated evidence and deliver only server-certified actions."""
 from threading import Thread
 from time import monotonic
 from uuid import uuid4
 
 from .t01 import extract
 from .t01.validation import locate, merge
-from .validator import (Rejected, approved_scope, certify, check_run, conflict, manual_text, normalize)
+from .validator import (Rejected, approved_scope, certify, check_run, manual_text, normalize)
 from .t05 import assess, combine, VisualReport
 from .schemas import (Decision, Handoff, ReviewInput, ReviewPacket,
-                      RuleSignals, evaluate, resolve_state)
+                      evaluate)
 from .policy import EXAMPLES, location_question, handoff_policy
-from .schemas.decision import FULL_ACTIONS, Question
+from .routing import route
+from .action_costs import VERSION
+from .schemas.decision import Question
 
 
 TEXT_BUDGET = 8.0
@@ -70,7 +72,7 @@ def guarded_text(review, audit, data_snapshot, live, deadline, run_id):
     audit.setdefault("text_model_id", None)
     audit.setdefault("vision_model_id", None)
     audit.setdefault("prompt_version", "t01-1.0")
-    audit.setdefault("rule_version", "crossing-rule-1.0")
+    audit.setdefault("rule_version", VERSION)
     return manual_text(review)
 
 
@@ -80,7 +82,6 @@ def replay(review: ReviewInput, *, audit=None, data_snapshot="r03.1", live_visio
     frozen = review
     run_id = run_id or uuid4().hex
     n = review.note_id
-    example = EXAMPLES[n]
     key = dict(note_id=n, cutoff_utc=review.cutoff_utc)
     audit = {} if audit is None else audit
     audit.clear()
@@ -111,19 +112,16 @@ def replay(review: ReviewInput, *, audit=None, data_snapshot="r03.1", live_visio
     cue_ids = [cue.cue_id for cue in facts.visual_cues]
     support = [o for o in facts.observations if not o.timeline_only]
     segments = {ref.segment_id for o in support for ref in o.refs}
-    status = "degraded" if manual else "conflict" if conflict(facts) else "usable"
-    rules = RuleSignals(evidence_status=status, direct_action=example.direct,
-                        high_obstruction_risk=example.obstruction or visual.visual_obstruction_signal,
-                        fallback_received=None)
-    q = location_question(n == "CN-01") if status == "usable" and n in (5598799, "CN-01") else None
-    state, reason = resolve_state(review, facts, rules, q)
+    rules, q, plan = route(review, facts, degraded=manual)
+    status, state, reason = rules.evidence_status, plan.state, plan.reason
+    audit.update(plan=plan.model_dump(mode="json"), rule_version=plan.rule_version)
     policy = handoff_policy(n, status, visual)
     actions = policy.pop("next_actions")
     shared = dict(**key, state=state, next_actions=actions,
                   reason_codes=[reason, audit["error"]] if manual else [reason])
     question = Question.model_validate(q.model_dump(include=set(Question.model_fields))) if q and state == "ASK" else None
     decision = Decision(**shared, input_fingerprint=review.input_fingerprint,
-                        pending_actions=[example.direct] if state == "DIRECT" else list(FULL_ACTIONS),
+                        pending_actions=[item.action for item in plan.lines],
                         withdrawn_action_ids=[], question_id=question.question_id if question else None,
                         branch_matrix=evaluate(q) if q else [], support_refs=[o.id for o in support],
                         visual_support_refs=cue_ids)
@@ -133,7 +131,7 @@ def replay(review: ReviewInput, *, audit=None, data_snapshot="r03.1", live_visio
     issue = audit.get("issue") or vision.get("issue")
     if status == "conflict":
         issue = dict(code="EVIDENCE_CONFLICT", path="extraction.visual_cues")
-    proof = certify(frozen, packet, text=text, visual=visual, actions=actions, direct=example.direct,
+    proof = certify(frozen, packet, text=text, visual=visual, actions=actions, direct=rules.direct_action,
                     manual=manual, issue=issue, attempts=len(audit["attempts"]))
     audit["proof"] = proof.model_dump()
     check_run(run_id, frozen, audit)

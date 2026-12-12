@@ -4,6 +4,7 @@ import re
 
 from ..schemas import Extraction, ReviewInput, TextExtraction
 from ..schemas.common import require, unique
+from ..obstruction import OBSTRUCTION, active_risks
 
 # Never project free-form model claims into a draft. The quote carries the specifics.
 SUMMARIES = {
@@ -18,10 +19,6 @@ UNKNOWN = {"nearby_identity", "site_visibility", "duration", "construction_statu
            "attachment_content", "final_layout", "position", "existence"}
 ABSENCE = re.compile(r"no (?:pedestrian )?crossing here|crossing does not exist|"
                      r"看不到斑马线|没看到|未见(?:到)?(?:过街点|斑马线)|没斑马线", re.I)
-OBSTRUCTION = re.compile(r"scaffold(?:ing)?|(?:construction|site) (?:barriers?|fencing)|"
-                         r"temporary (?:pedestrian paths?|walkways?)|(?:view|visibility) (?:is )?"
-                         r"(?:blocked|obstructed)|can't see any markings|脚手架|施工围挡|围挡|临时行人通道|"
-                         r"视线(?:被遮挡|受阻)|被挡住看不清", re.I)
 WORKS = re.compile(OBSTRUCTION.pattern + r"|road works?|construction|new asphalt|施工|新沥青", re.I)
 POSITION = re.compile(r"junction|street|road\b|avenue|pavement|地铁|路口|以东|往东|北门|标注点", re.I)
 CHANGE = re.compile(r"island|unsure|白色条纹|过街岛", re.I)
@@ -91,14 +88,14 @@ def validate(review: ReviewInput, raw: str) -> TextExtraction:
             if obs.kind == "REPORTED_ABSENCE":
                 require(any(negative_in(c) for c in clauses), "QUESTION_NOT_CLAIM", "问句不能作未见陈述")
                 absences.add(ref.segment_id)
-            if obs.kind == "WORKS_CLUE" and OBSTRUCTION.search(q):
+            if obs.kind == "WORKS_CLUE" and active_risks(q, clauses):
                 obstructions.add(ref.segment_id)
 
     for s in segments.values():
         if s.event in ("closed", "reopened", "recorded_edit"):
             require(s.segment_id in history, "MISSING_EVENT", "缺少历史事件")
     negatives = {key for key, clauses in body.items() if any(map(negative_in, clauses))}
-    blocked = {key for key, clauses in body.items() if any(map(OBSTRUCTION.search, clauses))}
+    blocked = {key for key, clauses in body.items() if any(active_risks(c, [c]) for c in clauses)}
     required = {key for key, clauses in body.items() if any(
         re.search(r"crossing island removed|no traffic island here|crossing set back|"
                   r"pedestrian crossing .*junction|过街设施|原来有斑马线", c, re.I) for c in clauses)}

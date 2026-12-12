@@ -12,6 +12,7 @@ from pydantic import ValidationError
 
 from ..schemas import ReviewInput, RunAudit, TextExtraction, canonical_json, sha256_json
 from ..snapshot_builder import model_payload
+from ..action_costs import VERSION as RULE_VERSION
 from .validation import SUMMARIES, UNKNOWN, locate, strict_object
 from ..validator import Rejected, text_input
 
@@ -86,7 +87,7 @@ def extract(review: ReviewInput, *, audit: dict, data_snapshot: str, live=False,
     model = (os.getenv("OPENAI_MODEL") or None) if live else None
     meta = RunAudit(run_id=uuid4().hex, model_mode="live_model" if live else "offline_replay",
                     text_model_id=model, vision_model_id=None, prompt_version=VERSION,
-                    rule_version="crossing-rule-1.0", data_snapshot=data_snapshot)
+                    rule_version=RULE_VERSION, data_snapshot=data_snapshot)
     audit.clear()
     audit.update(**meta.model_dump(), transport_attempted=False, started_utc=datetime.now(timezone.utc).isoformat(),
                  note_id=review.note_id, cutoff_utc=review.cutoff_utc, source_tag=review.source_tag.value,

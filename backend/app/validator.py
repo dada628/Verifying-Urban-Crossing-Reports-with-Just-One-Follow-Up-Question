@@ -264,13 +264,14 @@ def approved_scope(review):
 
 def manual_text(review):
     """Only re-project verified raw text. Preserve no model prose, IDs or suggestions."""
-    from .t01.validation import OBSTRUCTION
+    from .obstruction import active_risks
+    from .t01.validation import claims_in
     observations = []
     blocked = False
     for s in review.allowed_segments:
         if s.event in ("hidden", "recorded_edit", "reopened") or not s.text.strip():
             continue
-        blocked |= bool(OBSTRUCTION.search(s.text))
+        blocked |= any(bool(active_risks(c, [c])) for _, c in claims_in(s.text))
         observations.append(dict(id=f"o{len(observations)+1}", kind="OTHER", source_level="REPORTER_CLAIM",
                                  summary="冻结原文，待人工核验", refs=[dict(segment_id=s.segment_id, quote=s.text)]))
     return TextExtraction(note_id=review.note_id, cutoff_utc=review.cutoff_utc, scope="UNKNOWN",
@@ -278,17 +279,10 @@ def manual_text(review):
                           unknowns=["nearby_identity", "site_visibility", "construction_status"])
 
 
-def conflict(facts):
-    """Possible contradictions trigger review, never an inference of presence or removal."""
-    kinds = {c.finding_kind for c in facts.visual_cues}
-    return (("CLEAR_VIEW" in kinds and facts.obstruction_signal)
-            or ("MARKING_TRACE" in kinds and any(o.kind == "REPORTED_ABSENCE" for o in facts.observations)))
-
-
 def certify(expected, packet, *, text, visual, actions, direct, issue=None, attempts=1, manual=False):
     """Independently derive both projections before persistence, using trusted inputs."""
-    from .policy import EXAMPLES, handoff_policy, location_question
-    from .schemas import RuleSignals, resolve_state
+    from .policy import handoff_policy
+    from .routing import route
     from .t01.validation import merge
     from .t05 import combine
     from .t05.assets import RASTERS
@@ -316,16 +310,11 @@ def certify(expected, packet, *, text, visual, actions, direct, issue=None, atte
         raise Rejected("EXTRACTION_MISMATCH", "extraction", 5)
     if not facts.observations and facts.visual_cues:
         raise Rejected("TEXT_SUPPORT_REQUIRED", "decision.support_refs", 6)
-    status = "degraded" if manual else "conflict" if conflict(facts) else "usable"
-    n = expected.note_id
-    example = EXAMPLES[n]
-    signals = RuleSignals(evidence_status=status, direct_action=example.direct,
-                          high_obstruction_risk=example.obstruction or visual.visual_obstruction_signal,
-                          fallback_received=None)
-    question = location_question(n == "CN-01") if status == "usable" and n in (5598799, "CN-01") else None
-    if packet.signals != signals or direct != example.direct or packet.candidate != question:
+    signals, question, plan = route(projected, facts, degraded=manual)
+    n, status = expected.note_id, signals.evidence_status
+    if packet.signals != signals or direct != signals.direct_action or packet.candidate != question:
         raise Rejected("DECISION_OVERRIDE", "signals", 5)
-    state, reason = resolve_state(projected, facts, signals, question)
+    state, reason = plan.state, plan.reason
     reasons = [reason, issue["code"]] if manual else [reason]
     if (decision.state != state or draft.state != state or decision.reason_codes != reasons
             or draft.reason_codes != reasons):
