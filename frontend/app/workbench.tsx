@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import CoordinateMap from "./coordinate-map";
-import { read, message, type Entry, type View } from "./read";
+import { read, routeId, message, type Entry, type View } from "./read";
 import { stateLabels } from "../src/types/state-labels";
 
 const events = {opened:"首报", closed:"关帖记录", commented:"评论", reopened:"重开", hidden:"隐藏记录", recorded_edit:"地图编辑记录"};
@@ -54,19 +54,42 @@ function TextEvidence({view}:{view:View}) {
     <p>仍待核实　{t.unknowns.map(k=>pending[k] ?? k).join("、")}</p>
   </details>;
 }
-function Detail({entry,view}:{entry:Entry;view:View}) {
+function VisualEvidence({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
+  const v=view.vision, out=v.output, drill=entry.source_tag==="SYNTHETIC_DRILL";
+  const [broken,setBroken]=useState(false);
+  return <div className="vision" data-visual={v.status}>
+    <div className="photo"><Icon name="image"/>图像线索<span>{v.status==="absent"?"无附件 · 仅核对文本":
+      out?"离线夹具 · 待人工复核":v.reason==="NO_OFFLINE_IMAGE"?"公开链接 · 无离线缓存":"附件不可用"}</span></div>
+    {v.status==="unavailable" && <p className="fallback">图片暂不可用，已切换纯文本核验</p>}
+    {out && <div className="visual-card">
+      <div className="visual-head"><strong>{drill?"遮挡演练":"中文演练"} · 原创示意图</strong>
+        <b data-risk={v.visual_obstruction_signal}>{v.visual_obstruction_signal?"遮挡待复核":"未提示遮挡"}</b></div>
+      {broken ? <p>预览加载失败，请重新读取附件。</p> :
+        <img src={"/api/cases/"+routeId(entry)+"/visual-preview/"+v.image_sha256}
+          alt={drill?"脚手架和围挡的模拟盲区":"高校路口磨损标线示意图"} onError={()=>setBroken(true)}/>}
+      <div className="visual-body">
+        {out.visual_cues.map(c=><p id={"cue-"+c.cue_id} key={c.cue_id} tabIndex={-1}>
+          <b>{c.cue_id} · 视觉候选</b>　{c.summary}</p>)}
+        <small>局限　{out.image_limitations.join("、")}</small>
+        <small>截点内可见　<Time utc={v.visible_at_utc!}/></small>
+      </div>
+    </div>}
+    {entry.case_id==="5587611" && <button className="switch-vision" onClick={toggle}>
+      {drill?"返回公开原案":"查看独立遮挡演练"}</button>}
+  </div>;
+}
+function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
   const {snapshot:s,handoff:h}=view;
   const {lat,lon}=s.coordinates;
   const demo=entry.source_tag==="DOMAIN_EXTENSION_DEMO";
   const [copied,setCopied]=useState("");
-  const photo=s.attachment_refs[0];
-  const label=!photo ? "无附件" : photo.status==="verified" ? "本地示意图已校验" : photo.status==="unavailable" ? "附件不可用，保留文字" : "仅有链接，尚未核验";
   async function copy() {
     try {
       await navigator.clipboard.writeText(["#"+entry.case_id, entry.source_tag,entry.mode,h.cutoff_utc,
         h.state+" · "+stateLabels[h.state],h.assignee_role,h.target,h.question?.zh,...h.next_actions,
         "未确认项　"+h.unknowns.join("、"),"完成判据　"+h.completion_checks.join("、"),"重开条件　"+h.reopen_when,
         ...s.allowed_segments.filter(x=>h.evidence.includes(x.segment_id)).map(x=>x.segment_id+" "+x.visible_at_utc+" "+x.text),
+        ...(view.vision.output?.visual_cues.map(c=>c.cue_id+" 视觉候选 · 示意图 "+c.summary)??[]),
         view.draft_fingerprint].filter(Boolean).join("\n"));
       setCopied("已复制");
     } catch {setCopied("请手动选择草稿复制");}
@@ -83,7 +106,7 @@ function Detail({entry,view}:{entry:Entry;view:View}) {
           <blockquote lang={demo?"zh-CN":"en"}>{seg.text}</blockquote>
         </section>)}</div>
       <TextEvidence key={view.cache_key} view={view}/>
-      <div className="photo"><Icon name="image"/>附件<span>{label}</span></div>
+      <VisualEvidence entry={entry} view={view} toggle={toggle}/>
       <div className="location">
         <h2><Icon name="pin"/>{demo?"模拟坐标":"报错坐标"}<small>{lat}, {lon}</small></h2>
         <CoordinateMap lat={lat} lon={lon}/>
@@ -105,9 +128,13 @@ function Detail({entry,view}:{entry:Entry;view:View}) {
         <h3>未确认项</h3><p>{h.unknowns.join("、")}</p>
         <h3>重开条件</h3><p>{h.reopen_when}</p>
         <div className="refs">原文依据 {h.evidence.map(id=><a href={"#ref-"+id} key={id}>{id}</a>)}</div>
+        {!!h.visual_evidence.length && <div className="refs visual-refs">视觉候选
+          {h.visual_evidence.map(id=><a href={"#cue-"+id} key={id}>{id}</a>)}<small>示意图 · 仅供复核</small></div>}
         <details className="trace"><summary>查看指纹与判定依据</summary>
           <p>{entry.mode} · {h.reason_codes[0]}</p><p>输入指纹</p><code>{s.input_fingerprint}</code><p>草稿指纹</p><code>{view.draft_fingerprint}</code>
           <p>截点缓存键</p><code>{view.cache_key}</code>
+          <p>T05 · {view.vision.reason} · {view.vision.origin}</p>
+          {view.vision.image_sha256 && <code>{view.vision.image_sha256}</code>}
         </details>
       </div>
     </aside>
@@ -147,7 +174,11 @@ export default function Workbench({entries,initial,issue}:{entries:Entry[];initi
               <span>#{x.case_id}　截点 {x.checkpoint}</span><strong>{x.title}</strong><Icon name="arrow"/>
             </button>)}</div>)}
       </nav>
-      {entry && view ? <Detail key={entry.case_id} entry={entry} view={view}/> :
+      {entry && view ? <Detail key={routeId(entry)} entry={entry} view={view} toggle={()=>{
+        const original=entries.find(x=>x.case_id==="5587611")!;
+        select(entry.source_tag==="SYNTHETIC_DRILL" ? original :
+          {...original,source_tag:"SYNTHETIC_DRILL",title:"施工遮挡 · 独立演练"});
+      }}/> :
         <div className="notice" role={error?"alert":"status"}>
           <h2>{entry?"#"+entry.case_id:"案例目录"}　{error?"读取失败":"正在读取快照与草稿…"}</h2>
           {error && <><p>{error}</p><button onClick={()=>entry?select(entry):location.reload()}>重新读取</button></>}

@@ -1,8 +1,27 @@
-import type { ReviewInput, Handoff, TextExtraction } from "../src/types/contracts";
+import type { ReviewInput, Handoff, TextExtraction, VisualReport } from "../src/types/contracts";
 
 type Badge = { source_tag: ReviewInput["source_tag"]; mode: "offline_replay" };
 export type Entry = Badge & {case_id: string; checkpoint: string; title: string};
-export type View = {snapshot: ReviewInput; handoff: Handoff; extraction: TextExtraction; draft_fingerprint: string; cache_key: string};
+export type View = {snapshot: ReviewInput; handoff: Handoff; extraction: TextExtraction; vision: VisualReport; draft_fingerprint: string; cache_key: string};
+
+export function routeId(entry: Entry) {
+  return entry.source_tag === "SYNTHETIC_DRILL" ? "5587611-drill" : entry.case_id;
+}
+
+function matchesImage(s: ReviewInput, h: Handoff, v: VisualReport) {
+  if (!v || v.note_id!==s.note_id || v.cutoff_utc!==s.cutoff_utc || v.source_tag!==s.source_tag ||
+      v.input_fingerprint!==s.input_fingerprint || v.mode!=="offline_replay") return false;
+  const out=v.output;
+  if (!out) return v.status!=="verified" && !v.visual_obstruction_signal && !h.visual_evidence.length;
+  return v.status==="verified" && !!v.visible_at_utc && v.visible_at_utc<=s.cutoff_utc &&
+    !!v.image_sha256 && /^[a-f0-9]{64}$/.test(v.image_sha256) &&
+    out.note_id===s.note_id && out.cutoff_utc===s.cutoff_utc &&
+    out.overall_obstruction_detected===v.visual_obstruction_signal &&
+    out.visual_cues.some(c=>c.obstruction_detected)===v.visual_obstruction_signal &&
+    !!out.visual_cues.length && out.visual_cues.length===h.visual_evidence.length &&
+    out.visual_cues.every((cue,i)=>cue.source_level==="VISUAL_CANDIDATE" && cue.cue_id===h.visual_evidence[i] &&
+      s.attachment_refs.some(a=>a.status==="verified" && a.url===cue.attachment_url));
+}
 
 async function get<T>(route: string, signal?: AbortSignal): Promise<T> {
   const base = typeof window === "undefined" ? "http://127.0.0.1:8000" : "";
@@ -23,7 +42,7 @@ export async function list() {
 }
 
 export async function read(entry: Entry, signal?: AbortSignal): Promise<View> {
-  const path = "/" + encodeURIComponent(entry.case_id);
+  const path = "/" + encodeURIComponent(routeId(entry));
   const [a,b] = await Promise.all([
     get<Badge & {snapshot: ReviewInput; cache_key: string}>(path + "/snapshot",signal),
     get<Badge & Omit<View,"snapshot"> & {input_fingerprint: string}>(path + "/handoff",signal),
@@ -35,13 +54,13 @@ export async function read(entry: Entry, signal?: AbortSignal): Promise<View> {
       !t.observations.every(o => o.refs.length && o.refs.every(ref => s.allowed_segments.some(seg =>
         seg.segment_id === ref.segment_id && (ref.quote.trim() ? seg.text.includes(ref.quote) :
           o.kind === "NOTE_STATUS_EVENT" && !seg.text && !ref.quote && ["closed","reopened"].includes(seg.event))))) ||
-      !a.cache_key || a.cache_key !== b.cache_key ||
+      !matchesImage(s,h,b.vision) || !a.cache_key || a.cache_key !== b.cache_key ||
       s.input_fingerprint !== b.input_fingerprint || s.source_tag !== entry.source_tag ||
       [a,b,entry].some(x => x.mode !== "offline_replay" || x.source_tag !== s.source_tag) ||
       !h.evidence.every(id => s.allowed_segments.some(segment => segment.segment_id === id))) {
     throw new Error("MISMATCH");
   }
-  return {snapshot:s, handoff:h, extraction:t, draft_fingerprint:b.draft_fingerprint,cache_key:a.cache_key};
+  return {snapshot:s, handoff:h, extraction:t, vision:b.vision, draft_fingerprint:b.draft_fingerprint,cache_key:a.cache_key};
 }
 
 export function message(error: unknown) {
