@@ -98,6 +98,7 @@ def score(q, registry, policy, full, blocker=None):
     """Lower-level arithmetic shared by authorized selection and isolated diagnostics."""
     spec = check_coverage(q, registry)
     q = QuestionCandidate.model_validate(q)
+    full = list(dict.fromkeys(full))
     total = cost(full)
     rows, gains = [], []
     for tier in ("INFORMATIVE", "DEGRADED_FALLBACK"):
@@ -129,6 +130,8 @@ def score(q, registry, policy, full, blocker=None):
 def compare(candidates, full, allowed_refs, blocker=None):
     """Pure computation. The return value has no authority to change a workflow."""
     registry, policy = load_policy()
+    if len(candidates) > 3:
+        raise ValueError("TOO_MANY_CANDIDATES")
     ids = [q.question_id for q in candidates]
     if len(set(ids)) != len(ids):
         raise ValueError("DUPLICATE_ID")

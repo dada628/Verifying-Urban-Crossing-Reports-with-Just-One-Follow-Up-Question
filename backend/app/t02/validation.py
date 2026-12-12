@@ -77,6 +77,8 @@ def check_one(q, payload):
     if not spec or not spec["INFORMATIVE"] or not all(
             b in payload["actions"] for b in CATALOGS[q.catalog_id][1].values()):
         return "NO_ACTION_CHANGE"
+    if q.question_id == "q_date":
+        return "RESERVED_DIAGNOSTIC_ID"
     rule = options(payload).get(q.catalog_id)
     if not rule:
         return "KNOWN_OR_UNSUPPORTED_FACT"

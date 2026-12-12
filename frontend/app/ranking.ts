@@ -37,7 +37,7 @@ export function matchesRanking(a:ActionPlan,t:T02View) {
       rank.asked_count!==t.gate.asked_count || !same(rank.full_actions,a.lines.map(x=>x.action)) ||
       rank.scores.length!==t.candidates.length || !/^sha256:[a-f0-9]{64}$/.test(rank.candidate_hash)) return false;
   const ids=rank.scores.map(s=>s.question_id);
-  if (new Set(ids).size!==ids.length || !rank.scores.every(s=>validScore(s,a) &&
+  if (ids.includes("q_date") || new Set(ids).size!==ids.length || !rank.scores.every(s=>validScore(s,a) &&
       t.candidates.some(q=>q.question_id===s.question_id && q.catalog_id===s.catalog_id &&
         q.missing_fact===s.missing_fact && same(q.evidence_refs,s.evidence_refs)))) return false;
   const order=rank.scores.filter(s=>s.reason==="QUALIFIED").sort((x,y)=>
