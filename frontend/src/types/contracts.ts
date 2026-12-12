@@ -129,6 +129,34 @@ export interface LockReceipt {
   rule_version: string;
 }
 
+export interface LockRequest {
+  input_fingerprint: string;
+  draft_fingerprint: string;
+}
+
+export interface LockedQuestion {
+  input_fingerprint: string;
+  draft_fingerprint: string;
+  lock_id: string;
+  run_id: string;
+  note_id: number | string;
+  source_tag: string;
+  source: "REAL_THREAD_REPLY" | "INTERACTIVE_DRILL_REPLY";
+  question: Question;
+  question_hash: string;
+  question_version: string;
+  cutoff_utc: string;
+  locked_at: string;
+  timeout_at: string;
+  expires_at: string;
+  coordinates: Coordinates;
+  sector: "around" | "east";
+  radius_m: number;
+  prior: Array<Observation>;
+  asked_count: 0;
+  sent: false;
+}
+
 export interface MatrixRow {
   branch_id: string;
   tier: BranchTier;
@@ -258,6 +286,50 @@ export interface ReplyExtraction {
   unknowns: Array<string>;
 }
 
+export interface ReplyInput {
+  lock: LockedQuestion;
+  note_id: number | string;
+  question_id: string;
+  source: "REAL_THREAD_REPLY" | "INTERACTIVE_DRILL_REPLY";
+  source_ref: string;
+  as_of: string;
+  event: "reply" | "timeout";
+  segments: Array<ReplySegment>;
+}
+
+export interface ReplyResult {
+  reply_id: string;
+  input_hash: string;
+  prompt_version?: "t03-1.0";
+  prompt_hash: string | null;
+  mode: "offline_replay" | "live_model" | "program";
+  candidate: ReplyExtraction | null;
+  kind: "LOCATED" | "BOUNDED_NEGATIVE" | "PARTIAL" | "WEAK_NEGATIVE" | "WRONG_OBJECT" | "CONFLICT" | "DATE_ONLY" | "UNKNOWN" | "NO_REPLY";
+  semantic_matches_question: boolean;
+  semantic_reason: string;
+  in_denominator: boolean;
+  exclusion: string;
+  reason: string;
+  spans: Array<Span>;
+  prior_conflict_refs: Array<Observation>;
+  unknowns: Array<string>;
+  fixture_calls: number;
+  network_calls: number;
+}
+
+export interface ReplySegment {
+  segment_id: string;
+  text: string;
+  occurred_at_utc: string;
+  visible_at_utc: string;
+}
+
+export interface ReplyView {
+  envelope: ReplyInput;
+  result: ReplyResult;
+  digest: string;
+}
+
 export interface Responder {
   observation_capability: "unknown" | "verified" | "verified_on_site" | "unavailable";
 }
@@ -329,6 +401,21 @@ export interface Segment {
 }
 
 export type SourceTag = "OSM_BENCHMARK" | "OSM_HOLDOUT" | "DOMAIN_EXTENSION_DEMO" | "SYNTHETIC_DRILL";
+
+export interface Span {
+  segment_id: string;
+  visible_at_utc: string;
+  attribute: string;
+  quote: string;
+  start: number;
+  end: number;
+}
+
+export interface Submission {
+  lock: LockedQuestion;
+  event: "reply" | "timeout";
+  text: string | null;
+}
 
 export interface T02View {
   gate: Qualification;

@@ -9,6 +9,9 @@ from typing import Literal
 from fastapi import FastAPI, HTTPException, Response
 from pydantic import BaseModel, ConfigDict
 from backend.app.snapshots import Snapshots
+from backend.app import t03
+from backend.app.t03.binding import Blocked, authorize, drill_event, issue
+from backend.app.t03.contracts import LockedQuestion, LockRequest, Submission, ReplyView
 from backend.app.offline import EXAMPLES, replay
 from backend.app.snapshot_builder import cache_key
 from backend.app.schemas import ReviewInput, SourceTag, Handoff, TextExtraction, canonical_json
@@ -34,6 +37,7 @@ async def lifespan(app: FastAPI):
         connection.executescript((SQL.parent / "005_actions.sql").read_text(encoding="utf-8"))
         connection.executescript((SQL.parent / "006_t02.sql").read_text(encoding="utf-8"))
         connection.executescript((SQL.parent / "007_ranking.sql").read_text(encoding="utf-8"))
+        connection.executescript((SQL.parent / "008_t03.sql").read_text(encoding="utf-8"))
         connection.execute("INSERT INTO audit_events (event) VALUES (?)", ("service_started",))
     yield
 
@@ -182,3 +186,38 @@ def handoff(case_id: str, response: Response) -> HandoffView:
     return HandoffView(t02=receipt.model_dump(exclude={"run_id"}), plan=plan, proof=proof, extraction=extraction, vision=vision["report"],
                        source_tag=review.source_tag, cache_key=cache_key(review), input_fingerprint=review.input_fingerprint,
                        draft_fingerprint=draft.draft_fingerprint, handoff=draft)
+
+
+@app.post("/api/cases/{case_id}/reply-lock")
+def reply_lock(case_id: str, request: LockRequest, response: Response) -> LockedQuestion:
+    response.headers["Cache-Control"]="no-store"
+    review,_=load(case_id)
+    try:
+        with closing(sqlite3.connect(DATABASE,timeout=2)) as db, db:
+            return issue(db,review,request)
+    except Blocked as exc:
+        raise HTTPException(409,str(exc)) from None
+    except (ValueError,KeyError,TypeError,Rejected):
+        raise HTTPException(409,"INVALID_PARENT") from None
+    except sqlite3.Error:
+        raise HTTPException(503,"AUDIT_UNAVAILABLE") from None
+
+
+@app.post("/api/cases/{case_id}/reply")
+def reply(case_id: str, request: Submission, response: Response) -> ReplyView:
+    response.headers["Cache-Control"]="no-store"
+    review,_=load(case_id)
+    try:
+        with closing(sqlite3.connect(DATABASE,timeout=2)) as db, db:
+            db.execute("PRAGMA foreign_keys=ON")
+            lock=authorize(db,review,request.lock)
+            event=drill_event(lock,request)
+            view=t03.analyze(event.model_copy(deep=True),event)
+            t03.persist(db,view)
+            return view
+    except Blocked as exc:
+        raise HTTPException(409,str(exc)) from None
+    except (ValueError,KeyError,TypeError,Rejected):
+        raise HTTPException(409,"INVALID_REPLY_CONTEXT") from None
+    except sqlite3.Error:
+        raise HTTPException(503,"AUDIT_UNAVAILABLE") from None
