@@ -95,6 +95,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--case", choices=["4927158"], default="4927158")
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--q1-replies", action="store_true")
     args = parser.parse_args()
     sys.addaudithook(offline)
-    verify(args.out)
+    if args.q1_replies:
+        from scripts.verify_r13 import verify as verify_replies
+        verify_replies(args.out)
+    else:
+        verify(args.out)
