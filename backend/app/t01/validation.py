@@ -32,6 +32,20 @@ CLUES = {"REPORTED_ABSENCE": ABSENCE, "WORKS_CLUE": WORKS,
          "POSITION_CLUE": POSITION, "OTHER": CHANGE}
 
 
+def claims_in(body: str):
+    """Discard directive clauses. Keep the punctuation that distinguishes a question."""
+    pos = 0
+    for part in re.split(r"(?<=[.!?。？！；;\n])", body):
+        prefix = INSTRUCTION.split(part, maxsplit=1)[0].rstrip()
+        if prefix:
+            yield pos, prefix
+        pos += len(part)
+
+
+def negative_in(clause: str) -> bool:
+    return bool(ABSENCE.search(clause)) and not clause.endswith(("?", "？"))
+
+
 def strict_object(raw: str) -> dict:
     def pairs(items):
         unique([key for key, _ in items])
@@ -55,6 +69,8 @@ def validate(review: ReviewInput, raw: str) -> TextExtraction:
     unique(text.unknowns)
     require(set(text.unknowns) <= UNKNOWN, "UNKNOWN_FIELD", "未知项只能是约定字段名")
     segments = {s.segment_id: s for s in review.allowed_segments}
+    body = {s.segment_id: [c for _, c in claims_in(s.text)] for s in segments.values()
+            if s.event not in ("recorded_edit", "hidden")}
     history, absences, obstructions = set(), set(), set()
     for obs in text.observations:
         require(obs.summary == SUMMARIES[obs.kind], "UNSUPPORTED_SUMMARY", "摘要超出受控语义")
@@ -66,9 +82,11 @@ def validate(review: ReviewInput, raw: str) -> TextExtraction:
             # No text verification attestation exists in ReviewInput. An image cannot supply one.
             require(obs.source_level == "REPORTER_CLAIM", "UNVERIFIED_SOURCE", "无独立文本核验记录")
             q = ref.quote
-            require(not INSTRUCTION.search(q) and not SHELL.search(q) and CLUES[obs.kind].search(q),
+            clauses = [c for c in body.get(ref.segment_id, []) if q in c]
+            require(clauses and not INSTRUCTION.search(q) and not SHELL.search(q) and CLUES[obs.kind].search(q),
                     "UNSUPPORTED_CLAIM", "引文须为对应核心短句")
             if obs.kind == "REPORTED_ABSENCE":
+                require(any(negative_in(c) for c in clauses), "QUESTION_NOT_CLAIM", "问句不能作未见陈述")
                 absences.add(ref.segment_id)
             if obs.kind == "WORKS_CLUE" and OBSTRUCTION.search(q):
                 obstructions.add(ref.segment_id)
@@ -76,11 +94,8 @@ def validate(review: ReviewInput, raw: str) -> TextExtraction:
     for s in segments.values():
         if s.event in ("closed", "reopened", "recorded_edit"):
             require(s.segment_id in history, "MISSING_EVENT", "缺少历史事件")
-    # Ignore instruction clauses, even when a genuine claim precedes them on the same line.
-    body = {s.segment_id: INSTRUCTION.split(s.text, maxsplit=1)[0]
-            for s in segments.values() if s.event not in ("recorded_edit", "hidden")}
-    negatives = {key for key, value in body.items() if ABSENCE.search(value)}
-    blocked = {key for key, value in body.items() if OBSTRUCTION.search(value)}
+    negatives = {key for key, clauses in body.items() if any(map(negative_in, clauses))}
+    blocked = {key for key, clauses in body.items() if any(map(OBSTRUCTION.search, clauses))}
     require(absences == negatives, "MISSING_ABSENCE", "须保留原位报称未见")
     if negatives:
         require({"nearby_identity", "site_visibility", "duration"} <= set(text.unknowns),
@@ -99,6 +114,12 @@ def locate(review: ReviewInput, text: TextExtraction) -> list[dict]:
         for ref in obs.refs:
             s = segments[ref.segment_id]
             start = s.text.index(ref.quote)
+            if not obs.timeline_only:
+                # A duplicate phrase inside a directive must never win the first-match lookup.
+                for offset, clause in claims_in(s.text):
+                    if ref.quote in clause and (obs.kind != "REPORTED_ABSENCE" or negative_in(clause)):
+                        start = offset + clause.index(ref.quote)
+                        break
             rows.append(dict(id=obs.id, segment_id=s.segment_id, event=s.event,
                              visible_at_utc=s.visible_at_utc, quote=ref.quote,
                              start=start, end=start + len(ref.quote), timeline_only=obs.timeline_only))
