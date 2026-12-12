@@ -13,7 +13,9 @@ export default function CoordinateMap({ lat, lon }: { lat: number; lon: number }
     void import("leaflet").then((L) => {
       if (cancelled) return;
       const map = L.map(node, {
-        center: [lat, lon], zoom: 17, maxZoom: 22, minZoom: 16,
+        center: [lat, lon], zoom: 18, maxZoom: 22, minZoom: 16,
+        // Switching cases unmounts the entire map, including the permanent tooltip.
+        zoomAnimation: false, markerZoomAnimation: false, fadeAnimation: false,
         scrollWheelZoom: false, attributionControl: false,
       });
       instance.current = map;
@@ -38,7 +40,7 @@ export default function CoordinateMap({ lat, lon }: { lat: number; lon: number }
   return (
     <div className="map-frame">
       <div ref={container} className="coordinate-map" aria-label="离线坐标示意图" />
-      <button className="recenter" onClick={() => instance.current?.setView([lat, lon], 17)}>
+      <button className="recenter" onClick={() => instance.current?.setView([lat, lon], 18, {animate:false})}>
         回到报错点
       </button>
     </div>
