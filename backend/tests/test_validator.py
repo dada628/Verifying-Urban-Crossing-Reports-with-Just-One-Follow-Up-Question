@@ -61,6 +61,8 @@ def test_bad_json_exhaustion_returns_wait(monkeypatch):
     assert packet.handoff.evidence == ["n1", "n2a", "n2b"]
     assert "MODEL_INVALID_OUTPUT_EXHAUSTED" in packet.decision.reason_codes
     assert "invented quote" not in json.dumps(audit)
+    assert packet.extraction.obstruction_signal
+
 
 def candidate():
     return json.loads((ROOT/"fixtures/t01/4927158-A.json").read_bytes())["output"]
