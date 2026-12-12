@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+  <title>遮挡演练 · 脚手架与围挡</title>
+  <defs>
+    <pattern id="paving" width="64" height="36" patternUnits="userSpaceOnUse"><rect width="64" height="36" fill="#d9d5c7" stroke="#eeeae1" stroke-width="3"/></pattern>
+    <pattern id="blind" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="22" height="22" fill="#ffc368"/><path stroke="#de8e33" stroke-width="9" d="M0 0V22"/></pattern>
+    <g id="pole" fill="none" stroke="#304955" stroke-width="8"><path d="M0 342V78H140V342M0 78L140 220M0 220L140 78"/><path stroke="#759096" stroke-width="5" d="M0 86V338"/></g>
+  </defs>
+  <rect width="960" height="480" fill="#dfeae7"/>
+  <path fill="#97b8b5" d="M0 194V110H125V148H211V94H495V181H613V118H816V163H960V220H0"/>
+  <rect y="188" width="960" height="172" fill="url(#paving)"/>
+  <path d="M0 356H960V480H0" fill="#46535f"/>
+  <path d="M0 420H960" stroke="#f7e3b4" stroke-width="5" stroke-dasharray="66 30"/>
+  <path d="M315 352L638 210H900L661 352Z" fill="url(#blind)"/>
+  <rect x="466" y="203" width="421" height="130" fill="#297a71"/>
+  <path d="M467 233H887M467 296H887" stroke="#50988d" stroke-width="5"/>
+  <use href="#pole" x="466"/><use href="#pole" x="606"/><use href="#pole" x="746"/>
+  <rect x="444" y="70" width="460" height="20" rx="3" fill="#536d72"/>
+  <path d="M411 313H287L252 265H96" fill="none" stroke="#a4511b" stroke-width="4"/>
+  <circle cx="410" cy="313" r="8" fill="#a4511b"/>
+  <g font-family="Microsoft YaHei,sans-serif" font-size="24">
+    <rect width="960" height="56" fill="#173b42"/>
+    <text x="24" y="37" fill="white">#5587611　遮挡演练</text>
+    <text x="936" y="36" text-anchor="end" fill="#b6eadd" font-size="20">原创示意图 · 非现场照片</text>
+    <text x="96" y="247" fill="#633412">待核盲区</text>
+    <text x="675" y="271" text-anchor="middle" fill="white">施工围挡</text>
+  </g>
+</svg>

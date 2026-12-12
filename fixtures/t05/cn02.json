@@ -1,0 +1,22 @@
+{
+  "image_sha256": "7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74",
+  "output": {
+    "note_id": "CN-02",
+    "cutoff_utc": "2026-12-10T02:20:00Z",
+    "visual_cues": [
+      {
+        "cue_id": "v1",
+        "attachment_url": "fixtures/media/cn02-markings.svg",
+        "source_level": "VISUAL_CANDIDATE",
+        "finding_kind": "MARKING_TRACE",
+        "summary": "路面可见残留白色条纹，标线用途待核",
+        "obstruction_detected": false,
+        "confidence_band": "MEDIUM"
+      }
+    ],
+    "overall_obstruction_detected": false,
+    "image_limitations": [
+      "单一视角，画面外情况与拍摄时间待核"
+    ]
+  }
+}

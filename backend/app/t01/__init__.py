@@ -46,7 +46,7 @@ def fixture(payload: dict) -> str:
     return canonical_json(record["output"])
 
 
-def request_completion(model: str, prompt: list[dict], log: dict) -> str:
+def request_completion(model: str, prompt: list[dict], log: dict, *, timeout=8) -> str:
     endpoint = urlsplit(os.getenv("OPENAI_BASE_URL", ""))
     key = os.getenv("OPENAI_API_KEY")
     if not key or not model:
@@ -56,7 +56,7 @@ def request_completion(model: str, prompt: list[dict], log: dict) -> str:
         raise ValueError("INVALID_ENDPOINT")
     body = dict(model=model, messages=prompt, temperature=0, response_format={"type": "json_object"})
     log.update(provider_host=endpoint.hostname, request_hash=sha256_json(body))
-    connection = HTTPSConnection(endpoint.hostname, endpoint.port, timeout=8)
+    connection = HTTPSConnection(endpoint.hostname, endpoint.port, timeout=timeout)
     try:
         log["transport_attempted"] = True
         connection.request("POST", endpoint.path.rstrip("/") + "/chat/completions",

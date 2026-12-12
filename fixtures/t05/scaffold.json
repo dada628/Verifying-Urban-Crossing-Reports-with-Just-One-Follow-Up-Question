@@ -1,0 +1,23 @@
+{
+  "image_sha256": "33bd3675e06cab7e6ef70b1c1f4df327c052ae249adbee7d1b78e85001f61c94",
+  "output": {
+    "note_id": 5587611,
+    "cutoff_utc": "2026-10-19T10:30:37Z",
+    "visual_cues": [
+      {
+        "cue_id": "v1",
+        "attachment_url": "fixtures/t05/scaffold.png",
+        "source_level": "VISUAL_CANDIDATE",
+        "finding_kind": "SCAFFOLDING_OR_BARRIER",
+        "summary": "脚手架及围挡遮住近端部分路面",
+        "obstruction_detected": true,
+        "confidence_band": "MEDIUM"
+      }
+    ],
+    "overall_obstruction_detected": true,
+    "image_limitations": [
+      "单一视角，画面外情况与拍摄时间待核",
+      "围挡后方路面不可见"
+    ]
+  }
+}

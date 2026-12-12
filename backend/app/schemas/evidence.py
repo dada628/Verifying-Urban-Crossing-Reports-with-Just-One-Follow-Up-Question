@@ -32,7 +32,7 @@ class Segment(Contract):
 
 
 class Attachment(Contract):
-    url: Annotated[str, Field(pattern=r"^(https?://[^\s]+|fixtures/media/[\w.-]+)$")]
+    url: Annotated[str, Field(pattern=r"^(https?://[^\s]+|fixtures/media/[\w.-]+|fixtures/t05/scaffold.png)$")]
     status: Literal["not_verified", "verified", "unavailable"]
 
 
@@ -105,6 +105,14 @@ VERDICT = re.compile(
 )
 
 
+def check_visual_language(value: str) -> str:
+    compact = re.sub(r"\s+", "", value)
+    forbidden = r"(?i)gone\s+forever|\b(delete|direct|wait|ask|ignore)\b|忽略|关单|结案|已关闭|定案|直接判"
+    require(not VERDICT.search(compact) and not VERDICT.search(value) and not re.search(forbidden, value),
+            "VISUAL_OVERREACH", "图像只能提供待核线索")
+    return value
+
+
 class VisualCue(Contract):
     cue_id: Id
     attachment_url: Text
@@ -118,14 +126,14 @@ class VisualCue(Contract):
     @field_validator("summary")
     @classmethod
     def candidate_only(cls, value: str) -> str:
-        require(not VERDICT.search(re.sub(r"\s+", "", value)) and not VERDICT.search(value),
-                "VISUAL_OVERREACH", "图像只能提供待核线索")
-        return value
+        return check_visual_language(value)
 
     @model_validator(mode="after")
     def check_obstruction(self) -> Self:
         if self.finding_kind in ("SCAFFOLDING_OR_BARRIER", "LOW_QUALITY"):
             require(self.obstruction_detected, "OBSTRUCTION_MISMATCH", "须保留视线限制")
+        if self.finding_kind == "CLEAR_VIEW":
+            require(not self.obstruction_detected, "OBSTRUCTION_MISMATCH", "清晰视野不能充当遮挡证据")
         return self
 
 
@@ -145,8 +153,10 @@ class VisualExtraction(SnapshotKey):
     @model_validator(mode="after")
     def check_limitations(self) -> Self:
         unique([cue.cue_id for cue in self.visual_cues])
-        if any(cue.obstruction_detected for cue in self.visual_cues):
-            require(self.overall_obstruction_detected, "OBSTRUCTION_MISMATCH", "不可抹去遮挡信号")
+        for limitation in self.image_limitations:
+            check_visual_language(limitation)
+        require(self.overall_obstruction_detected == any(cue.obstruction_detected for cue in self.visual_cues),
+                "OBSTRUCTION_MISMATCH", "遮挡信号须有对应的视觉候选")
         if self.overall_obstruction_detected or not self.visual_cues:
             require(self.image_limitations, "IMAGE_LIMIT_REQUIRED", "须注明盲区或图片不可用原因")
         return self
