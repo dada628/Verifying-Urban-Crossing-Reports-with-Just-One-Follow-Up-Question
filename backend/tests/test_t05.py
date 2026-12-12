@@ -341,3 +341,17 @@ def test_real_live_wire_is_simulated_and_never_echoes_original_text(configured, 
     assert set(meta) == {"note_id", "cutoff_utc", "attachment_url", "visible_at_utc", "text_summary"}
     assert "stub-only" not in str(audit) and "base64" not in str(audit)
     assert not any(x in str(meta) for x in ("responder_context", "asked_count", "原标注点地面"))
+
+def test_locked_b_inherits_a_photo_visibility_without_loosening_binding():
+    from backend.app.schemas import LockReceipt, Handoff
+    data = assets.ROOT / "backend/tests/data"
+    store = Snapshots()
+    b = store.after_lock(LockReceipt.model_validate_json((data / "lock.json").read_bytes()),
+                         Handoff.model_validate_json((data / "t04.json").read_bytes()))
+    a = store.initial(4927158)
+    ra = t05.assess(a, text(a), audit={})
+    rb = t05.assess(b, text(b), audit={})
+    assert ra.reason == rb.reason == "NO_CACHED_IMAGE"
+    assert ra.visible_at_utc == rb.visible_at_utc == a.allowed_segments[0].visible_at_utc
+    with pytest.raises(ValueError):
+        t05.combine(a, merge(text(a)), rb)
