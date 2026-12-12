@@ -1,0 +1,90 @@
+1-progress
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 PRIORITIZED LOCATED ['L0', 'T', 'R'] 3 gain 1 budget 1 ['o1'] ['c5481036093b42f8b84060008c25ecbe'] withdraw [] restore []
+1-covered
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 PRIORITIZED BOUNDED_NEGATIVE ['L0', 'T', 'R'] 3 gain 1 budget 1 ['o1'] ['1622f33eb6254b2a8e2add45f92b7a1b'] withdraw [] restore []
+1-east
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o2', 'o3'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] [] withdraw [] restore []
+PASS 3 PRIORITIZED BOUNDED_NEGATIVE ['L0', 'T', 'R'] 3 gain 1 budget 1 ['o2', 'o3'] ['d3655812fa0b4877b8c7289fcbf28349'] withdraw [] restore []
+2-withdrawn
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 PRIORITIZED LOCATED ['L0', 'T', 'R'] 3 gain 1 budget 1 ['o1'] ['c5481036093b42f8b84060008c25ecbe'] withdraw [] restore []
+PASS 4 WAIT WRONG_OBJECT ['L0', 'LN', 'T', 'R'] 4 gain -1 budget 1 ['o1'] ['c5481036093b42f8b84060008c25ecbe', 'afff5e22cb3749398fb9baab399deec0'] withdraw ['priority-c5481036093b42f8b84060008c25ecbe'] restore ['LN']
+4-committed
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 PRIORITIZED BOUNDED_NEGATIVE ['L0', 'T', 'R'] 3 gain 1 budget 1 ['o1'] ['cfe50d537b194f36a32a2c52c3112d45'] withdraw [] restore []
+4-retry
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 PRIORITIZED LOCATED ['L0', 'T', 'R'] 3 gain 1 budget 1 ['o1'] ['c92b72d2590c4735833f1fe6dfc4984c'] withdraw [] restore []
+5-original
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 PRIORITIZED LOCATED ['L0', 'T', 'R'] 3 gain 1 budget 1 ['o1'] ['e79e5665444a45d9b14b841d9e27eb37'] withdraw [] restore []
+6-5598799-drill-PARTIAL
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 WAIT PARTIAL ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] ['79b322a2f8cf434a86a1934487ec61de'] withdraw [] restore []
+6-5598799-drill-WEAK_NEGATIVE
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 WAIT WEAK_NEGATIVE ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] ['5e1c0ee9cb1d48959c401f40b67c4e3f'] withdraw [] restore []
+6-5598799-drill-WRONG_OBJECT
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 WAIT WRONG_OBJECT ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] ['e0ad0df4e936433ca7d06364291c0b35'] withdraw [] restore []
+6-5598799-drill-DATE_ONLY
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 WAIT DATE_ONLY ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] ['41f3ae76ef554f5c9529ea0f37f9ff83'] withdraw [] restore []
+6-5598799-drill-NO_REPLY
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 WAIT NO_REPLY ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] ['9db25eec6f2a4fca9c1d709f4086b303'] withdraw [] restore []
+6-5598799-drill-UNKNOWN
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 WAIT UNKNOWN ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] ['a1b7640971914f4ca854ee9115dae167'] withdraw [] restore []
+6-5598799-drill-CONFLICT
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 WAIT CONFLICT ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] ['7240359adaa34806bc8c6736b2ea0421'] withdraw [] restore []
+6-CN-01-PARTIAL
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o2', 'o3'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] [] withdraw [] restore []
+PASS 3 WAIT PARTIAL ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] ['56534c661e4e4662960741c7fba19634'] withdraw [] restore []
+6-CN-01-WEAK_NEGATIVE
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o2', 'o3'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] [] withdraw [] restore []
+PASS 3 WAIT WEAK_NEGATIVE ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] ['6d51ad93e00846b6969c7aec24aa1158'] withdraw [] restore []
+6-CN-01-WRONG_OBJECT
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o2', 'o3'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] [] withdraw [] restore []
+PASS 3 WAIT WRONG_OBJECT ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] ['65046e4c742c4b92ab2f17c6a88957f7'] withdraw [] restore []
+6-CN-01-DATE_ONLY
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o2', 'o3'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] [] withdraw [] restore []
+PASS 3 WAIT DATE_ONLY ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] ['6445bcd9ebf647acba05b97d2296ec05'] withdraw [] restore []
+6-CN-01-NO_REPLY
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o2', 'o3'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] [] withdraw [] restore []
+PASS 3 WAIT NO_REPLY ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] ['f9f6864e084948ecb60bdaba2c258392'] withdraw [] restore []
+6-CN-01-UNKNOWN
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o2', 'o3'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] [] withdraw [] restore []
+PASS 3 WAIT UNKNOWN ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] ['34d1f6ae7e2b4b24a7c9628c3ee546b9'] withdraw [] restore []
+6-CN-01-CONFLICT
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o2', 'o3'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] [] withdraw [] restore []
+PASS 3 WAIT CONFLICT ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o2', 'o3'] ['20557ced958047e8805e63700358b21f'] withdraw [] restore []
+6-fault
+PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 WAIT UNKNOWN ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] ['e99f01961d014a61a0137c6459c55c2c'] withdraw [] restore []
+PASS 22 traces. T03 grades supplied, accounting recomputed without application imports.

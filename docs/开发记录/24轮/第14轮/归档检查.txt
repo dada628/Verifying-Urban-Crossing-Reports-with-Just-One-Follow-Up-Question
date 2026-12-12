@@ -1,0 +1,35 @@
+@'
+from docx import Document
+from pathlib import Path
+import hashlib,re,subprocess,json
+d=Path('docs/开发记录/24轮/第14轮')
+log=json.loads((d/'运行证据.json').read_bytes())
+w=Path('docs/必读/只补问一句-提示词.docx')
+assert hashlib.sha256(w.read_bytes()).hexdigest()==log['manual_sha256']
+p=Document(w).paragraphs
+prompt=(d/'提示词.md').read_text('utf8')
+assert Path(r"./local\ceb2c9a2-257f-4db0-9c2d-ec4516d74c37\已粘贴的文本.txt").read_text('utf-8-sig').strip() in prompt
+for a,b in [(13,19),(192,202),(203,213),(501,532),(604,619),(638,652),(663,675)]:
+ for i in range(a,b): assert p[i].text.rstrip() in prompt,i
+for f in [Path('docs/ai-evolution/R14.md'),d/'验收与开发记录.md',Path('README.md'),Path('docs/工程架构.md')]:
+ for u in re.findall(r'\]\((.*?)\)',f.read_text('utf8')):
+  assert u.startswith('http') or (f.parent/u).exists(),(f,u)
+for k,v in log.items():
+ if isinstance(v,dict) and 'exit_code' in v: assert v['exit_code']==int(k in ('red14','probe14','probe14b','probe14c','probe14d')),k
+for k,name in {"pytest":"pytest","q14":"离线验收","ui14final":"浏览器验收","test14":"专项测试","dbreplyfinal":"十表核对","export14":"独立导出复跑","ind14":"独立复算"}.items():
+ assert log[k]['output'].strip().splitlines()==(d/(name+'.txt')).read_text('utf8').strip().splitlines(),k
+for f in d.glob('*/*'):
+ assert hashlib.sha256(f.read_bytes()).hexdigest() in log['h14']['output'],f
+ assert f.read_bytes()==subprocess.check_output(['git','show',':'+f.as_posix()]),f
+assert len(list(d.glob('*/*')))==44
+for w in ('390','1480'):
+ a,b=[json.loads((d/'复测截图'/(key+'-'+w+'.json')).read_bytes()) for key in ('progress','withdrawn')]
+ assert a['steps']==b['steps'][:3] and b['initial']['workflow_id'] in log['ui14final']['output']
+ assert b['digest']==json.loads(log['db14']['output'])[b['initial']['workflow_id']]
+rows=json.loads((d/'复验/summary.json').read_bytes())
+assert len(rows)==37 and sum(len(r['expected']) for r in rows)==324 and all(not r['differences'] for r in rows)
+assert log['implementation']==subprocess.check_output(['git','rev-parse','c242d3e']).decode().strip()
+print("PASS original prompt, Word, links, exit statuses, exact logs, 44 SHA-256/index entries, 2 browser workflows, 37 records/324 fields")
+'@ | py -3 -X utf8 -
+
+PASS original prompt, Word, links, exit statuses, exact logs, 44 SHA-256/index entries, 2 browser workflows, 37 records/324 fields

@@ -1,0 +1,2 @@
+PASS ten-table join 88 fixture 80 live=sent=included=0
+[('BOUNDED_NEGATIVE', 8), ('DATE_ONLY', 4), ('LOCATED', 8), ('NO_REPLY', 8), ('PARTIAL', 44), ('WEAK_NEGATIVE', 8), ('WRONG_OBJECT', 8)]

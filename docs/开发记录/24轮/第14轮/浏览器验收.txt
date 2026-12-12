@@ -1,0 +1,17 @@
+Chromium 131.0.6778.33
+PASS 1480 v1-v4 65c4b92db0764a9d851faecbdc0a2be6 4→3→4, citations, send + restore retry
+PASS 1480 phase rejected and recovered
+PASS 1480 total_cost rejected and recovered
+PASS 1480 withdrawal rejected and recovered
+PASS 1480 asked_count rejected and recovered
+PASS 1480 pending_actions rejected and recovered
+PASS 1480 note_id rejected and recovered
+PASS 1480 [[200, 'OK'], [409, 'VERSION_CONFLICT']] stale, delayed switch, CN independent timeout, no external traffic or JS errors
+PASS 390 v1-v4 35bdd2996aa24cc9a63bde929f84e419 4→3→4, citations, send + restore retry
+PASS 390 phase rejected and recovered
+PASS 390 total_cost rejected and recovered
+PASS 390 withdrawal rejected and recovered
+PASS 390 asked_count rejected and recovered
+PASS 390 pending_actions rejected and recovered
+PASS 390 note_id rejected and recovered
+PASS 390 [[409, 'VERSION_CONFLICT'], [200, 'OK']] stale, delayed switch, CN independent timeout, no external traffic or JS errors

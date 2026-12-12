@@ -1,0 +1,5 @@
+0e12065 ['-m', 'pytest', '-q', 'backend/tests/test_workflow.py', '--tb=short'] 1 1 failed in 1.42s
+97bbeac ['scripts/verify_r14.py'] 1 AssertionError: ('4-rollback', {'count': [13, 15]})
+c242d3e ['scripts/verify_r14.py'] 0 PASS 22 traces. T03 grades supplied, accounting recomputed without application imports.
+c242d3e ['scripts/check_r14.py'] 0 PASS 22 traces. T03 grades supplied, accounting recomputed without application imports.
+c242d3e ['-m', 'pytest', '-q', 'backend/tests', '--tb=short'] 0 636 passed in 86.26s (0:01:26)

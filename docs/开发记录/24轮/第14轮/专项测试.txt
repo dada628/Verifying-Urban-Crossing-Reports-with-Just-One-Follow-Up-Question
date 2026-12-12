@@ -1,0 +1,6 @@
+.PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []
+PASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []
+PASS 3 PRIORITIZED LOCATED ['L0', 'T', 'R'] 3 gain 1 budget 1 ['o1'] ['50916e516d2048f5a149305f06082444'] withdraw [] restore []
+PASS 4 WAIT WRONG_OBJECT ['L0', 'LN', 'T', 'R'] 4 gain -1 budget 1 ['o1'] ['50916e516d2048f5a149305f06082444', '805726be7b1542a488f3336c64b67434'] withdraw ['priority-50916e516d2048f5a149305f06082444'] restore ['LN']
+.............................................................
+62 passed in 35.73s
