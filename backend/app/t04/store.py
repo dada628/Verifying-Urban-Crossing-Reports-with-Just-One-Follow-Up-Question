@@ -1,0 +1,135 @@
+"""Use the authorized parent again on every read, confirmation and public export."""
+from contextlib import closing
+import sqlite3
+from .. import disclosure,workflow
+from ..schemas import canonical_json as encode,sha256_json as digest
+from ..t03.binding import check
+from . import render
+from .contracts import TransferCommand,TransferView
+
+
+def block(s):
+    # Keep original punctuation and line breaks while disabling Markdown/HTML markup.
+    return "\n".join("    "+line for line in s.split("\n"))
+
+
+def markdown(sheet):
+    en=sheet.language=="en"
+    def label(zh,eng):
+        return eng if en else zh
+    h=sheet.handoff
+    loc=sheet.coordinates
+    lines=[f"# {label('现场核验交接单','Field verification')} · #{h.note_id}",
+        f"{h.state} · {h.cutoff_utc} · {sheet.source} · v{sheet.revision}",
+        label("已在本地确认","Confirmed locally") if sheet.confirmed else label("草稿","Draft"),
+        sheet.status_text, h.assignee_role,
+        f"**{h.target}**",f"{loc.lat}, {loc.lon}  "+", ".join(sheet.objects),
+        "## "+label("核验任务","Checks")+f" · {label('成本','Cost')} {sheet.total_cost}",
+        *["- "+x for x in h.next_actions],
+        "## "+label("完成判据","Completion criteria"),*h.completion_checks,
+        "## "+label("未确认项","Open issues"),*["- "+x for x in h.unknowns],
+        "## "+label("重开条件","When to reopen"),h.reopen_when]
+    if h.question:
+        q=h.question
+        lines.extend(["## "+label("唯一补问 · 未发送","Single question · unsent"),q.en if en else q.zh,
+                      *["- "+hint for hint in (q.input_hints_en if en else q.input_hints_zh)]])
+    if sheet.drill_history:
+        lines+=["## "+label("模拟答复 · 已用 1 次预算","Simulated replies · one question used")]
+        for f in sheet.drill_history:
+            lines.append(f"{f.visible_at_utc} · {f.kind} · "+(
+                label("已撤回，原依据仅供追溯","Withdrawn. Historical basis only.") if f.withdrawn else f.explanation))
+            if f.quote:
+                lines.append(block(f.quote))
+    lines.append("## "+label("原始依据","Source evidence"))
+    for p in sheet.evidence_index:
+        lines.append(" · ".join([p.segment_id,p.visible_at_utc,", ".join(c.observation_id for c in p.citations)]))
+        lines.extend(block(c.quote) for c in p.citations)
+    if sheet.visual_index:
+        lines+=["## "+label("图像候选 · 示意资料，待核实","Visual candidates · illustration, verify on site")]
+        lines.extend(f"{v.cue_id} · {v.visible_at_utc} · {v.summary}" for v in sheet.visual_index)
+    lines.append(label("来源","Source")+" · "+("© OpenStreetMap contributors · ODbL" if
+        sheet.source=="OSM_BENCHMARK" else label("本地演练","Local exercise")))
+    return "\n\n".join(lines)+"\n"
+
+
+def parent(db,sid,review,cmd):
+    flow=None
+    if cmd.scope in ("locked","later"):
+        a,r=disclosure.current(db,(sid,str(review.note_id)),review)
+        check(a and r and cmd.lock_id==r.lock_id,"CURRENT_LOCK_REQUIRED")
+        if cmd.scope=="later":
+            check(db.execute("SELECT 1 FROM disclosures WHERE lock_id=?",(r.lock_id,)).fetchone(),
+                  "REVEAL_REQUIRED")
+            a=disclosure.disclose(db,disclosure.Snapshots(),a,r).later
+        binding=[r.record_hash,digest(a)]
+    else:
+        a=disclosure.assess(disclosure.Snapshots(),review)
+        binding=[review.input_fingerprint,a.draft_fingerprint,a.rule_version,a.prompt_version]
+        if cmd.scope=="flow":
+            check(cmd.workflow_id,"FLOW_REQUIRED")
+            flow=workflow.rebuild(db,review,cmd.workflow_id)
+            check(flow.steps[-1].state_hash==cmd.state_hash,"FLOW_ADVANCED")
+            binding.append(cmd.state_hash)
+    check(bool(cmd.lock_id)==(cmd.scope in ("locked","later")) and
+          bool(cmd.workflow_id)==bool(cmd.state_hash)==bool(flow),"WRONG_CHANNEL")
+    return a,flow,digest([cmd.scope,*binding])
+
+
+def assemble(a,flow,origin,revision,wording,confirmed):
+    zh,en,audit=render(a.packet,a.draft.handoff,flow,revision=revision,confirmed=confirmed,brief=wording=="brief")
+    content=dict(zh=zh.model_dump(mode="json"),en=en.model_dump(mode="json"),
+                 markdown_zh=markdown(zh),markdown_en=markdown(en),wording=wording,origin_hash=origin,
+                 audit_hash=digest(audit))
+    return TransferView(**content,digest=digest(content))
+
+
+def write(db,sid,v,source):
+    db.execute("""INSERT INTO transfer_versions(session_id,origin,revision,confirmed,wording,
+               source_hash,rewrite_hash,digest,document) VALUES(?,?,?,?,?,?,?,?,?)""",
+               (sid,v.origin_hash,v.zh.revision,v.zh.confirmed,v.wording,source,
+                digest(v.zh.handoff),v.digest,encode(v)))
+
+
+def execute(db,sid,review,cmd):
+    a,flow,origin=parent(db,sid,review,cmd)
+    row=db.execute("""SELECT revision,wording,confirmed,source_hash,rewrite_hash,digest,document
+               FROM transfer_versions WHERE session_id=? AND origin=?
+               ORDER BY revision DESC,confirmed DESC LIMIT 1""",(sid,origin)).fetchone()
+    rev,style,confirmed=row[:3] if row else (1,"standard",0)
+    v=assemble(a,flow,origin,rev,style,bool(confirmed))
+    if row:
+        check(row[3:]==(a.draft_fingerprint,digest(v.zh.handoff),v.digest,encode(v)),"TRANSFER_CORRUPT")
+    if cmd.operation=="read":
+        if not row:
+            write(db,sid,v,a.draft_fingerprint)
+        return v
+    check(row,"PREVIEW_REQUIRED")
+    if cmd.operation=="confirm" and confirmed:
+        check(cmd.expected in (v.digest,assemble(a,flow,origin,rev,style,False).digest),"STALE_TRANSFER")
+        return v
+    check(cmd.expected==v.digest,"STALE_TRANSFER")
+    if cmd.operation=="export":
+        check(confirmed,"CONFIRM_REQUIRED")
+        key=(sid,origin,rev)
+        hashes=(digest(v.zh),digest(v.en),digest(v.markdown_zh),digest(v.markdown_en))
+        db.execute("INSERT OR IGNORE INTO transfer_exports VALUES(?,?,?,?,?,?,?,?)",(*key,1,*hashes))
+        check(db.execute("""SELECT zh_json,en_json,zh_md,en_md FROM transfer_exports
+            WHERE session_id=? AND origin=? AND revision=?""",key).fetchone()==hashes,"EXPORT_MISMATCH")
+        return v
+    if cmd.operation=="edit":
+        check(cmd.wording,"MISSING_WORDING")
+        if cmd.wording==style:
+            return v
+        rev,style=rev+1,cmd.wording
+    v=assemble(a,flow,origin,rev,style,cmd.operation=="confirm")
+    write(db,sid,v,a.draft_fingerprint)
+    return v
+
+
+def submit(path,sid,review,body):
+    cmd=TransferCommand.model_validate(body)
+    check(sid and (cmd.operation=="edit")==bool(cmd.wording),"INVALID_TRANSFER")
+    with closing(sqlite3.connect(path,timeout=6)) as db,db:
+        db.execute("PRAGMA foreign_keys=ON")
+        db.execute("BEGIN IMMEDIATE")
+        return execute(db,sid,review,cmd)

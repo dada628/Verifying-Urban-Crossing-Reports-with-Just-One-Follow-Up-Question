@@ -110,6 +110,11 @@ export interface Check {
   code: string;
 }
 
+export interface Citation {
+  observation_id: string;
+  quote: string;
+}
+
 export interface Command {
   workflow_id: string;
   event_id: string;
@@ -170,6 +175,24 @@ export interface Extraction {
   visual_cues: Array<VisualCue>;
   obstruction_signal: boolean;
   unknowns: Array<string>;
+}
+
+export interface FieldSheet {
+  language: "zh" | "en";
+  source: string;
+  input_fingerprint: string;
+  coordinates: Coordinates;
+  objects: Array<string>;
+  handoff: TaskHandoff;
+  evidence_index: Array<Passage>;
+  visual_index: Array<VisualEntry>;
+  drill_history: Array<ReplyFact>;
+  pending_actions: Array<string>;
+  total_cost: number;
+  asked_count: number;
+  revision: number;
+  confirmed: boolean;
+  status_text: string;
 }
 
 export interface Handoff {
@@ -274,6 +297,12 @@ export interface Observation {
   refs: Array<EvidenceRef>;
 }
 
+export interface Passage {
+  segment_id: string;
+  visible_at_utc: string;
+  citations: Array<Citation>;
+}
+
 export interface Proof {
   pending_actions: Array<"L0" | "LN" | "T" | "R">;
   support_refs: Array<string>;
@@ -374,6 +403,14 @@ export interface ReplyExtraction {
   semantic_matches_question: boolean;
   claims: Array<ReplyClaim>;
   unknowns: Array<string>;
+}
+
+export interface ReplyFact {
+  visible_at_utc: string;
+  kind: string;
+  quote: string;
+  explanation: string;
+  withdrawn: boolean;
 }
 
 export interface ReplyInput {
@@ -538,6 +575,22 @@ export interface T02View {
   checks: Array<Check>;
 }
 
+export interface TaskHandoff {
+  note_id: number | string;
+  cutoff_utc: string;
+  state: "ASK" | "DIRECT" | "WAIT" | "PRIORITIZED";
+  assignee_role: string;
+  target: string;
+  next_actions: Array<string>;
+  evidence: Array<string>;
+  visual_evidence: Array<string>;
+  completion_checks: Array<string>;
+  unknowns: Array<string>;
+  reopen_when: string;
+  reason_codes: Array<string>;
+  question: Question | null;
+}
+
 export interface TextExtraction {
   note_id: number | string;
   cutoff_utc: string;
@@ -545,6 +598,27 @@ export interface TextExtraction {
   observations: Array<Observation>;
   obstruction_hint: boolean;
   unknowns: Array<string>;
+}
+
+export interface TransferCommand {
+  scope: "base" | "locked" | "later" | "flow";
+  lock_id?: string | null;
+  workflow_id?: string | null;
+  state_hash?: string | null;
+  operation: "read" | "edit" | "confirm" | "export";
+  expected?: string | null;
+  wording?: "standard" | "brief" | null;
+}
+
+export interface TransferView {
+  zh: FieldSheet;
+  en: FieldSheet;
+  markdown_zh: string;
+  markdown_en: string;
+  wording: "standard" | "brief";
+  origin_hash: string;
+  audit_hash: string;
+  digest: string;
 }
 
 export interface TransitionResult {
@@ -569,6 +643,14 @@ export interface VisualCue {
   summary: string;
   obstruction_detected: boolean;
   confidence_band: "HIGH" | "MEDIUM" | "LOW";
+}
+
+export interface VisualEntry {
+  cue_id: string;
+  visible_at_utc: string;
+  source_id: string;
+  level: "VISUAL_CANDIDATE";
+  summary: string;
 }
 
 export interface VisualExtraction {

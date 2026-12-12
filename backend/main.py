@@ -8,6 +8,7 @@ from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Response, Request, Body
 from backend.app import disclosure
+from backend.app.t04 import store as transfers
 from backend.app.disclosure.contracts import AssessmentView,RevealResult
 from pydantic import BaseModel, ConfigDict
 from backend.app.snapshots import Snapshots
@@ -44,6 +45,7 @@ async def lifespan(app: FastAPI):
         connection.executescript((SQL.parent / "008_t03.sql").read_text(encoding="utf-8"))
         connection.executescript((SQL.parent / "009_workflow.sql").read_text(encoding="utf-8"))
         connection.executescript((SQL.parent / "disclosure/010_assessment.sql").read_text(encoding="utf-8"))
+        connection.executescript((SQL.parent / "disclosure/011_transfer.sql").read_text(encoding="utf-8"))
         connection.execute("INSERT INTO audit_events (event) VALUES (?)", ("service_started",))
     yield
 
@@ -259,11 +261,13 @@ def workflow_history(case_id: str, workflow_id: str, response: Response) -> Work
 def journal(case_id,request,response,op,body):
     response.headers["Cache-Control"]="private, no-store"
     token=request.cookies.get("crossing_review")
-    if op=="assess" and not token:
+    if op in ("assess","transfer") and not token:
         token=uuid4().hex+uuid4().hex
         response.set_cookie("crossing_review",token,httponly=True,samesite="strict",path="/api/cases")
     sid="sha256:"+sha256(token.encode()).hexdigest() if token else ""
     try:
+        if op=="transfer":
+            return transfers.submit(DATABASE,sid,load(case_id)[0],body)
         return disclosure.submit(DATABASE,sid,case_id,op,{} if body is None else body)
     except (Blocked,sqlite3.Error,ValueError) as error:
         code=str(error) if isinstance(error,Blocked) else "AUDIT_UNAVAILABLE"
@@ -284,3 +288,8 @@ def lock_assessment(case_id:str,request:Request,response:Response,body:object=Bo
 @app.post("/api/cases/{case_id}/reveal")
 def reveal(case_id:str,request:Request,response:Response,body:object=Body(None))->RevealResult:
     return journal(case_id,request,response,"reveal",body)
+
+
+@app.post("/api/cases/{case_id}/transfer")
+def transfer(case_id:str,request:Request,response:Response,body:object=Body(None))->transfers.TransferView:
+    return journal(case_id,request,response,"transfer",body)
