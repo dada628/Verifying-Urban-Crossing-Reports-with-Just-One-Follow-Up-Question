@@ -2,11 +2,39 @@
 
 import { useState } from "react";
 import CoordinateMap from "./coordinate-map";
+import type { ReviewInput, Segment } from "../src/types/contracts";
 import island from "../../fixtures/replay/4927158-A.json";
 import location from "../../fixtures/replay/5598799.json";
 import offset from "../../fixtures/replay/5522687.json";
 import works from "../../fixtures/replay/5587611.json";
 import junction from "../../fixtures/replay/5625401.json";
+
+const events: Record<Segment["event"], string> = {
+  opened: "首报", commented: "评论", closed: "关帖记录", reopened: "重开记录",
+  hidden: "隐藏记录", recorded_edit: "地图编辑记录",
+};
+
+// JSON imports widen enum fields to string. Only these frozen first-round inputs
+// omit source_tag and have an unknown responder and unverified photo links.
+type FrozenInput = Omit<typeof island, "object_refs"> & Pick<ReviewInput, "object_refs">;
+
+function benchmark(input: FrozenInput): ReviewInput {
+  if (input.responder_context.observation_capability !== "unknown" ||
+      input.attachment_refs.some(ref => ref.status !== "not_verified")) {
+    throw new Error("冻结输入的答复资格或附件状态不符");
+  }
+  const isEvent = (value: string): value is Segment["event"] => Object.hasOwn(events, value);
+  return {
+    ...input,
+    source_tag: "OSM_BENCHMARK",
+    responder_context: { observation_capability: "unknown" },
+    attachment_refs: input.attachment_refs.map(({ url }) => ({ url, status: "not_verified" })),
+    allowed_segments: input.allowed_segments.map(segment => {
+      if (!isEvent(segment.event)) throw new Error("冻结输入的事件类型无效");
+      return { ...segment, event: segment.event };
+    }),
+  };
+}
 
 const cases = [
   { title: "过街岛变动", input: island },
@@ -14,8 +42,7 @@ const cases = [
   { title: "过街点与路口偏移", input: offset },
   { title: "施工区域过街点", input: works },
   { title: "路口过街设施核对", input: junction },
-];
-const events: Record<string, string> = { opened: "首报", commented: "评论", closed: "关帖记录" };
+].map(({ title, input }) => ({ title, input: benchmark(input) }));
 const formatUtc = (value: string) => value.replace("T", " ").replace("Z", " UTC");
 
 export default function Workbench() {
