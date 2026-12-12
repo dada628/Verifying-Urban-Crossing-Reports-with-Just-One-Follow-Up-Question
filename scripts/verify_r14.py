@@ -145,13 +145,16 @@ def run(out):
     record("4-committed",read(KEY,pair.lock_id),KINDS[replies.index("ACCEPTED")])
     attempt=command(start(),"ANSWER",H[0])
     before=tables()
+    assert set(before)==set(("audit_events review_runs lock_receipts t01_runs t05_runs evidence_runs "
+        "action_runs t02_runs ranking_runs reply_locks reply_inputs t03_runs workflow_states "
+        "workflow_events workflow_drafts").split())
     interrupt(True)
     try:
         error=rejected(attempt)
     finally:
         interrupt(False)
     check("4-rollback",dict(error=error,same=tables()==before,count=len(before)),
-          dict(error="AUDIT_UNAVAILABLE",same=True,count=13),before=before,after=tables(),trace="4-retry.json")
+          dict(error="AUDIT_UNAVAILABLE",same=True,count=15),before=before,after=tables(),trace="4-retry.json")
     record("4-retry",apply(attempt),"LOCATED")
     bad=command(start(),"ANSWER",H[0])
     l=bad.lock
@@ -161,8 +164,8 @@ def run(out):
         ("version",dict(expected_version=1),"VERSION_CONFLICT"),
         ("order",dict(occurred_at_utc=l.cutoff_utc),"EVENT_ORDER"),
         ("future",dict(visible_at_utc=l.timeout_at),"EVENT_NOT_VISIBLE"),
-        ("cutoff",dict(lock=l.model_copy(update=dict(cutoff_utc=l.locked_at))),"LOCK_MISMATCH"),
-        ("question",dict(lock=l.model_copy(update=dict(question=l.question.model_copy(update=dict(zh="换问句？"))))),"LOCK_MISMATCH"),
+        ("cutoff",dict(lock=l.model_copy(update=dict(cutoff_utc=l.locked_at))),"CUTOFF_MISMATCH"),
+        ("question",dict(lock=l.model_copy(update=dict(question=l.question.model_copy(update=dict(zh="换问句？"))))),"QUESTION_MISMATCH"),
         ("note",dict(lock=l.model_copy(update=dict(note_id=5587611))),"WORKFLOW_MISMATCH"),
         ("hash",dict(lock=l.model_copy(update=dict(input_fingerprint="sha256:"+"0"*64))),"WORKFLOW_MISMATCH"),
     ]:
@@ -179,8 +182,9 @@ def run(out):
             if case==CN and text:
                 text=text.replace("2026 年 10 月 24 日","2026年12月10日").replace("南侧","东侧")
             answer(f"6-{case}-{kind}",case,text,kind)
-    with patch.object(t03,"fixture",side_effect=TimeoutError):
+    with patch.object(t03,"fixture",side_effect=TimeoutError) as failed:
         answer("6-fault",KEY,H[0],"UNKNOWN")
+        failed.assert_called_once()
     before=tables()
     store=Snapshots()
     def inspect(review):
@@ -232,5 +236,5 @@ if __name__=="__main__":
              patch.object(t03,"fixture",wraps=t03.fixture) as stub,patch.object(t03,"request_completion") as net:
             run(args.out)
             net.assert_not_called()
-            print("PASS fixture",stub.call_count,"+ one simulated timeout, online=sent=included=0")
+            print("PASS fixture attempts",stub.call_count+1,"including one simulated timeout, online=sent=included=0",flush=True)
         subprocess.run([sys.executable,"-X","utf8",str(ROOT/"scripts/check_r14.py"),str(args.out)],check=True)
