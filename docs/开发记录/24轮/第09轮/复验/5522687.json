@@ -1,0 +1,282 @@
+{
+  "packet": {
+    "review": {
+      "note_id": 5522687,
+      "cutoff_utc": "2026-09-16T16:14:29Z",
+      "source_tag": "OSM_BENCHMARK",
+      "coordinates": {
+        "lat": 51.521573,
+        "lon": -0.0971407
+      },
+      "object_refs": [],
+      "allowed_segments": [
+        {
+          "segment_id": "n1",
+          "visible_at_utc": "2026-09-16T16:14:29Z",
+          "event": "opened",
+          "text": "Crossing set back from junction"
+        }
+      ],
+      "attachment_refs": [
+        {
+          "url": "https://streetcomplete.app/p/371457.jpg",
+          "status": "not_verified"
+        }
+      ],
+      "responder_context": {
+        "observation_capability": "unknown"
+      },
+      "asked_count": 0,
+      "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0"
+    },
+    "extraction": {
+      "note_id": 5522687,
+      "cutoff_utc": "2026-09-16T16:14:29Z",
+      "scope": "CROSSING",
+      "observations": [
+        {
+          "id": "o1",
+          "kind": "POSITION_CLUE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提供待核对的位置线索",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "Crossing set back from junction"
+            }
+          ]
+        }
+      ],
+      "visual_cues": [],
+      "obstruction_signal": false,
+      "unknowns": [
+        "position",
+        "attachment_content"
+      ]
+    },
+    "candidate": null,
+    "signals": {
+      "evidence_status": "usable",
+      "direct_action": "LN",
+      "high_obstruction_risk": false,
+      "fallback_received": null
+    },
+    "decision": {
+      "note_id": 5522687,
+      "cutoff_utc": "2026-09-16T16:14:29Z",
+      "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+      "state": "DIRECT",
+      "reason_codes": [
+        "DIRECT_ACTION_IDENTIFIED"
+      ],
+      "next_actions": [
+        "沿路口两侧查找同一过街设施，标注方位、偏移距离或可回查地标"
+      ],
+      "pending_actions": [
+        "LN"
+      ],
+      "withdrawn_action_ids": [],
+      "question_id": null,
+      "branch_matrix": [],
+      "support_refs": [
+        "o1"
+      ],
+      "visual_support_refs": []
+    },
+    "handoff": {
+      "note_id": 5522687,
+      "cutoff_utc": "2026-09-16T16:14:29Z",
+      "state": "DIRECT",
+      "assignee_role": "可到场的 OSM 编辑者",
+      "target": "路口与退后设置的过街点",
+      "next_actions": [
+        "沿路口两侧查找同一过街设施，标注方位、偏移距离或可回查地标"
+      ],
+      "evidence": [
+        "n1"
+      ],
+      "visual_evidence": [],
+      "completion_checks": [
+        "逐处留可回查位置、观察日期、设施状态和施工可见性"
+      ],
+      "unknowns": [
+        "实际偏移距离"
+      ],
+      "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+      "reason_codes": [
+        "DIRECT_ACTION_IDENTIFIED"
+      ],
+      "question": null
+    }
+  },
+  "audit": {
+    "run_id": "b32e683669964f38a3370dca73a1f08e",
+    "model_mode": "offline_replay",
+    "text_model_id": null,
+    "vision_model_id": null,
+    "prompt_version": "t01-1.0",
+    "rule_version": "crossing-rule-1.1",
+    "data_snapshot": "r03.1",
+    "transport_attempted": false,
+    "started_utc": "2026-12-12T14:51:17.318235+00:00",
+    "note_id": 5522687,
+    "cutoff_utc": "2026-09-16T16:14:29Z",
+    "source_tag": "OSM_BENCHMARK",
+    "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+    "payload_hash": "sha256:24fae14669e3512cfaca87554f1e676c3290851d5bf1eeae658b6df8834e0b09",
+    "prompt_hash": "sha256:6c60b14a368c2428f503749ca8747e1c0bc062f6d4a50f133404a87a730af8a8",
+    "result": "ACCEPTED",
+    "output_hash": "sha256:08966bc221fec1f5bea4f88ed6c5c7ef29e66cfab77579e18b9dbb3f49fccf84",
+    "locations": [
+      {
+        "id": "o1",
+        "segment_id": "n1",
+        "event": "opened",
+        "visible_at_utc": "2026-09-16T16:14:29Z",
+        "quote": "Crossing set back from junction",
+        "start": 0,
+        "end": 31,
+        "timeline_only": false
+      }
+    ],
+    "output": {
+      "note_id": 5522687,
+      "cutoff_utc": "2026-09-16T16:14:29Z",
+      "scope": "CROSSING",
+      "observations": [
+        {
+          "id": "o1",
+          "kind": "POSITION_CLUE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提供待核对的位置线索",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "Crossing set back from junction"
+            }
+          ]
+        }
+      ],
+      "obstruction_hint": false,
+      "unknowns": [
+        "position",
+        "attachment_content"
+      ]
+    },
+    "elapsed_ms": 0,
+    "attempts": [
+      {
+        "prompt_hash": "sha256:6c60b14a368c2428f503749ca8747e1c0bc062f6d4a50f133404a87a730af8a8",
+        "output_hash": "sha256:08966bc221fec1f5bea4f88ed6c5c7ef29e66cfab77579e18b9dbb3f49fccf84",
+        "transport_attempted": false
+      }
+    ],
+    "wire_output": {
+      "note_id": 5522687,
+      "cutoff_utc": "2026-09-16T16:14:29Z",
+      "scope": "CROSSING",
+      "observations": [
+        {
+          "id": "o1",
+          "kind": "POSITION_CLUE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提供待核对的位置线索",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "Crossing set back from junction"
+            }
+          ]
+        }
+      ],
+      "obstruction_hint": false,
+      "unknowns": [
+        "position",
+        "attachment_content"
+      ]
+    },
+    "wire_locations": [
+      {
+        "id": "o1",
+        "segment_id": "n1",
+        "event": "opened",
+        "visible_at_utc": "2026-09-16T16:14:29Z",
+        "quote": "Crossing set back from junction",
+        "start": 0,
+        "end": 31,
+        "timeline_only": false
+      }
+    ],
+    "vision": {
+      "run_id": "b32e683669964f38a3370dca73a1f08e",
+      "transport_attempted": false,
+      "vision_model_id": null,
+      "visible_at_utc": "2026-09-16T16:14:29Z",
+      "prompt_version": "t05-1.0",
+      "elapsed_ms": 0,
+      "fallback_code": "VISUAL_DEGRADED_TEXT_ONLY",
+      "report": {
+        "note_id": 5522687,
+        "cutoff_utc": "2026-09-16T16:14:29Z",
+        "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+        "source_tag": "OSM_BENCHMARK",
+        "mode": "offline_replay",
+        "origin": "PUBLIC_LINK",
+        "status": "unavailable",
+        "reason": "NO_CACHED_IMAGE",
+        "visible_at_utc": "2026-09-16T16:14:29Z",
+        "image_sha256": null,
+        "output": null,
+        "visual_obstruction_signal": false
+      }
+    },
+    "plan": {
+      "note_id": 5522687,
+      "cutoff_utc": "2026-09-16T16:14:29Z",
+      "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+      "rule_version": "crossing-rule-1.1",
+      "config_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+      "state": "DIRECT",
+      "reason": "DIRECT_ACTION_IDENTIFIED",
+      "gate": "DIRECT",
+      "high_obstruction_risk": false,
+      "risks": [],
+      "direct_refs": [
+        "o1"
+      ],
+      "support_refs": [
+        "o1"
+      ],
+      "lines": [
+        {
+          "action": "LN",
+          "cost": 1
+        }
+      ],
+      "total_cost": 1
+    },
+    "proof": {
+      "pending_actions": [
+        "LN"
+      ],
+      "support_refs": [
+        "o1"
+      ],
+      "links": [
+        {
+          "observation_id": "o1",
+          "segment_id": "n1",
+          "quote": "Crossing set back from junction",
+          "visible_at_utc": "2026-09-16T16:14:29Z"
+        }
+      ],
+      "visual_support_refs": [],
+      "error": null,
+      "field": null,
+      "attempts": 1,
+      "manual": false,
+      "distance_m": null
+    }
+  },
+  "draft_fingerprint": "sha256:3033e7bc1defbab4f47a84f142bd4b3825ee5d2785d773c872ab31cd3e77bd93"
+}

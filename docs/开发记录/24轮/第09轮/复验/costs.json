@@ -1,0 +1,780 @@
+[
+  {
+    "key": "4927158-A",
+    "source": "OSM_BENCHMARK",
+    "simulation": false,
+    "plan": {
+      "note_id": 4927158,
+      "cutoff_utc": "2026-09-23T09:34:44Z",
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "rule_version": "crossing-rule-1.1",
+      "config_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+      "state": "WAIT",
+      "reason": "KEY_BRANCH_UNVERIFIED",
+      "gate": "CONTINUE",
+      "high_obstruction_risk": false,
+      "risks": [],
+      "direct_refs": [],
+      "support_refs": [
+        "o1",
+        "o2"
+      ],
+      "lines": [
+        {
+          "action": "L0",
+          "cost": 1
+        },
+        {
+          "action": "LN",
+          "cost": 1
+        },
+        {
+          "action": "T",
+          "cost": 1
+        },
+        {
+          "action": "R",
+          "cost": 1
+        }
+      ],
+      "total_cost": 4
+    },
+    "recomputed": 4,
+    "evidence": [
+      {
+        "observation_id": "o1",
+        "segment_id": "n1",
+        "quote": "Crossing island removed - is this temporary or permanent?",
+        "visible_at_utc": "2025-08-24T11:50:45Z"
+      },
+      {
+        "observation_id": "o2",
+        "segment_id": "n2",
+        "quote": "no traffic island here, can see new asphalt",
+        "visible_at_utc": "2026-09-23T09:34:44Z"
+      }
+    ],
+    "visual": []
+  },
+  {
+    "key": "5522687",
+    "source": "OSM_BENCHMARK",
+    "simulation": false,
+    "plan": {
+      "note_id": 5522687,
+      "cutoff_utc": "2026-09-16T16:14:29Z",
+      "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+      "rule_version": "crossing-rule-1.1",
+      "config_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+      "state": "DIRECT",
+      "reason": "DIRECT_ACTION_IDENTIFIED",
+      "gate": "DIRECT",
+      "high_obstruction_risk": false,
+      "risks": [],
+      "direct_refs": [
+        "o1"
+      ],
+      "support_refs": [
+        "o1"
+      ],
+      "lines": [
+        {
+          "action": "LN",
+          "cost": 1
+        }
+      ],
+      "total_cost": 1
+    },
+    "recomputed": 1,
+    "evidence": [
+      {
+        "observation_id": "o1",
+        "segment_id": "n1",
+        "quote": "Crossing set back from junction",
+        "visible_at_utc": "2026-09-16T16:14:29Z"
+      }
+    ],
+    "visual": []
+  },
+  {
+    "key": "5625401",
+    "source": "OSM_BENCHMARK",
+    "simulation": false,
+    "plan": {
+      "note_id": 5625401,
+      "cutoff_utc": "2026-11-10T10:26:51Z",
+      "input_fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+      "rule_version": "crossing-rule-1.1",
+      "config_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+      "state": "DIRECT",
+      "reason": "DIRECT_ACTION_IDENTIFIED",
+      "gate": "DIRECT",
+      "high_obstruction_risk": false,
+      "risks": [],
+      "direct_refs": [
+        "o1"
+      ],
+      "support_refs": [
+        "o1"
+      ],
+      "lines": [
+        {
+          "action": "L0",
+          "cost": 1
+        }
+      ],
+      "total_cost": 1
+    },
+    "recomputed": 1,
+    "evidence": [
+      {
+        "observation_id": "o1",
+        "segment_id": "n1",
+        "quote": "on Avenue Road at its junction with Outer Circle",
+        "visible_at_utc": "2026-11-10T10:26:51Z"
+      }
+    ],
+    "visual": []
+  },
+  {
+    "key": "5587611",
+    "source": "OSM_BENCHMARK",
+    "simulation": false,
+    "plan": {
+      "note_id": 5587611,
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "rule_version": "crossing-rule-1.1",
+      "config_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+      "state": "WAIT",
+      "reason": "HIGH_OBSTRUCTION_RISK",
+      "gate": "OBSTRUCTION",
+      "high_obstruction_risk": true,
+      "risks": [
+        {
+          "reason": "SCAFFOLD",
+          "observation_id": "o2",
+          "segment_id": "n2a",
+          "cue_id": null
+        },
+        {
+          "reason": "SIGHT_BLOCKED",
+          "observation_id": "o3",
+          "segment_id": "n2b",
+          "cue_id": null
+        }
+      ],
+      "direct_refs": [],
+      "support_refs": [
+        "o1",
+        "o2",
+        "o3"
+      ],
+      "lines": [
+        {
+          "action": "L0",
+          "cost": 1
+        },
+        {
+          "action": "LN",
+          "cost": 1
+        },
+        {
+          "action": "T",
+          "cost": 1
+        },
+        {
+          "action": "R",
+          "cost": 1
+        }
+      ],
+      "total_cost": 4
+    },
+    "recomputed": 4,
+    "evidence": [
+      {
+        "observation_id": "o1",
+        "segment_id": "n1",
+        "quote": "Crossing does not exist",
+        "visible_at_utc": "2026-10-18T15:25:20Z"
+      },
+      {
+        "observation_id": "o2",
+        "segment_id": "n2a",
+        "quote": "scaffolding over the pavement on the south side",
+        "visible_at_utc": "2026-10-19T10:30:37Z"
+      },
+      {
+        "observation_id": "o3",
+        "segment_id": "n2b",
+        "quote": "I can't see any markings",
+        "visible_at_utc": "2026-10-19T10:30:37Z"
+      }
+    ],
+    "visual": []
+  },
+  {
+    "key": "5598799",
+    "source": "OSM_BENCHMARK",
+    "simulation": false,
+    "plan": {
+      "note_id": 5598799,
+      "cutoff_utc": "2026-10-24T21:28:09Z",
+      "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+      "rule_version": "crossing-rule-1.1",
+      "config_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+      "state": "WAIT",
+      "reason": "RESPONDER_UNVERIFIED",
+      "gate": "CONTINUE",
+      "high_obstruction_risk": false,
+      "risks": [],
+      "direct_refs": [],
+      "support_refs": [
+        "o1"
+      ],
+      "lines": [
+        {
+          "action": "L0",
+          "cost": 1
+        },
+        {
+          "action": "LN",
+          "cost": 1
+        },
+        {
+          "action": "T",
+          "cost": 1
+        },
+        {
+          "action": "R",
+          "cost": 1
+        }
+      ],
+      "total_cost": 4
+    },
+    "recomputed": 4,
+    "evidence": [
+      {
+        "observation_id": "o1",
+        "segment_id": "n1",
+        "quote": "No crossing here",
+        "visible_at_utc": "2026-10-24T21:28:09Z"
+      }
+    ],
+    "visual": []
+  },
+  {
+    "key": "CN-01",
+    "source": "DOMAIN_EXTENSION_DEMO",
+    "simulation": false,
+    "plan": {
+      "note_id": "CN-01",
+      "cutoff_utc": "2026-12-10T01:05:00Z",
+      "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+      "rule_version": "crossing-rule-1.1",
+      "config_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+      "state": "ASK",
+      "reason": "QUESTION_WORTH_ASKING",
+      "gate": "CONTINUE",
+      "high_obstruction_risk": false,
+      "risks": [],
+      "direct_refs": [],
+      "support_refs": [
+        "o1",
+        "o2",
+        "o3"
+      ],
+      "lines": [
+        {
+          "action": "L0",
+          "cost": 1
+        },
+        {
+          "action": "LN",
+          "cost": 1
+        },
+        {
+          "action": "T",
+          "cost": 1
+        },
+        {
+          "action": "R",
+          "cost": 1
+        }
+      ],
+      "total_cost": 4
+    },
+    "recomputed": 4,
+    "evidence": [
+      {
+        "observation_id": "o1",
+        "segment_id": "n1",
+        "quote": "地铁 3 号口南侧路口",
+        "visible_at_utc": "2026-12-10T01:05:00Z"
+      },
+      {
+        "observation_id": "o2",
+        "segment_id": "n1",
+        "quote": "今天过来没看到",
+        "visible_at_utc": "2026-12-10T01:05:00Z"
+      },
+      {
+        "observation_id": "o3",
+        "segment_id": "n1",
+        "quote": "不知道是取消了还是往东挪了",
+        "visible_at_utc": "2026-12-10T01:05:00Z"
+      }
+    ],
+    "visual": []
+  },
+  {
+    "key": "CN-02",
+    "source": "DOMAIN_EXTENSION_DEMO",
+    "simulation": false,
+    "plan": {
+      "note_id": "CN-02",
+      "cutoff_utc": "2026-12-10T02:20:00Z",
+      "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+      "rule_version": "crossing-rule-1.1",
+      "config_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+      "state": "DIRECT",
+      "reason": "DIRECT_ACTION_IDENTIFIED",
+      "gate": "DIRECT",
+      "high_obstruction_risk": false,
+      "risks": [],
+      "direct_refs": [
+        "o2"
+      ],
+      "support_refs": [
+        "o1",
+        "o2"
+      ],
+      "lines": [
+        {
+          "action": "L0",
+          "cost": 1
+        }
+      ],
+      "total_cost": 1
+    },
+    "recomputed": 1,
+    "evidence": [
+      {
+        "observation_id": "o1",
+        "segment_id": "n1",
+        "quote": "高校北门西侧路口",
+        "visible_at_utc": "2026-12-10T02:20:00Z"
+      },
+      {
+        "observation_id": "o2",
+        "segment_id": "n1",
+        "quote": "只剩几段磨损的白色条纹",
+        "visible_at_utc": "2026-12-10T02:20:00Z"
+      }
+    ],
+    "visual": [
+      "v1"
+    ]
+  },
+  {
+    "key": "5587611-drill",
+    "source": "SYNTHETIC_DRILL",
+    "simulation": false,
+    "plan": {
+      "note_id": 5587611,
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "input_fingerprint": "sha256:541e3bf51e69c77f35228f7c6aa73f9258347b7eb2e617973cbee966ca10c3dc",
+      "rule_version": "crossing-rule-1.1",
+      "config_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+      "state": "WAIT",
+      "reason": "HIGH_OBSTRUCTION_RISK",
+      "gate": "OBSTRUCTION",
+      "high_obstruction_risk": true,
+      "risks": [
+        {
+          "reason": "SCAFFOLD",
+          "observation_id": "o2",
+          "segment_id": "n2a",
+          "cue_id": null
+        },
+        {
+          "reason": "SIGHT_BLOCKED",
+          "observation_id": "o3",
+          "segment_id": "n2b",
+          "cue_id": null
+        },
+        {
+          "reason": "SCAFFOLDING_OR_BARRIER",
+          "observation_id": null,
+          "segment_id": null,
+          "cue_id": "v1"
+        }
+      ],
+      "direct_refs": [],
+      "support_refs": [
+        "o1",
+        "o2",
+        "o3"
+      ],
+      "lines": [
+        {
+          "action": "L0",
+          "cost": 1
+        },
+        {
+          "action": "LN",
+          "cost": 1
+        },
+        {
+          "action": "T",
+          "cost": 1
+        },
+        {
+          "action": "R",
+          "cost": 1
+        }
+      ],
+      "total_cost": 4
+    },
+    "recomputed": 4,
+    "evidence": [
+      {
+        "observation_id": "o1",
+        "segment_id": "n1",
+        "quote": "Crossing does not exist",
+        "visible_at_utc": "2026-10-18T15:25:20Z"
+      },
+      {
+        "observation_id": "o2",
+        "segment_id": "n2a",
+        "quote": "scaffolding over the pavement on the south side",
+        "visible_at_utc": "2026-10-19T10:30:37Z"
+      },
+      {
+        "observation_id": "o3",
+        "segment_id": "n2b",
+        "quote": "I can't see any markings",
+        "visible_at_utc": "2026-10-19T10:30:37Z"
+      }
+    ],
+    "visual": [
+      "v1"
+    ]
+  },
+  {
+    "key": "4927158-B",
+    "source": "OSM_BENCHMARK",
+    "simulation": false,
+    "plan": {
+      "note_id": 4927158,
+      "cutoff_utc": "2026-09-23T17:57:24Z",
+      "input_fingerprint": "sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b",
+      "rule_version": "crossing-rule-1.1",
+      "config_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+      "state": "WAIT",
+      "reason": "HIGH_OBSTRUCTION_RISK",
+      "gate": "OBSTRUCTION",
+      "high_obstruction_risk": true,
+      "risks": [
+        {
+          "reason": "TEMPORARY_PATH",
+          "observation_id": "o5",
+          "segment_id": "b3",
+          "cue_id": null
+        }
+      ],
+      "direct_refs": [],
+      "support_refs": [
+        "o1",
+        "o2",
+        "o4",
+        "o5"
+      ],
+      "lines": [
+        {
+          "action": "L0",
+          "cost": 1
+        },
+        {
+          "action": "LN",
+          "cost": 1
+        },
+        {
+          "action": "T",
+          "cost": 1
+        },
+        {
+          "action": "R",
+          "cost": 1
+        }
+      ],
+      "total_cost": 4
+    },
+    "recomputed": 4,
+    "evidence": [
+      {
+        "observation_id": "o1",
+        "segment_id": "n1",
+        "quote": "Crossing island removed - is this temporary or permanent?",
+        "visible_at_utc": "2025-08-24T11:50:45Z"
+      },
+      {
+        "observation_id": "o2",
+        "segment_id": "n2",
+        "quote": "no traffic island here, can see new asphalt",
+        "visible_at_utc": "2026-09-23T09:34:44Z"
+      },
+      {
+        "observation_id": "o4",
+        "segment_id": "b2",
+        "quote": "NE of the junctions with Cringle Street and Moat Street?",
+        "visible_at_utc": "2026-09-23T10:57:17Z"
+      },
+      {
+        "observation_id": "o5",
+        "segment_id": "b3a",
+        "quote": "road work",
+        "visible_at_utc": "2026-09-23T17:57:24Z"
+      },
+      {
+        "observation_id": "o5",
+        "segment_id": "b3",
+        "quote": "temporary pedestrian paths, so unsure what this will eventually become.",
+        "visible_at_utc": "2026-09-23T17:57:24Z"
+      }
+    ],
+    "visual": []
+  },
+  {
+    "key": "conflict",
+    "source": "SYNTHETIC_DRILL",
+    "simulation": true,
+    "plan": {
+      "note_id": 5587611,
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "input_fingerprint": "sha256:541e3bf51e69c77f35228f7c6aa73f9258347b7eb2e617973cbee966ca10c3dc",
+      "rule_version": "crossing-rule-1.1",
+      "config_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+      "state": "WAIT",
+      "reason": "EVIDENCE_CONFLICT",
+      "gate": "EVIDENCE",
+      "high_obstruction_risk": true,
+      "risks": [
+        {
+          "reason": "SCAFFOLD",
+          "observation_id": "o2",
+          "segment_id": "n2a",
+          "cue_id": null
+        },
+        {
+          "reason": "SIGHT_BLOCKED",
+          "observation_id": "o3",
+          "segment_id": "n2b",
+          "cue_id": null
+        }
+      ],
+      "direct_refs": [],
+      "support_refs": [
+        "o1",
+        "o2",
+        "o3"
+      ],
+      "lines": [
+        {
+          "action": "L0",
+          "cost": 1
+        },
+        {
+          "action": "LN",
+          "cost": 1
+        },
+        {
+          "action": "T",
+          "cost": 1
+        },
+        {
+          "action": "R",
+          "cost": 1
+        }
+      ],
+      "total_cost": 4
+    },
+    "recomputed": 4,
+    "evidence": [
+      {
+        "observation_id": "o1",
+        "segment_id": "n1",
+        "quote": "Crossing does not exist",
+        "visible_at_utc": "2026-10-18T15:25:20Z"
+      },
+      {
+        "observation_id": "o2",
+        "segment_id": "n2a",
+        "quote": "scaffolding over the pavement on the south side",
+        "visible_at_utc": "2026-10-19T10:30:37Z"
+      },
+      {
+        "observation_id": "o3",
+        "segment_id": "n2b",
+        "quote": "I can't see any markings",
+        "visible_at_utc": "2026-10-19T10:30:37Z"
+      }
+    ],
+    "visual": [
+      "v1"
+    ]
+  },
+  {
+    "key": "direct-risk",
+    "source": "DOMAIN_EXTENSION_DEMO",
+    "simulation": true,
+    "plan": {
+      "note_id": "CN-02",
+      "cutoff_utc": "2026-12-10T02:20:00Z",
+      "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+      "rule_version": "crossing-rule-1.1",
+      "config_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+      "state": "DIRECT",
+      "reason": "DIRECT_ACTION_IDENTIFIED",
+      "gate": "DIRECT",
+      "high_obstruction_risk": true,
+      "risks": [
+        {
+          "reason": "SCAFFOLDING_OR_BARRIER",
+          "observation_id": null,
+          "segment_id": null,
+          "cue_id": "v1"
+        }
+      ],
+      "direct_refs": [
+        "o2"
+      ],
+      "support_refs": [
+        "o1",
+        "o2"
+      ],
+      "lines": [
+        {
+          "action": "L0",
+          "cost": 1
+        }
+      ],
+      "total_cost": 1
+    },
+    "recomputed": 1,
+    "evidence": [
+      {
+        "observation_id": "o1",
+        "segment_id": "n1",
+        "quote": "高校北门西侧路口",
+        "visible_at_utc": "2026-12-10T02:20:00Z"
+      },
+      {
+        "observation_id": "o2",
+        "segment_id": "n1",
+        "quote": "只剩几段磨损的白色条纹",
+        "visible_at_utc": "2026-12-10T02:20:00Z"
+      }
+    ],
+    "visual": [
+      "v1"
+    ]
+  },
+  {
+    "key": "overclaim",
+    "source": "DOMAIN_EXTENSION_DEMO",
+    "simulation": true,
+    "plan": {
+      "note_id": "CN-02",
+      "cutoff_utc": "2026-12-10T02:20:00Z",
+      "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+      "rule_version": "crossing-rule-1.1",
+      "config_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+      "state": "DIRECT",
+      "reason": "DIRECT_ACTION_IDENTIFIED",
+      "gate": "DIRECT",
+      "high_obstruction_risk": false,
+      "risks": [],
+      "direct_refs": [
+        "o2"
+      ],
+      "support_refs": [
+        "o1",
+        "o2"
+      ],
+      "lines": [
+        {
+          "action": "L0",
+          "cost": 1
+        }
+      ],
+      "total_cost": 1
+    },
+    "recomputed": 1,
+    "evidence": [
+      {
+        "observation_id": "o1",
+        "segment_id": "n1",
+        "quote": "高校北门西侧路口",
+        "visible_at_utc": "2026-12-10T02:20:00Z"
+      },
+      {
+        "observation_id": "o2",
+        "segment_id": "n1",
+        "quote": "只剩几段磨损的白色条纹",
+        "visible_at_utc": "2026-12-10T02:20:00Z"
+      }
+    ],
+    "visual": []
+  },
+  {
+    "key": "degraded",
+    "source": "OSM_BENCHMARK",
+    "simulation": true,
+    "plan": {
+      "note_id": 5625401,
+      "cutoff_utc": "2026-11-10T10:26:51Z",
+      "input_fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+      "rule_version": "crossing-rule-1.1",
+      "config_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+      "state": "WAIT",
+      "reason": "EVIDENCE_DEGRADED",
+      "gate": "EVIDENCE",
+      "high_obstruction_risk": false,
+      "risks": [],
+      "direct_refs": [],
+      "support_refs": [
+        "o1"
+      ],
+      "lines": [
+        {
+          "action": "L0",
+          "cost": 1
+        },
+        {
+          "action": "LN",
+          "cost": 1
+        },
+        {
+          "action": "T",
+          "cost": 1
+        },
+        {
+          "action": "R",
+          "cost": 1
+        }
+      ],
+      "total_cost": 4
+    },
+    "recomputed": 4,
+    "evidence": [
+      {
+        "observation_id": "o1",
+        "segment_id": "n1",
+        "quote": "Is there a pedestrian crossing (with at least kerb modifications and/or tactile paving) on Avenue Road at its junction with Outer Circle?",
+        "visible_at_utc": "2026-11-10T10:26:51Z"
+      }
+    ],
+    "visual": []
+  }
+]

@@ -1,0 +1,15 @@
+Chromium 131.0.6778.33
+PASS 4927158 CONTINUE WAIT ['L0', 'LN', 'T', 'R'] 4 risk False links, rules and copy
+PASS 5522687 DIRECT DIRECT ['LN'] 1 risk False links, rules and copy
+PASS 5625401 DIRECT DIRECT ['L0'] 1 risk False links, rules and copy
+PASS 5598799 CONTINUE WAIT ['L0', 'LN', 'T', 'R'] 4 risk False links, rules and copy
+PASS CN-01 CONTINUE ASK ['L0', 'LN', 'T', 'R'] 4 risk False links, rules and copy
+PASS CN-02 DIRECT DIRECT ['L0'] 1 risk False links, rules and copy
+PASS 5587611 OBSTRUCTION WAIT ['L0', 'LN', 'T', 'R'] 4 risk True links, rules and copy
+PASS 5587611-drill OBSTRUCTION WAIT ['L0', 'LN', 'T', 'R'] 4 risk True links, rules and copy
+PASS cost rejected and recovered
+PASS missing rejected and recovered
+PASS version rejected and recovered
+PASS risk rejected and recovered
+PASS swap rejected and recovered
+PASS mobile 390px, B denied, external=0 page_errors=0
