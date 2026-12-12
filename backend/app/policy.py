@@ -1,8 +1,9 @@
-"""Trusted seven-case policy. Never populated from model output."""
+"""Frozen display copy and M1 question fixture. Routing is exclusively evidence-driven."""
 from dataclasses import dataclass
 
 from .schemas import QuestionCandidate
 from .t05 import CAUTION
+from .action_costs import ORIGIN_M, NEARBY_M
 
 
 @dataclass(frozen=True)
@@ -21,12 +22,12 @@ EXAMPLES = {
                      ("复查原点，沿相邻路段查找同一设施", "记录观察日期、施工遮挡与未查区域"),
                      ("报料者的观察范围", "设施是否移位")),
     5522687: Example("过街点与路口偏移", "路口与退后设置的过街点",
-                     ("沿路口两侧查找同一过街设施，标注相对位置",), ("实际偏移距离",)),
+                     ("沿路口两侧查找同一过街设施，标注方位、偏移距离或可回查地标",), ("实际偏移距离",)),
     5587611: Example("施工区域过街点", "原标注位置与南侧人行道",
                      ("核对原点与邻近标线位置", "记录脚手架遮挡范围，待视线恢复后复查"),
                      ("施工期限", "过街设施是否仍在使用")),
     5625401: Example("路口过街设施核对", "Avenue Road 与 Outer Circle 交叉口",
-                     ("到路口原点核对是否有人行过街设施并记录位置",), ("过街设施是否存在",)),
+                     ("到指定路口核对是否有人行过街设施并记录位置和覆盖范围",), ("过街设施是否存在",)),
     "CN-01": Example("地铁口过街改道", "地铁 3 号口南侧及标注点以东 30 米内",
                      ("请报料人补充同一设施的位置和观察日期", "回复前保留原点、东侧和施工情况的核验范围"),
                      ("斑马线是否移位", "原点与东侧的可见范围")),
@@ -49,15 +50,22 @@ def location_question(chinese):
         fallback_branches=["PARTIAL", "WEAK_NEGATIVE", "WRONG_OBJECT", "CONFLICT", "NO_REPLY"])
 
 
-def handoff_policy(n, status, visual):
+def handoff_policy(n, status, visual, plan):
     example = EXAMPLES[n]
     actions, target = list(example.actions), example.target
-    if status == "degraded" and n == 5587611:
-        target = "OSM node/8373690824 原标注点、相邻过街候选位置与南侧施工区域"
-        actions = ["在原标注点及相邻可达区域定位同一过街设施并记录查找范围",
-                   "从安全位置记录南侧脚手架围挡与视线盲区，约定盲区复核条件"]
-    elif status != "usable" and n == "CN-01":
-        actions = ["到原点及东侧 30 米内查找同一设施", "记录施工、遮挡与未查区域"]
+    if plan.gate in ("EVIDENCE", "OBSTRUCTION"):
+        limits = "施工围挡、临时行人通道"
+        if any(item.reason == "SCAFFOLD" for item in plan.risks):
+            limits = "脚手架、施工围挡"
+        if status == "degraded" and n == 5587611:
+            target = "OSM node/8373690824 原标注点、相邻过街候选位置与南侧施工区域"
+        steps = {
+            "L0": f"核对原标注点 {ORIGIN_M} 米以内的设施位置与可见状态",
+            "LN": f"沿相邻可达路段查找同一设施及临时过街位置，记录查找范围（大于 {ORIGIN_M} 米且不超过 {NEARBY_M} 米）",
+            "T": f"从安全位置核对{limits}，记录视线覆盖与盲区，约定复核条件",
+            "R": "对照历史记录，复核原图是否误录、变化是否持续，施工未结束时保留复查安排",
+        }
+        actions = [steps[line.action] for line in plan.lines]
     if status == "conflict":
         actions.append("现场核对图文差异、观察日期和视线范围，保留全部待核动作")
     checks = ["逐处留可回查位置、观察日期、设施状态和施工可见性"]

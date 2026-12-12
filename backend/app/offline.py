@@ -115,7 +115,7 @@ def replay(review: ReviewInput, *, audit=None, data_snapshot="r03.1", live_visio
     rules, q, plan = route(review, facts, degraded=manual)
     status, state, reason = rules.evidence_status, plan.state, plan.reason
     audit.update(plan=plan.model_dump(mode="json"), rule_version=plan.rule_version)
-    policy = handoff_policy(n, status, visual)
+    policy = handoff_policy(n, status, visual, plan)
     actions = policy.pop("next_actions")
     shared = dict(**key, state=state, next_actions=actions,
                   reason_codes=[reason, audit["error"]] if manual else [reason])

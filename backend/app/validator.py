@@ -320,7 +320,7 @@ def certify(expected, packet, *, text, visual, actions, direct, issue=None, atte
     if (decision.state != state or draft.state != state or decision.reason_codes != reasons
             or draft.reason_codes != reasons):
         raise Rejected("DECISION_OVERRIDE", "decision", 5)
-    policy = handoff_policy(n, status, visual)
+    policy = handoff_policy(n, status, visual, plan)
     required = [direct] if state == "DIRECT" else list(FULL_ACTIONS)
     if (decision.pending_actions != required or decision.withdrawn_action_ids or
             list(actions) != policy.pop("next_actions") or
