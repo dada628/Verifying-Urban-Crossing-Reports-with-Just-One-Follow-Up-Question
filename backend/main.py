@@ -11,6 +11,9 @@ from backend.app.snapshots import Snapshots
 from backend.app.offline import EXAMPLES, replay
 from backend.app.snapshot_builder import cache_key
 from backend.app.schemas import ReviewInput, SourceTag, Handoff, TextExtraction, canonical_json
+from backend.app.t05 import VisualReport
+from backend.app.t05.assets import drill, local_image
+from hashlib import sha256
 
 DATABASE = Path(__file__).resolve().parent / "audit.sqlite3"
 SQL = Path(__file__).parent / "migrations/001_workbench.sql"
@@ -21,6 +24,7 @@ async def lifespan(app: FastAPI):
     with closing(sqlite3.connect(DATABASE)) as connection, connection:
         connection.executescript(SQL.read_text(encoding="utf-8"))
         connection.executescript((SQL.parent / "002_t01.sql").read_text(encoding="utf-8"))
+        connection.executescript((SQL.parent / "003_t05.sql").read_text(encoding="utf-8"))
         connection.execute("INSERT INTO audit_events (event) VALUES (?)", ("service_started",))
     yield
 
@@ -61,6 +65,7 @@ class SnapshotView(Badge):
 
 
 class HandoffView(Badge):
+    vision: VisualReport
     extraction: TextExtraction
     cache_key: str
     input_fingerprint: str
@@ -80,10 +85,12 @@ def catalog() -> list[CatalogEntry]:
 
 
 def load(case_id):
-    if case_id not in IDS:
+    if case_id not in IDS and case_id != "5587611-drill":
         raise HTTPException(404, "CASE_NOT_FOUND")
     try:
         store = Snapshots()
+        if case_id == "5587611-drill":
+            return drill(store), store.manifest["version"]
         return store.initial(IDS[case_id]), store.manifest["version"]
     except FileNotFoundError as error:
         raise HTTPException(503, "SNAPSHOT_MISSING") from error
@@ -98,6 +105,20 @@ def snapshot(case_id: str, response: Response) -> SnapshotView:
     return SnapshotView(source_tag=review.source_tag, snapshot=review, cache_key=cache_key(review))
 
 
+@app.get("/api/cases/{case_id}/visual-preview/{digest}")
+def preview(case_id: str, digest: str) -> Response:
+    review, _ = load(case_id)
+    if case_id not in ("CN-02", "5587611-drill") or review.attachment_refs[0].status != "verified":
+        raise HTTPException(404, "NO_LOCAL_IMAGE")
+    try:
+        data = local_image(review.attachment_refs[0].url)
+    except (OSError, ValueError, KeyError):
+        raise HTTPException(404, "NO_LOCAL_IMAGE") from None
+    if sha256(data).hexdigest() != digest:
+        raise HTTPException(404, "NO_LOCAL_IMAGE")
+    return Response(data, media_type="image/png", headers={"Cache-Control": "no-store"})
+
+
 @app.get("/api/cases/{case_id}/handoff")
 def handoff(case_id: str, response: Response) -> HandoffView:
     response.headers["Cache-Control"] = "no-store"
@@ -107,11 +128,15 @@ def handoff(case_id: str, response: Response) -> HandoffView:
         draft = replay(review, audit=audit, data_snapshot=version).handoff
     except ValueError:
         draft = None
+    vision = audit.pop("vision", None)
     try:
         with closing(sqlite3.connect(DATABASE, timeout=2)) as db, db:
             db.execute("INSERT INTO t01_runs(run_id, result, audit_json) VALUES (?,?,?)",
                        (audit["run_id"], audit["result"], canonical_json(audit)))
             if draft:
+                db.execute("INSERT INTO t05_runs(run_id,status,reason,audit_json) VALUES (?,?,?,?)",
+                           (audit["run_id"], vision["report"]["status"], vision["report"]["reason"],
+                            canonical_json(vision)))
                 db.execute("""INSERT INTO review_runs
                     (run_id, note_id, cutoff_utc, source_tag, model_mode, text_model_id, vision_model_id,
                      prompt_version, rule_version, data_snapshot, input_fingerprint, draft_fingerprint, state)
@@ -122,6 +147,6 @@ def handoff(case_id: str, response: Response) -> HandoffView:
         raise HTTPException(503, "AUDIT_UNAVAILABLE") from error
     if draft is None:
         raise HTTPException(503, "T01_INVALID")
-    return HandoffView(extraction=TextExtraction.model_validate(audit["output"]),
+    return HandoffView(extraction=TextExtraction.model_validate(audit["output"]), vision=vision["report"],
                        source_tag=review.source_tag, cache_key=cache_key(review), input_fingerprint=review.input_fingerprint,
                        draft_fingerprint=draft.draft_fingerprint, handoff=draft)

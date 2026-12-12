@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from pydantic import TypeAdapter
+from backend.app.t05 import VisualReport
 
 from backend.app.schemas import (
     LockReceipt, QuestionCandidates, ReplayEvent, ReplyExtraction,
@@ -13,7 +14,7 @@ from backend.app.schemas import (
 
 TARGET = Path(__file__).resolve().parents[1] / "frontend/src/types/contracts.ts"
 ROOTS = (ReviewPacket | QuestionCandidates | ReplyExtraction | TextExtraction |
-         VisualExtraction | ReplayEvent | LockReceipt | RunAudit)
+         VisualExtraction | ReplayEvent | LockReceipt | RunAudit | VisualReport)
 
 
 def type_name(schema: dict) -> str:

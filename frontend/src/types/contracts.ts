@@ -213,3 +213,18 @@ export interface VisualExtraction {
   overall_obstruction_detected: boolean;
   image_limitations: Array<string>;
 }
+
+export interface VisualReport {
+  note_id: number | string;
+  cutoff_utc: string;
+  input_fingerprint: string;
+  source_tag: string;
+  mode: "offline_replay" | "live_model";
+  origin: "NO_ATTACHMENT" | "PUBLIC_LINK" | "PUBLIC_PHOTO" | "DOMAIN_DIAGRAM" | "SYNTHETIC_DIAGRAM";
+  status: "absent" | "unavailable" | "verified";
+  reason: string;
+  visible_at_utc?: string | null;
+  image_sha256?: string | null;
+  output?: VisualExtraction | null;
+  visual_obstruction_signal?: boolean;
+}
