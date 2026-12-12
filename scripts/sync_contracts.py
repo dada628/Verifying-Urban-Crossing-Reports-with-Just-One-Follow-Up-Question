@@ -10,6 +10,7 @@ from backend.app.t02 import T02View
 from backend.app.t02.validation import PAIRS, ZH, EN, catalogs, CATALOG_SHA
 from backend.app.validator import Proof
 from backend.app.routing import ActionPlan
+from backend.app.ranker import RANK_SHA, load_policy
 from backend.app.action_costs import FILE, DIGEST
 
 from backend.app.schemas import (
@@ -57,6 +58,9 @@ def render() -> str:
              for (sector, key), (zh, en) in PAIRS.items()]
     policy = dict(forms=forms, zh=ZH, en=EN, digest="sha256:" + CATALOG_SHA)
     lines.append("export const t02Rules = " + json.dumps(policy, ensure_ascii=False, indent=2) + " as const;")
+    registry, rules = load_policy()
+    ranking = dict(catalogs=registry, rules=rules, digest="sha256:"+RANK_SHA)
+    lines.append("export const rankRules = " + json.dumps(ranking, indent=2) + " as const;")
     return "\n".join(lines) + "\n"
 
 

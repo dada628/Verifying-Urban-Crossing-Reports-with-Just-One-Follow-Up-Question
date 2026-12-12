@@ -33,6 +33,7 @@ async def lifespan(app: FastAPI):
         connection.executescript((SQL.parent / "004_evidence.sql").read_text(encoding="utf-8"))
         connection.executescript((SQL.parent / "005_actions.sql").read_text(encoding="utf-8"))
         connection.executescript((SQL.parent / "006_t02.sql").read_text(encoding="utf-8"))
+        connection.executescript((SQL.parent / "007_ranking.sql").read_text(encoding="utf-8"))
         connection.execute("INSERT INTO audit_events (event) VALUES (?)", ("service_started",))
     yield
 
@@ -159,6 +160,11 @@ def handoff(case_id: str, response: Response) -> HandoffView:
                 db.execute("""INSERT INTO action_runs(run_id,rule_version,config_sha256,total_cost,plan_json)
                               VALUES (?,?,?,?,?)""", (run_id, plan.rule_version, plan.config_sha256,
                                                       plan.total_cost, canonical_json(plan)))
+                ranking = plan.ranking
+                db.execute("""INSERT INTO ranking_runs(run_id,rule_version,config_sha256,candidate_hash,
+                              winner,reason,ranking_json) VALUES (?,?,?,?,?,?,?)""",
+                           (run_id, ranking.rule_version, ranking.config_sha256, ranking.candidate_hash,
+                            ranking.winner, ranking.reason, canonical_json(ranking)))
                 db.execute("""INSERT INTO t02_runs(run_id,reason,asked_count,fixture_calls,network_calls,receipt_json)
                               VALUES (?,?,?,?,?,?)""", (run_id, receipt.gate.reason, receipt.gate.asked_count,
                                                         receipt.fixture_calls, receipt.network_calls, canonical_json(receipt)))

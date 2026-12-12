@@ -20,6 +20,7 @@ export interface ActionPlan {
   support_refs: Array<string>;
   lines: Array<ActionLine>;
   total_cost: number;
+  ranking: Ranking | null;
 }
 
 export interface Attachment {
@@ -128,6 +129,15 @@ export interface LockReceipt {
   rule_version: string;
 }
 
+export interface MatrixRow {
+  branch_id: string;
+  tier: BranchTier;
+  remaining_actions: Array<"L0" | "LN" | "T" | "R">;
+  gain: number;
+  remaining_cost: number;
+  handler: "project" | "retain_all";
+}
+
 export interface Observation {
   id: string;
   kind: "REPORTED_ABSENCE" | "POSITION_CLUE" | "WORKS_CLUE" | "NOTE_STATUS_EVENT" | "RECORDED_EDIT" | "OTHER";
@@ -189,6 +199,28 @@ export interface QuestionCandidate {
 export interface QuestionCandidates {
   note_id: number | string;
   candidates: Array<QuestionCandidate>;
+}
+
+export interface Ranking {
+  note_id: number | string;
+  cutoff_utc: string;
+  source_tag: string;
+  input_fingerprint: string;
+  rule_version: string;
+  config_sha256: string;
+  catalog_sha256: string;
+  action_sha256: string;
+  gate: string;
+  asked_count: number;
+  candidate_hash: string;
+  full_actions: Array<"L0" | "LN" | "T" | "R">;
+  total_cost: number;
+  scores: Array<Score>;
+  order: Array<string>;
+  winner: string | null;
+  reason: string;
+  state: "ASK" | "DIRECT" | "WAIT";
+  diagnostic: Array<Score>;
 }
 
 export interface ReplayEvent {
@@ -263,6 +295,19 @@ export interface RunAudit {
   prompt_version: string;
   rule_version: string;
   data_snapshot: string;
+}
+
+export interface Score {
+  question_id: string;
+  catalog_id: string;
+  missing_fact: string;
+  evidence_refs: Array<string>;
+  difficulty_features: Array<string>;
+  difficulty: number;
+  branch_matrix: Array<MatrixRow>;
+  min_informative_gain: number;
+  fallback_safe: boolean;
+  reason: string;
 }
 
 export interface Segment {
@@ -425,4 +470,94 @@ export const t02Rules = {
     "If not found, give the observation date, side or stretch checked and any obstructions. Describe only the area you saw and mark any areas you could not see."
   ],
   "digest": "sha256:09cee1247c00ce0d9ad729f0d44e6da8a0354394e0b5cf566f918afd3fc0e040"
+} as const;
+export const rankRules = {
+  "catalogs": {
+    "cat_nearby_location_1.0": {
+      "missing_fact": "nearby_identity_location",
+      "INFORMATIVE": [
+        "LOCATED",
+        "BOUNDED_NEGATIVE"
+      ],
+      "DEGRADED_FALLBACK": [
+        "PARTIAL",
+        "WEAK_NEGATIVE",
+        "WRONG_OBJECT",
+        "CONFLICT",
+        "NO_REPLY"
+      ]
+    },
+    "cat_date_1.0": {
+      "missing_fact": "observation_date",
+      "INFORMATIVE": [
+        "DATE_ONLY"
+      ],
+      "DEGRADED_FALLBACK": [
+        "PARTIAL",
+        "WEAK_NEGATIVE",
+        "WRONG_OBJECT",
+        "CONFLICT",
+        "NO_REPLY"
+      ]
+    },
+    "cat_works_location_1.0": {
+      "missing_fact": "works_location",
+      "INFORMATIVE": [
+        "SAME_CROSSING_RELOCATED",
+        "ORIGINAL_CROSSING_CONFIRMED"
+      ],
+      "DEGRADED_FALLBACK": [
+        "PARTIAL_SITE_OBSERVATION",
+        "NO_REPLY",
+        "WRONG_OR_UNRELATED",
+        "UNVERIFIABLE",
+        "CONFLICT"
+      ]
+    }
+  },
+  "rules": {
+    "version": "single-question-1.0",
+    "action_sha256": "72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+    "catalog_sha256": "09cee1247c00ce0d9ad729f0d44e6da8a0354394e0b5cf566f918afd3fc0e040",
+    "difficulty": {
+      "date": 1,
+      "identify_same_crossing": 1,
+      "bound_search": 1,
+      "distinguish_temporary_route": 1
+    },
+    "requirements": {
+      "observation_date": [
+        "date"
+      ],
+      "nearby_identity_location": [
+        "date",
+        "identify_same_crossing",
+        "bound_search"
+      ],
+      "works_location": [
+        "date",
+        "identify_same_crossing",
+        "bound_search",
+        "distinguish_temporary_route"
+      ]
+    },
+    "discharge": {
+      "LOCATED": "LN",
+      "BOUNDED_NEGATIVE": "LN",
+      "DATE_ONLY": null,
+      "SAME_CROSSING_RELOCATED": "LN",
+      "ORIGINAL_CROSSING_CONFIRMED": "L0"
+    },
+    "handlers": {
+      "PARTIAL": "retain_all",
+      "WEAK_NEGATIVE": "retain_all",
+      "WRONG_OBJECT": "retain_all",
+      "CONFLICT": "retain_all",
+      "NO_REPLY": "retain_all",
+      "PARTIAL_SITE_OBSERVATION": "retain_all",
+      "WRONG_OR_UNRELATED": "retain_all",
+      "UNVERIFIABLE": "retain_all"
+    }
+  },
+  "digest": "sha256:5bdef2ec0c0840cb664bb8d317f0ffd1938b346378dc415c42a52d68e1923180"
 } as const;
