@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>只补问一句 · 地图报错澄清与回放助手</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data/notes.js"></script>
+  <script defer src="data/labels.js"></script>
+  <script defer src="data/replays.js"></script>
+  <script defer src="data/transfer.js"></script>
+  <script defer src="data/map.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="policy.js"></script>
+  <script defer src="evaluation.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand"><span class="brand-pin" aria-hidden="true"></span><strong>只补问一句</strong></div>
+      <nav aria-label="工作区">
+        <button id="showReplay" type="button" aria-current="page">案例回放</button>
+        <button id="showEvaluation" type="button">对照评测</button>
+      </nav>
+      <div class="offline"><span aria-hidden="true"></span>离线样本</div>
+    </div>
+  </header>
+  <main>
+    <section id="replayView" aria-labelledby="pageTitle">
+      <div class="page-heading">
+        <div><h1 id="pageTitle">地图报错澄清</h1><p>找到最值得先确认的一条信息，再回看真实讨论。</p></div>
+        <button class="secondary" id="reset" type="button">重置回放</button>
+      </div>
+      <div class="workspace">
+        <div class="location-panel">
+          <div class="section-heading"><h2>报错位置</h2><span id="coordinates" class="data-text"></span></div>
+          <div class="map-wrap">
+            <canvas id="map" aria-label="伦敦报错的位置图" role="img"></canvas>
+            <div id="mapMode" class="map-mode"></div>
+            <button id="zoom" type="button" class="map-toggle">区域总览</button>
+            <a class="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>
+          </div>
+          <div class="case-picker">
+            <label for="caseSelect">选择报错</label>
+            <select id="caseSelect"></select>
+            <div class="case-buttons">
+              <button id="prev" type="button" class="secondary">上一条</button>
+              <button id="next" type="button" class="secondary">下一条</button>
+              <a id="source" target="_blank" rel="noreferrer">查看 OSM 原帖</a>
+            </div>
+          </div>
+          <section class="note" aria-labelledby="noteHeading">
+            <div class="section-heading"><h2 id="noteHeading">原始报错</h2><span class="data-text" id="noteDate"></span></div>
+            <details id="sourceText"><summary id="notePreview"></summary><blockquote id="noteText"></blockquote></details>
+          </section>
+        </div>
+        <div class="decision-panel">
+          <div class="section-heading"><h2>选择一问</h2><label class="strategy-label" for="strategy">策略<select id="strategy"><option value="adaptive">按候选处理方案</option><option value="fixed">固定顺序</option></select></label></div>
+          <section class="question-block" aria-live="polite">
+            <p id="questionField" class="question-field"></p>
+            <h3 id="question"></h3>
+            <p id="basis" class="basis"></p>
+            <div id="branches" class="branches"></div>
+          </section>
+          <fieldset id="answerGroup"><legend>试答这一问</legend><div id="answers" class="answers"></div></fieldset>
+          <div class="decision-actions"><button id="applyAnswer" class="primary" type="button" disabled>应用回答</button><button id="showHistory" class="secondary" type="button">查看真实讨论</button></div>
+          <section id="result" class="outcome" aria-live="polite" hidden></section>
+          <details id="explanation" class="explanation"><summary>查看候选问题和选问依据</summary><div id="choices" class="choices"></div></details>
+          <details id="external" class="explanation"><summary>带入外部 AI 的复核建议</summary><div class="external-form"><label for="prompt">可复制的复核 Prompt</label><textarea id="prompt" rows="4" readonly></textarea><label for="suggestion">粘贴返回的 JSON</label><textarea id="suggestion" rows="2" placeholder="只粘贴 JSON"></textarea><button class="secondary" id="validateSuggestion" type="button">核对建议</button><p id="suggestionStatus" role="status"></p></div></details>
+        </div>
+      </div>
+      <section id="history" class="history" aria-labelledby="historyHeading" hidden>
+        <div class="section-heading"><h2 id="historyHeading">真实讨论时间线</h2><span id="historyCount" class="data-text"></span></div>
+        <p id="historyNote"></p>
+        <ol id="historyItems" class="timeline"></ol>
+      </section>
+    </section>
+    <section id="evaluationView" aria-labelledby="evaluationHeading" hidden>
+      <div class="page-heading"><div><h1 id="evaluationHeading">对照评测</h1><p>两种策略使用同一首报、同一候选问题和一次追问机会。</p></div></div>
+      <div id="metrics" class="metrics"></div>
+      <p id="evaluationContext" class="evaluation-context"></p>
+      <div class="section-heading"><h2>逐案核对</h2><label class="strategy-label" for="caseFilter">显示<select id="caseFilter"><option value="all">全部</option><option value="differ">策略不同</option><option value="missed">迭代策略与标注不同</option></select></label></div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">OSM 报错</th><th scope="col">人工标注</th><th scope="col">固定顺序</th><th scope="col">按候选方案</th></tr></thead><tbody id="evaluationRows"></tbody></table></div>
+      <div class="section-heading pilot-heading"><h2>历史回答回放试点</h2></div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">OSM 报错</th><th scope="col">可用证据</th><th scope="col">固定顺序</th><th scope="col">按候选方案</th></tr></thead><tbody id="pilotRows"></tbody></table></div>
+      <div class="section-heading pilot-heading"><h2>跨城开发回归</h2></div>
+      <p id="transferContext" class="evaluation-context"></p>
+      <div class="table-wrap"><table><thead><tr><th scope="col">OSM 报错</th><th scope="col">可接受判断</th><th scope="col">固定顺序</th><th scope="col">按候选方案</th></tr></thead><tbody id="transferRows"></tbody></table></div>
+    </section>
+  </main>
+  <noscript>开启 JavaScript 后可读取本地样本并运行回放。</noscript>
+</body>
+</html>
