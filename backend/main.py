@@ -156,6 +156,7 @@ def handoff(case_id: str, response: Response, request: Request = None) -> Handof
         prior = streaming.stored(DATABASE, run, case_id)
         if not prior or prior[1]["input_fingerprint"] != review.input_fingerprint:
             raise HTTPException(409, "STALE_STREAM")
+        response.headers["X-Trace-Digest"] = streaming.trace_digest(prior[0])
         return HandoffView.model_validate_json(canonical_json(prior[1]))
     audit, run_id = {}, uuid4().hex
     try:

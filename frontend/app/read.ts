@@ -104,7 +104,7 @@ function matchesImage(s: ReviewInput, h: Handoff, v: VisualReport) {
       s.attachment_refs.some(a=>a.status==="verified" && a.url===cue.attachment_url));
 }
 
-async function get<T>(route: string, signal?: AbortSignal,run?:string): Promise<T> {
+async function get<T>(route: string, signal?: AbortSignal,run?:string,onReceipt?:(value:string|null)=>void): Promise<T> {
   const base = typeof window === "undefined" ? "http://127.0.0.1:8000" : "";
   const res = await fetch(base + "/api/cases" + route, {
     headers:run?{"X-Review-Run":run}:undefined, cache: "no-store", signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(8000)]) : AbortSignal.timeout(8000),
@@ -113,6 +113,7 @@ async function get<T>(route: string, signal?: AbortSignal,run?:string): Promise<
     const data = await res.json().catch(() => ({}));
     throw new Error(data.detail ?? "UNAVAILABLE");
   }
+  onReceipt?.(res.headers.get("x-trace-digest"));
   return res.json();
 }
 
@@ -133,15 +134,12 @@ export async function read(entry: Entry, signal?: AbortSignal, update?:(rows:Sta
     await digest(tag==="OSM_BENCHMARK"?rest:{...rest,source_tag:tag})!==fp) throw Error("MISMATCH");
   frozen?.(a.snapshot);
   const timeout=AbortSignal.timeout(12000);
-  const trace=await stream(typeof window==="undefined"?"http://127.0.0.1:8000":"",routeId(entry),a.snapshot,
+  const {rows:trace,receipt}=await stream(typeof window==="undefined"?"http://127.0.0.1:8000":"",routeId(entry),a.snapshot,
     signal?AbortSignal.any([signal,timeout]):timeout,update);
-  const b=await get<Badge & Omit<View,"snapshot"|"trace"> & {input_fingerprint:string}>(path+"/handoff",signal,trace[0].run_id);
+  let trusted=false;
+  const b=await get<Badge & Omit<View,"snapshot"|"trace"> & {input_fingerprint:string}>(path+"/handoff",signal,trace[0].run_id,value=>{trusted=value===receipt;});
   const s = a.snapshot, h = b.handoff, t = b.extraction;
-  if (!s.allowed_segments.length) throw new Error("EMPTY_SNAPSHOT");
-  const {source_tag,input_fingerprint,...body}=s;
-  if (!validPin(s.coordinates)||s.allowed_segments.some(seg=>seg.visible_at_utc>s.cutoff_utc)||
-      await digest(source_tag==="OSM_BENCHMARK"?body:{...body,source_tag})!==input_fingerprint||
-      String(s.note_id) !== entry.case_id || s.note_id !== h.note_id || s.cutoff_utc !== h.cutoff_utc ||
+  if (s.note_id !== h.note_id || s.cutoff_utc !== h.cutoff_utc ||
       !t || s.note_id !== t.note_id || s.cutoff_utc !== t.cutoff_utc ||
       !t.observations.every(o => o.refs.length && o.refs.every(ref => s.allowed_segments.some(seg =>
         seg.segment_id === ref.segment_id && (ref.quote.trim() ? seg.text.includes(ref.quote) :
@@ -155,6 +153,7 @@ export async function read(entry: Entry, signal?: AbortSignal, update?:(rows:Sta
   }
   const view={trace,snapshot:s, handoff:h, extraction:t, vision:b.vision, proof:b.proof, plan:b.plan, t02:b.t02, draft_fingerprint:b.draft_fingerprint,cache_key:a.cache_key};
   verifyTrace(trace,view);
+  if(!trusted)throw Error("MISMATCH");
   return view;
 }
 

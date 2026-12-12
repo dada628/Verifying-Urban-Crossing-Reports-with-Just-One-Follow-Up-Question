@@ -1,6 +1,6 @@
 import type {StageEvent, ReviewInput} from "../src/types/contracts";
 import type {View} from "./read";
-import {canonical} from "./digest";
+import {canonical,digest} from "./digest";
 
 export const stages=["snapshot","T01","T05","gate","rank","T04"] as const;
 const keys="actions case_id cutoff_utc draft_fingerprint elapsed_ms evidence_refs fixture_calls input_fingerprint network_calls ranking reason run_id seq source stage status terminal";
@@ -32,6 +32,7 @@ function parse(frame:string,run:string,route:string,s:ReviewInput,n:number):Stag
 export async function stream(base:string,route:string,s:ReviewInput,signal:AbortSignal,
                              update?:(rows:StageEvent[])=>void){
   const run=crypto.randomUUID().replaceAll("-",""), rows:StageEvent[]=[];
+  const dataLines:string[]=[];
   for(let attempt=0;attempt<2;attempt++){
     const headers:Record<string,string>={"X-Review-Run":run,Accept:"text/event-stream"};
     if(attempt)headers["Last-Event-ID"]=run+":"+rows.length;
@@ -49,6 +50,7 @@ export async function stream(base:string,route:string,s:ReviewInput,signal:Abort
         if(buf.length>524288)invalid();
         let end;
         while((end=buf.indexOf("\n\n"))>=0){
+          dataLines.push(buf.slice(buf.indexOf("data: ")+6,end));
           rows.push(parse(buf.slice(0,end),run,route,s,rows.length+1));
           buf=buf.slice(end+2);
           if(!signal.aborted) update?.([...rows]);
@@ -57,7 +59,7 @@ export async function stream(base:string,route:string,s:ReviewInput,signal:Abort
       signal.throwIfAborted();
       if(rows.length===12){
         if(buf||decoder.decode())invalid();
-        return rows;
+        return {rows,receipt:await digest(dataLines)};
       }
       if(!rows.length)break;
     } finally { await reader.cancel().catch(()=>{}); }

@@ -74,6 +74,11 @@ def stored(path, run, case_id):
     return events, view
 
 
+def trace_digest(rows):
+    # Hash exact data lines, including measured decimal times (JS re-encodes 0.0 as 0).
+    return sha256_json([StageEvent.model_validate(r).model_dump_json() for r in rows])
+
+
 def wire(event):
     return f"id: {event.run_id}:{event.seq}\nevent: stage\ndata: {event.model_dump_json()}\n\n".encode()
 
@@ -91,7 +96,10 @@ async def respond(request, case_id, path, load, finish):
                "X-Review-Run": run}
     if run in active:
         raise HTTPException(409, "RUN_ACTIVE")
-    previous = stored(path, run, case_id)
+    try:
+        previous = stored(path, run, case_id)
+    except sqlite3.Error:
+        raise HTTPException(503, "AUDIT_UNAVAILABLE") from None
     if previous:
         offsets = {f"{run}:{n}": n for n in range(1, 13)}
         if cursor and cursor not in offsets:
@@ -172,4 +180,17 @@ async def respond(request, case_id, path, load, finish):
             active.discard(run)
 
     active.add(run)
-    return StreamingResponse(produce(), media_type="text/event-stream", headers=headers)
+    return RunResponse(run, produce(), media_type="text/event-stream", headers=headers)
+
+
+class RunResponse(StreamingResponse):
+    """Disconnect during send may leave an async iterator suspended at yield."""
+    def __init__(self, run, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.run = run
+
+    async def __call__(self, scope, receive, send):
+        try:
+            await super().__call__(scope, receive, send)
+        finally:
+            active.discard(self.run)

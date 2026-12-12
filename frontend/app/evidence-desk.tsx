@@ -39,7 +39,7 @@ export function useDesk(view:View){
     if(value&&last?.event.command.text?.includes(value)&&/^-?\d+(\.\d+)?,\s*-?\d+(\.\d+)?$/.test(value)){
       const [lat,lon]=value.split(",").map(Number);
       const g=geometry(snapshot.coordinates,actionRules);
-      if(validPin({lat,lon})&&Math.hypot(...local(g,[lat,lon]))<=g.far)priority=[lat,lon];
+      if(validPin({lat,lon})&&(view.t02.gate.sector!=="east"||lon>snapshot.coordinates.lon)&&Math.hypot(...local(g,[lat,lon]))<=g.far)priority=[lat,lon];
     }
   }
 

@@ -1,7 +1,6 @@
 """Run the actual response iterator against a fresh DB without an HTTP test client."""
 import asyncio
 from contextlib import closing
-import json
 import sqlite3
 import pytest
 from fastapi import Request, Response, HTTPException
@@ -69,6 +68,33 @@ def test_cancel_no_writes_or_later_stages(local_db,monkeypatch):
         await it.aclose()
         assert r.headers["x-review-run"] not in streaming.active
     asyncio.run(run())
+    assert counts(local_db)==[0]*8
+
+
+@pytest.mark.parametrize("case",["CN-01","5598799-drill"])
+def test_samples_have_no_decision_and_require_active_drill(local_db,case):
+    from scripts.verify_r14 import start, apply, command
+    lock=start(case)
+    before=counts(local_db)
+    reply=main.drill_samples(case,lock.lock_id,Response())
+    assert reply.input_fingerprint==lock.input_fingerprint
+    assert all(isinstance(value,str) for value in reply.texts)
+    assert ("51.519" in reply.texts[0]) == (case=="5598799-drill")
+    assert counts(local_db)==before
+    outcome=apply(command(lock,"ANSWER",reply.texts[2]),case)
+    assert outcome.steps[-1].state.reason=="PARTIAL"
+    with pytest.raises(HTTPException):
+        main.drill_samples(case,lock.lock_id,Response())
+
+
+def test_drop_before_audit(local_db):
+    async def cancel():
+        response=await main.stream_assess("CN-01",request())
+        it=response.body_iterator
+        for _ in range(11):
+            await anext(it)
+        await it.aclose()
+    asyncio.run(cancel())
     assert counts(local_db)==[0]*8
 
 
