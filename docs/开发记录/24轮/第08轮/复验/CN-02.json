@@ -1,0 +1,369 @@
+{
+  "packet": {
+    "review": {
+      "note_id": "CN-02",
+      "cutoff_utc": "2026-12-10T02:20:00Z",
+      "source_tag": "DOMAIN_EXTENSION_DEMO",
+      "coordinates": {
+        "lat": 30.12345,
+        "lon": 120.12345
+      },
+      "object_refs": [],
+      "allowed_segments": [
+        {
+          "segment_id": "n1",
+          "visible_at_utc": "2026-12-10T02:20:00Z",
+          "event": "opened",
+          "text": "高校北门西侧路口，原标注点地面上只剩几段磨损的白色条纹。请到原点复核这里是否仍有人行过街设施。"
+        }
+      ],
+      "attachment_refs": [
+        {
+          "url": "fixtures/media/cn02-markings.svg",
+          "status": "verified"
+        }
+      ],
+      "responder_context": {
+        "observation_capability": "verified"
+      },
+      "asked_count": 0,
+      "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1"
+    },
+    "extraction": {
+      "note_id": "CN-02",
+      "cutoff_utc": "2026-12-10T02:20:00Z",
+      "scope": "CROSSING",
+      "observations": [
+        {
+          "id": "o1",
+          "kind": "POSITION_CLUE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提供待核对的位置线索",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "高校北门西侧路口"
+            }
+          ]
+        },
+        {
+          "id": "o2",
+          "kind": "OTHER",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文描述待核实的现场变化",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "只剩几段磨损的白色条纹"
+            }
+          ]
+        }
+      ],
+      "visual_cues": [
+        {
+          "cue_id": "v1",
+          "attachment_url": "fixtures/media/cn02-markings.svg",
+          "source_level": "VISUAL_CANDIDATE",
+          "finding_kind": "MARKING_TRACE",
+          "summary": "路面可见残留白色条纹，标线用途待核",
+          "obstruction_detected": false,
+          "confidence_band": "MEDIUM"
+        }
+      ],
+      "obstruction_signal": false,
+      "unknowns": [
+        "existence",
+        "attachment_content"
+      ]
+    },
+    "candidate": null,
+    "signals": {
+      "evidence_status": "usable",
+      "direct_action": "L0",
+      "high_obstruction_risk": false,
+      "fallback_received": null
+    },
+    "decision": {
+      "note_id": "CN-02",
+      "cutoff_utc": "2026-12-10T02:20:00Z",
+      "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+      "state": "DIRECT",
+      "reason_codes": [
+        "DIRECT_ACTION_IDENTIFIED"
+      ],
+      "next_actions": [
+        "到原点核对残留条纹与过街设施的对应关系"
+      ],
+      "pending_actions": [
+        "L0"
+      ],
+      "withdrawn_action_ids": [],
+      "question_id": null,
+      "branch_matrix": [],
+      "support_refs": [
+        "o1",
+        "o2"
+      ],
+      "visual_support_refs": [
+        "v1"
+      ]
+    },
+    "handoff": {
+      "note_id": "CN-02",
+      "cutoff_utc": "2026-12-10T02:20:00Z",
+      "state": "DIRECT",
+      "assignee_role": "现场巡检员",
+      "target": "高校北门西侧原标注点",
+      "next_actions": [
+        "到原点核对残留条纹与过街设施的对应关系"
+      ],
+      "evidence": [
+        "n1"
+      ],
+      "visual_evidence": [
+        "v1"
+      ],
+      "completion_checks": [
+        "逐处留可回查位置、观察日期、设施状态和施工可见性"
+      ],
+      "unknowns": [
+        "现场设施是否仍在使用"
+      ],
+      "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+      "reason_codes": [
+        "DIRECT_ACTION_IDENTIFIED"
+      ],
+      "question": null
+    }
+  },
+  "audit": {
+    "run_id": "19dc961693a343aca433e8cc2fd0f80e",
+    "model_mode": "offline_replay",
+    "text_model_id": null,
+    "vision_model_id": null,
+    "prompt_version": "t01-1.0",
+    "rule_version": "crossing-rule-1.0",
+    "data_snapshot": "r03.1",
+    "transport_attempted": false,
+    "started_utc": "2026-12-12T14:02:21.449348+00:00",
+    "note_id": "CN-02",
+    "cutoff_utc": "2026-12-10T02:20:00Z",
+    "source_tag": "DOMAIN_EXTENSION_DEMO",
+    "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+    "payload_hash": "sha256:916fcda3dc9451d5a395dab11fbfe3d62eb1fa9caab33453b51042d0e906b19d",
+    "prompt_hash": "sha256:b6a607582aee40d4ea0f56b90218367e45576ce6cba31a0f8f369d4944360742",
+    "result": "ACCEPTED",
+    "output_hash": "sha256:15a31a40b6504bb6e53a04246b9a1df3887a96afef381f5f8fd3f19d585dea0f",
+    "locations": [
+      {
+        "id": "o1",
+        "segment_id": "n1",
+        "event": "opened",
+        "visible_at_utc": "2026-12-10T02:20:00Z",
+        "quote": "高校北门西侧路口",
+        "start": 0,
+        "end": 8,
+        "timeline_only": false
+      },
+      {
+        "id": "o2",
+        "segment_id": "n1",
+        "event": "opened",
+        "visible_at_utc": "2026-12-10T02:20:00Z",
+        "quote": "只剩几段磨损的白色条纹",
+        "start": 16,
+        "end": 27,
+        "timeline_only": false
+      }
+    ],
+    "output": {
+      "note_id": "CN-02",
+      "cutoff_utc": "2026-12-10T02:20:00Z",
+      "scope": "CROSSING",
+      "observations": [
+        {
+          "id": "o1",
+          "kind": "POSITION_CLUE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提供待核对的位置线索",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "高校北门西侧路口"
+            }
+          ]
+        },
+        {
+          "id": "o2",
+          "kind": "OTHER",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文描述待核实的现场变化",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "只剩几段磨损的白色条纹"
+            }
+          ]
+        }
+      ],
+      "obstruction_hint": false,
+      "unknowns": [
+        "existence",
+        "attachment_content"
+      ]
+    },
+    "elapsed_ms": 0,
+    "attempts": [
+      {
+        "prompt_hash": "sha256:b6a607582aee40d4ea0f56b90218367e45576ce6cba31a0f8f369d4944360742",
+        "output_hash": "sha256:15a31a40b6504bb6e53a04246b9a1df3887a96afef381f5f8fd3f19d585dea0f",
+        "transport_attempted": false
+      }
+    ],
+    "wire_output": {
+      "note_id": "CN-02",
+      "cutoff_utc": "2026-12-10T02:20:00Z",
+      "scope": "CROSSING",
+      "observations": [
+        {
+          "id": "o1",
+          "kind": "POSITION_CLUE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提供待核对的位置线索",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "高校北门西侧路口"
+            }
+          ]
+        },
+        {
+          "id": "o2",
+          "kind": "OTHER",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文描述待核实的现场变化",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "只剩几段磨损的白色条纹"
+            }
+          ]
+        }
+      ],
+      "obstruction_hint": false,
+      "unknowns": [
+        "existence",
+        "attachment_content"
+      ]
+    },
+    "wire_locations": [
+      {
+        "id": "o1",
+        "segment_id": "n1",
+        "event": "opened",
+        "visible_at_utc": "2026-12-10T02:20:00Z",
+        "quote": "高校北门西侧路口",
+        "start": 0,
+        "end": 8,
+        "timeline_only": false
+      },
+      {
+        "id": "o2",
+        "segment_id": "n1",
+        "event": "opened",
+        "visible_at_utc": "2026-12-10T02:20:00Z",
+        "quote": "只剩几段磨损的白色条纹",
+        "start": 16,
+        "end": 27,
+        "timeline_only": false
+      }
+    ],
+    "vision": {
+      "run_id": "19dc961693a343aca433e8cc2fd0f80e",
+      "transport_attempted": false,
+      "vision_model_id": null,
+      "visible_at_utc": "2026-12-10T02:20:00Z",
+      "image_sha256": "7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74",
+      "metadata": {
+        "note_id": "CN-02",
+        "cutoff_utc": "2026-12-10T02:20:00Z",
+        "attachment_url": "fixtures/media/cn02-markings.svg",
+        "visible_at_utc": "2026-12-10T02:20:00Z",
+        "text_summary": {
+          "scope": "CROSSING",
+          "kinds": [
+            "POSITION_CLUE",
+            "OTHER"
+          ],
+          "obstruction_hint": false
+        }
+      },
+      "prompt_hash": "sha256:14e7b41c7c8a32d517e9290b968a7d1f379e0c8165ca32670f8b6b99acf802a6",
+      "output_hash": "sha256:f89a3ea55f134db3089650263d2d069dcb3c551e7b8e79c1fb200b191424cc16",
+      "prompt_version": "t05-1.0",
+      "elapsed_ms": 16,
+      "fallback_code": null,
+      "report": {
+        "note_id": "CN-02",
+        "cutoff_utc": "2026-12-10T02:20:00Z",
+        "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+        "source_tag": "DOMAIN_EXTENSION_DEMO",
+        "mode": "offline_replay",
+        "origin": "DOMAIN_DIAGRAM",
+        "status": "verified",
+        "reason": "OK",
+        "visible_at_utc": "2026-12-10T02:20:00Z",
+        "image_sha256": "7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74",
+        "output": {
+          "note_id": "CN-02",
+          "cutoff_utc": "2026-12-10T02:20:00Z",
+          "visual_cues": [
+            {
+              "cue_id": "v1",
+              "attachment_url": "fixtures/media/cn02-markings.svg",
+              "source_level": "VISUAL_CANDIDATE",
+              "finding_kind": "MARKING_TRACE",
+              "summary": "路面可见残留白色条纹，标线用途待核",
+              "obstruction_detected": false,
+              "confidence_band": "MEDIUM"
+            }
+          ],
+          "overall_obstruction_detected": false,
+          "image_limitations": [
+            "单一视角，画面外情况与拍摄时间待核"
+          ]
+        },
+        "visual_obstruction_signal": false
+      }
+    },
+    "proof": {
+      "support_refs": [
+        "o1",
+        "o2"
+      ],
+      "links": [
+        {
+          "observation_id": "o1",
+          "segment_id": "n1",
+          "quote": "高校北门西侧路口",
+          "visible_at_utc": "2026-12-10T02:20:00Z"
+        },
+        {
+          "observation_id": "o2",
+          "segment_id": "n1",
+          "quote": "只剩几段磨损的白色条纹",
+          "visible_at_utc": "2026-12-10T02:20:00Z"
+        }
+      ],
+      "visual_support_refs": [
+        "v1"
+      ],
+      "error": null,
+      "field": null,
+      "attempts": 1,
+      "manual": false,
+      "distance_m": null
+    }
+  },
+  "draft_fingerprint": "sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a"
+}

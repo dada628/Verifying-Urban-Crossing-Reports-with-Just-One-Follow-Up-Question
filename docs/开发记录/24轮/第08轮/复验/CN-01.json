@@ -1,0 +1,508 @@
+{
+  "packet": {
+    "review": {
+      "note_id": "CN-01",
+      "cutoff_utc": "2026-12-10T01:05:00Z",
+      "source_tag": "DOMAIN_EXTENSION_DEMO",
+      "coordinates": {
+        "lat": 31.23456,
+        "lon": 121.45678
+      },
+      "object_refs": [],
+      "allowed_segments": [
+        {
+          "segment_id": "n1",
+          "visible_at_utc": "2026-12-10T01:05:00Z",
+          "event": "opened",
+          "text": "地铁 3 号口南侧路口原来有斑马线，今天过来没看到，不知道是取消了还是往东挪了。"
+        }
+      ],
+      "attachment_refs": [],
+      "responder_context": {
+        "observation_capability": "verified"
+      },
+      "asked_count": 0,
+      "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e"
+    },
+    "extraction": {
+      "note_id": "CN-01",
+      "cutoff_utc": "2026-12-10T01:05:00Z",
+      "scope": "CROSSING",
+      "observations": [
+        {
+          "id": "o1",
+          "kind": "POSITION_CLUE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提供待核对的位置线索",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "地铁 3 号口南侧路口"
+            }
+          ]
+        },
+        {
+          "id": "o2",
+          "kind": "REPORTED_ABSENCE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "报告者称原标注点位未见到过街点",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "今天过来没看到"
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "kind": "POSITION_CLUE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提供待核对的位置线索",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "不知道是取消了还是往东挪了"
+            }
+          ]
+        }
+      ],
+      "visual_cues": [],
+      "obstruction_signal": false,
+      "unknowns": [
+        "nearby_identity",
+        "site_visibility",
+        "duration",
+        "construction_status",
+        "position"
+      ]
+    },
+    "candidate": {
+      "question_id": "q_location",
+      "zh": "请注明观察日期，标注点以东 30 米内同一处过街设施的核查结果是什么？",
+      "en": "Including the date, what did you find for the same crossing within 30 m east of the pin?",
+      "input_hints_zh": [
+        "找到时标注位置和观察日期。",
+        "未见时注明日期、已查范围和遮挡区域。"
+      ],
+      "input_hints_en": [
+        "If found, give position and date.",
+        "If unseen, give date, coverage and obstructions."
+      ],
+      "missing_fact": "nearby_identity_location",
+      "catalog_id": "cat_nearby_location_1.0",
+      "responder_requirement": "近期经过且能辨认同一设施",
+      "evidence_refs": [
+        "o1"
+      ],
+      "informative_branches": [
+        "LOCATED",
+        "BOUNDED_NEGATIVE"
+      ],
+      "fallback_branches": [
+        "PARTIAL",
+        "WEAK_NEGATIVE",
+        "WRONG_OBJECT",
+        "CONFLICT",
+        "NO_REPLY"
+      ]
+    },
+    "signals": {
+      "evidence_status": "usable",
+      "direct_action": null,
+      "high_obstruction_risk": false,
+      "fallback_received": null
+    },
+    "decision": {
+      "note_id": "CN-01",
+      "cutoff_utc": "2026-12-10T01:05:00Z",
+      "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+      "state": "ASK",
+      "reason_codes": [
+        "QUESTION_WORTH_ASKING"
+      ],
+      "next_actions": [
+        "请报料人补充同一设施的位置和观察日期",
+        "回复前保留原点、东侧和施工情况的核验范围"
+      ],
+      "pending_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "withdrawn_action_ids": [],
+      "question_id": "q_location",
+      "branch_matrix": [
+        {
+          "branch_id": "LOCATED",
+          "tier": "INFORMATIVE",
+          "remaining_actions": [
+            "L0",
+            "T",
+            "R"
+          ],
+          "gain": 1
+        },
+        {
+          "branch_id": "BOUNDED_NEGATIVE",
+          "tier": "INFORMATIVE",
+          "remaining_actions": [
+            "L0",
+            "T",
+            "R"
+          ],
+          "gain": 1
+        },
+        {
+          "branch_id": "PARTIAL",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0
+        },
+        {
+          "branch_id": "WEAK_NEGATIVE",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0
+        },
+        {
+          "branch_id": "WRONG_OBJECT",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0
+        },
+        {
+          "branch_id": "CONFLICT",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0
+        },
+        {
+          "branch_id": "NO_REPLY",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0
+        }
+      ],
+      "support_refs": [
+        "o1",
+        "o2",
+        "o3"
+      ],
+      "visual_support_refs": []
+    },
+    "handoff": {
+      "note_id": "CN-01",
+      "cutoff_utc": "2026-12-10T01:05:00Z",
+      "state": "ASK",
+      "assignee_role": "现场巡检员",
+      "target": "地铁 3 号口南侧及标注点以东 30 米内",
+      "next_actions": [
+        "请报料人补充同一设施的位置和观察日期",
+        "回复前保留原点、东侧和施工情况的核验范围"
+      ],
+      "evidence": [
+        "n1"
+      ],
+      "visual_evidence": [],
+      "completion_checks": [
+        "逐处留可回查位置、观察日期、设施状态和施工可见性"
+      ],
+      "unknowns": [
+        "斑马线是否移位",
+        "原点与东侧的可见范围"
+      ],
+      "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+      "reason_codes": [
+        "QUESTION_WORTH_ASKING"
+      ],
+      "question": {
+        "question_id": "q_location",
+        "zh": "请注明观察日期，标注点以东 30 米内同一处过街设施的核查结果是什么？",
+        "en": "Including the date, what did you find for the same crossing within 30 m east of the pin?",
+        "input_hints_zh": [
+          "找到时标注位置和观察日期。",
+          "未见时注明日期、已查范围和遮挡区域。"
+        ],
+        "input_hints_en": [
+          "If found, give position and date.",
+          "If unseen, give date, coverage and obstructions."
+        ]
+      }
+    }
+  },
+  "audit": {
+    "run_id": "04d9d73eb5c74d3fb2de6eb80800bdf7",
+    "model_mode": "offline_replay",
+    "text_model_id": null,
+    "vision_model_id": null,
+    "prompt_version": "t01-1.0",
+    "rule_version": "crossing-rule-1.0",
+    "data_snapshot": "r03.1",
+    "transport_attempted": false,
+    "started_utc": "2026-12-12T14:02:21.438812+00:00",
+    "note_id": "CN-01",
+    "cutoff_utc": "2026-12-10T01:05:00Z",
+    "source_tag": "DOMAIN_EXTENSION_DEMO",
+    "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+    "payload_hash": "sha256:5678200182bac976ad846f439c2364f75ce295faf1aa88f54730a9bf36b97592",
+    "prompt_hash": "sha256:0e76dd9004a2695cb58be1a058feb708a91073c6147650c4b942f9a797de2f0d",
+    "result": "ACCEPTED",
+    "output_hash": "sha256:de95225020fe69cd543f965c496d17479eed616b5af5a8552cd5e8b149b985ac",
+    "locations": [
+      {
+        "id": "o1",
+        "segment_id": "n1",
+        "event": "opened",
+        "visible_at_utc": "2026-12-10T01:05:00Z",
+        "quote": "地铁 3 号口南侧路口",
+        "start": 0,
+        "end": 11,
+        "timeline_only": false
+      },
+      {
+        "id": "o2",
+        "segment_id": "n1",
+        "event": "opened",
+        "visible_at_utc": "2026-12-10T01:05:00Z",
+        "quote": "今天过来没看到",
+        "start": 18,
+        "end": 25,
+        "timeline_only": false
+      },
+      {
+        "id": "o3",
+        "segment_id": "n1",
+        "event": "opened",
+        "visible_at_utc": "2026-12-10T01:05:00Z",
+        "quote": "不知道是取消了还是往东挪了",
+        "start": 26,
+        "end": 39,
+        "timeline_only": false
+      }
+    ],
+    "output": {
+      "note_id": "CN-01",
+      "cutoff_utc": "2026-12-10T01:05:00Z",
+      "scope": "CROSSING",
+      "observations": [
+        {
+          "id": "o1",
+          "kind": "POSITION_CLUE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提供待核对的位置线索",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "地铁 3 号口南侧路口"
+            }
+          ]
+        },
+        {
+          "id": "o2",
+          "kind": "REPORTED_ABSENCE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "报告者称原标注点位未见到过街点",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "今天过来没看到"
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "kind": "POSITION_CLUE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提供待核对的位置线索",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "不知道是取消了还是往东挪了"
+            }
+          ]
+        }
+      ],
+      "obstruction_hint": false,
+      "unknowns": [
+        "nearby_identity",
+        "site_visibility",
+        "duration",
+        "construction_status",
+        "position"
+      ]
+    },
+    "elapsed_ms": 0,
+    "attempts": [
+      {
+        "prompt_hash": "sha256:0e76dd9004a2695cb58be1a058feb708a91073c6147650c4b942f9a797de2f0d",
+        "output_hash": "sha256:de95225020fe69cd543f965c496d17479eed616b5af5a8552cd5e8b149b985ac",
+        "transport_attempted": false
+      }
+    ],
+    "wire_output": {
+      "note_id": "CN-01",
+      "cutoff_utc": "2026-12-10T01:05:00Z",
+      "scope": "CROSSING",
+      "observations": [
+        {
+          "id": "o1",
+          "kind": "POSITION_CLUE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提供待核对的位置线索",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "地铁 3 号口南侧路口"
+            }
+          ]
+        },
+        {
+          "id": "o2",
+          "kind": "REPORTED_ABSENCE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "报告者称原标注点位未见到过街点",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "今天过来没看到"
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "kind": "POSITION_CLUE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提供待核对的位置线索",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "不知道是取消了还是往东挪了"
+            }
+          ]
+        }
+      ],
+      "obstruction_hint": false,
+      "unknowns": [
+        "nearby_identity",
+        "site_visibility",
+        "duration",
+        "construction_status",
+        "position"
+      ]
+    },
+    "wire_locations": [
+      {
+        "id": "o1",
+        "segment_id": "n1",
+        "event": "opened",
+        "visible_at_utc": "2026-12-10T01:05:00Z",
+        "quote": "地铁 3 号口南侧路口",
+        "start": 0,
+        "end": 11,
+        "timeline_only": false
+      },
+      {
+        "id": "o2",
+        "segment_id": "n1",
+        "event": "opened",
+        "visible_at_utc": "2026-12-10T01:05:00Z",
+        "quote": "今天过来没看到",
+        "start": 18,
+        "end": 25,
+        "timeline_only": false
+      },
+      {
+        "id": "o3",
+        "segment_id": "n1",
+        "event": "opened",
+        "visible_at_utc": "2026-12-10T01:05:00Z",
+        "quote": "不知道是取消了还是往东挪了",
+        "start": 26,
+        "end": 39,
+        "timeline_only": false
+      }
+    ],
+    "vision": {
+      "run_id": "04d9d73eb5c74d3fb2de6eb80800bdf7",
+      "transport_attempted": false,
+      "vision_model_id": null,
+      "prompt_version": "t05-1.0",
+      "elapsed_ms": 0,
+      "fallback_code": null,
+      "report": {
+        "note_id": "CN-01",
+        "cutoff_utc": "2026-12-10T01:05:00Z",
+        "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+        "source_tag": "DOMAIN_EXTENSION_DEMO",
+        "mode": "offline_replay",
+        "origin": "NO_ATTACHMENT",
+        "status": "absent",
+        "reason": "NO_ATTACHMENT",
+        "visible_at_utc": null,
+        "image_sha256": null,
+        "output": null,
+        "visual_obstruction_signal": false
+      }
+    },
+    "proof": {
+      "support_refs": [
+        "o1",
+        "o2",
+        "o3"
+      ],
+      "links": [
+        {
+          "observation_id": "o1",
+          "segment_id": "n1",
+          "quote": "地铁 3 号口南侧路口",
+          "visible_at_utc": "2026-12-10T01:05:00Z"
+        },
+        {
+          "observation_id": "o2",
+          "segment_id": "n1",
+          "quote": "今天过来没看到",
+          "visible_at_utc": "2026-12-10T01:05:00Z"
+        },
+        {
+          "observation_id": "o3",
+          "segment_id": "n1",
+          "quote": "不知道是取消了还是往东挪了",
+          "visible_at_utc": "2026-12-10T01:05:00Z"
+        }
+      ],
+      "visual_support_refs": [],
+      "error": null,
+      "field": null,
+      "attempts": 1,
+      "manual": false,
+      "distance_m": null
+    }
+  },
+  "draft_fingerprint": "sha256:71e53c9a1829ae2111e9853a2848c8d7a39c6643379ac558bbd561edbf57b94d"
+}

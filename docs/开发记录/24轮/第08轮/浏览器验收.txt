@@ -1,0 +1,9 @@
+Chromium 131.0.6778.33 A only, independent B route denied
+PASS 4927158 WAIT ['o1', 'o2'] ['n1', 'n2'] None None
+PASS 5598799 WAIT ['o1'] ['n1'] 0.007 None
+PASS 5587611 WAIT ['o1', 'o2', 'o3'] ['n1', 'n2a', 'n2b'] 0.011 None
+PASS CN-01 ASK ['o1', 'o2', 'o3'] ['n1'] None None
+PASS CN-02 DIRECT ['o1', 'o2'] ['n1'] None None
+PASS 5587611 WAIT ['o1', 'o2', 'o3'] ['n1', 'n2a', 'n2b'] 0.011 MODEL_INVALID_OUTPUT_EXHAUSTED
+PASS F2 actual broken JSON, copy, original restored
+PASS broken support rejected, retry, 390px, external=0 page_errors=0

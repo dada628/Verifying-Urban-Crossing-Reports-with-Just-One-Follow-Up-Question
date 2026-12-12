@@ -1,0 +1,128 @@
+[
+  {
+    "note_id": 4927158,
+    "expected": "CROSS_NOTE_REF",
+    "actual": {
+      "code": "CROSS_NOTE_REF",
+      "path": "note_id",
+      "stage": 2
+    },
+    "attempts": 1,
+    "termination": "CROSS_NOTE_REF",
+    "before": {
+      "draft": "sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e",
+      "proof": "sha256:06aa4234a2372c0cb1ed856af27de437ab27c1701ed26aae4d97dffd9068633b",
+      "packet": "sha256:248baa22af2791a279b6e26043978f5e6cfde8839ea30f98c71381ea052b2b37"
+    },
+    "after": {
+      "draft": "sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e",
+      "proof": "sha256:06aa4234a2372c0cb1ed856af27de437ab27c1701ed26aae4d97dffd9068633b",
+      "packet": "sha256:248baa22af2791a279b6e26043978f5e6cfde8839ea30f98c71381ea052b2b37"
+    }
+  },
+  {
+    "note_id": 4927158,
+    "expected": "SEGMENT_NOT_VISIBLE_AT_CUTOFF",
+    "actual": {
+      "code": "SEGMENT_NOT_VISIBLE_AT_CUTOFF",
+      "path": "observations[3].refs[0].segment_id",
+      "stage": 3
+    },
+    "attempts": 1,
+    "termination": "SEGMENT_NOT_VISIBLE_AT_CUTOFF",
+    "before": {
+      "draft": "sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e",
+      "proof": "sha256:06aa4234a2372c0cb1ed856af27de437ab27c1701ed26aae4d97dffd9068633b",
+      "packet": "sha256:248baa22af2791a279b6e26043978f5e6cfde8839ea30f98c71381ea052b2b37"
+    },
+    "after": {
+      "draft": "sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e",
+      "proof": "sha256:06aa4234a2372c0cb1ed856af27de437ab27c1701ed26aae4d97dffd9068633b",
+      "packet": "sha256:248baa22af2791a279b6e26043978f5e6cfde8839ea30f98c71381ea052b2b37"
+    }
+  },
+  {
+    "note_id": 4927158,
+    "expected": "QUOTE_MISMATCH",
+    "actual": {
+      "code": "QUOTE_MISMATCH",
+      "path": "observations[0].refs[0].quote",
+      "stage": 4
+    },
+    "attempts": 1,
+    "termination": "QUOTE_MISMATCH",
+    "before": {
+      "draft": "sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e",
+      "proof": "sha256:06aa4234a2372c0cb1ed856af27de437ab27c1701ed26aae4d97dffd9068633b",
+      "packet": "sha256:248baa22af2791a279b6e26043978f5e6cfde8839ea30f98c71381ea052b2b37"
+    },
+    "after": {
+      "draft": "sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e",
+      "proof": "sha256:06aa4234a2372c0cb1ed856af27de437ab27c1701ed26aae4d97dffd9068633b",
+      "packet": "sha256:248baa22af2791a279b6e26043978f5e6cfde8839ea30f98c71381ea052b2b37"
+    }
+  },
+  {
+    "note_id": 4927158,
+    "expected": "DUPLICATE_OBS_ID",
+    "actual": {
+      "code": "DUPLICATE_OBS_ID",
+      "path": "observations[1].id",
+      "stage": 5
+    },
+    "attempts": 1,
+    "termination": "DUPLICATE_OBS_ID",
+    "before": {
+      "draft": "sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e",
+      "proof": "sha256:06aa4234a2372c0cb1ed856af27de437ab27c1701ed26aae4d97dffd9068633b",
+      "packet": "sha256:248baa22af2791a279b6e26043978f5e6cfde8839ea30f98c71381ea052b2b37"
+    },
+    "after": {
+      "draft": "sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e",
+      "proof": "sha256:06aa4234a2372c0cb1ed856af27de437ab27c1701ed26aae4d97dffd9068633b",
+      "packet": "sha256:248baa22af2791a279b6e26043978f5e6cfde8839ea30f98c71381ea052b2b37"
+    }
+  },
+  {
+    "note_id": "CN-02",
+    "expected": "VISUAL_OVERCLAIM",
+    "actual": {
+      "code": "VISUAL_OVERCLAIM",
+      "path": "visual_cues",
+      "stage": 6
+    },
+    "attempts": 1,
+    "termination": "VISUAL_OVERCLAIM",
+    "before": {
+      "draft": "sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a",
+      "proof": "sha256:0a6efa96743f7aa6390a47ce0623fb3b1a3e4e3064d5ee6fc6274c4539d6ee31",
+      "packet": "sha256:2f3695eac790e536efda5190074e9959333a81a870e31129c7b6965bc43470a2"
+    },
+    "after": {
+      "draft": "sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a",
+      "proof": "sha256:0a6efa96743f7aa6390a47ce0623fb3b1a3e4e3064d5ee6fc6274c4539d6ee31",
+      "packet": "sha256:2f3695eac790e536efda5190074e9959333a81a870e31129c7b6965bc43470a2"
+    }
+  },
+  {
+    "note_id": 5587611,
+    "expected": "SCHEMA_INVALID",
+    "actual": {
+      "code": "SCHEMA_INVALID",
+      "path": "$",
+      "stage": 1
+    },
+    "attempts": 2,
+    "termination": "MODEL_INVALID_OUTPUT_EXHAUSTED",
+    "before": {
+      "draft": "sha256:6c99a5bfd9df04856c6e13640992a77943641c2287d016ffee391c2c05b2f5d4",
+      "proof": "sha256:e5e431c11cedc1bb398b17696b0c75915e1e581ab20f6e5463b2ed9970806e6f",
+      "packet": "sha256:b0d090fd20eb7a9ec03770e3dd7d41e9fcaa95b84ba10a03307f620a773fcbb3"
+    },
+    "after": {
+      "draft": "sha256:6c99a5bfd9df04856c6e13640992a77943641c2287d016ffee391c2c05b2f5d4",
+      "proof": "sha256:e5e431c11cedc1bb398b17696b0c75915e1e581ab20f6e5463b2ed9970806e6f",
+      "packet": "sha256:b0d090fd20eb7a9ec03770e3dd7d41e9fcaa95b84ba10a03307f620a773fcbb3"
+    }
+  }
+]

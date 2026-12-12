@@ -1,0 +1,697 @@
+{
+  "packet": {
+    "review": {
+      "note_id": 4927158,
+      "cutoff_utc": "2026-09-23T17:57:24Z",
+      "source_tag": "OSM_BENCHMARK",
+      "coordinates": {
+        "lat": 51.4809798,
+        "lon": -0.1384786
+      },
+      "object_refs": [],
+      "allowed_segments": [
+        {
+          "segment_id": "n1",
+          "visible_at_utc": "2025-08-24T11:50:45Z",
+          "event": "opened",
+          "text": "Crossing island removed - is this temporary or permanent?"
+        },
+        {
+          "segment_id": "n2",
+          "visible_at_utc": "2026-09-23T09:34:44Z",
+          "event": "closed",
+          "text": "no traffic island here, can see new asphalt"
+        },
+        {
+          "segment_id": "b1",
+          "visible_at_utc": "2026-09-23T10:55:16Z",
+          "event": "reopened",
+          "text": ""
+        },
+        {
+          "segment_id": "b2",
+          "visible_at_utc": "2026-09-23T10:57:17Z",
+          "event": "commented",
+          "text": "NE of the junctions with Cringle Street and Moat Street?"
+        },
+        {
+          "segment_id": "b3a",
+          "visible_at_utc": "2026-09-23T17:57:24Z",
+          "event": "commented",
+          "text": "road work"
+        },
+        {
+          "segment_id": "b3",
+          "visible_at_utc": "2026-09-23T17:57:24Z",
+          "event": "commented",
+          "text": "temporary pedestrian paths, so unsure what this will eventually become."
+        }
+      ],
+      "attachment_refs": [
+        {
+          "url": "https://streetcomplete.app/p/300607.jpg",
+          "status": "not_verified"
+        }
+      ],
+      "responder_context": {
+        "observation_capability": "unknown"
+      },
+      "asked_count": 0,
+      "input_fingerprint": "sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b"
+    },
+    "extraction": {
+      "note_id": 4927158,
+      "cutoff_utc": "2026-09-23T17:57:24Z",
+      "scope": "CROSSING",
+      "observations": [
+        {
+          "id": "o1",
+          "kind": "OTHER",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文描述待核实的现场变化",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "Crossing island removed - is this temporary or permanent?"
+            }
+          ]
+        },
+        {
+          "id": "o2",
+          "kind": "WORKS_CLUE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提及施工或可见性线索",
+          "refs": [
+            {
+              "segment_id": "n2",
+              "quote": "no traffic island here, can see new asphalt"
+            }
+          ]
+        },
+        {
+          "id": "o6",
+          "kind": "NOTE_STATUS_EVENT",
+          "source_level": "STATUS_EVENT",
+          "summary": "历史状态变更",
+          "refs": [
+            {
+              "segment_id": "n2",
+              "quote": "no traffic island here"
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "kind": "NOTE_STATUS_EVENT",
+          "source_level": "STATUS_EVENT",
+          "summary": "历史状态变更",
+          "refs": [
+            {
+              "segment_id": "b1",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "id": "o4",
+          "kind": "POSITION_CLUE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提供待核对的位置线索",
+          "refs": [
+            {
+              "segment_id": "b2",
+              "quote": "NE of the junctions with Cringle Street and Moat Street?"
+            }
+          ]
+        },
+        {
+          "id": "o5",
+          "kind": "WORKS_CLUE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提及施工或可见性线索",
+          "refs": [
+            {
+              "segment_id": "b3a",
+              "quote": "road work"
+            },
+            {
+              "segment_id": "b3",
+              "quote": "temporary pedestrian paths, so unsure what this will eventually become."
+            }
+          ]
+        }
+      ],
+      "visual_cues": [],
+      "obstruction_signal": true,
+      "unknowns": [
+        "nearby_identity",
+        "duration",
+        "attachment_content",
+        "final_layout",
+        "site_visibility"
+      ]
+    },
+    "candidate": null,
+    "signals": {
+      "evidence_status": "usable",
+      "direct_action": null,
+      "high_obstruction_risk": false,
+      "fallback_received": null
+    },
+    "decision": {
+      "note_id": 4927158,
+      "cutoff_utc": "2026-09-23T17:57:24Z",
+      "input_fingerprint": "sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b",
+      "state": "WAIT",
+      "reason_codes": [
+        "HIGH_OBSTRUCTION_RISK"
+      ],
+      "next_actions": [
+        "核对原点与邻近过街设施",
+        "记录施工状态、视线与查找范围"
+      ],
+      "pending_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "withdrawn_action_ids": [],
+      "question_id": null,
+      "branch_matrix": [],
+      "support_refs": [
+        "o1",
+        "o2",
+        "o4",
+        "o5"
+      ],
+      "visual_support_refs": []
+    },
+    "handoff": {
+      "note_id": 4927158,
+      "cutoff_utc": "2026-09-23T17:57:24Z",
+      "state": "WAIT",
+      "assignee_role": "可到场的 OSM 编辑者",
+      "target": "原报错点及其邻近过街位置",
+      "next_actions": [
+        "核对原点与邻近过街设施",
+        "记录施工状态、视线与查找范围"
+      ],
+      "evidence": [
+        "n1",
+        "n2",
+        "b2",
+        "b3a",
+        "b3"
+      ],
+      "visual_evidence": [],
+      "completion_checks": [
+        "逐处留可回查位置、观察日期、设施状态和施工可见性"
+      ],
+      "unknowns": [
+        "附近同一设施是否存在",
+        "施工变化是否临时或持续"
+      ],
+      "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+      "reason_codes": [
+        "HIGH_OBSTRUCTION_RISK"
+      ],
+      "question": null
+    }
+  },
+  "audit": {
+    "run_id": "6ed1465bbd2347ed942e377675fd5265",
+    "model_mode": "offline_replay",
+    "text_model_id": null,
+    "vision_model_id": null,
+    "prompt_version": "t01-1.0",
+    "rule_version": "crossing-rule-1.0",
+    "data_snapshot": "r03.1",
+    "transport_attempted": false,
+    "started_utc": "2026-12-12T14:02:21.528746+00:00",
+    "note_id": 4927158,
+    "cutoff_utc": "2026-09-23T17:57:24Z",
+    "source_tag": "OSM_BENCHMARK",
+    "input_fingerprint": "sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b",
+    "payload_hash": "sha256:b9a3c526763a301377aec8653e5fac776a78fce5f2a3e46918a1ea2100c205fc",
+    "prompt_hash": "sha256:8cd262eb2a41012e16417afdc0fb423346adca6695c0d19c09a48b0019f1a75d",
+    "result": "ACCEPTED",
+    "output_hash": "sha256:c0fd12a4f9539fc8c723e75c3ac9d5e2d3525799e45ea4a0ab890d43056193d5",
+    "locations": [
+      {
+        "id": "o1",
+        "segment_id": "n1",
+        "event": "opened",
+        "visible_at_utc": "2025-08-24T11:50:45Z",
+        "quote": "Crossing island removed - is this temporary or permanent?",
+        "start": 0,
+        "end": 57,
+        "timeline_only": false
+      },
+      {
+        "id": "o2",
+        "segment_id": "n2",
+        "event": "closed",
+        "visible_at_utc": "2026-09-23T09:34:44Z",
+        "quote": "no traffic island here, can see new asphalt",
+        "start": 0,
+        "end": 43,
+        "timeline_only": false
+      },
+      {
+        "id": "o6",
+        "segment_id": "n2",
+        "event": "closed",
+        "visible_at_utc": "2026-09-23T09:34:44Z",
+        "quote": "no traffic island here",
+        "start": 0,
+        "end": 22,
+        "timeline_only": true
+      },
+      {
+        "id": "o3",
+        "segment_id": "b1",
+        "event": "reopened",
+        "visible_at_utc": "2026-09-23T10:55:16Z",
+        "quote": "",
+        "start": 0,
+        "end": 0,
+        "timeline_only": true
+      },
+      {
+        "id": "o4",
+        "segment_id": "b2",
+        "event": "commented",
+        "visible_at_utc": "2026-09-23T10:57:17Z",
+        "quote": "NE of the junctions with Cringle Street and Moat Street?",
+        "start": 0,
+        "end": 56,
+        "timeline_only": false
+      },
+      {
+        "id": "o5",
+        "segment_id": "b3a",
+        "event": "commented",
+        "visible_at_utc": "2026-09-23T17:57:24Z",
+        "quote": "road work",
+        "start": 0,
+        "end": 9,
+        "timeline_only": false
+      },
+      {
+        "id": "o5",
+        "segment_id": "b3",
+        "event": "commented",
+        "visible_at_utc": "2026-09-23T17:57:24Z",
+        "quote": "temporary pedestrian paths, so unsure what this will eventually become.",
+        "start": 0,
+        "end": 71,
+        "timeline_only": false
+      }
+    ],
+    "output": {
+      "note_id": 4927158,
+      "cutoff_utc": "2026-09-23T17:57:24Z",
+      "scope": "CROSSING",
+      "observations": [
+        {
+          "id": "o1",
+          "kind": "OTHER",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文描述待核实的现场变化",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "Crossing island removed - is this temporary or permanent?"
+            }
+          ]
+        },
+        {
+          "id": "o2",
+          "kind": "WORKS_CLUE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提及施工或可见性线索",
+          "refs": [
+            {
+              "segment_id": "n2",
+              "quote": "no traffic island here, can see new asphalt"
+            }
+          ]
+        },
+        {
+          "id": "o6",
+          "kind": "NOTE_STATUS_EVENT",
+          "source_level": "STATUS_EVENT",
+          "summary": "历史状态变更",
+          "refs": [
+            {
+              "segment_id": "n2",
+              "quote": "no traffic island here"
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "kind": "NOTE_STATUS_EVENT",
+          "source_level": "STATUS_EVENT",
+          "summary": "历史状态变更",
+          "refs": [
+            {
+              "segment_id": "b1",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "id": "o4",
+          "kind": "POSITION_CLUE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提供待核对的位置线索",
+          "refs": [
+            {
+              "segment_id": "b2",
+              "quote": "NE of the junctions with Cringle Street and Moat Street?"
+            }
+          ]
+        },
+        {
+          "id": "o5",
+          "kind": "WORKS_CLUE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提及施工或可见性线索",
+          "refs": [
+            {
+              "segment_id": "b3a",
+              "quote": "road work"
+            },
+            {
+              "segment_id": "b3",
+              "quote": "temporary pedestrian paths, so unsure what this will eventually become."
+            }
+          ]
+        }
+      ],
+      "obstruction_hint": true,
+      "unknowns": [
+        "nearby_identity",
+        "duration",
+        "attachment_content",
+        "final_layout",
+        "site_visibility"
+      ]
+    },
+    "elapsed_ms": 0,
+    "attempts": [
+      {
+        "prompt_hash": "sha256:8cd262eb2a41012e16417afdc0fb423346adca6695c0d19c09a48b0019f1a75d",
+        "output_hash": "sha256:c0fd12a4f9539fc8c723e75c3ac9d5e2d3525799e45ea4a0ab890d43056193d5",
+        "transport_attempted": false
+      }
+    ],
+    "wire_output": {
+      "note_id": 4927158,
+      "cutoff_utc": "2026-09-23T17:57:24Z",
+      "scope": "CROSSING",
+      "observations": [
+        {
+          "id": "o1",
+          "kind": "OTHER",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文描述待核实的现场变化",
+          "refs": [
+            {
+              "segment_id": "n1",
+              "quote": "Crossing island removed"
+            }
+          ]
+        },
+        {
+          "id": "o2",
+          "kind": "OTHER",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文描述待核实的现场变化",
+          "refs": [
+            {
+              "segment_id": "n2",
+              "quote": "no traffic island here"
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "kind": "WORKS_CLUE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提及施工或可见性线索",
+          "refs": [
+            {
+              "segment_id": "n2",
+              "quote": "new asphalt"
+            }
+          ]
+        },
+        {
+          "id": "o4",
+          "kind": "NOTE_STATUS_EVENT",
+          "source_level": "STATUS_EVENT",
+          "summary": "历史状态变更",
+          "refs": [
+            {
+              "segment_id": "n2",
+              "quote": "no traffic island here"
+            }
+          ]
+        },
+        {
+          "id": "o5",
+          "kind": "NOTE_STATUS_EVENT",
+          "source_level": "STATUS_EVENT",
+          "summary": "历史状态变更",
+          "refs": [
+            {
+              "segment_id": "b1",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "id": "o6",
+          "kind": "POSITION_CLUE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提供待核对的位置线索",
+          "refs": [
+            {
+              "segment_id": "b2",
+              "quote": "NE of the junctions with Cringle Street and Moat Street?"
+            }
+          ]
+        },
+        {
+          "id": "o7",
+          "kind": "WORKS_CLUE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提及施工或可见性线索",
+          "refs": [
+            {
+              "segment_id": "b3a",
+              "quote": "road work"
+            }
+          ]
+        },
+        {
+          "id": "o8",
+          "kind": "WORKS_CLUE",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提及施工或可见性线索",
+          "refs": [
+            {
+              "segment_id": "b3",
+              "quote": "temporary pedestrian paths"
+            }
+          ]
+        },
+        {
+          "id": "o9",
+          "kind": "OTHER",
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文描述待核实的现场变化",
+          "refs": [
+            {
+              "segment_id": "b3",
+              "quote": "unsure what this will eventually become"
+            }
+          ]
+        }
+      ],
+      "obstruction_hint": true,
+      "unknowns": [
+        "nearby_identity",
+        "duration",
+        "attachment_content",
+        "final_layout",
+        "site_visibility"
+      ]
+    },
+    "wire_locations": [
+      {
+        "id": "o1",
+        "segment_id": "n1",
+        "event": "opened",
+        "visible_at_utc": "2025-08-24T11:50:45Z",
+        "quote": "Crossing island removed",
+        "start": 0,
+        "end": 23,
+        "timeline_only": false
+      },
+      {
+        "id": "o2",
+        "segment_id": "n2",
+        "event": "closed",
+        "visible_at_utc": "2026-09-23T09:34:44Z",
+        "quote": "no traffic island here",
+        "start": 0,
+        "end": 22,
+        "timeline_only": false
+      },
+      {
+        "id": "o3",
+        "segment_id": "n2",
+        "event": "closed",
+        "visible_at_utc": "2026-09-23T09:34:44Z",
+        "quote": "new asphalt",
+        "start": 32,
+        "end": 43,
+        "timeline_only": false
+      },
+      {
+        "id": "o4",
+        "segment_id": "n2",
+        "event": "closed",
+        "visible_at_utc": "2026-09-23T09:34:44Z",
+        "quote": "no traffic island here",
+        "start": 0,
+        "end": 22,
+        "timeline_only": true
+      },
+      {
+        "id": "o5",
+        "segment_id": "b1",
+        "event": "reopened",
+        "visible_at_utc": "2026-09-23T10:55:16Z",
+        "quote": "",
+        "start": 0,
+        "end": 0,
+        "timeline_only": true
+      },
+      {
+        "id": "o6",
+        "segment_id": "b2",
+        "event": "commented",
+        "visible_at_utc": "2026-09-23T10:57:17Z",
+        "quote": "NE of the junctions with Cringle Street and Moat Street?",
+        "start": 0,
+        "end": 56,
+        "timeline_only": false
+      },
+      {
+        "id": "o7",
+        "segment_id": "b3a",
+        "event": "commented",
+        "visible_at_utc": "2026-09-23T17:57:24Z",
+        "quote": "road work",
+        "start": 0,
+        "end": 9,
+        "timeline_only": false
+      },
+      {
+        "id": "o8",
+        "segment_id": "b3",
+        "event": "commented",
+        "visible_at_utc": "2026-09-23T17:57:24Z",
+        "quote": "temporary pedestrian paths",
+        "start": 0,
+        "end": 26,
+        "timeline_only": false
+      },
+      {
+        "id": "o9",
+        "segment_id": "b3",
+        "event": "commented",
+        "visible_at_utc": "2026-09-23T17:57:24Z",
+        "quote": "unsure what this will eventually become",
+        "start": 31,
+        "end": 70,
+        "timeline_only": false
+      }
+    ],
+    "vision": {
+      "run_id": "6ed1465bbd2347ed942e377675fd5265",
+      "transport_attempted": false,
+      "vision_model_id": null,
+      "visible_at_utc": "2025-08-24T11:50:45Z",
+      "prompt_version": "t05-1.0",
+      "elapsed_ms": 15,
+      "fallback_code": "VISUAL_DEGRADED_TEXT_ONLY",
+      "report": {
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T17:57:24Z",
+        "input_fingerprint": "sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b",
+        "source_tag": "OSM_BENCHMARK",
+        "mode": "offline_replay",
+        "origin": "PUBLIC_LINK",
+        "status": "unavailable",
+        "reason": "NO_CACHED_IMAGE",
+        "visible_at_utc": "2025-08-24T11:50:45Z",
+        "image_sha256": null,
+        "output": null,
+        "visual_obstruction_signal": false
+      }
+    },
+    "proof": {
+      "support_refs": [
+        "o1",
+        "o2",
+        "o4",
+        "o5"
+      ],
+      "links": [
+        {
+          "observation_id": "o1",
+          "segment_id": "n1",
+          "quote": "Crossing island removed - is this temporary or permanent?",
+          "visible_at_utc": "2025-08-24T11:50:45Z"
+        },
+        {
+          "observation_id": "o2",
+          "segment_id": "n2",
+          "quote": "no traffic island here, can see new asphalt",
+          "visible_at_utc": "2026-09-23T09:34:44Z"
+        },
+        {
+          "observation_id": "o4",
+          "segment_id": "b2",
+          "quote": "NE of the junctions with Cringle Street and Moat Street?",
+          "visible_at_utc": "2026-09-23T10:57:17Z"
+        },
+        {
+          "observation_id": "o5",
+          "segment_id": "b3a",
+          "quote": "road work",
+          "visible_at_utc": "2026-09-23T17:57:24Z"
+        },
+        {
+          "observation_id": "o5",
+          "segment_id": "b3",
+          "quote": "temporary pedestrian paths, so unsure what this will eventually become.",
+          "visible_at_utc": "2026-09-23T17:57:24Z"
+        }
+      ],
+      "visual_support_refs": [],
+      "error": null,
+      "field": null,
+      "attempts": 1,
+      "manual": false,
+      "distance_m": null
+    }
+  },
+  "draft_fingerprint": "sha256:27af2294c47c8ba83b53e5209ab8f3cfbf94eb68252bf5415e0fccaaa8067bb6"
+}
