@@ -9,6 +9,8 @@ from typing import Literal
 from fastapi import FastAPI, HTTPException, Response
 from pydantic import BaseModel, ConfigDict
 from backend.app.snapshots import Snapshots
+from backend.app import workflow as workflows
+from backend.app.workflow.machine import Command, WorkflowView
 from backend.app import t03
 from backend.app.t03.binding import Blocked, authorize, drill_event, issue
 from backend.app.t03.contracts import LockedQuestion, LockRequest, Submission, ReplyView
@@ -38,6 +40,7 @@ async def lifespan(app: FastAPI):
         connection.executescript((SQL.parent / "006_t02.sql").read_text(encoding="utf-8"))
         connection.executescript((SQL.parent / "007_ranking.sql").read_text(encoding="utf-8"))
         connection.executescript((SQL.parent / "008_t03.sql").read_text(encoding="utf-8"))
+        connection.executescript((SQL.parent / "009_workflow.sql").read_text(encoding="utf-8"))
         connection.execute("INSERT INTO audit_events (event) VALUES (?)", ("service_started",))
     yield
 
@@ -221,3 +224,30 @@ def reply(case_id: str, request: Submission, response: Response) -> ReplyView:
         raise HTTPException(409,"INVALID_REPLY_CONTEXT") from None
     except sqlite3.Error:
         raise HTTPException(503,"AUDIT_UNAVAILABLE") from None
+
+
+def workflow_request(case_id, response, request=None, workflow_id=None):
+    response.headers["Cache-Control"]="no-store"
+    review,_=load(case_id)
+    try:
+        with closing(sqlite3.connect(DATABASE,timeout=5)) as db, db:
+            if request is not None:
+                return workflows.apply(db,review,request)
+            db.execute("BEGIN")
+            return workflows.rebuild(db,review,workflow_id)
+    except Blocked as exc:
+        raise HTTPException(409,str(exc)) from None
+    except (ValueError,KeyError,TypeError):
+        raise HTTPException(409,"WORKFLOW_INVALID") from None
+    except sqlite3.Error:
+        raise HTTPException(503,"AUDIT_UNAVAILABLE") from None
+
+
+@app.post("/api/cases/{case_id}/workflow")
+def workflow(case_id: str, request: Command, response: Response) -> WorkflowView:
+    return workflow_request(case_id,response,request=request)
+
+
+@app.get("/api/cases/{case_id}/workflow/{workflow_id}")
+def workflow_history(case_id: str, workflow_id: str, response: Response) -> WorkflowView:
+    return workflow_request(case_id,response,workflow_id=workflow_id)

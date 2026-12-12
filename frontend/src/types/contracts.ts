@@ -60,6 +60,18 @@ export interface Check {
   code: string;
 }
 
+export interface Command {
+  workflow_id: string;
+  event_id: string;
+  expected_version: number;
+  action: "LOCK" | "SIMULATE_SEND" | "ANSWER" | "TIMEOUT" | "SUPPLEMENT";
+  lock: LockedQuestion;
+  object_refs: Array<string>;
+  occurred_at_utc: string;
+  visible_at_utc: string;
+  text: string | null;
+}
+
 export interface Coordinates {
   lat: number;
   lon: number;
@@ -441,6 +453,20 @@ export interface TextExtraction {
   unknowns: Array<string>;
 }
 
+export interface TransitionResult {
+  event: WorkflowEvent;
+  state: WorkflowState;
+  before_hash: string;
+  state_hash: string;
+  before_cost: number;
+  gain: number;
+  discharged_action_ids: Array<"L0" | "LN" | "T" | "R">;
+  restored_action_ids: Array<"L0" | "LN" | "T" | "R">;
+  withdrawal: Withdrawal | null;
+  draft: Array<string>;
+  draft_hash: string;
+}
+
 export interface VisualCue {
   cue_id: string;
   attachment_url: string;
@@ -472,6 +498,52 @@ export interface VisualReport {
   image_sha256?: string | null;
   output?: VisualExtraction | null;
   visual_obstruction_signal?: boolean;
+}
+
+export interface Withdrawal {
+  priority_id: string;
+  reason: string;
+  old_reply_id: string;
+  new_reply_id: string;
+}
+
+export interface WorkflowEvent {
+  command: Command;
+  version: number;
+  reply: ReplyView | null;
+}
+
+export interface WorkflowState {
+  workflow_id: string;
+  note_id: number | string;
+  object_refs: Array<string>;
+  input_fingerprint: string;
+  lock_hash: string;
+  source_tag: string;
+  cutoff_utc: string;
+  visible_at_utc: string;
+  version: number;
+  phase: "SELECTED" | "LOCKED" | "AWAITING_REPLY" | "PRIORITIZED" | "WAIT";
+  question_id: string | null;
+  asked_count: number;
+  full_actions: Array<"L0" | "LN" | "T" | "R">;
+  pending_actions: Array<"L0" | "LN" | "T" | "R">;
+  discharged_actions: Array<"L0" | "LN" | "T" | "R">;
+  total_cost: number;
+  priority_id: string | null;
+  withdrawn_action_ids: Array<string>;
+  reply_ids: Array<string>;
+  history: Array<string>;
+  evidence_refs: Array<string>;
+  matrix: Array<MatrixRow>;
+  reason: string;
+  rule_version?: "workflow-1.0";
+}
+
+export interface WorkflowView {
+  initial: WorkflowState;
+  steps: Array<TransitionResult>;
+  digest: string;
 }
 
 export const actionRules = {
