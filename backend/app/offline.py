@@ -76,8 +76,15 @@ def guarded_text(review, audit, data_snapshot, live, deadline, run_id):
     return manual_text(review)
 
 
-def replay(review: ReviewInput, *, audit=None, data_snapshot="r03.1", live_vision=False, fetch=False,
-           live_text=False, live_t02=False, run_id=None) -> ReviewPacket:
+def replay(review: ReviewInput, **kwargs) -> ReviewPacket:
+    """Offline and streaming callers drive exactly the same sequence."""
+    for result in replay_steps(review, **kwargs):
+        pass
+    return result
+
+
+def replay_steps(review: ReviewInput, *, audit=None, data_snapshot="r03.1", live_vision=False, fetch=False,
+           live_text=False, live_t02=False, run_id=None):
     approved_scope(review)
     frozen = review
     run_id = run_id or uuid4().hex
@@ -88,6 +95,7 @@ def replay(review: ReviewInput, *, audit=None, data_snapshot="r03.1", live_visio
     deadline = monotonic() + TEXT_BUDGET
     text = guarded_text(review, audit, data_snapshot, live_text, deadline, run_id)
     manual = audit["result"] == "REJECTED"
+    yield text
     vision = dict(run_id=audit["run_id"])
     facts = merge(text)
     try:
@@ -109,14 +117,23 @@ def replay(review: ReviewInput, *, audit=None, data_snapshot="r03.1", live_visio
                               origin="UNVERIFIED", status="unavailable", reason="VISUAL_MERGE_REJECTED")
         vision.update(fallback_code="VISUAL_DEGRADED_TEXT_ONLY", report=visual.model_dump(mode="json"))
     audit["vision"] = vision
+    yield visual
     cue_ids = [cue.cue_id for cue in facts.visual_cues]
     support = [o for o in facts.observations if not o.timeline_only]
     segments = {ref.segment_id for o in support for ref in o.refs}
+    from .routing import preflight
+    from .t02.gate import AnswerabilityGate
+    _, stage, _, _ = preflight(review, facts, degraded=manual)
+    gate = AnswerabilityGate.check(review, facts, stage)
+    yield gate
     receipt = generate(review, facts, run_id, deadline, degraded=manual, live=live_t02)
+    if receipt.gate != gate:
+        raise ValueError("GATE_CHANGED")
     audit["t02"] = receipt.model_dump(mode="json")
     rules, q, plan = route(review, facts, degraded=manual, t02=receipt, run_id=run_id)
     status, state, reason = rules.evidence_status, plan.state, plan.reason
     audit.update(plan=plan.model_dump(mode="json"), rule_version=plan.rule_version)
+    yield plan
     policy = handoff_policy(n, status, visual, plan)
     actions = policy.pop("next_actions")
     shared = dict(**key, state=state, next_actions=actions,
@@ -139,4 +156,4 @@ def replay(review: ReviewInput, *, audit=None, data_snapshot="r03.1", live_visio
                     manual=manual, issue=issue, t02=receipt, run_id=run_id, attempts=len(audit["attempts"]))
     audit["proof"] = proof.model_dump()
     check_run(run_id, frozen, audit)
-    return packet
+    yield packet

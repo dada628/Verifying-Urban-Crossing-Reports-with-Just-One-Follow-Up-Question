@@ -554,6 +554,26 @@ export interface Span {
   end: number;
 }
 
+export interface StageEvent {
+  run_id: string;
+  seq: number;
+  case_id: string;
+  stage: "snapshot" | "T01" | "T05" | "gate" | "rank" | "T04";
+  status: "started" | "completed" | "skipped" | "blocked" | "error";
+  terminal: boolean;
+  cutoff_utc: string | null;
+  input_fingerprint: string | null;
+  source: "OSM_BENCHMARK" | "SYNTHETIC_DRILL" | "DOMAIN_EXTENSION_DEMO" | null;
+  elapsed_ms: number;
+  reason: string;
+  evidence_refs: Array<string>;
+  actions: Array<string>;
+  fixture_calls: number;
+  network_calls: 0;
+  ranking: Ranking | null;
+  draft_fingerprint: string | null;
+}
+
 export interface Submission {
   lock: LockedQuestion;
   event: "reply" | "timeout";

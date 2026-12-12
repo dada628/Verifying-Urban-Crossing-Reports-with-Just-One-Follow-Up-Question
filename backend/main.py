@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Response, Request, Body
-from backend.app import disclosure
+from backend.app import disclosure, streaming
 from backend.app.t04 import store as transfers
 from backend.app.disclosure.contracts import AssessmentView,RevealResult
 from pydantic import BaseModel, ConfigDict
@@ -46,6 +46,7 @@ async def lifespan(app: FastAPI):
         connection.executescript((SQL.parent / "009_workflow.sql").read_text(encoding="utf-8"))
         connection.executescript((SQL.parent / "disclosure/010_assessment.sql").read_text(encoding="utf-8"))
         connection.executescript((SQL.parent / "disclosure/011_transfer.sql").read_text(encoding="utf-8"))
+        connection.executescript((SQL.parent / "012_stream.sql").read_text(encoding="utf-8"))
         connection.execute("INSERT INTO audit_events (event) VALUES (?)", ("service_started",))
     yield
 
@@ -146,12 +147,34 @@ def preview(case_id: str, digest: str) -> Response:
 
 
 @app.get("/api/cases/{case_id}/handoff")
-def handoff(case_id: str, response: Response) -> HandoffView:
+def handoff(case_id: str, response: Response, request: Request = None) -> HandoffView:
     response.headers["Cache-Control"] = "no-store"
     review, version = load(case_id)
+    run = request and request.headers.get("x-review-run")
+    if run:
+        prior = streaming.stored(DATABASE, run, case_id)
+        if not prior or prior[1]["input_fingerprint"] != review.input_fingerprint:
+            raise HTTPException(409, "STALE_STREAM")
+        return HandoffView.model_validate_json(canonical_json(prior[1]))
     audit, run_id = {}, uuid4().hex
     try:
         packet = replay(review, audit=audit, data_snapshot=version, run_id=run_id)
+    except (Rejected, ValueError, KeyError):
+        raise HTTPException(503, "EVIDENCE_INVALID") from None
+    return finish(review, audit, run_id, packet)
+
+
+@app.get("/api/cases/{case_id}/stream-assess")
+async def stream_assess(case_id: str, request: Request):
+    if case_id not in IDS and case_id not in ("5587611-drill", "5598799-drill"):
+        raise HTTPException(404, "CASE_NOT_FOUND")
+    if request.query_params:
+        raise HTTPException(400, "FIXED_INITIAL_SCOPE")
+    return await streaming.respond(request, case_id, DATABASE, load, finish)
+
+
+def finish(review, audit, run_id, packet, record=None):
+    try:
         check_run(run_id, review, audit)
         draft = packet.handoff
         proof = Proof.model_validate(audit.pop("proof"))
@@ -162,6 +185,9 @@ def handoff(case_id: str, response: Response) -> HandoffView:
     except (Rejected, ValueError, KeyError):
         raise HTTPException(503, "EVIDENCE_INVALID") from None
     vision = audit.pop("vision")
+    view = HandoffView(t02=receipt.model_dump(exclude={"run_id"}), plan=plan, proof=proof, extraction=extraction, vision=vision["report"],
+                       source_tag=review.source_tag, cache_key=cache_key(review), input_fingerprint=review.input_fingerprint,
+                       draft_fingerprint=draft.draft_fingerprint, handoff=draft)
     try:
         with closing(sqlite3.connect(DATABASE, timeout=2)) as db, db:
             db.execute("INSERT INTO t01_runs(run_id, result, audit_json) VALUES (?,?,?)",
@@ -189,11 +215,11 @@ def handoff(case_id: str, response: Response) -> HandoffView:
                     VALUES (:run_id,:note_id,:cutoff_utc,:source_tag,:model_mode,:text_model_id,:vision_model_id,
                             :prompt_version,:rule_version,:data_snapshot,:input_fingerprint,:draft_fingerprint,:state)""",
                            dict(audit, draft_fingerprint=draft.draft_fingerprint, state=draft.state))
+            if record:
+                record(db, view)
     except sqlite3.Error as error:
         raise HTTPException(503, "AUDIT_UNAVAILABLE") from error
-    return HandoffView(t02=receipt.model_dump(exclude={"run_id"}), plan=plan, proof=proof, extraction=extraction, vision=vision["report"],
-                       source_tag=review.source_tag, cache_key=cache_key(review), input_fingerprint=review.input_fingerprint,
-                       draft_fingerprint=draft.draft_fingerprint, handoff=draft)
+    return view
 
 
 @app.post("/api/cases/{case_id}/reply-lock")
