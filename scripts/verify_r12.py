@@ -237,14 +237,14 @@ def main(out):
     try:
         production(out,rows)
         compare_cases(out,rows)
+        trial, = (row for row in rows if row["id"]=="stability")
+        save(out,"stability",trial)
         sample = inspect(out)
         save(out,"sampling",sample)
         for state,selection in sample["samples"].items():
             save(out,state,get(out,selection["selected"]))
     finally:
         save(out,"cases",rows)
-    # Isolate the exact argument set for external recomputation of the stability experiment.
-    save(out,"stability",rows[-1])
     failed = [r["id"] for r in rows if not r["passed"]]
     rules = Path(__file__).resolve().parents[1]/"rules"
     summary = dict(groups={k:sum(r["group"]==k for r in rows) for k in range(1,7)},
