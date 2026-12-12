@@ -1,0 +1,60 @@
+{
+  "attribution": "© OpenStreetMap contributors",
+  "attribution_url": "https://www.openstreetmap.org/copyright",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "handbook_counts": {
+    "source_rows": 160,
+    "keyword_hits": 129,
+    "type": "historical_counts_only"
+  },
+  "capture": {
+    "4927158": {
+      "url": "https://api.openstreetmap.org/api/0.6/notes/4927158.json",
+      "retrieved_utc": "2026-12-12T08:21:11Z",
+      "http_status": 200,
+      "source_sha256": "b6764b2ec69e80c4c91217d729df817c5bbe37b0267f29c2943222369f4c91cd"
+    },
+    "5522687": {
+      "url": "https://api.openstreetmap.org/api/0.6/notes/5522687.json",
+      "retrieved_utc": "2026-12-12T08:21:11Z",
+      "http_status": 200,
+      "source_sha256": "5a271f837c575650a3747d10b084b19fd7d6e8e6ec69f7d5a2847e7dc3a38eaa"
+    },
+    "5587611": {
+      "url": "https://api.openstreetmap.org/api/0.6/notes/5587611.json",
+      "retrieved_utc": "2026-12-12T08:21:12Z",
+      "http_status": 200,
+      "source_sha256": "964b40c01c61b7ca220539f882e5cf94bca120b9f9d9227f5a45dcb6a5f45952"
+    },
+    "5598799": {
+      "url": "https://api.openstreetmap.org/api/0.6/notes/5598799.json",
+      "retrieved_utc": "2026-12-12T08:21:11Z",
+      "http_status": 200,
+      "source_sha256": "cb994e9c3d5212242735b27cd24139fc8404d89d050784a389174d1f62ce7c8d"
+    },
+    "5625401": {
+      "url": "https://api.openstreetmap.org/api/0.6/notes/5625401.json",
+      "retrieved_utc": "2026-12-12T08:21:12Z",
+      "http_status": 200,
+      "source_sha256": "a71c6b1520f4b3e1cf3b2b9a11b538cd8db952d6c0aed2ca11f60bfe99228f42"
+    },
+    "node13246837222": {
+      "url": "https://api.openstreetmap.org/api/0.6/node/13246837222/history.json",
+      "retrieved_utc": "2026-12-12T08:21:56Z",
+      "http_status": 200,
+      "source_sha256": "b449bfbdcb22750e92a728989123dfcd3d02ebc80c34e69cf5b17a2190169a74"
+    },
+    "node8373690824": {
+      "url": "https://api.openstreetmap.org/api/0.6/node/8373690824/history.json",
+      "retrieved_utc": "2026-12-12T08:21:58Z",
+      "http_status": 200,
+      "source_sha256": "869bcafb0d8a72b0dfbc30ce12789a1c66939cb2b7765bd5ae0ef63035f0d106"
+    },
+    "pool": {
+      "url": "https://api.openstreetmap.org/api/0.6/notes/search.json?q=crossing&bbox=-0.30,51.42,0.04,51.62&closed=-1&limit=160",
+      "retrieved_utc": "2026-12-12T08:21:14Z",
+      "http_status": 200,
+      "source_sha256": "aea9ab59f7a24037574ecc131d5dddc8492cf9fe02e182263fa7a923aa57e67d"
+    }
+  }
+}

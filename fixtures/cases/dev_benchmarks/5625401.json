@@ -1,0 +1,17 @@
+{
+  "note_id": 5625401,
+  "coordinates": {
+    "lat": 51.5341486,
+    "lon": -0.1627725
+  },
+  "status_at_collection": "open",
+  "comments": [
+    {
+      "source_id": "c1",
+      "visible_at_utc": "2026-11-10T10:26:51Z",
+      "event": "opened",
+      "text": "Is there a pedestrian crossing (with at least kerb modifications and/or tactile paving) on Avenue Road at its junction with Outer Circle? #surveyme"
+    }
+  ],
+  "attachments": []
+}

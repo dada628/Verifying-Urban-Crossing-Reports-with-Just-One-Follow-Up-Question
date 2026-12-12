@@ -1,0 +1,36 @@
+{
+  "note_id": 5587611,
+  "coordinates": {
+    "lat": 51.5141903,
+    "lon": -0.1063843
+  },
+  "status_at_collection": "closed",
+  "comments": [
+    {
+      "source_id": "c1",
+      "visible_at_utc": "2026-10-18T15:25:20Z",
+      "event": "opened",
+      "text": "Unable to answer \"Does this pedestrian crossing have tactile paving on both sides?\" – Unmarked Crossing – https://osm.org/node/8373690824 via StreetComplete_ee 63.4:\n\nCrossing does not exist\n\nAttached photo(s):\nhttps://streetcomplete.app/p/378778.jpg"
+    },
+    {
+      "source_id": "c2",
+      "visible_at_utc": "2026-10-19T10:30:37Z",
+      "event": "commented",
+      "text": "I'd assume it was temporarily closed during the building works (all that scaffolding over the pavement on the south side), but then... I can't see any markings where a crossing *used* to be in that photo. hmm.\nI guess it's a pretty long-lived building site anyway so we should remove the crossing."
+    },
+    {
+      "source_id": "c3",
+      "visible_at_utc": "2026-10-19T17:45:25Z",
+      "event": "closed",
+      "text": "It must have been removed at least one carriageway resurfacing ago, so I've deleted it in https://www.openstreetmap.org/changeset/190755461"
+    }
+  ],
+  "attachments": [
+    {
+      "url": "https://streetcomplete.app/p/378778.jpg",
+      "source_id": "c1",
+      "status": "not_verified",
+      "local_copy": null
+    }
+  ]
+}

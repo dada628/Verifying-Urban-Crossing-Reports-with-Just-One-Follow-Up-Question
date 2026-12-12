@@ -1,0 +1,30 @@
+{
+  "note_id": 5598799,
+  "coordinates": {
+    "lat": 51.5196896,
+    "lon": -0.0890307
+  },
+  "status_at_collection": "closed",
+  "comments": [
+    {
+      "source_id": "c1",
+      "visible_at_utc": "2026-10-24T21:28:09Z",
+      "event": "opened",
+      "text": "Can't answer \"Does this pedestrian crossing have tactile paving on both sides?\" for https://osm.org/node/13246837222 (Unmarked Crossing), via StreetComplete 64.0:\n\nNo crossing here\n\nAttached photo(s):\nhttps://streetcomplete.app/p/380062.jpg"
+    },
+    {
+      "source_id": "c2",
+      "visible_at_utc": "2026-10-25T09:05:36Z",
+      "event": "closed",
+      "text": "Corrected position https://www.openstreetmap.org/changeset/191000665"
+    }
+  ],
+  "attachments": [
+    {
+      "url": "https://streetcomplete.app/p/380062.jpg",
+      "source_id": "c1",
+      "status": "not_verified",
+      "local_copy": null
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "note_id": 5522687,
+  "coordinates": {
+    "lat": 51.521573,
+    "lon": -0.0971407
+  },
+  "status_at_collection": "closed",
+  "comments": [
+    {
+      "source_id": "c1",
+      "visible_at_utc": "2026-09-16T16:14:29Z",
+      "event": "opened",
+      "text": "Crossing set back from junction\n\nvia StreetComplete_ee 63.4\n\nAttached photo(s):\nhttps://streetcomplete.app/p/371457.jpg"
+    },
+    {
+      "source_id": "c2",
+      "visible_at_utc": "2026-09-29T16:44:12Z",
+      "event": "closed",
+      "text": "Updated (changeset/189738128)"
+    }
+  ],
+  "attachments": [
+    {
+      "url": "https://streetcomplete.app/p/371457.jpg",
+      "source_id": "c1",
+      "status": "not_verified",
+      "local_copy": null
+    }
+  ]
+}

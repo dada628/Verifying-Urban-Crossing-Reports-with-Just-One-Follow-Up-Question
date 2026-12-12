@@ -1,0 +1,63 @@
+{
+  "object_ref": "node/8373690824",
+  "purpose": "recorded_edit_only",
+  "versions": [
+    {
+      "version": 1,
+      "recorded_at_utc": "2021-01-29T01:02:34Z",
+      "changeset": 98325973,
+      "visible": true,
+      "coordinates": {
+        "lat": 51.5141869,
+        "lon": -0.1064152
+      }
+    },
+    {
+      "version": 2,
+      "recorded_at_utc": "2025-04-22T21:07:02Z",
+      "changeset": 165304496,
+      "visible": true,
+      "coordinates": {
+        "lat": 51.5141869,
+        "lon": -0.1064152
+      }
+    },
+    {
+      "version": 3,
+      "recorded_at_utc": "2025-05-10T17:47:01Z",
+      "changeset": 166080056,
+      "visible": true,
+      "coordinates": {
+        "lat": 51.5141869,
+        "lon": -0.1064152
+      }
+    },
+    {
+      "version": 4,
+      "recorded_at_utc": "2025-05-17T16:13:46Z",
+      "changeset": 166398956,
+      "visible": true,
+      "coordinates": {
+        "lat": 51.5141892,
+        "lon": -0.1063837
+      }
+    },
+    {
+      "version": 5,
+      "recorded_at_utc": "2025-07-17T21:36:33Z",
+      "changeset": 169081624,
+      "visible": true,
+      "coordinates": {
+        "lat": 51.5141904,
+        "lon": -0.1063843
+      }
+    },
+    {
+      "version": 6,
+      "recorded_at_utc": "2026-10-19T17:44:08Z",
+      "changeset": 190755461,
+      "visible": false,
+      "coordinates": null
+    }
+  ]
+}

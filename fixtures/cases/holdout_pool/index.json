@@ -1,0 +1,2801 @@
+[
+  {
+    "note_id": 5483396,
+    "lat": 51.5471116,
+    "lon": -0.0763518,
+    "opened_at_utc": "2026-08-28T17:29:55Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": true,
+      "attribute": false
+    },
+    "objects": [
+      "node/13977332113"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5152140,
+    "lat": 51.5445537,
+    "lon": -0.0186539,
+    "opened_at_utc": "2026-02-02T18:08:40Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": [
+      193104354
+    ]
+  },
+  {
+    "note_id": 5670995,
+    "lat": 51.5020249,
+    "lon": -0.1401714,
+    "opened_at_utc": "2026-12-09T23:27:23Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/8354769325",
+      "way/167059079"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5668993,
+    "lat": 51.46975,
+    "lon": -0.07285,
+    "opened_at_utc": "2026-12-08T12:15:19Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": true
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5666908,
+    "lat": 51.4739681,
+    "lon": -0.0900003,
+    "opened_at_utc": "2026-12-06T22:20:06Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": true
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 4434496,
+    "lat": 51.5516638,
+    "lon": -0.1984255,
+    "opened_at_utc": "2024-09-14T13:22:12Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": true,
+      "attribute": false
+    },
+    "objects": [
+      "node/405271911"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5363464,
+    "lat": 51.4859549,
+    "lon": 0.0073849,
+    "opened_at_utc": "2026-06-27T08:50:25Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 4119883,
+    "lat": 51.5250506,
+    "lon": -0.0388986,
+    "opened_at_utc": "2024-02-19T19:52:55Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5659722,
+    "lat": 51.4772406,
+    "lon": -0.0252981,
+    "opened_at_utc": "2026-12-01T13:48:41Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5659720,
+    "lat": 51.4772907,
+    "lon": -0.0252008,
+    "opened_at_utc": "2026-12-01T13:48:07Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": true
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5656268,
+    "lat": 51.5457887,
+    "lon": -0.0007086,
+    "opened_at_utc": "2026-11-29T10:29:05Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": true
+    },
+    "objects": [
+      "node/8606515149"
+    ],
+    "threads": [],
+    "changesets": [
+      192195156
+    ]
+  },
+  {
+    "note_id": 5644978,
+    "lat": 51.5167203,
+    "lon": -0.180845,
+    "opened_at_utc": "2026-11-22T13:10:19Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": true
+    },
+    "objects": [
+      "node/7940161997",
+      "way/1433209729"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5466528,
+    "lat": 51.5190589,
+    "lon": -0.0717417,
+    "opened_at_utc": "2026-08-19T22:07:40Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/13652877231"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5528189,
+    "lat": 51.5551246,
+    "lon": -0.1738286,
+    "opened_at_utc": "2026-09-19T18:44:33Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/9812333926",
+      "way/1560976700",
+      "way/199398439"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5532760,
+    "lat": 51.5118848,
+    "lon": -0.1524072,
+    "opened_at_utc": "2026-09-22T09:45:56Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/12377130222"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5644977,
+    "lat": 51.5168058,
+    "lon": -0.180849,
+    "opened_at_utc": "2026-11-22T13:10:17Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": true
+    },
+    "objects": [
+      "node/7940161987"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5643106,
+    "lat": 51.5258246,
+    "lon": -0.1248559,
+    "opened_at_utc": "2026-11-21T14:29:44Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": true,
+      "attribute": true
+    },
+    "objects": [
+      "node/9295063388"
+    ],
+    "threads": [],
+    "changesets": [
+      192277173
+    ]
+  },
+  {
+    "note_id": 4694596,
+    "lat": 51.525787,
+    "lon": -0.1248347,
+    "opened_at_utc": "2025-04-03T18:16:54Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": true
+    },
+    "objects": [
+      "node/12416657167"
+    ],
+    "threads": [],
+    "changesets": [
+      192277173
+    ]
+  },
+  {
+    "note_id": 5643108,
+    "lat": 51.5285989,
+    "lon": -0.1224752,
+    "opened_at_utc": "2026-11-21T14:29:50Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": true,
+      "attribute": false
+    },
+    "objects": [
+      "way/1393874827"
+    ],
+    "threads": [],
+    "changesets": [
+      192273609
+    ]
+  },
+  {
+    "note_id": 5643107,
+    "lat": 51.5286087,
+    "lon": -0.1221793,
+    "opened_at_utc": "2026-11-21T14:29:46Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": true,
+      "attribute": false
+    },
+    "objects": [
+      "way/1393874828"
+    ],
+    "threads": [],
+    "changesets": [
+      192273567
+    ]
+  },
+  {
+    "note_id": 5643109,
+    "lat": 51.5292208,
+    "lon": -0.1220652,
+    "opened_at_utc": "2026-11-21T14:29:52Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": true,
+      "attribute": false
+    },
+    "objects": [
+      "way/1393834638"
+    ],
+    "threads": [],
+    "changesets": [
+      192273531
+    ]
+  },
+  {
+    "note_id": 5076578,
+    "lat": 51.5162085,
+    "lon": -0.1624338,
+    "opened_at_utc": "2025-12-02T18:04:55Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "way/1324434912"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 4457141,
+    "lat": 51.533918,
+    "lon": -0.2489981,
+    "opened_at_utc": "2024-09-29T10:08:49Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": [
+      192038709
+    ]
+  },
+  {
+    "note_id": 5633001,
+    "lat": 51.4772074,
+    "lon": -0.0258177,
+    "opened_at_utc": "2026-11-14T15:50:12Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/13054589714"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5632006,
+    "lat": 51.5553931,
+    "lon": -0.2374278,
+    "opened_at_utc": "2026-11-14T08:31:17Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5630461,
+    "lat": 51.4776521,
+    "lon": -0.0241076,
+    "opened_at_utc": "2026-11-13T12:31:24Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/3757927701"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5625401,
+    "lat": 51.5341486,
+    "lon": -0.1627725,
+    "opened_at_utc": "2026-11-10T10:26:51Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": true,
+      "attribute": true
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5611557,
+    "lat": 51.5000671,
+    "lon": -0.0345901,
+    "opened_at_utc": "2026-11-01T15:34:38Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5610766,
+    "lat": 51.5480213,
+    "lon": -0.1250826,
+    "opened_at_utc": "2026-11-01T08:39:38Z",
+    "keywords": [
+      "zebra"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": [
+      191358706
+    ]
+  },
+  {
+    "note_id": 5610744,
+    "lat": 51.5508145,
+    "lon": -0.1330962,
+    "opened_at_utc": "2026-11-01T08:23:52Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": [
+      191330676
+    ]
+  },
+  {
+    "note_id": 5610739,
+    "lat": 51.5507906,
+    "lon": -0.1333732,
+    "opened_at_utc": "2026-11-01T08:21:20Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "way/1426731409"
+    ],
+    "threads": [],
+    "changesets": [
+      191330676
+    ]
+  },
+  {
+    "note_id": 5610740,
+    "lat": 51.5507144,
+    "lon": -0.1342405,
+    "opened_at_utc": "2026-11-01T08:21:30Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "way/1434672216"
+    ],
+    "threads": [],
+    "changesets": [
+      191330676
+    ]
+  },
+  {
+    "note_id": 5610741,
+    "lat": 51.5507624,
+    "lon": -0.134365,
+    "opened_at_utc": "2026-11-01T08:22:18Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": [
+      191330676
+    ]
+  },
+  {
+    "note_id": 5608933,
+    "lat": 51.5169889,
+    "lon": -0.2486329,
+    "opened_at_utc": "2026-10-31T08:18:25Z",
+    "keywords": [],
+    "signals": {
+      "site": true,
+      "attribute": false
+    },
+    "objects": [
+      "way/913866917"
+    ],
+    "threads": [],
+    "changesets": [
+      191281940
+    ]
+  },
+  {
+    "note_id": 5606063,
+    "lat": 51.5327104,
+    "lon": -0.2256606,
+    "opened_at_utc": "2026-10-29T11:12:33Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": true,
+      "attribute": true
+    },
+    "objects": [
+      "node/12130305173"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5605377,
+    "lat": 51.5022727,
+    "lon": -0.0872651,
+    "opened_at_utc": "2026-10-28T21:49:10Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": true,
+      "attribute": true
+    },
+    "objects": [
+      "node/13727843910"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5581822,
+    "lat": 51.4852336,
+    "lon": -0.0693118,
+    "opened_at_utc": "2026-10-15T13:48:44Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "way/1069542821"
+    ],
+    "threads": [],
+    "changesets": [
+      191149046
+    ]
+  },
+  {
+    "note_id": 5603111,
+    "lat": 51.5307281,
+    "lon": -0.1185429,
+    "opened_at_utc": "2026-10-27T15:10:40Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5556421,
+    "lat": 51.5303834,
+    "lon": -0.1911791,
+    "opened_at_utc": "2026-10-05T13:16:05Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/2532779577",
+      "way/246212183"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5602281,
+    "lat": 51.4944034,
+    "lon": -0.1431077,
+    "opened_at_utc": "2026-10-27T07:52:55Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/13172400094"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 4141558,
+    "lat": 51.4523555,
+    "lon": -0.1015484,
+    "opened_at_utc": "2024-03-06T10:57:24Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5598799,
+    "lat": 51.5196896,
+    "lon": -0.0890307,
+    "opened_at_utc": "2026-10-24T21:28:09Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": true,
+      "attribute": true
+    },
+    "objects": [
+      "node/13246837222"
+    ],
+    "threads": [],
+    "changesets": [
+      191000665
+    ]
+  },
+  {
+    "note_id": 5594838,
+    "lat": 51.5158481,
+    "lon": -0.1145695,
+    "opened_at_utc": "2026-10-22T15:03:37Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": true,
+      "attribute": true
+    },
+    "objects": [
+      "node/13909559281"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5386630,
+    "lat": 51.5013701,
+    "lon": -0.0930168,
+    "opened_at_utc": "2026-07-10T12:39:28Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": true
+    },
+    "objects": [
+      "node/2217388404"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5386632,
+    "lat": 51.5014145,
+    "lon": -0.0931321,
+    "opened_at_utc": "2026-07-10T12:42:16Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": true
+    },
+    "objects": [
+      "node/2217388363"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5590985,
+    "lat": 51.5210002,
+    "lon": -0.0953779,
+    "opened_at_utc": "2026-10-20T11:52:04Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": true,
+      "attribute": true
+    },
+    "objects": [
+      "node/13833502339"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5590986,
+    "lat": 51.5210328,
+    "lon": -0.0955354,
+    "opened_at_utc": "2026-10-20T11:53:06Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": true,
+      "attribute": true
+    },
+    "objects": [
+      "node/13919769770"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5581806,
+    "lat": 51.4867947,
+    "lon": -0.0737326,
+    "opened_at_utc": "2026-10-15T13:36:03Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/14286972491"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5587611,
+    "lat": 51.5141903,
+    "lon": -0.1063843,
+    "opened_at_utc": "2026-10-18T15:25:20Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": true,
+      "attribute": true
+    },
+    "objects": [
+      "node/8373690824"
+    ],
+    "threads": [],
+    "changesets": [
+      190755461
+    ]
+  },
+  {
+    "note_id": 5587552,
+    "lat": 51.5186433,
+    "lon": -0.1217869,
+    "opened_at_utc": "2026-10-18T14:51:44Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": true,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": [
+      190751842
+    ]
+  },
+  {
+    "note_id": 3368175,
+    "lat": 51.5221535,
+    "lon": -0.1249623,
+    "opened_at_utc": "2022-09-21T18:07:19Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": true
+    },
+    "objects": [
+      "node/107865",
+      "node/4360469329",
+      "node/4360486823",
+      "node/8975323250"
+    ],
+    "threads": [],
+    "changesets": [
+      159877873
+    ]
+  },
+  {
+    "note_id": 5587509,
+    "lat": 51.526677,
+    "lon": -0.1273266,
+    "opened_at_utc": "2026-10-18T14:27:40Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": true
+    },
+    "objects": [
+      "node/12912491643"
+    ],
+    "threads": [],
+    "changesets": [
+      190742149
+    ]
+  },
+  {
+    "note_id": 5587503,
+    "lat": 51.5274958,
+    "lon": -0.1270654,
+    "opened_at_utc": "2026-10-18T14:25:06Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "way/1331690905"
+    ],
+    "threads": [],
+    "changesets": [
+      190742149
+    ]
+  },
+  {
+    "note_id": 5587499,
+    "lat": 51.5279661,
+    "lon": -0.1260405,
+    "opened_at_utc": "2026-10-18T14:23:35Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": [
+      190737909
+    ]
+  },
+  {
+    "note_id": 5587488,
+    "lat": 51.5281916,
+    "lon": -0.1252957,
+    "opened_at_utc": "2026-10-18T14:19:38Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "way/1394960120"
+    ],
+    "threads": [],
+    "changesets": [
+      190734381
+    ]
+  },
+  {
+    "note_id": 5587449,
+    "lat": 51.5286246,
+    "lon": -0.1213851,
+    "opened_at_utc": "2026-10-18T14:07:30Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": true
+    },
+    "objects": [
+      "node/12902208724"
+    ],
+    "threads": [],
+    "changesets": [
+      190733956
+    ]
+  },
+  {
+    "note_id": 5581789,
+    "lat": 51.4894912,
+    "lon": -0.0790881,
+    "opened_at_utc": "2026-10-15T13:19:11Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": true
+    },
+    "objects": [
+      "node/12396636804"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5581713,
+    "lat": 51.5002262,
+    "lon": -0.0922551,
+    "opened_at_utc": "2026-10-15T12:25:54Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": [
+      190567774
+    ]
+  },
+  {
+    "note_id": 5526392,
+    "lat": 51.5426471,
+    "lon": -0.0041027,
+    "opened_at_utc": "2026-09-18T18:14:37Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/13734095943",
+      "node/1439824497",
+      "node/2293561840"
+    ],
+    "threads": [],
+    "changesets": [
+      190558521
+    ]
+  },
+  {
+    "note_id": 4190048,
+    "lat": 51.517839,
+    "lon": -0.162509,
+    "opened_at_utc": "2024-04-09T08:05:27Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": true,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5299446,
+    "lat": 51.5267908,
+    "lon": -0.1145498,
+    "opened_at_utc": "2026-05-19T03:29:28Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5569723,
+    "lat": 51.5016801,
+    "lon": -0.117,
+    "opened_at_utc": "2026-10-13T06:26:40Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": true
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5566753,
+    "lat": 51.5520193,
+    "lon": -0.1802874,
+    "opened_at_utc": "2026-10-11T13:42:45Z",
+    "keywords": [
+      "crossing",
+      "zebra"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5564112,
+    "lat": 51.4330189,
+    "lon": -0.1541277,
+    "opened_at_utc": "2026-10-10T07:15:34Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": [
+      190332417
+    ]
+  },
+  {
+    "note_id": 5564021,
+    "lat": 51.4269498,
+    "lon": -0.1500495,
+    "opened_at_utc": "2026-10-10T05:11:53Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": true
+    },
+    "objects": [
+      "node/126478867"
+    ],
+    "threads": [],
+    "changesets": [
+      190331219
+    ]
+  },
+  {
+    "note_id": 5565022,
+    "lat": 51.5533418,
+    "lon": -0.1815614,
+    "opened_at_utc": "2026-10-10T16:12:06Z",
+    "keywords": [
+      "crossing",
+      "zebra"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5564178,
+    "lat": 51.5545243,
+    "lon": -0.1826316,
+    "opened_at_utc": "2026-10-10T08:02:49Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5564172,
+    "lat": 51.5549612,
+    "lon": -0.182755,
+    "opened_at_utc": "2026-10-10T07:55:36Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5565317,
+    "lat": 51.558635,
+    "lon": -0.1812033,
+    "opened_at_utc": "2026-10-10T19:04:58Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5367793,
+    "lat": 51.5706005,
+    "lon": -0.0961139,
+    "opened_at_utc": "2026-06-30T05:25:10Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": true
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5472842,
+    "lat": 51.5447484,
+    "lon": 0.0037162,
+    "opened_at_utc": "2026-08-23T09:58:34Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5544320,
+    "lat": 51.4524094,
+    "lon": -0.2095342,
+    "opened_at_utc": "2026-09-28T17:57:28Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "way/1040663380"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5522687,
+    "lat": 51.521573,
+    "lon": -0.0971407,
+    "opened_at_utc": "2026-09-16T16:14:29Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": true,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": [
+      189738128
+    ]
+  },
+  {
+    "note_id": 5538221,
+    "lat": 51.5638,
+    "lon": -0.0923725,
+    "opened_at_utc": "2026-09-25T08:51:11Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/2592363005"
+    ],
+    "threads": [],
+    "changesets": [
+      189533270
+    ]
+  },
+  {
+    "note_id": 5536763,
+    "lat": 51.4988618,
+    "lon": -0.164996,
+    "opened_at_utc": "2026-09-24T09:21:22Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "way/1433141785"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 4927158,
+    "lat": 51.4809798,
+    "lon": -0.1384786,
+    "opened_at_utc": "2025-08-24T11:50:45Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": true,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 4893777,
+    "lat": 51.5121822,
+    "lon": -0.1480884,
+    "opened_at_utc": "2025-08-05T15:51:07Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/12382720960"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5046348,
+    "lat": 51.5350998,
+    "lon": -0.1588565,
+    "opened_at_utc": "2025-11-10T09:43:46Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5529059,
+    "lat": 51.5458283,
+    "lon": -0.0007366,
+    "opened_at_utc": "2026-09-20T09:54:30Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": [
+      189292118
+    ]
+  },
+  {
+    "note_id": 5527557,
+    "lat": 51.5902925,
+    "lon": -0.0175774,
+    "opened_at_utc": "2026-09-19T13:18:13Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5216083,
+    "lat": 51.5641486,
+    "lon": -0.1302278,
+    "opened_at_utc": "2026-03-22T22:58:51Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": [
+      173330103,
+      189237565
+    ]
+  },
+  {
+    "note_id": 5525377,
+    "lat": 51.5283469,
+    "lon": -0.0757173,
+    "opened_at_utc": "2026-09-18T10:21:30Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": true,
+      "attribute": true
+    },
+    "objects": [
+      "node/13851164857"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5522681,
+    "lat": 51.5202373,
+    "lon": -0.0973874,
+    "opened_at_utc": "2026-09-16T16:11:04Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 4079573,
+    "lat": 51.5159236,
+    "lon": -0.142082,
+    "opened_at_utc": "2024-01-21T07:58:53Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5076579,
+    "lat": 51.5191407,
+    "lon": -0.1447492,
+    "opened_at_utc": "2025-12-02T18:04:56Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 4459275,
+    "lat": 51.588473,
+    "lon": 0.007381,
+    "opened_at_utc": "2024-09-30T17:34:11Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 3520512,
+    "lat": 51.4985196,
+    "lon": -0.2191821,
+    "opened_at_utc": "2023-01-16T12:51:50Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": [
+      188830365,
+      188830578
+    ]
+  },
+  {
+    "note_id": 5405788,
+    "lat": 51.5158349,
+    "lon": -0.104623,
+    "opened_at_utc": "2026-07-19T21:48:52Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": true
+    },
+    "objects": [
+      "way/996506230"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5510760,
+    "lat": 51.4592634,
+    "lon": -0.1334874,
+    "opened_at_utc": "2026-09-10T08:07:00Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/9656395531"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5510676,
+    "lat": 51.4245625,
+    "lon": -0.1307699,
+    "opened_at_utc": "2026-09-10T07:10:56Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5510743,
+    "lat": 51.5288695,
+    "lon": -0.0941406,
+    "opened_at_utc": "2026-09-10T07:55:00Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/2568054406"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5510772,
+    "lat": 51.5064878,
+    "lon": -0.1433814,
+    "opened_at_utc": "2026-09-10T08:14:42Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/12097061570"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5510734,
+    "lat": 51.5068517,
+    "lon": -0.1468169,
+    "opened_at_utc": "2026-09-10T07:48:03Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/862398887"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5508541,
+    "lat": 51.5491783,
+    "lon": -0.0752925,
+    "opened_at_utc": "2026-09-09T09:52:11Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/658951648"
+    ],
+    "threads": [],
+    "changesets": [
+      188793501
+    ]
+  },
+  {
+    "note_id": 5508586,
+    "lat": 51.5548281,
+    "lon": -0.0504413,
+    "opened_at_utc": "2026-09-09T09:59:41Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": [
+      188764337,
+      188775541
+    ]
+  },
+  {
+    "note_id": 5397956,
+    "lat": 51.5074677,
+    "lon": -0.1279496,
+    "opened_at_utc": "2026-07-15T18:14:06Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "way/111971259",
+      "way/4256531",
+      "way/43118734",
+      "way/49796163"
+    ],
+    "threads": [],
+    "changesets": [
+      175777381
+    ]
+  },
+  {
+    "note_id": 5499018,
+    "lat": 51.4669698,
+    "lon": -0.0683561,
+    "opened_at_utc": "2026-09-04T15:58:04Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": true
+    },
+    "objects": [
+      "node/13191601035"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5499017,
+    "lat": 51.4668301,
+    "lon": -0.0685663,
+    "opened_at_utc": "2026-09-04T15:58:03Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": true
+    },
+    "objects": [
+      "node/13191601036"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5495325,
+    "lat": 51.5107321,
+    "lon": -0.0854582,
+    "opened_at_utc": "2026-09-02T17:50:27Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": [
+      188443781
+    ]
+  },
+  {
+    "note_id": 5495316,
+    "lat": 51.5101756,
+    "lon": -0.0819493,
+    "opened_at_utc": "2026-09-02T17:45:23Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": [
+      188443705
+    ]
+  },
+  {
+    "note_id": 5495052,
+    "lat": 51.5391042,
+    "lon": -0.1002885,
+    "opened_at_utc": "2026-09-02T15:35:41Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5492865,
+    "lat": 51.5050223,
+    "lon": -0.0867574,
+    "opened_at_utc": "2026-09-01T16:03:39Z",
+    "keywords": [],
+    "signals": {
+      "site": true,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5464429,
+    "lat": 51.6146624,
+    "lon": -0.0664088,
+    "opened_at_utc": "2026-08-18T20:31:48Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": [
+      188270370
+    ]
+  },
+  {
+    "note_id": 5490879,
+    "lat": 51.5230301,
+    "lon": -0.0926364,
+    "opened_at_utc": "2026-08-31T18:41:07Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": true,
+      "attribute": false
+    },
+    "objects": [
+      "way/1515964151"
+    ],
+    "threads": [],
+    "changesets": [
+      188330232
+    ]
+  },
+  {
+    "note_id": 4457157,
+    "lat": 51.5354548,
+    "lon": -0.2529864,
+    "opened_at_utc": "2024-09-29T10:19:58Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": [
+      188319610
+    ]
+  },
+  {
+    "note_id": 5485717,
+    "lat": 51.5066867,
+    "lon": -0.1124343,
+    "opened_at_utc": "2026-08-29T18:32:00Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/13728888642"
+    ],
+    "threads": [],
+    "changesets": [
+      188236790
+    ]
+  },
+  {
+    "note_id": 5485716,
+    "lat": 51.5053013,
+    "lon": -0.1142234,
+    "opened_at_utc": "2026-08-29T18:31:59Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "way/437876396"
+    ],
+    "threads": [],
+    "changesets": [
+      188236167
+    ]
+  },
+  {
+    "note_id": 5485873,
+    "lat": 51.5133879,
+    "lon": -0.0963227,
+    "opened_at_utc": "2026-08-29T19:36:09Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": [
+      188235227
+    ]
+  },
+  {
+    "note_id": 5486605,
+    "lat": 51.5054428,
+    "lon": -0.0208791,
+    "opened_at_utc": "2026-08-30T07:48:03Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": true,
+      "attribute": false
+    },
+    "objects": [
+      "node/1818844440"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5385231,
+    "lat": 51.5276799,
+    "lon": -0.1298064,
+    "opened_at_utc": "2026-07-09T16:48:58Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/13851121858"
+    ],
+    "threads": [],
+    "changesets": [
+      188142381
+    ]
+  },
+  {
+    "note_id": 5480768,
+    "lat": 51.5032982,
+    "lon": 0.0215408,
+    "opened_at_utc": "2026-08-27T11:05:36Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 4935565,
+    "lat": 51.5065291,
+    "lon": 0.0153969,
+    "opened_at_utc": "2025-08-29T09:32:44Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/8942676325"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5361317,
+    "lat": 51.5265637,
+    "lon": -0.1221067,
+    "opened_at_utc": "2026-06-25T18:24:13Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": [
+      188033076
+    ]
+  },
+  {
+    "note_id": 5475691,
+    "lat": 51.4809843,
+    "lon": -0.1075492,
+    "opened_at_utc": "2026-08-24T18:27:55Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": true
+    },
+    "objects": [
+      "node/10135448523"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5446570,
+    "lat": 51.5274058,
+    "lon": -0.0555164,
+    "opened_at_utc": "2026-08-09T14:03:26Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": true
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": [
+      187932868
+    ]
+  },
+  {
+    "note_id": 5270219,
+    "lat": 51.5873389,
+    "lon": -0.0860595,
+    "opened_at_utc": "2026-04-28T19:18:05Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": [
+      187689575
+    ]
+  },
+  {
+    "note_id": 5464219,
+    "lat": 51.5245672,
+    "lon": -0.1098898,
+    "opened_at_utc": "2026-08-18T18:23:53Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": true
+    },
+    "objects": [
+      "node/13844007463"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5290528,
+    "lat": 51.514536,
+    "lon": -0.0300908,
+    "opened_at_utc": "2026-05-13T14:17:35Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "way/1368429830"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5303008,
+    "lat": 51.4899528,
+    "lon": -0.1882687,
+    "opened_at_utc": "2026-05-21T11:56:23Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/300413422"
+    ],
+    "threads": [],
+    "changesets": [
+      187594685
+    ]
+  },
+  {
+    "note_id": 5401438,
+    "lat": 51.5253349,
+    "lon": -0.0765048,
+    "opened_at_utc": "2026-07-17T19:16:14Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5306589,
+    "lat": 51.501298,
+    "lon": -0.078677,
+    "opened_at_utc": "2026-05-23T19:20:34Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 664928,
+    "lat": 51.5023582,
+    "lon": -0.0774997,
+    "opened_at_utc": "2016-08-09T21:07:51Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5260033,
+    "lat": 51.5159597,
+    "lon": -0.1304752,
+    "opened_at_utc": "2026-04-21T17:13:57Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/12168424200",
+      "node/12723541368"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5043373,
+    "lat": 51.5009924,
+    "lon": -0.0384264,
+    "opened_at_utc": "2025-11-08T13:01:14Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "way/932490315"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5435516,
+    "lat": 51.4533105,
+    "lon": -0.1033158,
+    "opened_at_utc": "2026-08-04T08:00:02Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": true,
+      "attribute": true
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5432391,
+    "lat": 51.5865289,
+    "lon": -0.0026631,
+    "opened_at_utc": "2026-08-02T16:18:28Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "way/1031106335"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5432393,
+    "lat": 51.6176995,
+    "lon": 0.0004973,
+    "opened_at_utc": "2026-08-02T16:18:29Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": true
+    },
+    "objects": [
+      "node/10213226661"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 3335816,
+    "lat": 51.52475,
+    "lon": -0.17704,
+    "opened_at_utc": "2022-08-28T19:02:35Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 4867855,
+    "lat": 51.5768828,
+    "lon": -0.0404423,
+    "opened_at_utc": "2025-07-21T11:55:11Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "way/847782021"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5425146,
+    "lat": 51.5810202,
+    "lon": -0.0331228,
+    "opened_at_utc": "2026-07-29T18:01:22Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "way/1093469350"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5396819,
+    "lat": 51.5483936,
+    "lon": -0.0086891,
+    "opened_at_utc": "2026-07-15T05:54:00Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": [
+      185772011
+    ]
+  },
+  {
+    "note_id": 5423196,
+    "lat": 51.5802463,
+    "lon": -0.0326175,
+    "opened_at_utc": "2026-07-28T18:02:47Z",
+    "keywords": [],
+    "signals": {
+      "site": true,
+      "attribute": false
+    },
+    "objects": [
+      "node/2139790913"
+    ],
+    "threads": [],
+    "changesets": [
+      186602128
+    ]
+  },
+  {
+    "note_id": 5419808,
+    "lat": 51.5871126,
+    "lon": -0.1050067,
+    "opened_at_utc": "2026-07-26T20:35:18Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/1912184418"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5415430,
+    "lat": 51.5439397,
+    "lon": -0.0698617,
+    "opened_at_utc": "2026-07-24T17:35:35Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": true,
+      "attribute": false
+    },
+    "objects": [
+      "node/13031159024"
+    ],
+    "threads": [],
+    "changesets": [
+      186311802
+    ]
+  },
+  {
+    "note_id": 5413677,
+    "lat": 51.4225941,
+    "lon": -0.0786179,
+    "opened_at_utc": "2026-07-23T16:46:01Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/7937407278"
+    ],
+    "threads": [],
+    "changesets": [
+      186257193
+    ]
+  },
+  {
+    "note_id": 5411354,
+    "lat": 51.5273105,
+    "lon": -0.0720276,
+    "opened_at_utc": "2026-07-22T14:59:43Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": true,
+      "attribute": false
+    },
+    "objects": [
+      "node/7393466051"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5408359,
+    "lat": 51.5561614,
+    "lon": -0.0597412,
+    "opened_at_utc": "2026-07-21T06:44:26Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5408285,
+    "lat": 51.5483165,
+    "lon": -0.0100416,
+    "opened_at_utc": "2026-07-21T05:51:41Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5407379,
+    "lat": 51.4751613,
+    "lon": -0.0389036,
+    "opened_at_utc": "2026-07-20T16:52:37Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/11509735262"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5406370,
+    "lat": 51.5583468,
+    "lon": -0.0598298,
+    "opened_at_utc": "2026-07-20T06:49:26Z",
+    "keywords": [
+      "crossing",
+      "zebra"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5401442,
+    "lat": 51.524976,
+    "lon": -0.0774507,
+    "opened_at_utc": "2026-07-17T19:16:19Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": true
+    },
+    "objects": [
+      "node/13246230260"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5401443,
+    "lat": 51.524818,
+    "lon": -0.0771773,
+    "opened_at_utc": "2026-07-17T19:16:20Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": true
+    },
+    "objects": [
+      "node/13246230247"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5401444,
+    "lat": 51.524159,
+    "lon": -0.0773547,
+    "opened_at_utc": "2026-07-17T19:16:21Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": true
+    },
+    "objects": [
+      "node/13246136580"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5401437,
+    "lat": 51.5247099,
+    "lon": -0.0764543,
+    "opened_at_utc": "2026-07-17T19:16:13Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 4583300,
+    "lat": 51.512688,
+    "lon": -0.03632,
+    "opened_at_utc": "2025-01-09T21:46:19Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/11518989210"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 4119828,
+    "lat": 51.512491,
+    "lon": -0.0363912,
+    "opened_at_utc": "2024-02-19T18:57:17Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/26610553"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5351657,
+    "lat": 51.5284332,
+    "lon": -0.0835175,
+    "opened_at_utc": "2026-06-19T13:59:50Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/13169203615"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5040709,
+    "lat": 51.4981241,
+    "lon": -0.2630908,
+    "opened_at_utc": "2025-11-06T13:02:30Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/13015802682"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5348001,
+    "lat": 51.482307,
+    "lon": -0.0047302,
+    "opened_at_utc": "2026-06-16T19:05:46Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 3868865,
+    "lat": 51.4973519,
+    "lon": -0.0500969,
+    "opened_at_utc": "2023-09-03T13:11:32Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/5466529006"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5390635,
+    "lat": 51.6033137,
+    "lon": -0.1334691,
+    "opened_at_utc": "2026-07-12T10:08:56Z",
+    "keywords": [],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/506475685"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5370510,
+    "lat": 51.4439915,
+    "lon": -0.1627285,
+    "opened_at_utc": "2026-07-01T21:19:46Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "way/4439897"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5351650,
+    "lat": 51.5239435,
+    "lon": -0.0750743,
+    "opened_at_utc": "2026-06-19T13:59:45Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [
+      "node/13844536756"
+    ],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5366689,
+    "lat": 51.5682549,
+    "lon": -0.094168,
+    "opened_at_utc": "2026-06-29T09:02:41Z",
+    "keywords": [
+      "crossing",
+      "zebra"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5366456,
+    "lat": 51.5571146,
+    "lon": -0.0445887,
+    "opened_at_utc": "2026-06-29T06:47:15Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": [
+      184792551
+    ]
+  },
+  {
+    "note_id": 5321738,
+    "lat": 51.4871555,
+    "lon": 0.0247726,
+    "opened_at_utc": "2026-06-01T13:53:03Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5363770,
+    "lat": 51.5234501,
+    "lon": -0.142317,
+    "opened_at_utc": "2026-06-27T13:08:11Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5363771,
+    "lat": 51.5235173,
+    "lon": -0.1424147,
+    "opened_at_utc": "2026-06-27T13:08:48Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5126671,
+    "lat": 51.4752215,
+    "lon": -0.0101792,
+    "opened_at_utc": "2026-01-12T13:42:54Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": false,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  },
+  {
+    "note_id": 5076577,
+    "lat": 51.5173614,
+    "lon": -0.1401374,
+    "opened_at_utc": "2025-12-02T18:04:55Z",
+    "keywords": [
+      "crossing"
+    ],
+    "signals": {
+      "site": true,
+      "attribute": false
+    },
+    "objects": [],
+    "threads": [],
+    "changesets": []
+  }
+]

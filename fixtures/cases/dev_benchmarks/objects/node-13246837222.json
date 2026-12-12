@@ -1,0 +1,36 @@
+{
+  "object_ref": "node/13246837222",
+  "purpose": "recorded_edit_only",
+  "versions": [
+    {
+      "version": 1,
+      "recorded_at_utc": "2025-10-20T23:40:01Z",
+      "changeset": 173559248,
+      "visible": true,
+      "coordinates": {
+        "lat": 51.5196896,
+        "lon": -0.0890308
+      }
+    },
+    {
+      "version": 2,
+      "recorded_at_utc": "2026-05-16T02:11:59Z",
+      "changeset": 182723100,
+      "visible": true,
+      "coordinates": {
+        "lat": 51.5196896,
+        "lon": -0.0890308
+      }
+    },
+    {
+      "version": 3,
+      "recorded_at_utc": "2026-10-25T09:05:14Z",
+      "changeset": 191000665,
+      "visible": true,
+      "coordinates": {
+        "lat": 51.5196812,
+        "lon": -0.089001
+      }
+    }
+  ]
+}
