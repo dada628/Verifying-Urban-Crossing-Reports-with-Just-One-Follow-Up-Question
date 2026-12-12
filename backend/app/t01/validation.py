@@ -72,7 +72,9 @@ def validate(review: ReviewInput, raw: str) -> TextExtraction:
     body = {s.segment_id: [c for _, c in claims_in(s.text)] for s in segments.values()
             if s.event not in ("recorded_edit", "hidden")}
     history, absences, obstructions = set(), set(), set()
+    supported = set()
     for obs in text.observations:
+        require(re.fullmatch(r"o[1-9][0-9]*", obs.id), "INVALID_OBSERVATION_ID", "观察编号仅用 o 加正整数")
         require(obs.summary == SUMMARIES[obs.kind], "UNSUPPORTED_SUMMARY", "摘要超出受控语义")
         for ref in obs.refs:
             segment = segments[ref.segment_id]
@@ -82,6 +84,7 @@ def validate(review: ReviewInput, raw: str) -> TextExtraction:
             # No text verification attestation exists in ReviewInput. An image cannot supply one.
             require(obs.source_level == "REPORTER_CLAIM", "UNVERIFIED_SOURCE", "无独立文本核验记录")
             q = ref.quote
+            supported.add(ref.segment_id)
             clauses = [c for c in body.get(ref.segment_id, []) if q in c]
             require(clauses and not INSTRUCTION.search(q) and not SHELL.search(q) and CLUES[obs.kind].search(q),
                     "UNSUPPORTED_CLAIM", "引文须为对应核心短句")
@@ -96,9 +99,15 @@ def validate(review: ReviewInput, raw: str) -> TextExtraction:
             require(s.segment_id in history, "MISSING_EVENT", "缺少历史事件")
     negatives = {key for key, clauses in body.items() if any(map(negative_in, clauses))}
     blocked = {key for key, clauses in body.items() if any(map(OBSTRUCTION.search, clauses))}
+    required = {key for key, clauses in body.items() if any(
+        re.search(r"crossing island removed|no traffic island here|crossing set back|"
+                  r"pedestrian crossing .*junction|过街设施|原来有斑马线", c, re.I) for c in clauses)}
+    require(required <= supported, "MISSING_CLAIM", "遗漏关键过街线索")
+    if review.attachment_refs:
+        require("attachment_content" in text.unknowns, "UNKNOWN_ATTACHMENT", "文本不证明附件内容")
     require(absences == negatives, "MISSING_ABSENCE", "须保留原位报称未见")
     if negatives:
-        require({"nearby_identity", "site_visibility", "duration"} <= set(text.unknowns),
+        require({"nearby_identity", "site_visibility", "duration", "construction_status"} <= set(text.unknowns),
                 "MISSING_UNKNOWNS", "弱否定不能消除附近同一性、现场可见性及持续时间核验")
     require(obstructions == blocked and text.obstruction_hint == bool(blocked),
             "OBSTRUCTION_MISMATCH", "遮挡提示须与明确原文一致")
