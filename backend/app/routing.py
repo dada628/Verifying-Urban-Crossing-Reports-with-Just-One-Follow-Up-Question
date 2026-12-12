@@ -4,6 +4,7 @@ from typing import Literal
 
 from .action_costs import Action, DIGEST, FULL_ACTIONS, UNITS, VERSION, cost
 from .obstruction import active_risks
+from .ranker import SingleQuestionRanker, Ranking
 from .schemas import Extraction, ReviewInput, RuleSignals, resolve_state
 from .schemas.common import Contract, Fingerprint, Id, Ids, SnapshotKey, State, require
 from .t01.validation import claims_in
@@ -34,6 +35,7 @@ class ActionPlan(SnapshotKey):
     support_refs: Ids
     lines: list[ActionLine]
     total_cost: int
+    ranking: Ranking | None
 
 
 class ObstructionGuard:
@@ -117,11 +119,11 @@ def preflight(review: ReviewInput, facts: Extraction, *, degraded=False):
 
 
 def route(review: ReviewInput, facts: Extraction, *, degraded=False, t02=None, run_id=None):
-    from .t02 import recheck
     signals, gate, direct_refs, risks = preflight(review, facts, degraded=degraded)
     direct = signals.direct_action
     observations = [o for o in facts.observations if not o.timeline_only]
-    q = recheck(review, facts, gate, t02, run_id) if t02 is not None else None
+    q, ranking = (SingleQuestionRanker.select(review, facts, gate, signals, t02, run_id)
+                  if t02 is not None else (None, None))
     state, reason = resolve_state(review, facts, signals, q)
     actions = [direct] if state == "DIRECT" else list(FULL_ACTIONS)
     plan = ActionPlan(note_id=review.note_id, cutoff_utc=review.cutoff_utc,
@@ -130,7 +132,9 @@ def route(review: ReviewInput, facts: Extraction, *, degraded=False, t02=None, r
                       high_obstruction_risk=bool(risks), risks=risks, direct_refs=direct_refs,
                       support_refs=[o.id for o in observations],
                       lines=[ActionLine(action=k, cost=UNITS[k]["cost"]) for k in actions],
-                      total_cost=cost(actions))
+                      total_cost=cost(actions), ranking=ranking)
+    if ranking and (ranking.full_actions != actions or ranking.state != plan.state):
+        raise ValueError("RANK_PLAN_MISMATCH")
     return signals, q, plan
 
 

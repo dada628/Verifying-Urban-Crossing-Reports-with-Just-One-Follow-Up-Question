@@ -1,0 +1,33 @@
+{
+  "version": "single-question-1.0",
+  "action_sha256": "72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+  "catalog_sha256": "09cee1247c00ce0d9ad729f0d44e6da8a0354394e0b5cf566f918afd3fc0e040",
+  "difficulty": {
+    "date": 1,
+    "identify_same_crossing": 1,
+    "bound_search": 1,
+    "distinguish_temporary_route": 1
+  },
+  "requirements": {
+    "observation_date": ["date"],
+    "nearby_identity_location": ["date", "identify_same_crossing", "bound_search"],
+    "works_location": ["date", "identify_same_crossing", "bound_search", "distinguish_temporary_route"]
+  },
+  "discharge": {
+    "LOCATED": "LN",
+    "BOUNDED_NEGATIVE": "LN",
+    "DATE_ONLY": null,
+    "SAME_CROSSING_RELOCATED": "LN",
+    "ORIGINAL_CROSSING_CONFIRMED": "L0"
+  },
+  "handlers": {
+    "PARTIAL": "retain_all",
+    "WEAK_NEGATIVE": "retain_all",
+    "WRONG_OBJECT": "retain_all",
+    "CONFLICT": "retain_all",
+    "NO_REPLY": "retain_all",
+    "PARTIAL_SITE_OBSERVATION": "retain_all",
+    "WRONG_OR_UNRELATED": "retain_all",
+    "UNVERIFIABLE": "retain_all"
+  }
+}

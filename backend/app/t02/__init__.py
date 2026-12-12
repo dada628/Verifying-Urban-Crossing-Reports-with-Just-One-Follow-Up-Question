@@ -115,7 +115,7 @@ def recheck(review, facts, stage, data, run_id):
         if (receipt.prompt_hash or receipt.output_hash or receipt.candidates or receipt.checks
                 or receipt.fixture_calls or receipt.network_calls):
             raise ValueError("T02_BLOCKED")
-        return None
+        return receipt
     payload, prompt = messages(gate, facts)
     accepted = receipt.candidates
     body = canonical_json(dict(note_id=review.note_id, candidates=[q.model_dump() for q in accepted]))
@@ -128,5 +128,4 @@ def recheck(review, facts, stage, data, run_id):
             or (accepted and (not receipt.output_hash or receipt.fixture_calls + receipt.network_calls != 1))
             or validate(body, payload)[0] != accepted):
         raise ValueError("T02_VALIDATION_MISMATCH")
-    # Retain M1's single draft projection. Multiple accepted proposals require a later ranking step.
-    return accepted[0] if len(accepted) == 1 else None
+    return receipt
