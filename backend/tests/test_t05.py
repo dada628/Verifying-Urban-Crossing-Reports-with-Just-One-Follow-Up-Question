@@ -355,3 +355,19 @@ def test_locked_b_inherits_a_photo_visibility_without_loosening_binding():
     assert ra.visible_at_utc == rb.visible_at_utc == a.allowed_segments[0].visible_at_utc
     with pytest.raises(ValueError):
         t05.combine(a, merge(text(a)), rb)
+
+def test_replay_survives_tampering_between_adapter_and_rules(monkeypatch):
+    import backend.app.offline as offline
+    original = t05.assess
+
+    def corrupt(*args, **kwargs):
+        valid = original(*args, **kwargs)
+        return valid.model_copy(update={"image_sha256": "0"*64})
+
+    monkeypatch.setattr(offline, "assess", corrupt)
+    audit = {}
+    packet = replay(cn(), audit=audit)
+    assert packet.handoff.evidence == ["n1"] and not packet.handoff.visual_evidence
+    assert audit["vision"]["report"]["status"] == "unavailable"
+    assert audit["vision"]["report"]["output"] is None
+    assert audit["vision"]["report"]["reason"] == "VISUAL_MERGE_REJECTED"
