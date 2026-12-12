@@ -72,6 +72,17 @@ footer{padding-bottom:20px;flex-wrap:wrap}
  article,.draft,.state{padding:18px}.notice{grid-column:1/-1}
 }
 
+.proof{margin-top:16px;padding:12px;background:#f2f8f7;border-radius:9px;font-size:14px;overflow-wrap:anywhere}
+.proof summary{color:#126257;font-weight:600}
+.proof summary small{float:right}
+.chain-head{margin:12px 0 6px;font-size:13px;color:#506c72}
+.proof a{display:grid;gap:3px;padding:9px 0;border-top:1px solid #dce8e6;color:#265d59}
+.proof a:hover span,.proof a:focus-visible span{text-decoration:underline}
+.proof strong{font-family:ui-monospace,monospace}
+.guard-notice{padding:14px 22px;background:#fffaee;color:#774207;font-size:14px}
+.guard-notice code{display:block;overflow-wrap:anywhere;font-size:12px;margin-top:5px}
+.guard-notice button{display:block;padding:8px 14px;border-radius:8px;background:#126257;color:white;margin-top:12px}
+
 .draft .field-note{border-left:3px solid #df9d41;background:#fff7e9;color:#854812;padding:9px 12px;margin-top:10px;font-size:14px;line-height:1.65}
 
 .vision{margin-bottom:18px}

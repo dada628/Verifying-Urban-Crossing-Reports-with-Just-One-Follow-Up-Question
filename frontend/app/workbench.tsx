@@ -7,6 +7,8 @@ import { stateLabels } from "../src/types/state-labels";
 
 const events = {opened:"首报", closed:"关帖记录", commented:"评论", reopened:"重开", hidden:"隐藏记录", recorded_edit:"地图编辑记录"};
 const causes: Record<string,string> = {
+  EVIDENCE_DEGRADED: "抽取未通过校验，已保留当前截点的可信原文。",
+  EVIDENCE_CONFLICT: "图文线索存在差异，请人工核对拍摄时间、位置和视角。",
   KEY_BRANCH_UNVERIFIED: "原位未见过街岛，附近设施与变化原因仍需核实。",
   RESPONDER_UNVERIFIED: "报料人的现场观察范围未核实，暂不追问。",
   HIGH_OBSTRUCTION_RISK: "现场存在遮挡风险，保留全部核验动作。",
@@ -78,15 +80,29 @@ function VisualEvidence({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>vo
       {drill?"返回公开原案":"查看独立遮挡演练"}</button>}
   </div>;
 }
+function EvidencePath({view}:{view:View}) {
+  const p=view.proof;
+  return <details className="proof" open={p.manual}>
+    <summary>核对证据链 <small>{p.links.length} 条原文引用</small></summary>
+    <div className="chain-head">原文　→　观察　→　决策支持　→　草稿</div>
+    {p.links.map((r,i)=><a key={i} href={"#ref-"+r.segment_id} data-obs={r.observation_id}>
+      <strong>{r.segment_id} → {r.observation_id} → {p.support_refs.includes(r.observation_id)?r.observation_id:""} → {r.segment_id}</strong>
+      <Time utc={r.visible_at_utc}/><span>{r.quote}</span></a>)}
+    <small>{p.distance_m===null?"按报错点核验，未绑定地图对象":
+      "关联对象距原点 "+p.distance_m.toFixed(2)+" 米 · 邻域校验通过"}</small>
+  </details>;
+}
+
 function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
   const {snapshot:s,handoff:h}=view;
   const {lat,lon}=s.coordinates;
   const demo=entry.source_tag==="DOMAIN_EXTENSION_DEMO";
   const [copied,setCopied]=useState("");
+  const [opened,setOpened]=useState(!view.proof.manual);
   async function copy() {
     try {
       await navigator.clipboard.writeText(["#"+entry.case_id, entry.source_tag,entry.mode,h.cutoff_utc,
-        h.state+" · "+stateLabels[h.state],h.assignee_role,h.target,h.question?.zh,...h.next_actions,
+        h.state+" · "+stateLabels[h.state],view.proof.error,h.assignee_role,h.target,h.question?.zh,...h.next_actions,
         "未确认项　"+h.unknowns.join("、"),"完成判据　"+h.completion_checks.join("、"),"重开条件　"+h.reopen_when,
         ...s.allowed_segments.filter(x=>h.evidence.includes(x.segment_id)).map(x=>x.segment_id+" "+x.visible_at_utc+" "+x.text),
         ...(view.vision.output?.visual_cues.map(c=>c.cue_id+" 视觉候选 · 示意图 "+c.summary)??[]),
@@ -117,7 +133,13 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
     <aside data-state={h.state}>
       <div className="state"><div><b>{h.state}</b><strong>{stateLabels[h.state]}</strong></div>
         <p>{causes[h.reason_codes[0]]}</p></div>
-      <div className="draft">
+      {view.proof.error && <div className="guard-notice" role="status">
+        <strong>{view.proof.error==="MODEL_INVALID_OUTPUT_EXHAUSTED"?"AI 输出格式无效，修复次数已用尽":
+          view.proof.manual?"已拒收无效抽取":"线索需复核"}</strong>
+        <code>{view.proof.error} · {view.proof.field}</code>
+        {!opened && <button onClick={()=>setOpened(true)}>查看人工核验草稿</button>}
+      </div>}
+      {opened && <div className="draft">
         <h2>人工核验草稿<button className="copy" onClick={copy}><Icon name="copy"/>{copied||"复制草稿"}</button></h2>
         <dl><dt>接手人</dt><dd>{h.assignee_role}</dd><dt>核验范围</dt><dd>{h.target}</dd></dl>
         {h.question && <div className="question"><strong>唯一补问</strong><p>{h.question.zh}</p>
@@ -131,13 +153,14 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
         <div className="refs">原文依据 {h.evidence.map(id=><a href={"#ref-"+id} key={id}>{id}</a>)}</div>
         {!!h.visual_evidence.length && <div className="refs visual-refs">视觉候选
           {h.visual_evidence.map(id=><a href={"#cue-"+id} key={id}>{id}</a>)}<small>示意图 · 仅供复核</small></div>}
+        <EvidencePath view={view}/>
         <details className="trace"><summary>查看指纹与判定依据</summary>
           <p>{entry.mode} · {h.reason_codes[0]}</p><p>输入指纹</p><code>{s.input_fingerprint}</code><p>草稿指纹</p><code>{view.draft_fingerprint}</code>
           <p>截点缓存键</p><code>{view.cache_key}</code>
           <p>T05 · {view.vision.reason} · {view.vision.origin}</p>
           {view.vision.image_sha256 && <code>{view.vision.image_sha256}</code>}
         </details>
-      </div>
+      </div>}
     </aside>
   </>;
 }

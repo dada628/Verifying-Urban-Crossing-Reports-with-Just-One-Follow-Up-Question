@@ -1,8 +1,23 @@
-import type { ReviewInput, Handoff, TextExtraction, VisualReport } from "../src/types/contracts";
+import type { ReviewInput, Handoff, TextExtraction, VisualReport, Proof } from "../src/types/contracts";
 
 type Badge = { source_tag: ReviewInput["source_tag"]; mode: "offline_replay" };
 export type Entry = Badge & {case_id: string; checkpoint: string; title: string};
-export type View = {snapshot: ReviewInput; handoff: Handoff; extraction: TextExtraction; vision: VisualReport; draft_fingerprint: string; cache_key: string};
+export type View = {snapshot: ReviewInput; handoff: Handoff; extraction: TextExtraction; vision: VisualReport; proof:Proof; draft_fingerprint: string; cache_key: string};
+
+function matchesChain(s:ReviewInput,h:Handoff,t:TextExtraction,p:Proof) {
+  if (!p || (p.manual && (h.state!=="WAIT" || h.question || !p.error))) return false;
+  const active=t.observations.filter(o=>o.kind!=="NOTE_STATUS_EVENT" && o.kind!=="RECORDED_EDIT");
+  const ids=active.map(o=>o.id);
+  const refs=active.flatMap(o=>o.refs.map(ref=>({...ref,id:o.id})));
+  const projection=s.allowed_segments.filter(seg=>refs.some(r=>r.segment_id===seg.segment_id)).map(s=>s.segment_id);
+  return new Set(ids).size===ids.length && JSON.stringify(ids)===JSON.stringify(p.support_refs) &&
+    JSON.stringify(projection)===JSON.stringify(h.evidence) &&
+    JSON.stringify(p.visual_support_refs)===JSON.stringify(h.visual_evidence) &&
+    p.links.length===refs.length && p.links.every((row,i)=>row.observation_id===refs[i].id &&
+      row.segment_id===refs[i].segment_id && row.quote===refs[i].quote &&
+      s.allowed_segments.some(seg=>seg.segment_id===row.segment_id &&
+        seg.visible_at_utc===row.visible_at_utc && row.visible_at_utc<=s.cutoff_utc));
+}
 
 export function routeId(entry: Entry) {
   return entry.source_tag === "SYNTHETIC_DRILL" ? "5587611-drill" : entry.case_id;
@@ -54,13 +69,13 @@ export async function read(entry: Entry, signal?: AbortSignal): Promise<View> {
       !t.observations.every(o => o.refs.length && o.refs.every(ref => s.allowed_segments.some(seg =>
         seg.segment_id === ref.segment_id && (ref.quote.trim() ? seg.text.includes(ref.quote) :
           o.kind === "NOTE_STATUS_EVENT" && !seg.text && !ref.quote && ["closed","reopened"].includes(seg.event))))) ||
-      !matchesImage(s,h,b.vision) || !a.cache_key || a.cache_key !== b.cache_key ||
+      !matchesChain(s,h,t,b.proof) || !matchesImage(s,h,b.vision) || !a.cache_key || a.cache_key !== b.cache_key ||
       s.input_fingerprint !== b.input_fingerprint || s.source_tag !== entry.source_tag ||
       [a,b,entry].some(x => x.mode !== "offline_replay" || x.source_tag !== s.source_tag) ||
       !h.evidence.every(id => s.allowed_segments.some(segment => segment.segment_id === id))) {
     throw new Error("MISMATCH");
   }
-  return {snapshot:s, handoff:h, extraction:t, vision:b.vision, draft_fingerprint:b.draft_fingerprint,cache_key:a.cache_key};
+  return {snapshot:s, handoff:h, extraction:t, vision:b.vision, proof:b.proof, draft_fingerprint:b.draft_fingerprint,cache_key:a.cache_key};
 }
 
 export function message(error: unknown) {
