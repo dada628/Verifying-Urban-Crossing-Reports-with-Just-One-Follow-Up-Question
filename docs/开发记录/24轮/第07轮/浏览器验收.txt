@@ -1,0 +1,10 @@
+Chromium 131.0.6778.33 A no prefetch or later evidence
+PASS 4927158 OSM_BENCHMARK unavailable WAIT NO_CACHED_IMAGE False
+PASS CN-01 DOMAIN_EXTENSION_DEMO absent ASK NO_ATTACHMENT False
+PASS 5587611 OSM_BENCHMARK unavailable WAIT NO_CACHED_IMAGE False
+PASS 5587611-drill SYNTHETIC_DRILL verified WAIT OK True
+PASS CN-02 DOMAIN_EXTENSION_DEMO verified DIRECT OK False
+PASS 4 wrong preview paths denied
+PASS CN-02 DOMAIN_EXTENSION_DEMO unavailable DIRECT MEDIA_OR_NETWORK_ERROR False
+PASS removed real PNG in isolated export, kept text, restored PNG
+PASS swapped image blocked, retry, mobile, external=0 page_errors=0

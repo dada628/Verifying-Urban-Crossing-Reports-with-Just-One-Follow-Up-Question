@@ -1,0 +1,20 @@
+...................invalid INVALID_VISUAL_OUTPUT ['n1']
+.verdict VISUAL_OVERREACH ['n1']
+.decision extra_forbidden ['n1']
+.wrong_note VISUAL_SCOPE_MISMATCH ['n1']
+.future VISUAL_SCOPE_MISMATCH ['n1']
+.wrong_ref VISUAL_REF_MISMATCH ['n1']
+.instruction VISUAL_OVERREACH ['n1']
+.level literal_error ['n1']
+.no_cues NO_USABLE_CUE ['n1']
+.duplicate DUPLICATE_ID ['n1']
+.unfounded UNSUPPORTED_VISUAL_CLAIM ['n1']
+.risk OBSTRUCTION_MISMATCH ['n1']
+.vision timeout 3000 ms, late result discarded DIRECT
+.stub HTTP 404 PHOTO_404 WAIT
+.stub HTTP 302 PHOTO_HTTP_ERROR WAIT
+.stub HTTP 503 PHOTO_HTTP_ERROR WAIT
+.stub HTTP 200 INVALID_PHOTO WAIT
+..controlled candidate ASK -> WAIT, HIGH_OBSTRUCTION_RISK; original DIRECT retained
+.....
+42 passed in 3.89s
