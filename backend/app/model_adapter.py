@@ -31,7 +31,7 @@ class Capabilities:
 
 
 class Attempt(Contract):
-    task: Literal["T01", "T05", "T02", "T03"]
+    task: Literal["T01", "T05", "T02", "T03", "B2"]
     start_ms: int = Field(ge=0)
     end_ms: int = Field(ge=0)
     remaining_ms: int = Field(ge=0, le=8000)

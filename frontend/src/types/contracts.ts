@@ -86,7 +86,7 @@ export interface Attachment {
 }
 
 export interface Attempt {
-  task: "T01" | "T05" | "T02" | "T03";
+  task: "T01" | "T05" | "T02" | "T03" | "B2";
   start_ms: number;
   end_ms: number;
   remaining_ms: number;

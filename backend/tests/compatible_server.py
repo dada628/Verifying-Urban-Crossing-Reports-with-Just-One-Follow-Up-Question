@@ -21,8 +21,12 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         assert self.path == "/v1/chat/completions"
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-        data = body["messages"][1]["content"]
-        if isinstance(data, list):
+        data = body["messages"][-1]["content"]
+        if len(body["messages"]) == 1:
+            from backend.evaluation.strategies import contract_only
+            task, raw = "B2", contract_only(data)
+            p = json.loads(raw)
+        elif isinstance(data, list):
             p = json.loads(data[0]["text"])
             url = p["attachment_url"]
             task, raw = "T05", t05.offline_result(url, sha256(t05.local_image(url)).hexdigest())

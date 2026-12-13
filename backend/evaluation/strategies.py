@@ -1,12 +1,14 @@
 """No reference file, registry of answers, database or sibling result is available as input."""
+import os
 import re
+from http.client import HTTPSConnection
 from hashlib import sha256
 from time import monotonic, perf_counter
 from uuid import uuid4
 
 from backend.app import t02
 from backend.app.action_costs import FULL_ACTIONS, cost
-from backend.app.model_adapter import ModelAdapter
+from backend.app.model_adapter import ModelAdapter, current
 from backend.app.offline import replay_steps
 from backend.app.routing import preflight, route
 from backend.app.schemas import canonical_json, sha256_json
@@ -152,14 +154,41 @@ def guard(raw, r, gate, signals):
 
 def run(item, name, experiment, *, b2_fixture=contract_only, clock=monotonic):
     """One isolated offline execution. No transport can be enabled by ambient keys."""
+    return _execute(item, name, experiment, b2_fixture, clock)
+
+
+def transport_probe(item, name, experiment, *, authorized_endpoint):
+    """Explicit R22 development-only transport. Never used by the offline benchmark."""
+    from .development import development
+    from .holdout import settings
+    adapter = ModelAdapter()
+    if not adapter.live or not all(settings().values()) or not adapter.capabilities.json_object:
+        raise ValueError("MODEL_CONFIG_MISSING")
+    if not authorized_endpoint or authorized_endpoint != os.environ["OPENAI_BASE_URL"]:
+        raise ValueError("ENDPOINT_NOT_AUTHORIZED")
+    if item not in development():
+        raise ValueError("NOT_DEVELOPMENT")
+    parameters = Parameters(model_provider=adapter.mode, base_model_id=os.environ["OPENAI_MODEL"],
+                            vision_model_id=os.environ["OPENAI_VISION_MODEL"])
+    result = _execute(item, name, experiment, None, monotonic, adapter)
+    adapter.guard(result.run_id, item.review)
+    result.parameters = parameters
+    result.version = "r22.transport.dev"
+    return result, [a.model_dump() for a in adapter.calls]
+
+
+def _execute(item, name, experiment, b2_fixture, clock, transport=None):
     if name not in ROUTES or item.parameters != Parameters():
         raise ValueError("PROTOCOL_DRIFT")
     item = EvaluationInput.model_validate_json(item.model_dump_json())
     r = item.review
     approved_scope(r)
     run_id = uuid4().hex
-    adapter = ModelAdapter(clock=clock)
-    adapter.live = False
+    live = transport is not None
+    adapter = transport or ModelAdapter(clock=clock)
+    if not live:
+        adapter.live = False
+    adapter.scope = (run_id,r.note_id,r.cutoff_utc,r.input_fingerprint)
     timer = perf_counter if clock is monotonic else clock
     start = timer()
     stages, parts, errors, degraded = [], [], [], []
@@ -170,22 +199,33 @@ def run(item, name, experiment, *, b2_fixture=contract_only, clock=monotonic):
         adapter.begin(stage)
         t = timer()
         adapter.check(adapter.until)
+        before = len(adapter.calls)
+        token = current.set(adapter)
         try:
             return fn()
         finally:
+            current.reset(token)
             stages.append(StageTime(stage=stage, ms=round((timer()-t)*1000,4),
-                fixtures=count() if callable(count) else count, requests=0))
-            adapter.check(adapter.until)
+                fixtures=0 if live else count() if callable(count) else count,
+                requests=len(adapter.calls)-before))
+            # Live vision enforces its own subdeadline and may produce a text-only report.
+            adapter.check(adapter.start+8 if live and stage=="T05" else adapter.until)
 
     try:
         adapter.begin("T01")
         if name == "B2":
             prompt = b2_prompt(r, b2_input(r))
             template_hash, request_hash = sha256_json(B2), sha256_json(prompt)
-            wire = timed("B2",lambda:b2_fixture(prompt),1)
+            def submit():
+                if not live:
+                    return b2_fixture(prompt)
+                return adapter.complete(os.environ["OPENAI_MODEL"],[dict(role="user",content=prompt)],
+                                        {},adapter.check(adapter.until),HTTPSConnection)
+            wire = timed("B2",submit,1)
             raw_hash = sha256_json(wire)
             raw = StrategyResult.model_validate(strict_object(wire))
-        steps = replay_steps(r, audit=audit, run_id=run_id)
+        steps = replay_steps(r, audit=audit, run_id=run_id, live_text=live,
+                             live_vision=live, live_t02=live)
         text = timed("T01",lambda:adapter.advance(steps),lambda:len(audit.get("attempts",[])))
         if audit["result"] != "ACCEPTED":
             raise ValueError("TEXT_REJECTED")
@@ -227,7 +267,7 @@ def run(item, name, experiment, *, b2_fixture=contract_only, clock=monotonic):
                     raise ValueError("PROJECTION_DRIFT")
             else:
                 def generate():
-                    audit["receipt"] = t02.generate(r,facts,run_id,adapter.until)
+                    audit["receipt"] = t02.generate(r,facts,run_id,adapter.until,live=live)
                     return audit["receipt"]
                 receipt = timed("rank",generate,lambda:getattr(audit.get("receipt"),"fixture_calls",0))
                 t02.recheck(r,facts,stage,receipt,run_id)
@@ -266,5 +306,5 @@ def run(item, name, experiment, *, b2_fixture=contract_only, clock=monotonic):
         parameters=item.parameters, gate=gate, raw=raw, guarded=guarded, violations=errors, pre_rank=parts,
         stages=stages, total_cost=cost(guarded.pending_actions), elapsed_ms=round((timer()-start)*1000,4),
         network_calls=len(adapter.calls), repairs=sum(int(a.repair) for a in adapter.calls),
-        degraded=degraded, excluded="B2_CONTRACT_FIXTURE" if name=="B2" else None,
+        degraded=degraded, excluded="TRANSPORT_PROBE" if live else "B2_CONTRACT_FIXTURE" if name=="B2" else None,
         template_hash=template_hash, request_hash=request_hash,raw_hash=raw_hash)
