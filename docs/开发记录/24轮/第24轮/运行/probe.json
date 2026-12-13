@@ -1,0 +1,12 @@
+{
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-X",
+    "utf8",
+    "scripts/probe_judge.py"
+  ],
+  "start": "2026-12-13T08:07:43.873308+00:00",
+  "end": "2026-12-13T08:08:16.276177+00:00",
+  "wall": 32.406,
+  "code": 0
+}

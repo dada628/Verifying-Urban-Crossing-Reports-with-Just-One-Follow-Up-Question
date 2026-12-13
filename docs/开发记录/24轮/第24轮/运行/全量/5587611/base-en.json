@@ -1,0 +1,88 @@
+{
+  "language": "en",
+  "source": "OSM_BENCHMARK",
+  "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+  "coordinates": {
+    "lat": 51.5141903,
+    "lon": -0.1063843
+  },
+  "objects": [
+    "node/8373690824"
+  ],
+  "handoff": {
+    "note_id": 5587611,
+    "cutoff_utc": "2026-10-19T10:30:37Z",
+    "state": "WAIT",
+    "assignee_role": "OSM contributor able to visit the site",
+    "target": "Map pin and pavement to the south",
+    "next_actions": [
+      "L0 · Check within 5 m of the pin and record the crossing location and condition.",
+      "LN · Search for the same crossing more than 5 m and up to 30 m from the pin. Record the area covered.",
+      "T · From a safe position record works, temporary pedestrian paths, barriers, blind spots and unchecked areas. Mark the area blocked by scaffolding.",
+      "R · Check for an original mapping error. Compare past locations and changes during works. Distinguish temporary diversions from lasting changes."
+    ],
+    "evidence": [
+      "n1",
+      "n2a",
+      "n2b"
+    ],
+    "visual_evidence": [],
+    "completion_checks": [
+      "For each site record coordinates or junction side, date, facility condition, works, obstructions and visibility. Mark unchecked areas separately. They do not establish absence."
+    ],
+    "unknowns": [
+      "Duration of the works",
+      "Whether the crossing remains in use"
+    ],
+    "reopen_when": "Reopen with dated, locatable field evidence. If visibility remains limited, schedule a revisit when it clears.",
+    "reason_codes": [
+      "HIGH_OBSTRUCTION_RISK"
+    ],
+    "question": null
+  },
+  "evidence_index": [
+    {
+      "segment_id": "n1",
+      "visible_at_utc": "2026-10-18T15:25:20Z",
+      "citations": [
+        {
+          "observation_id": "o1",
+          "quote": "Crossing does not exist"
+        }
+      ]
+    },
+    {
+      "segment_id": "n2a",
+      "visible_at_utc": "2026-10-19T10:30:37Z",
+      "citations": [
+        {
+          "observation_id": "o2",
+          "quote": "scaffolding over the pavement on the south side"
+        }
+      ]
+    },
+    {
+      "segment_id": "n2b",
+      "visible_at_utc": "2026-10-19T10:30:37Z",
+      "citations": [
+        {
+          "observation_id": "o3",
+          "quote": "I can't see any markings"
+        }
+      ]
+    }
+  ],
+  "visual_index": [],
+  "drill_history": [],
+  "pending_actions": [
+    "L0",
+    "LN",
+    "T",
+    "R"
+  ],
+  "total_cost": 4,
+  "asked_count": 0,
+  "revision": 1,
+  "confirmed": true,
+  "status_text": "Await manual verification. No further question."
+}

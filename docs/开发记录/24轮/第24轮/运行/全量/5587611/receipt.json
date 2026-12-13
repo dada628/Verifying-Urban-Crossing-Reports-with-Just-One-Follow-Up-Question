@@ -1,0 +1,155 @@
+{
+  "run_id": "66c683cd861f43a8a9d521456776c043",
+  "cutoff_utc": "2026-10-19T10:30:37Z",
+  "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+  "draft_fingerprint": "sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8",
+  "rule_version": "crossing-rule-1.1",
+  "actual_state": "WAIT",
+  "reason_codes": [
+    "HIGH_OBSTRUCTION_RISK"
+  ],
+  "pending_actions": [
+    "L0",
+    "LN",
+    "T",
+    "R"
+  ],
+  "total_cost": 4,
+  "asked_count": 0,
+  "question_id": null,
+  "branch_matrix": null,
+  "evidence_refs": [
+    "n1",
+    "n2a",
+    "n2b"
+  ],
+  "elapsed_ms": 31.281,
+  "sqlite_consistency": true,
+  "sse_consistency": true,
+  "export_consistency": true,
+  "test_id": "offline-5587611",
+  "case_id": "5587611",
+  "note_id": "5587611",
+  "source_tag": "OSM_BENCHMARK",
+  "mode_requested": "offline",
+  "mode_effective": "offline",
+  "expected_state": "WAIT",
+  "status": "PASS",
+  "model_provider": null,
+  "text_model_id": null,
+  "vision_model_id": null,
+  "fixture_calls": 1,
+  "network_calls": 0,
+  "repair_calls": 0,
+  "fallback_reason": [
+    "VISUAL_DEGRADED_TEXT_ONLY"
+  ],
+  "assertions": [
+    "six stages",
+    "8 SQLite receipts",
+    "cursor replay",
+    "map actions",
+    "gate",
+    "state",
+    "budget",
+    "branch safety",
+    "4 sources x 9 fields, zh/en downloads"
+  ],
+  "failure_diff": [],
+  "width": 1440,
+  "first_dom_ms": 441.55,
+  "stage": "done",
+  "ui_ready_ms": 151.12,
+  "gate": "HIGH_OBSTRUCTION_RISK",
+  "visual": "NO_CACHED_IMAGE",
+  "stages": [
+    {
+      "stage": "snapshot",
+      "status": "completed",
+      "fixture": 0,
+      "network": 0,
+      "ms": 5.286
+    },
+    {
+      "stage": "T01",
+      "status": "completed",
+      "fixture": 1,
+      "network": 0,
+      "ms": 6.47
+    },
+    {
+      "stage": "T05",
+      "status": "blocked",
+      "fixture": 0,
+      "network": 0,
+      "ms": 5.178
+    },
+    {
+      "stage": "gate",
+      "status": "blocked",
+      "fixture": 0,
+      "network": 0,
+      "ms": 1.663
+    },
+    {
+      "stage": "rank",
+      "status": "skipped",
+      "fixture": 0,
+      "network": 0,
+      "ms": 3.604
+    },
+    {
+      "stage": "T04",
+      "status": "completed",
+      "fixture": 0,
+      "network": 0,
+      "ms": 9.08
+    }
+  ],
+  "ports": {
+    "ui": {
+      "note_id": "5587611",
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "source_tag": "OSM_BENCHMARK",
+      "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "draft_fingerprint": "sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8",
+      "state": "WAIT",
+      "pending_actions": "L0,LN,T,R",
+      "total_cost": "4",
+      "evidence_refs": "n1,n2a,n2b"
+    },
+    "sqlite": {
+      "note_id": "5587611",
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "source_tag": "OSM_BENCHMARK",
+      "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "draft_fingerprint": "sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8",
+      "state": "WAIT",
+      "total_cost": "4",
+      "pending_actions": "L0,LN,T,R",
+      "evidence_refs": "n1,n2a,n2b"
+    },
+    "sse": {
+      "note_id": "5587611",
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "source_tag": "OSM_BENCHMARK",
+      "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "draft_fingerprint": "sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8",
+      "state": "WAIT",
+      "pending_actions": "L0,LN,T,R",
+      "total_cost": "4",
+      "evidence_refs": "n1,n2a,n2b"
+    },
+    "markdown": {
+      "note_id": "5587611",
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "source_tag": "OSM_BENCHMARK",
+      "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "draft_fingerprint": "sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8",
+      "state": "WAIT",
+      "pending_actions": "L0,LN,T,R",
+      "total_cost": "4",
+      "evidence_refs": "n1,n2a,n2b"
+    }
+  }
+}

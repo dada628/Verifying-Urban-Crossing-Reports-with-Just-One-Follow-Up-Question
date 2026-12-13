@@ -1,0 +1,20 @@
+{
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-X",
+    "utf8",
+    "scripts/verify_replay.py",
+    "--m5",
+    "--mode",
+    "offline",
+    "--git-export",
+    "--faults",
+    "--history",
+    "--out",
+    "artifacts/R24-history"
+  ],
+  "start": "2026-12-13T07:57:01.693165+00:00",
+  "end": "2026-12-13T08:07:43.870312+00:00",
+  "wall": 642.187,
+  "code": 0
+}

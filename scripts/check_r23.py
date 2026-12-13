@@ -42,6 +42,22 @@ def check(out):
         if ext in BINARY:
             counts["media_hash_only"] += 1
             return
+        if ext == ".pdf":
+            # Inspect actual text and metadata, never silently exempt binary reports.
+            import pymupdf
+            with pymupdf.open(stream=data, filetype="pdf") as pdf:
+                if pdf.needs_pass or pdf.embfile_count():
+                    bad.append(["inaccessible_or_attached_content", name])
+                    return
+                text = [json.dumps(pdf.metadata, ensure_ascii=False)]
+                for page in pdf:
+                    body = page.get_text()
+                    if not body.strip():
+                        bad.append(["manual_pdf_page_review", name, page.number + 1])
+                    text.extend([body, str(page.get_links())])
+                    counts["pdf_pages"] += 1
+                scan(name + ".txt", "\n".join(text).encode(), True)
+            return
         if ext in (".docx", ".zip"):
             with ZipFile(BytesIO(data)) as z:
                 for item in z.namelist():

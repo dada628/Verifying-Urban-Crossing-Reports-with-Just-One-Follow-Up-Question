@@ -1,0 +1,27 @@
+cold 248.344 seconds incl launcher
+cache 124.578 seconds incl launcher
+installed 82.157 seconds incl launcher
+verify 0.109 seconds incl launcher
+unpack 0.312 seconds incl launcher
+rehearsal 121.407 seconds incl launcher
+history 642.187 seconds incl launcher
+probe 32.406 seconds incl launcher
+1440/4927158 WAIT 4 RESPONDER_CAPABILITY_UNKNOWN T02 fixture 0
+1440/5598799 WAIT 4 RESPONDER_CAPABILITY_UNKNOWN T02 fixture 0
+1440/5598799-drill ASK 4 ELIGIBLE T02 fixture 1
+1440/CN-01 ASK 4 ELIGIBLE T02 fixture 1
+全量/5587611 WAIT 4 HIGH_OBSTRUCTION_RISK T02 fixture 0
+全量/CN-02 DIRECT 1 DIRECT_ACTION_IDENTIFIED T02 fixture 0
+Traceback (most recent call last):
+  File "<REPO>\scripts\finals_verify.py", line 85, in <module>
+    verify()
+  File "<REPO>\scripts\finals_verify.py", line 69, in verify
+    body=(R/("全量/faults/"+mode+"-1440-confirmed.md")).read_text("utf8")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<ROOT>/<APP>", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<ROOT>/<APP>", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<ROOT>/传智杯数智创新与AI应用挑战赛1\\docs\\开发记录\\24轮\\第24轮\\运行\\全量\\faults\\missing-1440-confirmed.md'

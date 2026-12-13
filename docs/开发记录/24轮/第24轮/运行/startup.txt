@@ -1,0 +1,52 @@
+PASS 4927158-A sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5
+PASS 4927158-B sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b
+PASS 5522687 sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0
+PASS 5587611 sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9
+PASS 5598799 sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113
+PASS 5625401 sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b
+PASS draft-A sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e
+{'radius_m': 50, 'source_rows': 160, 'keyword_hits': 127, 'groups': 142, 'scope_counts': {'in_scope_candidate': 23, 'uncertain': 105, 'out_of_scope': 2, 'out_of_scope_candidate': 25, 'in_scope': 5}, 'blocked_by_dev_group': 5, 'sealed_events': 0, 'allocation': 'screening_only'}
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.mjs took 44ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1111ms
+  Running TypeScript ...
+  Finished TypeScript in 2.0s ...
+  Collecting page data using 4 workers ...
+  Generating static pages using 4 workers (0/2) ...
+✓ Generating static pages using 4 workers (2/2) in 130ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+└ ○ /_not-found
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+INFO:     Started server process [14620]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50573 - "GET /api/health HTTP/1.1" 200 OK
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 265ms
+✓ Running next.config.mjs took 40ms
+INFO:     127.0.0.1:50577 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50578 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50577 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50577 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50579 - "GET /api/health HTTP/1.1" 200 OK
+GET http://127.0.0.1:8000/api/health -> 200
+{"status":"ok","database":"sqlite"}
+SQLite service_started 2026-12-13T08:11:02Z
+INFO:     127.0.0.1:50577 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50578 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50577 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50577 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+GET http://127.0.0.1:3000/ -> 200
+PASS #4927158 A | 2 visible segments | scope and future-text checks

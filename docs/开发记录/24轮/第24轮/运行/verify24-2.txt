@@ -1,0 +1,15 @@
+cold 248.344 seconds incl launcher
+cache 124.578 seconds incl launcher
+installed 82.157 seconds incl launcher
+verify 0.109 seconds incl launcher
+unpack 0.312 seconds incl launcher
+rehearsal 121.407 seconds incl launcher
+history 642.187 seconds incl launcher
+probe 32.406 seconds incl launcher
+1440/4927158 WAIT 4 RESPONDER_CAPABILITY_UNKNOWN T02 fixture 0
+1440/5598799 WAIT 4 RESPONDER_CAPABILITY_UNKNOWN T02 fixture 0
+1440/5598799-drill ASK 4 ELIGIBLE T02 fixture 1
+1440/CN-01 ASK 4 ELIGIBLE T02 fixture 1
+全量/5587611 WAIT 4 HIGH_OBSTRUCTION_RISK T02 fixture 0
+全量/CN-02 DIRECT 1 DIRECT_ACTION_IDENTIFIED T02 fixture 0
+PASS evidence, streams, fallback, same-workflow reversals, video timing & local links
