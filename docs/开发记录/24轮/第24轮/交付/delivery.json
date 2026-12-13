@@ -1,0 +1,27 @@
+{
+  "version": "R24.0-local",
+  "head": "f58b18f90e8c583334b31028feec3f1b24b6cadc",
+  "access": "local-only",
+  "counts": {
+    "files": 1950,
+    "text": 1513,
+    "links": 181,
+    "reviewed_loopback_generator": 1,
+    "diffs": 10,
+    "media_hash_only": 434,
+    "nested_text": 40,
+    "pdf_pages": 28
+  },
+  "excluded": [
+    "docs/开发记录/24轮/第18轮/原始日志.zip",
+    "docs/必读/只补问一句-提示词.docx"
+  ],
+  "redactions": 92,
+  "M6": "BLOCKED",
+  "formal": "BLOCKED",
+  "online": "NOT_RUN",
+  "files_including_manifest": 1953,
+  "bytes": 88487069,
+  "sha256": "fbc65e802599b6cc3f8d423f21e8e00a9fd49dedddf5ae1e5c534cbd0cd4e914",
+  "manifest_sha256": "d8f548e775fa74f9cb69f06a3c9448a0b2b51f7bcc2362c96a1285b48f7c16da"
+}

@@ -1,0 +1,43 @@
+cold 248.344 seconds incl launcher
+cache 124.578 seconds incl launcher
+installed 82.157 seconds incl launcher
+verify 0.109 seconds incl launcher
+unpack 0.312 seconds incl launcher
+rehearsal 121.407 seconds incl launcher
+history 642.187 seconds incl launcher
+probe 32.406 seconds incl launcher
+1440/4927158 WAIT 4 RESPONDER_CAPABILITY_UNKNOWN T02 fixture 0
+1440/5598799 WAIT 4 RESPONDER_CAPABILITY_UNKNOWN T02 fixture 0
+1440/5598799-drill ASK 4 ELIGIBLE T02 fixture 1
+1440/CN-01 ASK 4 ELIGIBLE T02 fixture 1
+全量/5587611 WAIT 4 HIGH_OBSTRUCTION_RISK T02 fixture 0
+全量/CN-02 DIRECT 1 DIRECT_ACTION_IDENTIFIED T02 fixture 0
+PASS evidence, streams, fallback, same-workflow reversals, video timing & local links
+f58b18f90e8c583334b31028feec3f1b24b6cadc Counter({'files': 1950, 'text': 1513, 'media_hash_only': 434, 'links': 181, 'nested_text': 40, 'pdf_pages': 28, 'diffs': 10, 'reviewed_loopback_generator': 1}) sanitized 92 review [] issues []
+{
+  "version": "R24.0-local",
+  "head": "f58b18f90e8c583334b31028feec3f1b24b6cadc",
+  "access": "local-only",
+  "counts": {
+    "files": 1950,
+    "text": 1513,
+    "links": 181,
+    "reviewed_loopback_generator": 1,
+    "diffs": 10,
+    "media_hash_only": 434,
+    "nested_text": 40,
+    "pdf_pages": 28
+  },
+  "excluded": [
+    "docs/开发记录/24轮/第18轮/原始日志.zip",
+    "docs/必读/只补问一句-提示词.docx"
+  ],
+  "redactions": 92,
+  "M6": "BLOCKED",
+  "formal": "BLOCKED",
+  "online": "NOT_RUN",
+  "files_including_manifest": 1953,
+  "bytes": 88487069,
+  "sha256": "fbc65e802599b6cc3f8d423f21e8e00a9fd49dedddf5ae1e5c534cbd0cd4e914",
+  "manifest_sha256": "d8f548e775fa74f9cb69f06a3c9448a0b2b51f7bcc2362c96a1285b48f7c16da"
+}
