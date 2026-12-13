@@ -1,0 +1,28 @@
+.venv/Scripts/python.exe -X utf8 scripts/probe_judge.py
+node v24.14.0
+npm.cmd 11.9.0
+node v24.14.0
+npm.cmd 11.9.0
+PASS busy 3000 RuntimeError
+node v24.14.0
+npm.cmd 11.9.0
+PASS busy 8000 RuntimeError
+usage: judge.py [-h] [--wheels WHEELS] [--serve]
+judge.py: error: unrecognized arguments: --online
+usage: judge.py [-h] [--wheels WHEELS] [--serve]
+judge.py: error: unrecognized arguments: --mode online
+PASS missing backend FileNotFoundError
+PASS frontend injection OSError
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 404ms
+✓ Running next.config.mjs took 36ms
+PASS duplicate service SystemExit
+PASS interrupt running servers KeyboardInterrupt
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 277ms
+✓ Running next.config.mjs took 34ms
+PASS actual restart, temporary databases cleaned, no listeners

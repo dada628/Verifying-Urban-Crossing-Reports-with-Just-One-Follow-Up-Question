@@ -1,0 +1,78 @@
+{
+  "language": "en",
+  "source": "SYNTHETIC_DRILL",
+  "input_fingerprint": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+  "coordinates": {
+    "lat": 51.5196896,
+    "lon": -0.0890307
+  },
+  "objects": [
+    "node/13246837222"
+  ],
+  "handoff": {
+    "note_id": 5598799,
+    "cutoff_utc": "2026-10-24T21:28:09Z",
+    "state": "ASK",
+    "assignee_role": "OSM contributor able to visit the site",
+    "target": "Map pin and nearby locations along the street",
+    "next_actions": [
+      "L0 · Check within 5 m of the pin and record the crossing location and condition.",
+      "LN · Search for the same crossing more than 5 m and up to 30 m from the pin. Record the area covered.",
+      "T · From a safe position record works, temporary pedestrian paths, barriers, blind spots and unchecked areas.",
+      "R · Check for an original mapping error. Compare past locations and changes during works. Distinguish temporary diversions from lasting changes."
+    ],
+    "evidence": [
+      "n1"
+    ],
+    "visual_evidence": [],
+    "completion_checks": [
+      "For each site record coordinates or junction side, date, facility condition, works, obstructions and visibility. Mark unchecked areas separately. They do not establish absence."
+    ],
+    "unknowns": [
+      "Area actually checked by the reporter",
+      "Whether the facility moved"
+    ],
+    "reopen_when": "Reopen with dated, locatable field evidence. If visibility remains limited, schedule a revisit when it clears.",
+    "reason_codes": [
+      "QUESTION_WORTH_ASKING"
+    ],
+    "question": {
+      "question_id": "q_location",
+      "zh": "你对标注点附近同一处过街点的定位核查结果是什么？",
+      "en": "What did your location check find for the same crossing near this map pin?",
+      "input_hints_zh": [
+        "找到同一处过街点时，标出坐标或写明路口哪一侧与附近地标，并注明观察日期。",
+        "未找到时，注明观察日期、已查路侧或路段及有无遮挡。只写实际看过的范围，标明未看清区域。"
+      ],
+      "input_hints_en": [
+        "If found, give coordinates or the junction side and nearby landmark, with the observation date.",
+        "If not found, give the observation date, side or stretch checked and any obstructions. Describe only the area you saw and mark any areas you could not see."
+      ]
+    }
+  },
+  "evidence_index": [
+    {
+      "segment_id": "n1",
+      "visible_at_utc": "2026-10-24T21:28:09Z",
+      "citations": [
+        {
+          "observation_id": "o1",
+          "quote": "No crossing here"
+        }
+      ]
+    }
+  ],
+  "visual_index": [],
+  "drill_history": [],
+  "pending_actions": [
+    "L0",
+    "LN",
+    "T",
+    "R"
+  ],
+  "total_cost": 4,
+  "asked_count": 0,
+  "revision": 1,
+  "confirmed": true,
+  "status_text": "Check the object and area before contacting the reporter. The single question is unsent."
+}

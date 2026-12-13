@@ -1,0 +1,46 @@
+{
+  "ui": {
+    "note_id": "5598799",
+    "cutoff_utc": "2026-10-24T21:28:09Z",
+    "source_tag": "SYNTHETIC_DRILL",
+    "input_fingerprint": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+    "draft_fingerprint": "sha256:7c8c7cb332294fcc4e033af4a993e4442eee1b055241251a6447d803bb856aee",
+    "state": "ASK",
+    "pending_actions": "L0,LN,T,R",
+    "total_cost": "4",
+    "evidence_refs": "n1"
+  },
+  "sqlite": {
+    "note_id": "5598799",
+    "cutoff_utc": "2026-10-24T21:28:09Z",
+    "source_tag": "SYNTHETIC_DRILL",
+    "input_fingerprint": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+    "draft_fingerprint": "sha256:7c8c7cb332294fcc4e033af4a993e4442eee1b055241251a6447d803bb856aee",
+    "state": "ASK",
+    "total_cost": "4",
+    "pending_actions": "L0,LN,T,R",
+    "evidence_refs": "n1"
+  },
+  "sse": {
+    "note_id": "5598799",
+    "cutoff_utc": "2026-10-24T21:28:09Z",
+    "source_tag": "SYNTHETIC_DRILL",
+    "input_fingerprint": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+    "draft_fingerprint": "sha256:7c8c7cb332294fcc4e033af4a993e4442eee1b055241251a6447d803bb856aee",
+    "state": "ASK",
+    "pending_actions": "L0,LN,T,R",
+    "total_cost": "4",
+    "evidence_refs": "n1"
+  },
+  "markdown": {
+    "note_id": "5598799",
+    "cutoff_utc": "2026-10-24T21:28:09Z",
+    "source_tag": "SYNTHETIC_DRILL",
+    "input_fingerprint": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+    "draft_fingerprint": "sha256:7c8c7cb332294fcc4e033af4a993e4442eee1b055241251a6447d803bb856aee",
+    "state": "ASK",
+    "pending_actions": "L0,LN,T,R",
+    "total_cost": "4",
+    "evidence_refs": "n1"
+  }
+}

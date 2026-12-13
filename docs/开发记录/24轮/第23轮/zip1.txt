@@ -1,0 +1,2 @@
+py -3.12 -X utf8 scripts/export_judge.py artifacts/R23-offline.zip && py -3.12 -m zipfile -e artifacts/R23-offline.zip "artifacts/压缩包 复跑"
+ba8f8bb77e3b153be15512d6de3ade5ab716cbf0 231 R23-offline.zip 40ec8a1893a3cbb7068e7556daea19a56c6d04d5b6a3b8bbc9d8df2d5860f6ee

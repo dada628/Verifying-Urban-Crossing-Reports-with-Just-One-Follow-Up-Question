@@ -1,0 +1,158 @@
+{
+  "before": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+  "after": {
+    "note_id": "4927158",
+    "cutoff_utc": "2026-09-23T17:57:24Z",
+    "source_tag": "OSM_BENCHMARK",
+    "input_fingerprint": "sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b",
+    "draft_fingerprint": "sha256:43799defd3f6eed74d9b427279c232bc224644ebae75d4b4b40236fdf17cd984",
+    "state": "WAIT",
+    "pending_actions": "L0,LN,T,R",
+    "total_cost": "4",
+    "evidence_refs": "n1,n2,b2,b3a,b3"
+  },
+  "changes": [
+    {
+      "field": "timeline",
+      "before": [
+        "n1",
+        "n2"
+      ],
+      "after": [
+        "n1",
+        "n2",
+        "b1",
+        "b2",
+        "b3a",
+        "b3"
+      ],
+      "reason": "按可见时间追加，空正文只进时间线",
+      "refs": [
+        "b1",
+        "b2",
+        "b3a",
+        "b3"
+      ]
+    },
+    {
+      "field": "evidence",
+      "before": [
+        "n1",
+        "n2"
+      ],
+      "after": [
+        "n1",
+        "n2",
+        "b2",
+        "b3a",
+        "b3"
+      ],
+      "reason": "仅保留已校验的现场主张与线索",
+      "refs": [
+        "b2",
+        "b3a",
+        "b3"
+      ]
+    },
+    {
+      "field": "observations",
+      "before": [
+        "o1",
+        "o2"
+      ],
+      "after": [
+        "o1",
+        "o2",
+        "o4",
+        "o5"
+      ],
+      "reason": "通过观察编号回查逐字引文",
+      "refs": [
+        "b2",
+        "b3a",
+        "b3"
+      ]
+    },
+    {
+      "field": "target",
+      "before": [
+        "原报错点及其邻近过街位置"
+      ],
+      "after": [
+        "原报错点及其邻近过街位置、Cringle Street／Moat Street 路口东北侧"
+      ],
+      "reason": "位置询问扩展待查范围，尚需核实对象",
+      "refs": [
+        "b2"
+      ]
+    },
+    {
+      "field": "risks",
+      "before": [],
+      "after": [
+        "TEMPORARY_PATH"
+      ],
+      "reason": "已有遮挡风险，未见不能直接排除设施",
+      "refs": [
+        "b3"
+      ]
+    },
+    {
+      "field": "unknowns",
+      "before": [
+        "附近同一设施是否存在",
+        "施工变化是否临时或持续"
+      ],
+      "after": [
+        "附近同一设施是否存在",
+        "施工变化是否临时或持续",
+        "Cringle Street／Moat Street 路口东北侧是否为同一设施",
+        "施工结束后的永久过街样态"
+      ],
+      "reason": "新增证据仍有未决事实",
+      "refs": [
+        "b2",
+        "b3a",
+        "b3"
+      ]
+    },
+    {
+      "field": "tasks",
+      "before": [
+        "核对原点与邻近过街设施",
+        "记录施工状态、视线与查找范围"
+      ],
+      "after": [
+        "核对原标注点 5 米以内的设施位置与可见状态",
+        "沿相邻可达路段查找同一设施及临时过街位置，记录查找范围（大于 5 米且不超过 30 米）",
+        "从安全位置核对施工围挡、临时行人通道，记录视线覆盖与盲区，约定复核条件",
+        "对照历史记录，复核原图是否误录、变化是否持续，施工未结束时保留复查安排",
+        "分别核对原点与Cringle Street／Moat Street 路口东北侧是否为同一过街设施，记录位置和观察日期"
+      ],
+      "reason": "按实际范围细化同类动作，去重计费",
+      "refs": [
+        "b2",
+        "b3a",
+        "b3"
+      ]
+    },
+    {
+      "field": "decision",
+      "before": [
+        "WAIT",
+        "KEY_BRANCH_UNVERIFIED"
+      ],
+      "after": [
+        "WAIT",
+        "HIGH_OBSTRUCTION_RISK"
+      ],
+      "reason": "依据与风险变化后重新判定",
+      "refs": [
+        "b2",
+        "b3a",
+        "b3"
+      ]
+    }
+  ],
+  "channel": "authorized_history"
+}

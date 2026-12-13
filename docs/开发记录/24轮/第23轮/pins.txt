@@ -1,0 +1,27 @@
+@"
+import hashlib,subprocess,io
+from pathlib import Path
+def git(*args): return subprocess.check_output(["git",*args])
+for ref in ['821b0b0','dcdb3d3','283529a','bf64ef7','f067a12','4ddb4e1']:
+    git('merge-base','--is-ancestor',ref,'HEAD')
+    print(git("log","-1","--oneline",ref).decode().strip())
+for rnd,ref,num in [(21,"283529a",80),(22,"4ddb4e1",115)]:
+    data=Path(f"docs/开发记录/24轮/第{rnd}轮/文件指纹.txt").read_text("utf8").splitlines()
+    rows=[r.rsplit(" ",1) for r in data]
+    stream=io.BytesIO(subprocess.check_output(["git","cat-file","--batch"],input="".join(ref+":"+n+"\n" for n,h in rows).encode()))
+    assert len(rows)==num
+    for name,h in rows:
+        size=int(stream.readline().split()[-1])
+        assert hashlib.sha256(stream.read(size)).hexdigest()==h,name
+        assert stream.read(1)==bytes([10])
+    print("PASS",ref,num)
+
+"@ | backend/.venv/Scripts/python.exe -X utf8 -
+821b0b0 feat(r21): pair verified comments by identity, score reply actions separately and audit task recall
+dcdb3d3 docs(r21): preserve development reports, raw failures, audit logs and round 22 prompt
+283529a docs(r21): index checkpoints and pin 80 source, evidence and rule digests
+bf64ef7 fix(r22): verify both original T01 checkout hashes and pin identical runtime text
+f067a12 docs(r22): archive blocked formal gate, development figures, original failures and browser receipts
+4ddb4e1 docs(r22): pin 115 digests and document read-only replay
+PASS 283529a 80
+PASS 4ddb4e1 115
