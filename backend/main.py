@@ -316,6 +316,12 @@ def journal(case_id,request,response,op,body):
     sid="sha256:"+sha256(token.encode()).hexdigest() if token else ""
     try:
         if op=="transfer":
+            run=request.headers.get("x-review-run")
+            if run:
+                packet=streaming.stored(DATABASE,run,case_id,certified=True)
+                if not packet:
+                    raise HTTPException(409,"STREAM_PACKET_REQUIRED")
+                return transfers.submit(DATABASE,sid,load(case_id)[0],body,(run,packet))
             return transfers.submit(DATABASE,sid,load(case_id)[0],body)
         return disclosure.submit(DATABASE,sid,case_id,op,{} if body is None else body)
     except (Blocked,sqlite3.Error,ValueError) as error:

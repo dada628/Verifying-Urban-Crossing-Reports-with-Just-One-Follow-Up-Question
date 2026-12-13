@@ -80,6 +80,20 @@ def test_manual(local_db,server,fault):
     if bad:
         assert server.hits[0]["payload_hash"]==server.hits[1]["payload_hash"]
         assert v.proof.attempts==2 and rows[3].attempts[1].repair
+        run=rows[0].run_id
+        with pytest.raises(HTTPException):
+            streaming.stored(local_db,run,"4927158",certified=True)
+        def transfer(op,expected=None):
+            return main.transfer("5587611",request(**{"x-review-run":run,"cookie":"crossing_review=local-test"}),
+                                 Response(),dict(scope="base",operation=op,expected=expected))
+        preview=transfer("read")
+        confirmation=transfer("confirm",preview.digest)
+        export=transfer("export",confirmation.digest)
+        assert export.zh.handoff.state=="WAIT" and export.zh.total_cost==4 and len(server.hits)==2
+        assert [p.segment_id for p in export.zh.evidence_index]==["n1","n2a","n2b"]
+        for p in export.zh.evidence_index:
+            for c in p.citations:
+                assert c.quote in export.markdown_zh and c.quote in export.markdown_en
 
 
 @pytest.mark.parametrize("faults", [["bad","ok"],["ok","bad","ok"]])
@@ -168,8 +182,8 @@ def test_real_attachment_404(server,monkeypatch):
 
 def test_cancel_during_commit(local_db,server,monkeypatch):
     save=streaming.save
-    def racing(db,case,events,view):
-        save(db,case,events,view)
+    def racing(db,case,events,view,packet):
+        save(db,case,events,view,packet)
         streaming.cancel(case,events[0].run_id)
     monkeypatch.setattr(streaming,"save",racing)
     rows=asyncio.run(consume("5522687"))

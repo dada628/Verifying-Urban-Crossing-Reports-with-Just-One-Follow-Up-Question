@@ -271,7 +271,7 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
           {z.evidence_index.map(p=><a key={p.segment_id} href={"#ref-"+p.segment_id}>{p.segment_id} · {p.visible_at_utc} </a>)}
         </section>)}
       </details>}
-      {!view.sheets&&!dual&&!h.question&&<div className="paper-area"><Transfer route={routeId(entry)} context={{scope:"base"}} fingerprint={view.snapshot.input_fingerprint}/></div>}
+      {(!dual||view.sheets&&!b)&&(!view.sheets||opened)&&!h.question&&<div className="paper-area"><Transfer run={view.sheets?view.trace[0].run_id:undefined} route={routeId(entry)} context={{scope:"base"}} fingerprint={view.snapshot.input_fingerprint}/></div>}
     </aside>
     {dual&&<Disclosure view={view} update={desk.setSeal}/>}
   </div>;

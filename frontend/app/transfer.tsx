@@ -3,9 +3,9 @@ import type {TransferCommand,TransferView} from "../src/types/contracts";
 import {digest} from "./reply-panel";
 
 import type {Language} from "./reply-panel";
-type Props={language?:Language;route:string; context:Omit<TransferCommand,"operation">; fingerprint:string};
+type Props={run?:string;language?:Language;route:string; context:Omit<TransferCommand,"operation">; fingerprint:string};
 
-export default function Transfer({route,context,fingerprint,language}:Props){
+export default function Transfer({run,route,context,fingerprint,language}:Props){
   const [v,setV]=useState<TransferView|null>(null);
   const [local,toggle]=useState(false);
   const {en,setEn}=language??{en:local,setEn:toggle};
@@ -25,7 +25,7 @@ export default function Transfer({route,context,fingerprint,language}:Props){
       const body:TransferCommand={...context,operation,expected:v?.digest,
         wording:operation==="edit"?(v?.wording==="brief"?"standard":"brief"):undefined};
       const res=await fetch("/api/cases/"+route+"/transfer",{method:"POST",cache:"no-store",
-        signal:ctrl.signal,headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+        signal:ctrl.signal,headers:{"Content-Type":"application/json",...(run?{"X-Review-Run":run}:{})},body:JSON.stringify(body)});
       if(!res.ok)throw Error();
       const next:TransferView=await res.json(),{digest:hash,...doc}=next;
       if(hash!==await digest(doc)||next.zh.input_fingerprint!==fingerprint||next.en.input_fingerprint!==fingerprint||

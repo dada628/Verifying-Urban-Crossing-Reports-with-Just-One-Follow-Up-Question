@@ -70,6 +70,16 @@ def exercise(browser, out, mode, width):
         else:
             p.locator(".draft").evaluate("d=>d.scrollIntoView({block:'center'})")
         capture("draft")
+        if mode=="local":
+            paper=p.locator('.transfer[data-scope=base]')
+            paper.get_by_text("生成双语交接单",exact=True).click()
+            paper.get_by_text("确认草稿",exact=True).click()
+            with p.expect_download() as download:
+                paper.get_by_text("Markdown",exact=True).click()
+            target=out/f"{name}-confirmed.md"
+            download.value.save_as(target)
+            md=target.read_text("utf8")
+            assert all(x in md for x in ("5587611","WAIT","n1","n2a","n2b","8373690824"))
         choose("CN-01")
         expect(p.locator("aside")).to_have_attribute("data-state","ASK")
         if mode=="missing":

@@ -1,5 +1,7 @@
 """Use the authorized parent again on every read, confirmation and public export."""
 from contextlib import closing
+from dataclasses import dataclass
+from ..schemas import ReviewPacket
 import sqlite3
 from .. import disclosure,workflow
 from ..schemas import canonical_json as encode,sha256_json as digest
@@ -52,8 +54,22 @@ def markdown(sheet):
     return "\n\n".join(lines)+"\n"
 
 
-def parent(db,sid,review,cmd):
+@dataclass(frozen=True)
+class Certified:
+    packet: ReviewPacket
+
+    @property
+    def draft_fingerprint(self):
+        return self.packet.handoff.draft_fingerprint
+
+
+def parent(db,sid,review,cmd,stream=None):
     flow=None
+    if stream:
+        run,packet=stream
+        check(cmd.scope=="base" and not cmd.lock_id and not cmd.workflow_id and not cmd.state_hash
+              and packet.review==review,"STREAM_SCOPE_MISMATCH")
+        return Certified(packet),None,digest(["stream",run,review.input_fingerprint,packet.handoff.draft_fingerprint])
     if cmd.scope in ("locked","later"):
         a,r=disclosure.current(db,(sid,str(review.note_id)),review)
         check(a and r and cmd.lock_id==r.lock_id,"CURRENT_LOCK_REQUIRED")
@@ -76,7 +92,7 @@ def parent(db,sid,review,cmd):
 
 
 def assemble(a,flow,origin,revision,wording,confirmed):
-    zh,en,audit=render(a.packet,a.draft.handoff,flow,revision=revision,confirmed=confirmed,brief=wording=="brief")
+    zh,en,audit=render(a.packet,a.packet.handoff if isinstance(a,Certified) else a.draft.handoff,flow,revision=revision,confirmed=confirmed,brief=wording=="brief")
     content=dict(zh=zh.model_dump(mode="json"),en=en.model_dump(mode="json"),
                  markdown_zh=markdown(zh),markdown_en=markdown(en),wording=wording,origin_hash=origin,
                  audit_hash=digest(audit))
@@ -90,8 +106,8 @@ def write(db,sid,v,source):
                 digest(v.zh.handoff),v.digest,encode(v)))
 
 
-def execute(db,sid,review,cmd):
-    a,flow,origin=parent(db,sid,review,cmd)
+def execute(db,sid,review,cmd,stream=None):
+    a,flow,origin=parent(db,sid,review,cmd,stream)
     row=db.execute("""SELECT revision,wording,confirmed,source_hash,rewrite_hash,digest,document
                FROM transfer_versions WHERE session_id=? AND origin=?
                ORDER BY revision DESC,confirmed DESC LIMIT 1""",(sid,origin)).fetchone()
@@ -126,10 +142,10 @@ def execute(db,sid,review,cmd):
     return v
 
 
-def submit(path,sid,review,body):
+def submit(path,sid,review,body,stream=None):
     cmd=TransferCommand.model_validate(body)
     check(sid and (cmd.operation=="edit")==bool(cmd.wording),"INVALID_TRANSFER")
     with closing(sqlite3.connect(path,timeout=6)) as db,db:
         db.execute("PRAGMA foreign_keys=ON")
         db.execute("BEGIN IMMEDIATE")
-        return execute(db,sid,review,cmd)
+        return execute(db,sid,review,cmd,stream)

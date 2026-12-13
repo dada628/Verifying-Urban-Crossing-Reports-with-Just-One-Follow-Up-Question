@@ -65,15 +65,17 @@ class StageEvent(Contract):
         return self
 
 
-def save(db, case_id, events, view):
+def save(db, case_id, events, view, packet=None):
     rows = [e.model_dump(mode="json") for e in events]
     body = view.model_dump(mode="json")
+    if packet is not None and view.mode=="live_model":
+        body["_certified_packet"] = packet.model_dump(mode="json")
     db.execute("INSERT INTO assessment_streams VALUES (?,?,?,?,?)",
                (events[0].run_id, case_id, canonical_json(rows), canonical_json(body),
                 sha256_json([case_id, rows, body])))
 
 
-def stored(path, run, case_id):
+def stored(path, run, case_id, *, certified=False):
     with closing(sqlite3.connect(path)) as db:
         row = db.execute("SELECT case_id, events_json, view_json, digest FROM assessment_streams WHERE run_id=?",
                          (run,)).fetchone()
@@ -82,6 +84,17 @@ def stored(path, run, case_id):
     events, view = json.loads(row[1]), json.loads(row[2])
     if row[0] != case_id or sha256_json([case_id, events, view]) != row[3] or events[0]["run_id"] != run:
         raise HTTPException(409, "STREAM_SCOPE_MISMATCH")
+    packet = view.pop("_certified_packet",None)
+    if certified:
+        from .schemas import ReviewPacket
+        if not packet or view["mode"]!="live_model":
+            raise HTTPException(409, "STREAM_PACKET_REQUIRED")
+        result=ReviewPacket.model_validate_json(canonical_json(packet))
+        if (result.handoff.draft_fingerprint!=events[-1]["draft_fingerprint"] or
+                result.handoff.model_dump(mode="json")!=view["handoff"] or
+                result.review.input_fingerprint!=view["input_fingerprint"]):
+            raise HTTPException(409,"STREAM_SCOPE_MISMATCH")
+        return result
     return events, view
 
 
@@ -211,7 +224,7 @@ async def respond(request, case_id, path, load, finish):
                     # Only this step writes. The terminal receipt and all seven audit tables commit together.
                     def archive(db, view):
                         adapter.guard(run, review)
-                        save(db, case_id, events, view)
+                        save(db, case_id, events, view, result)
                         with adapter.lock:
                             adapter.guard(run, review)
                             db.commit()
