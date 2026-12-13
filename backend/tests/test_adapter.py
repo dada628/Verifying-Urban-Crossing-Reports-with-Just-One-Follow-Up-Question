@@ -147,3 +147,51 @@ def test_clock_and_scope():
     m.scope=("run",review.note_id,review.cutoff_utc,"changed")
     with pytest.raises(ValueError):
         m.guard("run",review)
+
+
+def test_real_attachment_404(server,monkeypatch):
+    from backend.app.t05 import assets
+    from backend.app.offline import replay
+    from http.client import HTTPConnection
+    def loopback(host,timeout):
+        assert host=="streetcomplete.app"
+        return HTTPConnection("127.0.0.1",server.server_port,timeout=timeout)
+    monkeypatch.setattr(assets,"HTTPSConnection",loopback)
+    audit={}
+    p=replay(main.load("5587611")[0],audit=audit,live_vision=True,fetch=True)
+    assert server.photos==["/p/378778.jpg"] and not server.hits
+    assert p.handoff.state=="WAIT" and not p.handoff.visual_evidence
+    assert audit["vision"]["report"]["reason"]=="PHOTO_404"
+    assert audit["vision"]["fallback_code"]=="VISUAL_DEGRADED_TEXT_ONLY"
+    print("PHOTO_404",server.photos,"VLM 0")
+
+
+def test_cancel_during_commit(local_db,server,monkeypatch):
+    save=streaming.save
+    def racing(db,case,events,view):
+        save(db,case,events,view)
+        streaming.cancel(case,events[0].run_id)
+    monkeypatch.setattr(streaming,"save",racing)
+    rows=asyncio.run(consume("5522687"))
+    assert rows[-1].reason=="CASE_SWITCH_CANCELLED"
+    assert counts(local_db)==[0]*8 and len(server.hits)==1
+    print("COMMIT_RACE",server.hits,counts(local_db))
+
+
+def test_only_one_ticket(local_db,server):
+    rows,v,_=exercise(local_db,server,"CN-01",["bad","ok","bad"],3,"WAIT",
+                      "MODEL_INVALID_OUTPUT_EXHAUSTED")
+    assert not v.handoff.question and v.plan.total_cost==4
+    assert sum(a.repair for row in rows for a in row.attempts)==1
+
+
+def test_vision_repair_exhausted(local_db,server):
+    rows,v,_=exercise(local_db,server,"CN-02",["ok","bad","bad"],3,"DIRECT","VISUAL_DEGRADED_TEXT_ONLY")
+    assert not v.handoff.visual_evidence and not v.proof.manual
+    assert rows[5].attempts[-1].outcome=="MODEL_INVALID_OUTPUT_EXHAUSTED"
+
+
+def test_unknown_configuration(local_db,server,monkeypatch):
+    monkeypatch.delenv("OPENAI_MODEL")
+    rows,v,_=exercise(local_db,server,"5587611",[],0,"WAIT")
+    assert v.proof.manual and rows[3].network_calls==0 and rows[3].fallback=="MODEL_NOT_CONFIGURED"

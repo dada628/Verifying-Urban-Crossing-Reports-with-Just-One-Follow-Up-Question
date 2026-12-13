@@ -13,6 +13,11 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
+    def do_GET(self):
+        self.server.photos.append(self.path)
+        self.send_response(404)
+        self.end_headers()
+
     def do_POST(self):
         assert self.path == "/v1/chat/completions"
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
@@ -31,6 +36,8 @@ class Handler(BaseHTTPRequestHandler):
         test = self.server.faults.pop(0) if self.server.faults else "ok"
         if self.server.browser and p["note_id"] == 5587611:
             test = "bad"
+        if self.server.browser and p["note_id"] == 5625401:
+            test = (1.4,"ok")
         if isinstance(test, tuple):
             sleep(test[0])
             test = test[1]
@@ -65,6 +72,7 @@ def mock(browser=False):
     with ThreadingHTTPServer(("127.0.0.1",0), Handler) as server:
         server.origin, server.hits, server.faults = monotonic(), [], []
         server.browser = browser
+        server.photos = []
         server.config = dict(OPENAI_API_KEY=os.urandom(16).hex(), CROSSING_MODEL_MODE="online",
                              OPENAI_BASE_URL=f"http://127.0.0.1:{server.server_port}/v1",
                              OPENAI_MODEL="test-text", OPENAI_VISION_MODEL="test-vision")
@@ -73,3 +81,23 @@ def mock(browser=False):
             yield server
         finally:
             server.shutdown()
+
+
+if __name__=="__main__":
+    import sys
+    from pathlib import Path
+    import uvicorn
+    from backend import main
+    main.DATABASE=Path(sys.argv[1])
+    with mock(browser=True) as srv:
+        os.environ.update(srv.config)
+        if sys.argv[2]=="missing":
+            os.environ.pop("OPENAI_API_KEY")
+        api=uvicorn.Server(uvicorn.Config(main.app,host="127.0.0.1",port=8000,log_level="warning"))
+        worker=Thread(target=api.run,daemon=True)
+        worker.start()
+        sys.stdin.readline()
+        api.should_exit=True
+        worker.join(8)
+        assert srv.config["OPENAI_API_KEY"].encode() not in main.DATABASE.read_bytes()
+        Path(sys.argv[3]).write_text(json.dumps(srv.hits,indent=2),"utf8")

@@ -5,8 +5,9 @@ import socket
 from contextvars import ContextVar
 from http.client import HTTPConnection, HTTPException
 from threading import Event, RLock
-from time import monotonic
+from time import monotonic, perf_counter
 from typing import Literal
+from dataclasses import dataclass
 from urllib.parse import urlsplit
 
 from pydantic import Field
@@ -15,6 +16,18 @@ from .schemas import canonical_json, sha256_json
 from .schemas.common import Contract
 
 current = ContextVar("adapter", default=None)
+
+
+@dataclass(frozen=True)
+class Capabilities:
+    text: bool
+    vision: bool
+    json_object: bool
+
+    @classmethod
+    def configured(cls):
+        return cls(bool(os.getenv("OPENAI_MODEL")), bool(os.getenv("OPENAI_VISION_MODEL")),
+                   os.getenv("CROSSING_JSON_MODE", "json_object") != "prompt")
 
 
 class Attempt(Contract):
@@ -30,6 +43,8 @@ class Attempt(Contract):
 class ModelAdapter:
     def __init__(self, route="", clock=monotonic):
         self.route, self.clock = route, clock
+        self.capabilities = Capabilities.configured()
+        self.timer = perf_counter if clock is monotonic else clock
         self.requested = os.getenv("CROSSING_MODEL_MODE") == "online"
         self.missing = self.requested and not os.getenv("OPENAI_API_KEY", "").strip()
         self.live = self.requested and not self.missing
@@ -72,6 +87,7 @@ class ModelAdapter:
     def begin(self, stage):
         self.task = "T02" if stage == "rank" else stage
         if self.start is None:
+            self.epoch = self.timer()
             self.start = self.clock()
         self.until = self.start + 8
         if stage == "T05":
@@ -95,6 +111,8 @@ class ModelAdapter:
     def complete(self, model, prompt, log, timeout, tls):
         from .t01.validation import strict_object
         key = os.getenv("OPENAI_API_KEY", "").strip()
+        if key and not model and self.start is not None:
+            raise ValueError("MODEL_NOT_CONFIGURED")
         if not key or not model:
             raise ValueError("MISSING_MODEL_CONFIG")
         ep = urlsplit(os.getenv("OPENAI_BASE_URL", ""))
@@ -112,14 +130,14 @@ class ModelAdapter:
         while True:
             self.check(until)
             body = dict(model=model, messages=prompt, temperature=0)
-            if os.getenv("CROSSING_JSON_MODE", "json_object") != "prompt":
+            if self.capabilities.json_object:
                 body["response_format"] = {"type": "json_object"}
             log.update(provider_host=ep.hostname, request_hash=sha256_json(body))
             transport = HTTPConnection if ep.scheme == "http" else tls
             conn = transport(ep.hostname, ep.port, timeout=self.check(until) if bound else timeout)
-            started = self.clock()
-            record = Attempt(task=task, start_ms=max(0, round((started-self.start)*1000)),
-                             end_ms=0, remaining_ms=round(self.check(until)*1000),
+            started = self.timer()
+            record = Attempt(task=task, start_ms=max(0, round((started-self.epoch)*1000)),
+                             end_ms=0, remaining_ms=min(3000 if task == "T05" else 8000,round(self.check(until)*1000)),
                              repair=repair, outcome="MODEL_FAILURE")
             with self.lock:
                 self.check(until)
@@ -171,14 +189,14 @@ class ModelAdapter:
                         record.outcome = "CASE_SWITCH_CANCELLED"
                     elif self.clock() >= until:
                         record.outcome = "MODEL_TIMEOUT"
-                    record.end_ms = round((self.clock()-self.start)*1000)
+                    record.end_ms = round((self.timer()-self.epoch)*1000)
 
     def receipts(self):
         with self.lock:
             rows = [a.model_copy() for a in self.calls if a.task == self.task]
             for row in rows:
-                if not row.end_ms and self.clock() >= self.until:
+                if row.outcome == "MODEL_FAILURE" and not row.end_ms and self.clock() >= self.until:
                     self.interrupt()
-                    row.end_ms = round((self.clock()-self.start)*1000)
+                    row.end_ms = round((self.timer()-self.epoch)*1000)
                     row.outcome = "MODEL_TIMEOUT"
             return rows

@@ -85,7 +85,7 @@ def extract(review: ReviewInput, *, audit: dict, data_snapshot: str, live=False,
         elif isinstance(exc, TimeoutError):
             code = "MODEL_TIMEOUT"
         elif str(exc) in {"MISSING_MODEL_CONFIG", "INVALID_ENDPOINT", "MODEL_HTTP_ERROR",
-                          "INCOMPLETE_RESPONSE", "T01_FIXTURE_MISMATCH", "MODEL_FAILURE",
+                          "INCOMPLETE_RESPONSE", "MODEL_NOT_CONFIGURED", "T01_FIXTURE_MISMATCH", "MODEL_FAILURE",
                           "MODEL_INVALID_OUTPUT_EXHAUSTED", "CASE_SWITCH_CANCELLED"}:
             code = str(exc)
         else:

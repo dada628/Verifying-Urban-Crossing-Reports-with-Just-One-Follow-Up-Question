@@ -25,6 +25,9 @@ def guarded_text(review, audit, data_snapshot, live, deadline, run_id):
     for attempt in range(2):
         remaining = deadline - monotonic()
         if remaining <= 0:
+            audit.update(attempts=attempts, run_id=run_id, note_id=review.note_id, cutoff_utc=review.cutoff_utc,
+                         source_tag=review.source_tag.value, input_fingerprint=review.input_fingerprint,
+                         model_mode="live_model" if live else "offline_replay", data_snapshot=data_snapshot)
             break
         log, values = {}, []
 

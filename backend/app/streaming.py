@@ -147,7 +147,7 @@ async def respond(request, case_id, path, load, finish):
 
         def frame(status, reason, *, refs=(), actions=(), calls=0, rank=None, draft=None):
             attempts = adapter.receipts() if status != "started" and stage in ("T01","T05","rank") else []
-            fail = "MODEL_KEY_MISSING" if adapter.missing else None
+            fail = "MODEL_KEY_MISSING" if adapter.missing and stage=="snapshot" and status=="completed" else None
             if stage == "T01" and status == "blocked":
                 fail = audit.get("error")
             if stage == "T05" and status == "blocked":

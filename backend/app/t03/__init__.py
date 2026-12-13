@@ -7,6 +7,7 @@ from uuid import uuid4
 
 from ..schemas import ReplyExtraction, canonical_json, sha256_json
 from ..t01 import request_completion
+from ..model_adapter import ModelAdapter, current
 from ..t01.validation import strict_object
 from .binding import Blocked, check, denominator, validate_event, REAL, verified_thread
 from .contracts import ReplyResult, ReplyView
@@ -92,12 +93,20 @@ def analyze(event,trusted,*,live=False):
         digest=sha256_json(prompt)
         try:
             if live:
-                raw=request_completion(os.getenv("OPENAI_MODEL"),prompt,log,timeout=8)
+                session=current.get() or ModelAdapter()
+                session.begin("T03")
+                token=current.set(session)
+                try:
+                    raw=request_completion(os.getenv("OPENAI_MODEL"),prompt,log,timeout=session.check(session.until))
+                finally:
+                    current.reset(token)
             else:
                 calls=1
                 raw=fixture(event)
             wire=parse(raw,event)
             kind,matched,reason,spans,missing,prior=observe(event)
+            if live:
+                session.check(session.until)
             # Model output cannot supply facts or authorize a stronger classification.
             if kind in ("LOCATED","BOUNDED_NEGATIVE"):
                 supported={(c.attribute,c.value) for c in wire.claims}
@@ -118,7 +127,7 @@ def analyze(event,trusted,*,live=False):
                        semantic_reason="ANSWERS_TARGET" if matched else "NO_TARGET_ANSWER",
                        in_denominator=included,exclusion=exclude,reason=reason,spans=spans,
                        prior_conflict_refs=prior,unknowns=missing,fixture_calls=calls,
-                       network_calls=int(bool(log.get("transport_attempted"))))
+                       network_calls=log.get("requests",int(bool(log.get("transport_attempted")))))
     return ReplyView(envelope=event,result=result,digest=sha256_json(result))
 
 
