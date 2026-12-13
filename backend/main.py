@@ -8,7 +8,7 @@ from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Response, Request, Body
 from backend.app import disclosure, streaming
-from backend.app.t04 import store as transfers
+from backend.app.t04 import store as transfers, render, FieldSheet
 from backend.app.disclosure.contracts import AssessmentView,RevealResult
 from pydantic import BaseModel, ConfigDict
 from backend.app.snapshots import Snapshots
@@ -88,6 +88,8 @@ class SnapshotView(Badge):
 
 
 class HandoffView(Badge):
+    mode: Literal["offline_replay", "live_model"] = "offline_replay"
+    sheets: list[FieldSheet] | None = None
     t02: T02View
     plan: ActionPlan
     proof: Proof
@@ -175,7 +177,12 @@ async def stream_assess(case_id: str, request: Request):
     return await streaming.respond(request, case_id, DATABASE, load, finish)
 
 
-def finish(review, audit, run_id, packet, record=None):
+@app.post("/api/cases/{case_id}/stream-cancel")
+async def cancel_assessment(case_id: str, request: Request):
+    return streaming.cancel(case_id, request.headers.get("x-review-run", ""))
+
+
+def finish(review, audit, run_id, packet, record=None, adapter=None):
     try:
         check_run(run_id, review, audit)
         draft = packet.handoff
@@ -187,31 +194,36 @@ def finish(review, audit, run_id, packet, record=None):
     except (Rejected, ValueError, KeyError):
         raise HTTPException(503, "EVIDENCE_INVALID") from None
     vision = audit.pop("vision")
-    view = HandoffView(t02=receipt.model_dump(exclude={"run_id"}), plan=plan, proof=proof, extraction=extraction, vision=vision["report"],
+    sheets = list(render(packet, draft)[:2]) if audit["model_mode"] == "live_model" else None
+    view = HandoffView(mode=audit["model_mode"], sheets=sheets, t02=receipt.model_dump(exclude={"run_id"}), plan=plan, proof=proof, extraction=extraction, vision=vision["report"],
                        source_tag=review.source_tag, cache_key=cache_key(review), input_fingerprint=review.input_fingerprint,
                        draft_fingerprint=draft.draft_fingerprint, handoff=draft)
     try:
         with closing(sqlite3.connect(DATABASE, timeout=2)) as db, db:
-            db.execute("INSERT INTO t01_runs(run_id, result, audit_json) VALUES (?,?,?)",
+            def insert(sql, args):
+                if adapter:
+                    adapter.guard(run_id, review)
+                db.execute(sql, args)
+            insert("INSERT INTO t01_runs(run_id, result, audit_json) VALUES (?,?,?)",
                        (audit["run_id"], audit["result"], canonical_json(audit)))
             if draft:
-                db.execute("INSERT INTO evidence_runs(run_id,proof_json,decision_json,draft_json) VALUES (?,?,?,?)",
+                insert("INSERT INTO evidence_runs(run_id,proof_json,decision_json,draft_json) VALUES (?,?,?,?)",
                            (run_id, canonical_json(proof), canonical_json(packet.decision), canonical_json(draft)))
-                db.execute("""INSERT INTO action_runs(run_id,rule_version,config_sha256,total_cost,plan_json)
+                insert("""INSERT INTO action_runs(run_id,rule_version,config_sha256,total_cost,plan_json)
                               VALUES (?,?,?,?,?)""", (run_id, plan.rule_version, plan.config_sha256,
                                                       plan.total_cost, canonical_json(plan)))
                 ranking = plan.ranking
-                db.execute("""INSERT INTO ranking_runs(run_id,rule_version,config_sha256,candidate_hash,
+                insert("""INSERT INTO ranking_runs(run_id,rule_version,config_sha256,candidate_hash,
                               winner,reason,ranking_json) VALUES (?,?,?,?,?,?,?)""",
                            (run_id, ranking.rule_version, ranking.config_sha256, ranking.candidate_hash,
                             ranking.winner, ranking.reason, canonical_json(ranking)))
-                db.execute("""INSERT INTO t02_runs(run_id,reason,asked_count,fixture_calls,network_calls,receipt_json)
+                insert("""INSERT INTO t02_runs(run_id,reason,asked_count,fixture_calls,network_calls,receipt_json)
                               VALUES (?,?,?,?,?,?)""", (run_id, receipt.gate.reason, receipt.gate.asked_count,
                                                         receipt.fixture_calls, receipt.network_calls, canonical_json(receipt)))
-                db.execute("INSERT INTO t05_runs(run_id,status,reason,audit_json) VALUES (?,?,?,?)",
+                insert("INSERT INTO t05_runs(run_id,status,reason,audit_json) VALUES (?,?,?,?)",
                            (audit["run_id"], vision["report"]["status"], vision["report"]["reason"],
                             canonical_json(vision)))
-                db.execute("""INSERT INTO review_runs
+                insert("""INSERT INTO review_runs
                     (run_id, note_id, cutoff_utc, source_tag, model_mode, text_model_id, vision_model_id,
                      prompt_version, rule_version, data_snapshot, input_fingerprint, draft_fingerprint, state)
                     VALUES (:run_id,:note_id,:cutoff_utc,:source_tag,:model_mode,:text_model_id,:vision_model_id,

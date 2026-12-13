@@ -78,6 +78,15 @@ export interface Attachment {
   status: "not_verified" | "verified" | "unavailable";
 }
 
+export interface Attempt {
+  task: "T01" | "T05" | "T02" | "T03";
+  start_ms: number;
+  end_ms: number;
+  remaining_ms: number;
+  repair: boolean;
+  outcome: "RECEIVED" | "FORMAT_ERROR" | "MODEL_TIMEOUT" | "MODEL_FAILURE" | "MODEL_INVALID_OUTPUT_EXHAUSTED" | "CASE_SWITCH_CANCELLED";
+}
+
 export interface Attestation {
   note_id: number | string;
   cutoff_utc: string;
@@ -576,7 +585,10 @@ export interface StageEvent {
   evidence_refs: Array<string>;
   actions: Array<string>;
   fixture_calls: number;
-  network_calls: 0;
+  network_calls: number;
+  adapter?: "offline" | "online" | "local" | "missing_key";
+  attempts?: Array<Attempt>;
+  fallback?: string | null;
   ranking: Ranking | null;
   draft_fingerprint: string | null;
 }
@@ -595,7 +607,7 @@ export interface T02View {
   prompt_hash?: string | null;
   output_hash?: string | null;
   fixture_calls?: 0 | 1;
-  network_calls?: 0 | 1;
+  network_calls?: 0 | 1 | 2;
   sent?: 0;
   replies?: 0;
   candidates: Array<QuestionCandidate>;

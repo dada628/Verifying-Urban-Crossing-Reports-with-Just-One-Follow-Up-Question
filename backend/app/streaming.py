@@ -1,5 +1,7 @@
 """R18. Each pull advances one real step. No task precomputes later stages."""
+import asyncio
 import json
+from .model_adapter import Attempt, ModelAdapter
 import sqlite3
 from contextlib import closing
 from time import perf_counter
@@ -35,7 +37,10 @@ class StageEvent(Contract):
     evidence_refs: Ids
     actions: Ids
     fixture_calls: int = Field(ge=0, le=2)
-    network_calls: Literal[0]
+    network_calls: int = Field(ge=0, le=2)
+    adapter: Literal["offline", "online", "local", "missing_key"] = "offline"
+    attempts: list[Attempt] = Field(default_factory=list)
+    fallback: Id | None = None
     ranking: Ranking | None
     draft_fingerprint: Fingerprint | None
 
@@ -45,6 +50,12 @@ class StageEvent(Contract):
                 (self.status == "started") != bool(self.seq % 2) or
                 self.terminal != (self.status == "error" or self.seq == 12)):
             raise ValueError("BAD_SEQUENCE")
+        task = {4:"T01", 6:"T05", 10:"T02"}.get(self.seq)
+        if (self.network_calls != len(self.attempts) or
+                self.network_calls and (self.fixture_calls or self.adapter not in ("online", "local")) or
+                any(a.task != task or a.repair != bool(i) or a.end_ms < a.start_ms
+                    or (a.task == "T05" and a.remaining_ms > 3000) for i,a in enumerate(self.attempts))):
+            raise ValueError("BAD_ATTEMPTS")
         unknown = self.seq == 1 or (self.seq == 2 and self.status == "error")
         if any((v is None) != unknown for v in (self.cutoff_utc, self.source, self.input_fingerprint)):
             raise ValueError("BAD_SCOPE")
@@ -84,7 +95,22 @@ def wire(event):
 
 
 # Active subscriptions are local to the single workbench server. Completed runs live in SQLite.
-active = set()
+active = {}
+cancelled = set()
+
+
+def cancel(case_id, run):
+    adapter = active.get(run)
+    if not adapter or adapter.route != case_id or not adapter.cancel():
+        raise HTTPException(409, "RUN_NOT_ACTIVE")
+    cancelled.add(run)
+    return {"reason": "CASE_SWITCH_CANCELLED"}
+
+
+def release(run):
+    adapter = active.pop(run, None)
+    if adapter and adapter.cancel():
+        cancelled.add(run)
 
 
 async def respond(request, case_id, path, load, finish):
@@ -94,6 +120,8 @@ async def respond(request, case_id, path, load, finish):
         raise HTTPException(400, "INVALID_RUN")
     headers = {"Cache-Control": "private, no-store, no-transform", "X-Accel-Buffering": "no",
                "X-Review-Run": run}
+    if run in cancelled:
+        raise HTTPException(409, "CASE_SWITCH_CANCELLED")
     if run in active:
         raise HTTPException(409, "RUN_ACTIVE")
     try:
@@ -111,16 +139,27 @@ async def respond(request, case_id, path, load, finish):
     if cursor:
         raise HTTPException(409, "RUN_INCOMPLETE")
 
+    adapter = ModelAdapter(case_id)
+
     async def produce():
         audit, events = {}, []
         scope = dict(cutoff_utc=None, source=None, input_fingerprint=None)
 
         def frame(status, reason, *, refs=(), actions=(), calls=0, rank=None, draft=None):
+            attempts = adapter.receipts() if status != "started" and stage in ("T01","T05","rank") else []
+            fail = "MODEL_KEY_MISSING" if adapter.missing else None
+            if stage == "T01" and status == "blocked":
+                fail = audit.get("error")
+            if stage == "T05" and status == "blocked":
+                fail = audit["vision"].get("fallback_code")
+            if stage == "rank" and status == "completed" and not audit["t02"]["candidates"]:
+                fail = next((c["code"] for c in audit["t02"]["checks"]), "NO_CANDIDATE")
             e = StageEvent(run_id=run, seq=len(events)+1, case_id=case_id, stage=stage,
                            status=status, reason=reason, terminal=status == "error" or len(events) == 11,
                            elapsed_ms=0.0 if status == "started" else round((perf_counter()-start)*1000, 3),
                            evidence_refs=list(dict.fromkeys(refs)), actions=list(actions),
-                           fixture_calls=calls, network_calls=0, ranking=rank, draft_fingerprint=draft, **scope)
+                           fixture_calls=0 if adapter.live else calls, network_calls=len(attempts),
+                           adapter=adapter.mode, attempts=attempts, fallback=fail, ranking=rank, draft_fingerprint=draft, **scope)
             events.append(e)
             return wire(e)
 
@@ -134,10 +173,15 @@ async def respond(request, case_id, path, load, finish):
                     review, version = await run_in_threadpool(load, case_id)
                     scope.update(cutoff_utc=review.cutoff_utc, source=review.source_tag.value,
                                  input_fingerprint=review.input_fingerprint)
-                    steps = replay_steps(review, audit=audit, run_id=run, data_snapshot=version)
+                    adapter.scope = (run, review.note_id, review.cutoff_utc, review.input_fingerprint)
+                    steps = replay_steps(review, audit=audit, run_id=run, data_snapshot=version,
+                                         live_text=adapter.live, live_vision=adapter.live, live_t02=adapter.live)
                     yield frame("completed", "FROZEN")
                     continue
-                result = await run_in_threadpool(next, steps)
+                adapter.guard(run, review)
+                adapter.begin(stage)
+                result = await asyncio.to_thread(adapter.advance, steps)
+                adapter.guard(run, review)
                 if await request.is_disconnected():
                     return
                 if stage == "T01":
@@ -165,21 +209,31 @@ async def respond(request, case_id, path, load, finish):
                     if await request.is_disconnected():
                         return
                     # Only this step writes. The terminal receipt and all seven audit tables commit together.
-                    await run_in_threadpool(finish, review, audit, run, result,
-                                            lambda db, view: save(db, case_id, events, view))
+                    def archive(db, view):
+                        adapter.guard(run, review)
+                        save(db, case_id, events, view)
+                        with adapter.lock:
+                            adapter.guard(run, review)
+                            db.commit()
+                            adapter.committed = True
+
+                    audit["adapter_mode"] = adapter.mode
+                    await asyncio.to_thread(finish, review, audit, run, result, archive, adapter)
                     yield final
         except Exception as exc:
             if len(events) == 12:
                 events.pop()
             code = "AUDIT_UNAVAILABLE" if isinstance(exc, sqlite3.Error) else "ASSESSMENT_FAILED"
+            if adapter.cancelled.is_set():
+                code = "CASE_SWITCH_CANCELLED"
             if isinstance(exc, HTTPException) and exc.detail in ("SNAPSHOT_MISSING", "SNAPSHOT_INVALID",
                                                                "EVIDENCE_INVALID", "AUDIT_UNAVAILABLE"):
                 code = exc.detail
             yield frame("error", code)
         finally:
-            active.discard(run)
+            release(run)
 
-    active.add(run)
+    active[run] = adapter
     return RunResponse(run, produce(), media_type="text/event-stream", headers=headers)
 
 
@@ -193,4 +247,4 @@ class RunResponse(StreamingResponse):
         try:
             await super().__call__(scope, receive, send)
         finally:
-            active.discard(self.run)
+            release(self.run)
