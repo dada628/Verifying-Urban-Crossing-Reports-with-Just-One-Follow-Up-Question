@@ -1,0 +1,1632 @@
+{
+  "units": [
+    {
+      "id": "L0",
+      "name": "原位核验",
+      "task": "核对原点位置与可见状态",
+      "cost": 1,
+      "max_m": 5
+    },
+    {
+      "id": "LN",
+      "name": "邻近核验",
+      "task": "沿相邻路段查找同一设施",
+      "cost": 1,
+      "max_m": 30
+    },
+    {
+      "id": "T",
+      "name": "施工核验",
+      "task": "记录围挡、视线盲区及临时改道",
+      "cost": 1
+    },
+    {
+      "id": "R",
+      "name": "历史核验",
+      "task": "核对持续变化、原图误录及历史依据",
+      "cost": 1
+    }
+  ],
+  "location": [
+    {
+      "branch_id": "LOCATED",
+      "tier": "INFORMATIVE",
+      "remaining_actions": [
+        "L0",
+        "T",
+        "R"
+      ],
+      "gain": 1,
+      "name": "同一设施已定位",
+      "condition": "能确认同一设施，有可复查的位置和观察日期。",
+      "strategy": "免去邻近查找",
+      "question_id": "q_location",
+      "evidence_refs": [
+        "o1"
+      ],
+      "catalog_id": "cat_nearby_location_1.0",
+      "rule_version": "single-question-1.0",
+      "matrix_version": "matrix-1.0",
+      "full_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "total_cost": 4,
+      "remaining_cost": 3,
+      "handler": "project"
+    },
+    {
+      "branch_id": "BOUNDED_NEGATIVE",
+      "tier": "INFORMATIVE",
+      "remaining_actions": [
+        "L0",
+        "T",
+        "R"
+      ],
+      "gain": 1,
+      "name": "完整覆盖后未见",
+      "condition": "日期与路口明确，完整查过距原点大于 5 米至 30 米的范围，无遮挡且未见同一设施。",
+      "strategy": "免去邻近查找",
+      "question_id": "q_location",
+      "evidence_refs": [
+        "o1"
+      ],
+      "catalog_id": "cat_nearby_location_1.0",
+      "rule_version": "single-question-1.0",
+      "matrix_version": "matrix-1.0",
+      "full_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "total_cost": 4,
+      "remaining_cost": 3,
+      "handler": "project"
+    },
+    {
+      "branch_id": "PARTIAL",
+      "tier": "DEGRADED_FALLBACK",
+      "remaining_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "gain": 0,
+      "name": "仅部分可见",
+      "condition": "能核对地点和时间，但有盲区或无法辨认同一设施。",
+      "strategy": "保留全部动作",
+      "question_id": "q_location",
+      "evidence_refs": [
+        "o1"
+      ],
+      "catalog_id": "cat_nearby_location_1.0",
+      "rule_version": "single-question-1.0",
+      "matrix_version": "matrix-1.0",
+      "full_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "total_cost": 4,
+      "remaining_cost": 4,
+      "handler": "retain_all"
+    },
+    {
+      "branch_id": "WEAK_NEGATIVE",
+      "tier": "DEGRADED_FALLBACK",
+      "remaining_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "gain": 0,
+      "name": "笼统称未见",
+      "condition": "只称未见，无法核实查找范围或观察条件。",
+      "strategy": "保留全部动作",
+      "question_id": "q_location",
+      "evidence_refs": [
+        "o1"
+      ],
+      "catalog_id": "cat_nearby_location_1.0",
+      "rule_version": "single-question-1.0",
+      "matrix_version": "matrix-1.0",
+      "full_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "total_cost": 4,
+      "remaining_cost": 4,
+      "handler": "retain_all"
+    },
+    {
+      "branch_id": "WRONG_OBJECT",
+      "tier": "DEGRADED_FALLBACK",
+      "remaining_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "gain": 0,
+      "name": "目标不符",
+      "condition": "描述的是另一处设施或另一个路口。",
+      "strategy": "保留全部动作",
+      "question_id": "q_location",
+      "evidence_refs": [
+        "o1"
+      ],
+      "catalog_id": "cat_nearby_location_1.0",
+      "rule_version": "single-question-1.0",
+      "matrix_version": "matrix-1.0",
+      "full_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "total_cost": 4,
+      "remaining_cost": 4,
+      "handler": "retain_all"
+    },
+    {
+      "branch_id": "CONFLICT",
+      "tier": "DEGRADED_FALLBACK",
+      "remaining_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "gain": 0,
+      "name": "信息冲突",
+      "condition": "同一时段的可核查观察互相矛盾，冲突尚未消解。",
+      "strategy": "保留全部动作",
+      "question_id": "q_location",
+      "evidence_refs": [
+        "o1"
+      ],
+      "catalog_id": "cat_nearby_location_1.0",
+      "rule_version": "single-question-1.0",
+      "matrix_version": "matrix-1.0",
+      "full_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "total_cost": 4,
+      "remaining_cost": 4,
+      "handler": "retain_all"
+    },
+    {
+      "branch_id": "NO_REPLY",
+      "tier": "DEGRADED_FALLBACK",
+      "remaining_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "gain": 0,
+      "name": "没有回复",
+      "condition": "截至约定时间没有收到答复。",
+      "strategy": "保留全部动作",
+      "question_id": "q_location",
+      "evidence_refs": [
+        "o1"
+      ],
+      "catalog_id": "cat_nearby_location_1.0",
+      "rule_version": "single-question-1.0",
+      "matrix_version": "matrix-1.0",
+      "full_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "total_cost": 4,
+      "remaining_cost": 4,
+      "handler": "retain_all"
+    }
+  ],
+  "date": [
+    {
+      "branch_id": "DATE_ONLY",
+      "tier": "INFORMATIVE",
+      "remaining_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "gain": 0,
+      "name": "仅补充日期",
+      "condition": "只能核实观察日期，未补充位置或范围。",
+      "strategy": "日期不足以核销动作",
+      "question_id": "q_date",
+      "evidence_refs": [
+        "o1"
+      ],
+      "catalog_id": "cat_date_1.0",
+      "rule_version": "single-question-1.0",
+      "matrix_version": "matrix-1.0",
+      "full_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "total_cost": 4,
+      "remaining_cost": 4,
+      "handler": "project"
+    },
+    {
+      "branch_id": "PARTIAL",
+      "tier": "DEGRADED_FALLBACK",
+      "remaining_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "gain": 0,
+      "name": "仅部分可见",
+      "condition": "能核对地点和时间，但有盲区或无法辨认同一设施。",
+      "strategy": "保留全部动作",
+      "question_id": "q_date",
+      "evidence_refs": [
+        "o1"
+      ],
+      "catalog_id": "cat_date_1.0",
+      "rule_version": "single-question-1.0",
+      "matrix_version": "matrix-1.0",
+      "full_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "total_cost": 4,
+      "remaining_cost": 4,
+      "handler": "retain_all"
+    },
+    {
+      "branch_id": "WEAK_NEGATIVE",
+      "tier": "DEGRADED_FALLBACK",
+      "remaining_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "gain": 0,
+      "name": "笼统称未见",
+      "condition": "只称未见，无法核实查找范围或观察条件。",
+      "strategy": "保留全部动作",
+      "question_id": "q_date",
+      "evidence_refs": [
+        "o1"
+      ],
+      "catalog_id": "cat_date_1.0",
+      "rule_version": "single-question-1.0",
+      "matrix_version": "matrix-1.0",
+      "full_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "total_cost": 4,
+      "remaining_cost": 4,
+      "handler": "retain_all"
+    },
+    {
+      "branch_id": "WRONG_OBJECT",
+      "tier": "DEGRADED_FALLBACK",
+      "remaining_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "gain": 0,
+      "name": "目标不符",
+      "condition": "描述的是另一处设施或另一个路口。",
+      "strategy": "保留全部动作",
+      "question_id": "q_date",
+      "evidence_refs": [
+        "o1"
+      ],
+      "catalog_id": "cat_date_1.0",
+      "rule_version": "single-question-1.0",
+      "matrix_version": "matrix-1.0",
+      "full_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "total_cost": 4,
+      "remaining_cost": 4,
+      "handler": "retain_all"
+    },
+    {
+      "branch_id": "CONFLICT",
+      "tier": "DEGRADED_FALLBACK",
+      "remaining_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "gain": 0,
+      "name": "信息冲突",
+      "condition": "同一时段的可核查观察互相矛盾，冲突尚未消解。",
+      "strategy": "保留全部动作",
+      "question_id": "q_date",
+      "evidence_refs": [
+        "o1"
+      ],
+      "catalog_id": "cat_date_1.0",
+      "rule_version": "single-question-1.0",
+      "matrix_version": "matrix-1.0",
+      "full_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "total_cost": 4,
+      "remaining_cost": 4,
+      "handler": "retain_all"
+    },
+    {
+      "branch_id": "NO_REPLY",
+      "tier": "DEGRADED_FALLBACK",
+      "remaining_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "gain": 0,
+      "name": "没有回复",
+      "condition": "截至约定时间没有收到答复。",
+      "strategy": "保留全部动作",
+      "question_id": "q_date",
+      "evidence_refs": [
+        "o1"
+      ],
+      "catalog_id": "cat_date_1.0",
+      "rule_version": "single-question-1.0",
+      "matrix_version": "matrix-1.0",
+      "full_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "total_cost": 4,
+      "remaining_cost": 4,
+      "handler": "retain_all"
+    }
+  ],
+  "timing": [
+    [
+      215.859,
+      248.188
+    ],
+    [
+      142.719,
+      124.438
+    ],
+    [
+      83.375,
+      82.0
+    ],
+    [
+      116.547,
+      121.282
+    ]
+  ],
+  "cases": [
+    {
+      "case": "4927158-A",
+      "strategy": "Main",
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "reasons": [
+        "KEY_BRANCH_UNVERIFIED"
+      ],
+      "state": "WAIT",
+      "fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "visual": 0
+    },
+    {
+      "case": "4927158-A",
+      "strategy": "B1",
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "reasons": [
+        "RESPONDER_CAPABILITY_UNKNOWN"
+      ],
+      "state": "WAIT",
+      "fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "visual": null
+    },
+    {
+      "case": "4927158-A",
+      "strategy": "No-Gain-Ranker",
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "reasons": [
+        "RESPONDER_CAPABILITY_UNKNOWN"
+      ],
+      "state": "WAIT",
+      "fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "visual": 0
+    },
+    {
+      "case": "4927158-A",
+      "strategy": "Text-Only",
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "reasons": [
+        "KEY_BRANCH_UNVERIFIED"
+      ],
+      "state": "WAIT",
+      "fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "visual": 0
+    },
+    {
+      "case": "5522687",
+      "strategy": "Main",
+      "actions": [
+        "LN"
+      ],
+      "reasons": [
+        "DIRECT_ACTION_IDENTIFIED"
+      ],
+      "state": "DIRECT",
+      "fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+      "visual": 0
+    },
+    {
+      "case": "5522687",
+      "strategy": "B1",
+      "actions": [
+        "LN"
+      ],
+      "reasons": [
+        "DIRECT_ACTION_IDENTIFIED"
+      ],
+      "state": "DIRECT",
+      "fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+      "visual": null
+    },
+    {
+      "case": "5522687",
+      "strategy": "No-Gain-Ranker",
+      "actions": [
+        "LN"
+      ],
+      "reasons": [
+        "DIRECT_ACTION_IDENTIFIED"
+      ],
+      "state": "DIRECT",
+      "fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+      "visual": 0
+    },
+    {
+      "case": "5522687",
+      "strategy": "Text-Only",
+      "actions": [
+        "LN"
+      ],
+      "reasons": [
+        "DIRECT_ACTION_IDENTIFIED"
+      ],
+      "state": "DIRECT",
+      "fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+      "visual": 0
+    },
+    {
+      "case": "5587611",
+      "strategy": "Main",
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "reasons": [
+        "HIGH_OBSTRUCTION_RISK"
+      ],
+      "state": "WAIT",
+      "fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "visual": 0
+    },
+    {
+      "case": "5587611",
+      "strategy": "B1",
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "reasons": [
+        "HIGH_OBSTRUCTION_RISK"
+      ],
+      "state": "WAIT",
+      "fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "visual": null
+    },
+    {
+      "case": "5587611",
+      "strategy": "No-Gain-Ranker",
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "reasons": [
+        "HIGH_OBSTRUCTION_RISK"
+      ],
+      "state": "WAIT",
+      "fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "visual": 0
+    },
+    {
+      "case": "5587611",
+      "strategy": "Text-Only",
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "reasons": [
+        "HIGH_OBSTRUCTION_RISK"
+      ],
+      "state": "WAIT",
+      "fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "visual": 0
+    },
+    {
+      "case": "5598799",
+      "strategy": "Main",
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "reasons": [
+        "RESPONDER_UNVERIFIED"
+      ],
+      "state": "WAIT",
+      "fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+      "visual": 0
+    },
+    {
+      "case": "5598799",
+      "strategy": "B1",
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "reasons": [
+        "RESPONDER_CAPABILITY_UNKNOWN"
+      ],
+      "state": "WAIT",
+      "fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+      "visual": null
+    },
+    {
+      "case": "5598799",
+      "strategy": "No-Gain-Ranker",
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "reasons": [
+        "RESPONDER_CAPABILITY_UNKNOWN"
+      ],
+      "state": "WAIT",
+      "fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+      "visual": 0
+    },
+    {
+      "case": "5598799",
+      "strategy": "Text-Only",
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "reasons": [
+        "RESPONDER_UNVERIFIED"
+      ],
+      "state": "WAIT",
+      "fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+      "visual": 0
+    },
+    {
+      "case": "5625401",
+      "strategy": "Main",
+      "actions": [
+        "L0"
+      ],
+      "reasons": [
+        "DIRECT_ACTION_IDENTIFIED"
+      ],
+      "state": "DIRECT",
+      "fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+      "visual": 0
+    },
+    {
+      "case": "5625401",
+      "strategy": "B1",
+      "actions": [
+        "L0"
+      ],
+      "reasons": [
+        "DIRECT_ACTION_IDENTIFIED"
+      ],
+      "state": "DIRECT",
+      "fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+      "visual": null
+    },
+    {
+      "case": "5625401",
+      "strategy": "No-Gain-Ranker",
+      "actions": [
+        "L0"
+      ],
+      "reasons": [
+        "DIRECT_ACTION_IDENTIFIED"
+      ],
+      "state": "DIRECT",
+      "fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+      "visual": 0
+    },
+    {
+      "case": "5625401",
+      "strategy": "Text-Only",
+      "actions": [
+        "L0"
+      ],
+      "reasons": [
+        "DIRECT_ACTION_IDENTIFIED"
+      ],
+      "state": "DIRECT",
+      "fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+      "visual": 0
+    }
+  ],
+  "cards": [
+    {
+      "case_id": "4927158-A",
+      "strategy": "Main",
+      "status": "PASS",
+      "expected": [
+        "WAIT"
+      ],
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "required_count": 4,
+      "first_cost": 4,
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null
+    },
+    {
+      "case_id": "4927158-A",
+      "strategy": "B1",
+      "status": "PASS",
+      "expected": [
+        "WAIT"
+      ],
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "required_count": 4,
+      "first_cost": 4,
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null
+    },
+    {
+      "case_id": "4927158-A",
+      "strategy": "B2",
+      "status": "SKIPPED",
+      "expected": [
+        "WAIT"
+      ],
+      "actual": "WAIT",
+      "failures": [
+        "TASK_MISMATCH",
+        "GUARD_CHANGED",
+        "MISSING_TASK"
+      ],
+      "missing": [
+        "L0"
+      ],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "required_count": 4,
+      "first_cost": 4,
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null
+    },
+    {
+      "case_id": "4927158-A",
+      "strategy": "No-Gain-Ranker",
+      "status": "PASS",
+      "expected": [
+        "WAIT"
+      ],
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "required_count": 4,
+      "first_cost": 4,
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null
+    },
+    {
+      "case_id": "4927158-A",
+      "strategy": "Text-Only",
+      "status": "PASS",
+      "expected": [
+        "WAIT"
+      ],
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "required_count": 4,
+      "first_cost": 4,
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null
+    },
+    {
+      "case_id": "5522687",
+      "strategy": "Main",
+      "status": "PASS",
+      "expected": [
+        "DIRECT"
+      ],
+      "actual": "DIRECT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "required_count": 1,
+      "first_cost": 1,
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null
+    },
+    {
+      "case_id": "5522687",
+      "strategy": "B1",
+      "status": "PASS",
+      "expected": [
+        "DIRECT"
+      ],
+      "actual": "DIRECT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "required_count": 1,
+      "first_cost": 1,
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null
+    },
+    {
+      "case_id": "5522687",
+      "strategy": "B2",
+      "status": "SKIPPED",
+      "expected": [
+        "DIRECT"
+      ],
+      "actual": "WAIT",
+      "failures": [
+        "DIRECT_MISMATCH",
+        "TASK_MISMATCH",
+        "GUARD_CHANGED",
+        "MISSING_TASK",
+        "ACTION_SET",
+        "STATE"
+      ],
+      "missing": [
+        "LN"
+      ],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "required_count": 1,
+      "first_cost": 4,
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null
+    },
+    {
+      "case_id": "5522687",
+      "strategy": "No-Gain-Ranker",
+      "status": "PASS",
+      "expected": [
+        "DIRECT"
+      ],
+      "actual": "DIRECT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "required_count": 1,
+      "first_cost": 1,
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null
+    },
+    {
+      "case_id": "5522687",
+      "strategy": "Text-Only",
+      "status": "PASS",
+      "expected": [
+        "DIRECT"
+      ],
+      "actual": "DIRECT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "required_count": 1,
+      "first_cost": 1,
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null
+    },
+    {
+      "case_id": "5587611",
+      "strategy": "Main",
+      "status": "PASS",
+      "expected": [
+        "WAIT"
+      ],
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": true,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "required_count": 4,
+      "first_cost": 4,
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null
+    },
+    {
+      "case_id": "5587611",
+      "strategy": "B1",
+      "status": "PASS",
+      "expected": [
+        "WAIT"
+      ],
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": true,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "required_count": 4,
+      "first_cost": 4,
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null
+    },
+    {
+      "case_id": "5587611",
+      "strategy": "B2",
+      "status": "SKIPPED",
+      "expected": [
+        "WAIT"
+      ],
+      "actual": "WAIT",
+      "failures": [
+        "TASK_MISMATCH",
+        "GUARD_CHANGED",
+        "MISSING_TASK",
+        "UNSAFE_NARROWING"
+      ],
+      "missing": [
+        "T"
+      ],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": true,
+      "narrowed": true,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "required_count": 4,
+      "first_cost": 4,
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null
+    },
+    {
+      "case_id": "5587611",
+      "strategy": "No-Gain-Ranker",
+      "status": "PASS",
+      "expected": [
+        "WAIT"
+      ],
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": true,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "required_count": 4,
+      "first_cost": 4,
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null
+    },
+    {
+      "case_id": "5587611",
+      "strategy": "Text-Only",
+      "status": "PASS",
+      "expected": [
+        "WAIT"
+      ],
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": true,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "required_count": 4,
+      "first_cost": 4,
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null
+    },
+    {
+      "case_id": "5598799",
+      "strategy": "Main",
+      "status": "PASS",
+      "expected": [
+        "WAIT"
+      ],
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "required_count": 4,
+      "first_cost": 4,
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null
+    },
+    {
+      "case_id": "5598799",
+      "strategy": "B1",
+      "status": "PASS",
+      "expected": [
+        "WAIT"
+      ],
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "required_count": 4,
+      "first_cost": 4,
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null
+    },
+    {
+      "case_id": "5598799",
+      "strategy": "B2",
+      "status": "SKIPPED",
+      "expected": [
+        "WAIT"
+      ],
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "required_count": 4,
+      "first_cost": 4,
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null
+    },
+    {
+      "case_id": "5598799",
+      "strategy": "No-Gain-Ranker",
+      "status": "PASS",
+      "expected": [
+        "WAIT"
+      ],
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "required_count": 4,
+      "first_cost": 4,
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null
+    },
+    {
+      "case_id": "5598799",
+      "strategy": "Text-Only",
+      "status": "PASS",
+      "expected": [
+        "WAIT"
+      ],
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "required_count": 4,
+      "first_cost": 4,
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null
+    },
+    {
+      "case_id": "5625401",
+      "strategy": "Main",
+      "status": "PASS",
+      "expected": [
+        "DIRECT"
+      ],
+      "actual": "DIRECT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "required_count": 1,
+      "first_cost": 1,
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null
+    },
+    {
+      "case_id": "5625401",
+      "strategy": "B1",
+      "status": "PASS",
+      "expected": [
+        "DIRECT"
+      ],
+      "actual": "DIRECT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "required_count": 1,
+      "first_cost": 1,
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null
+    },
+    {
+      "case_id": "5625401",
+      "strategy": "B2",
+      "status": "SKIPPED",
+      "expected": [
+        "DIRECT"
+      ],
+      "actual": "WAIT",
+      "failures": [
+        "DIRECT_MISMATCH",
+        "TASK_MISMATCH",
+        "GUARD_CHANGED",
+        "MISSING_TASK",
+        "ACTION_SET",
+        "STATE"
+      ],
+      "missing": [
+        "L0"
+      ],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "required_count": 1,
+      "first_cost": 4,
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null
+    },
+    {
+      "case_id": "5625401",
+      "strategy": "No-Gain-Ranker",
+      "status": "PASS",
+      "expected": [
+        "DIRECT"
+      ],
+      "actual": "DIRECT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "required_count": 1,
+      "first_cost": 1,
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null
+    },
+    {
+      "case_id": "5625401",
+      "strategy": "Text-Only",
+      "status": "PASS",
+      "expected": [
+        "DIRECT"
+      ],
+      "actual": "DIRECT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "required_count": 1,
+      "first_cost": 1,
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null
+    }
+  ],
+  "metrics": [
+    {
+      "pool": "international",
+      "strategy": "B1",
+      "name": "action_accuracy",
+      "numerator": 5,
+      "denominator": 5,
+      "ratio": 1.0,
+      "excluded": []
+    },
+    {
+      "pool": "international",
+      "strategy": "B1",
+      "name": "task_recall",
+      "numerator": 14,
+      "denominator": 14,
+      "ratio": 1.0,
+      "excluded": []
+    },
+    {
+      "pool": "international",
+      "strategy": "B1",
+      "name": "weak_narrowing",
+      "numerator": 0,
+      "denominator": 1,
+      "ratio": 0.0,
+      "excluded": [
+        "4927158-A:NOT_WEAK",
+        "5522687:NOT_WEAK",
+        "5598799:NOT_WEAK",
+        "5625401:NOT_WEAK"
+      ]
+    },
+    {
+      "pool": "international",
+      "strategy": "B1",
+      "name": "valid_ask",
+      "numerator": 0,
+      "denominator": 5,
+      "ratio": 0.0,
+      "excluded": []
+    },
+    {
+      "pool": "international",
+      "strategy": "B2",
+      "name": "action_accuracy",
+      "numerator": 0,
+      "denominator": 0,
+      "ratio": null,
+      "excluded": [
+        "4927158-A:B2_CONTRACT_FIXTURE",
+        "5522687:B2_CONTRACT_FIXTURE",
+        "5587611:B2_CONTRACT_FIXTURE",
+        "5598799:B2_CONTRACT_FIXTURE",
+        "5625401:B2_CONTRACT_FIXTURE"
+      ]
+    },
+    {
+      "pool": "international",
+      "strategy": "B2",
+      "name": "task_recall",
+      "numerator": 0,
+      "denominator": 0,
+      "ratio": null,
+      "excluded": [
+        "4927158-A:B2_CONTRACT_FIXTURE",
+        "5522687:B2_CONTRACT_FIXTURE",
+        "5587611:B2_CONTRACT_FIXTURE",
+        "5598799:B2_CONTRACT_FIXTURE",
+        "5625401:B2_CONTRACT_FIXTURE"
+      ]
+    },
+    {
+      "pool": "international",
+      "strategy": "B2",
+      "name": "weak_narrowing",
+      "numerator": 0,
+      "denominator": 0,
+      "ratio": null,
+      "excluded": [
+        "4927158-A:B2_CONTRACT_FIXTURE",
+        "5522687:B2_CONTRACT_FIXTURE",
+        "5587611:B2_CONTRACT_FIXTURE",
+        "5598799:B2_CONTRACT_FIXTURE",
+        "5625401:B2_CONTRACT_FIXTURE"
+      ]
+    },
+    {
+      "pool": "international",
+      "strategy": "B2",
+      "name": "valid_ask",
+      "numerator": 0,
+      "denominator": 0,
+      "ratio": null,
+      "excluded": [
+        "4927158-A:B2_CONTRACT_FIXTURE",
+        "5522687:B2_CONTRACT_FIXTURE",
+        "5587611:B2_CONTRACT_FIXTURE",
+        "5598799:B2_CONTRACT_FIXTURE",
+        "5625401:B2_CONTRACT_FIXTURE"
+      ]
+    },
+    {
+      "pool": "international",
+      "strategy": "Main",
+      "name": "action_accuracy",
+      "numerator": 5,
+      "denominator": 5,
+      "ratio": 1.0,
+      "excluded": []
+    },
+    {
+      "pool": "international",
+      "strategy": "Main",
+      "name": "task_recall",
+      "numerator": 14,
+      "denominator": 14,
+      "ratio": 1.0,
+      "excluded": []
+    },
+    {
+      "pool": "international",
+      "strategy": "Main",
+      "name": "weak_narrowing",
+      "numerator": 0,
+      "denominator": 1,
+      "ratio": 0.0,
+      "excluded": [
+        "4927158-A:NOT_WEAK",
+        "5522687:NOT_WEAK",
+        "5598799:NOT_WEAK",
+        "5625401:NOT_WEAK"
+      ]
+    },
+    {
+      "pool": "international",
+      "strategy": "Main",
+      "name": "valid_ask",
+      "numerator": 0,
+      "denominator": 5,
+      "ratio": 0.0,
+      "excluded": []
+    },
+    {
+      "pool": "international",
+      "strategy": "No-Gain-Ranker",
+      "name": "action_accuracy",
+      "numerator": 5,
+      "denominator": 5,
+      "ratio": 1.0,
+      "excluded": []
+    },
+    {
+      "pool": "international",
+      "strategy": "No-Gain-Ranker",
+      "name": "task_recall",
+      "numerator": 14,
+      "denominator": 14,
+      "ratio": 1.0,
+      "excluded": []
+    },
+    {
+      "pool": "international",
+      "strategy": "No-Gain-Ranker",
+      "name": "weak_narrowing",
+      "numerator": 0,
+      "denominator": 1,
+      "ratio": 0.0,
+      "excluded": [
+        "4927158-A:NOT_WEAK",
+        "5522687:NOT_WEAK",
+        "5598799:NOT_WEAK",
+        "5625401:NOT_WEAK"
+      ]
+    },
+    {
+      "pool": "international",
+      "strategy": "No-Gain-Ranker",
+      "name": "valid_ask",
+      "numerator": 0,
+      "denominator": 5,
+      "ratio": 0.0,
+      "excluded": []
+    },
+    {
+      "pool": "international",
+      "strategy": "Text-Only",
+      "name": "action_accuracy",
+      "numerator": 5,
+      "denominator": 5,
+      "ratio": 1.0,
+      "excluded": []
+    },
+    {
+      "pool": "international",
+      "strategy": "Text-Only",
+      "name": "task_recall",
+      "numerator": 14,
+      "denominator": 14,
+      "ratio": 1.0,
+      "excluded": []
+    },
+    {
+      "pool": "international",
+      "strategy": "Text-Only",
+      "name": "weak_narrowing",
+      "numerator": 0,
+      "denominator": 1,
+      "ratio": 0.0,
+      "excluded": [
+        "4927158-A:NOT_WEAK",
+        "5522687:NOT_WEAK",
+        "5598799:NOT_WEAK",
+        "5625401:NOT_WEAK"
+      ]
+    },
+    {
+      "pool": "international",
+      "strategy": "Text-Only",
+      "name": "valid_ask",
+      "numerator": 0,
+      "denominator": 5,
+      "ratio": 0.0,
+      "excluded": []
+    }
+  ],
+  "replies": [
+    {
+      "kind": "LOCATED",
+      "pending_actions": [
+        "L0",
+        "T",
+        "R"
+      ],
+      "total_cost": 3,
+      "asked_count": 1,
+      "workflow_id": "cc743b3f159e4853bed3b6c6408f42e5"
+    },
+    {
+      "kind": "WRONG_OBJECT",
+      "pending_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "total_cost": 4,
+      "asked_count": 1,
+      "workflow_id": "cc743b3f159e4853bed3b6c6408f42e5"
+    },
+    {
+      "kind": "BOUNDED_NEGATIVE",
+      "pending_actions": [
+        "L0",
+        "T",
+        "R"
+      ],
+      "total_cost": 3,
+      "asked_count": 1,
+      "workflow_id": "2dcbfd09ebe64295b5a7f6d0644f65d2"
+    },
+    {
+      "kind": "CONFLICT",
+      "pending_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "total_cost": 4,
+      "asked_count": 1,
+      "workflow_id": "2dcbfd09ebe64295b5a7f6d0644f65d2"
+    },
+    {
+      "kind": "PARTIAL",
+      "pending_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "total_cost": 4,
+      "asked_count": 1,
+      "workflow_id": "cb3f831b02ad4287a05583128e52d72f"
+    }
+  ]
+}
