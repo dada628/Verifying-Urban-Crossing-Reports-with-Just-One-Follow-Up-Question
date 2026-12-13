@@ -85,8 +85,16 @@ def verify(root):
                 wanted.extend([v["summary"],v["visible_at_utc"],v["cue_id"]])
             assert not [t for t in wanted if not t or t not in md],name
             assert not any(k in md+json.dumps(x) for k in ["session_id","prompt_hash","workflow_id","audit_hash","lock_id","Cookie","api_key"])
+            # The actual A hash starts with beb2. Verify each complete digest independently
+            # before removing just those two metadata lines from the legacy leak scan.
+            leak_scan=md
+            if "    input_fingerprint = " in md:
+                for field,value in (("input_fingerprint",fp),("draft_fingerprint",digest(a))):
+                    line=f"    {field} = {value}\n"
+                    assert md.count(line)==1 and md.count("    "+field+" = ")==1
+                    leak_scan=leak_scan.replace(line,"")
             if name=="A":
-                assert all(k not in md for k in ["Cringle","东北侧","b2"])
+                assert all(k not in leak_scan for k in ["Cringle","东北侧","b2"])
             if name=="B":
                 assert "Cringle Street" in h["target"] and "b1" not in h["evidence"]
             if name=="withdrawn":
