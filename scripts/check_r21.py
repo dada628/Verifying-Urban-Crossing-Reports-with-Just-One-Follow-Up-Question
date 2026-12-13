@@ -95,7 +95,9 @@ def check(out):
         assert card["status"]==("PASS" if ok else "FAIL") and card["missing"]==missing
         assert card["actual"]==state and card["weak"]==weak and not card["invalid_ask"]
         assert card["leak"]==leak and card["unsupported"]==unsupported
-        group.append((state,int(ok),weak,int(weak and bool(missing)),unsupported,leak))
+        assert card["required_count"]==len(ref["required"]) and card["first_cost"]==run["total_cost"]
+        assert card["reply_event"] is None and card["reply_correct"] is None
+        group.append((state,int(ok),weak,int(weak and bool(missing)),unsupported,leak,len(ref["required"]),len(missing)))
     assert len(parts)==len(all_ids)==45
     for key in inputs:
         base=parts[key,"Main"]
@@ -110,7 +112,8 @@ def check(out):
         tally=lambda s:sum(row[0]==s for row in g)
         good=lambda s:sum(row[1] for row in g if row[0]==s)
         column=lambda k:sum(row[k] for row in g)
-        stats[key]={"action_accuracy":(column(1),n),"unsupported_count":(column(4),n),
+        stats[key]={"task_recall":(column(6)-column(7),column(6)),"ask_precision":(tally("ASK"),tally("ASK")),
+            "action_accuracy":(column(1),n),"unsupported_count":(column(4),n),
             "scope_leak_count":(column(5),n),"weak_narrowing":(column(3),column(2)),
             "invalid_ask":(tally("ASK")-good("ASK"),tally("ASK")),"valid_ask":(good("ASK"),n),
             "reasonable_wait":(good("WAIT"),n),"correct_direct":(good("DIRECT"),tally("DIRECT")),

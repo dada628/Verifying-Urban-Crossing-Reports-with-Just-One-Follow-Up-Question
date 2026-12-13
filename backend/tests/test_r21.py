@@ -151,3 +151,29 @@ def test_reject_hidden_action(suite):
     raw["recommendation"]="override"
     with pytest.raises(ValueError):
         StrategyResult.model_validate(raw)
+
+
+def test_reply_set_arithmetic_only(suite):
+    """Synthetic metric-unit test. No comments are read or added to any report."""
+    item,ref=suite[0]["5598799"]
+    base=score(item,ref,suite[1]["5598799"]["Main"])
+    cards=[base.model_copy(update={"reply_event":sha256_json("unit"),"strategy":name,
+        "reply_exclusion":"INCLUDED","reply_correct":name!="B1"}) for name in ROUTES]
+    result={(m.strategy,m.name):m for m in metrics(cards)}
+    assert result["B1","common_reply_accuracy"].ratio==0.0
+    assert result["Main","real_reply_accuracy"].ratio==1.0
+    cards[2].reply_event=sha256_json("different comment")
+    result={(m.strategy,m.name):m for m in metrics(cards)}
+    assert result["Main","common_reply_accuracy"].ratio is None
+    assert result["B2","real_reply_accuracy"].denominator==1
+
+
+def test_same_case_future_spec_and_text(suite):
+    item,ref=suite[0]["4927158-A"]
+    b,future=suite[0]["4927158-B"]
+    with pytest.raises(ValueError,match="REFERENCE_SCOPE"):
+        score(item,future,suite[1]["4927158-A"]["Main"])
+    body=b2_input(item.review)
+    body["snapshot"]["allowed_segments"]=b.review.model_dump(mode="json")["allowed_segments"]
+    with pytest.raises(ValueError,match="B2_INPUT_CONTAMINATION"):
+        b2_prompt(item.review,body)

@@ -140,7 +140,11 @@ class ScoreCard(Contract):
     ask: bool
     invalid_ask: bool
     denominator: Pool
+    required_count: int
+    first_cost: int
     reply_exclusion: str
+    reply_event: Fingerprint | None
+    reply_correct: bool | None
 
 
 class AblationDiff(Contract):

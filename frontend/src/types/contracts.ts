@@ -644,7 +644,11 @@ export interface ScoreCard {
   ask: boolean;
   invalid_ask: boolean;
   denominator: "international" | "chinese" | "synthetic" | "history";
+  required_count: number;
+  first_cost: number;
   reply_exclusion: string;
+  reply_event: string | null;
+  reply_correct: boolean | null;
 }
 
 export interface Segment {

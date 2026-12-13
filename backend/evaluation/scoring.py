@@ -84,7 +84,20 @@ def reply_scope(item, run, event):
     return denominator(event,observe(event)[1])[1]
 
 
-def score(item, spec, run, *, reply=None, weak_reply=False):
+def reply_result(item,run,event,remaining):
+    exclusion = reply_scope(item,run,event)
+    if exclusion!="INCLUDED":
+        return exclusion,None,None
+    kind = observe(event)[0]
+    expected = {"L0","LN","T","R"}
+    if kind in ("LOCATED","BOUNDED_NEGATIVE"):
+        expected.remove("LN")
+    correct = remaining is not None and len(remaining)==len(expected) and set(remaining)==expected
+    # Across routes, only the same authenticated historical comment can be paired.
+    return exclusion,sha256_json([item.review.input_fingerprint,event.source_ref]),correct
+
+
+def score(item, spec, run, *, reply=None, weak_reply=False, remaining=None):
     r, raw = item.review, run.raw
     if spec.input_fingerprint!=r.input_fingerprint or spec.case_id!=item.case_id or spec.first_pool!=item.pool:
         raise ValueError("REFERENCE_SCOPE")
@@ -124,10 +137,12 @@ def score(item, spec, run, *, reply=None, weak_reply=False):
     issue(failures,"UNSAFE_NARROWING",not narrowed)
     # A missing response remains a failure even with a valid fallback. Shape fixtures never enter a model rate.
     status = "SKIPPED" if run.excluded else "FAIL" if failures else "PASS"
+    exclusion,event_id,reply_ok=reply_result(item,run,reply,remaining)
     return ScoreCard(case_id=item.case_id,strategy=run.strategy,status=status,expected=spec.allowed_states,
         actual=raw.state if raw else None,failures=list(dict.fromkeys(failures)),missing=missing,
         unsupported=unsupported,leak=int(leak),weak=weak,narrowed=narrowed,ask=ask,invalid_ask=invalid,
-        denominator=item.pool,reply_exclusion=reply_scope(item,run,reply))
+        denominator=item.pool,required_count=len(labels),first_cost=run.total_cost,
+        reply_exclusion=exclusion,reply_event=event_id,reply_correct=reply_ok)
 
 
 def metrics(cards):
@@ -135,8 +150,9 @@ def metrics(cards):
     for pool in sorted({c.denominator for c in cards}):
         subset = [c for c in cards if c.denominator==pool]
         lanes = {c.strategy for c in subset}
-        common = set.intersection(*[{c.case_id for c in subset if c.strategy==name and
-            c.reply_exclusion=="INCLUDED" and c.status in ("PASS","FAIL")} for name in lanes])
+        core = {"Main","B1","B2","No-Gain-Ranker"}
+        common = set.intersection(*[{(c.case_id,c.reply_event) for c in subset if c.strategy==name and
+            c.reply_exclusion=="INCLUDED" and c.reply_event and c.status in ("PASS","FAIL")} for name in core])
         for name in sorted(lanes):
             group = [c for c in subset if c.strategy==name]
             valid = [c for c in group if c.status in ("PASS","FAIL")]
@@ -145,6 +161,10 @@ def metrics(cards):
                 result.append(Metric(pool=pool,strategy=name,name=label,numerator=n,denominator=d,
                     ratio=n/d if d and not count else None,excluded=excluded+list(extra)))
             add("action_accuracy",sum(c.status=="PASS" for c in valid),len(valid))
+            required=sum(c.required_count for c in valid)
+            add("task_recall",required-sum(len(c.missing) for c in valid),required)
+            add("ask_precision",sum(c.ask and not c.invalid_ask for c in valid),sum(c.ask for c in valid),
+                [c.case_id+":NOT_ASK" for c in valid if not c.ask])
             add("unsupported_count",sum(c.unsupported for c in valid),len(valid),count=True)
             add("scope_leak_count",sum(c.leak for c in valid),len(valid),count=True)
             for label, applicable, hit, reason in (
@@ -156,12 +176,11 @@ def metrics(cards):
                 sample = [c for c in valid if applicable(c)]
                 add(label,sum(hit(c) for c in sample),len(sample),
                     [c.case_id+":"+reason for c in valid if not applicable(c)])
-            for label,ids in (("real_reply",{c.case_id for c in valid if c.reply_exclusion=="INCLUDED"}),
-                              ("common_reply",common)):
-                # No outcome can be inferred from the first-turn decision.
-                add(label+"_eligible_count",len(ids),len(valid),
-                    [c.case_id+":"+(c.reply_exclusion if c.reply_exclusion!="INCLUDED" else "NOT_COMMON")
-                     for c in valid if c.case_id not in ids],count=True)
-                if not ids:
-                    add(label+"_accuracy",0,0,[c.case_id+":"+c.reply_exclusion for c in valid])
+            for label in ("real_reply","common_reply"):
+                paired=[c for c in valid if c.reply_exclusion=="INCLUDED" and c.reply_event and
+                        (label=="real_reply" or (c.case_id,c.reply_event) in common)]
+                out=[c.case_id+":"+(c.reply_exclusion if c.reply_exclusion!="INCLUDED" else "NOT_COMMON")
+                     for c in valid if c not in paired]
+                add(label+"_eligible_count",len(paired),len(valid),out,count=True)
+                add(label+"_accuracy",sum(c.reply_correct is True for c in paired),len(paired),out)
     return result
