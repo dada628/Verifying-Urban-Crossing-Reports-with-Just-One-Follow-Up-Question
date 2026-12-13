@@ -84,7 +84,8 @@ def verify():
     assert len(shots)==28 and shots[0]["start"]==0 and shots[-1]["end"]==390
     assert all(a["end"]==b["start"] for a,b in zip(shots,shots[1:]))
     assert sum(s["duration"] for s in shots if 210<=s["start"]<345)==135
-    times=re.findall(r"(\d\./d\./d\d,\d{3}) --> (\d\./d\./d\d,\d{3})",(D/"03-字幕.srt").read_text("utf8"))
+    stamp=r"([0-9]{2}:[0-9]{2}:[0-9]{2},[0-9]{3})"
+    times=re.findall(stamp+" --> "+stamp,(D/"03-字幕.srt").read_text("utf8"))
     assert len(times)==92 and all(a<b<="00:06:30,000" for a,b in times)
     assert all(a[1]<=b[0] for a,b in zip(times,times[1:]))
     for file in D.glob("*.md"):

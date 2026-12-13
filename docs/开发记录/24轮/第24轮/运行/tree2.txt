@@ -1,0 +1,1 @@
+025389cb422975df4ffbc015629b5fc55948b2cf Counter({'files': 1944, 'text': 1507, 'media_hash_only': 434, 'links': 177, 'nested_text': 40, 'pdf_pages': 28, 'diffs': 10, 'reviewed_loopback_generator': 1}) sanitized 92 review [] issues [['runtime_local_path', 'scripts/finals_verify.py']]
