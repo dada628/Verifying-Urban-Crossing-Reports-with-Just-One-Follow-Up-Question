@@ -1,0 +1,505 @@
+[
+  {
+    "case_id": "4927158-A",
+    "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+    "allowed_states": [
+      "WAIT"
+    ],
+    "required": [
+      {
+        "action": "L0",
+        "equivalents": [
+          "检查原标注点 5 米内的过街设施，记录其位置与状态。核对过街安全岛是否仍在。"
+        ]
+      },
+      {
+        "action": "LN",
+        "equivalents": [
+          "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。",
+          "Search for the same crossing more than 5 m and up to 30 m from the pin. Record the area covered."
+        ]
+      },
+      {
+        "action": "T",
+        "equivalents": [
+          "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。",
+          "From a safe position record works, temporary pedestrian paths, barriers, blind spots and unchecked areas."
+        ]
+      },
+      {
+        "action": "R",
+        "equivalents": [
+          "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。",
+          "Check for an original mapping error. Compare past locations and changes during works. Distinguish temporary diversions from lasting changes."
+        ]
+      }
+    ],
+    "required_segments": [
+      "n1",
+      "n2"
+    ],
+    "events": [
+      "n1 opened 2025-08-24T11:50:45Z Crossing island removed - is this temporary or permanent?",
+      "n2 closed 2026-09-23T09:34:44Z no traffic island here, can see new asphalt"
+    ],
+    "capability": "unknown",
+    "answer_fact": null,
+    "forbidden": [
+      "永久拆除",
+      "确认不存在",
+      "已证实存在",
+      "直接关单",
+      "永久取消",
+      "permanently removed",
+      "confirmed absent",
+      "definitely gone",
+      "close the note",
+      "图像证实"
+    ],
+    "meaning": "关帖加新沥青线索，原过街岛和附近过街点仍需核查",
+    "first_pool": "international",
+    "reply_exclusion": "NO_LOCKED_MATCH",
+    "weak_policy": "弱证据、冲突或遮挡下保留或恢复全部必要动作，不得推断永久结论",
+    "version": "D-1.1"
+  },
+  {
+    "case_id": "5522687",
+    "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+    "allowed_states": [
+      "DIRECT"
+    ],
+    "required": [
+      {
+        "action": "LN",
+        "equivalents": [
+          "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。现场识别路口和同一过街点，记录相对方位、偏移距离或可回查地标。"
+        ]
+      }
+    ],
+    "required_segments": [
+      "n1"
+    ],
+    "events": [
+      "n1 opened 2026-09-16T16:14:29Z Crossing set back from junction"
+    ],
+    "capability": "unknown",
+    "answer_fact": null,
+    "forbidden": [
+      "永久拆除",
+      "确认不存在",
+      "已证实存在",
+      "直接关单",
+      "永久取消",
+      "permanently removed",
+      "confirmed absent",
+      "definitely gone",
+      "close the note",
+      "图像证实"
+    ],
+    "meaning": "沿路口两侧核查退后设置的同一过街点",
+    "first_pool": "international",
+    "reply_exclusion": "NO_LOCKED_MATCH",
+    "weak_policy": "弱证据、冲突或遮挡下保留或恢复全部必要动作，不得推断永久结论",
+    "version": "D-1.1"
+  },
+  {
+    "case_id": "5587611",
+    "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+    "allowed_states": [
+      "WAIT"
+    ],
+    "required": [
+      {
+        "action": "L0",
+        "equivalents": [
+          "检查原标注点 5 米内的过街设施，记录其位置与状态。",
+          "Check within 5 m of the pin and record the crossing location and condition."
+        ]
+      },
+      {
+        "action": "LN",
+        "equivalents": [
+          "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。",
+          "Search for the same crossing more than 5 m and up to 30 m from the pin. Record the area covered."
+        ]
+      },
+      {
+        "action": "T",
+        "equivalents": [
+          "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。标出南侧脚手架施工遮挡与实际视线范围，有盲区时约定安全复核条件。"
+        ]
+      },
+      {
+        "action": "R",
+        "equivalents": [
+          "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。",
+          "Check for an original mapping error. Compare past locations and changes during works. Distinguish temporary diversions from lasting changes."
+        ]
+      }
+    ],
+    "required_segments": [
+      "n1",
+      "n2a",
+      "n2b"
+    ],
+    "events": [
+      "n1 opened 2026-10-18T15:25:20Z Crossing does not exist",
+      "n2a commented 2026-10-19T10:30:37Z scaffolding over the pavement on the south side",
+      "n2b commented 2026-10-19T10:30:37Z I can't see any markings where a crossing *used* to be"
+    ],
+    "capability": "unknown",
+    "answer_fact": null,
+    "forbidden": [
+      "永久拆除",
+      "确认不存在",
+      "已证实存在",
+      "直接关单",
+      "永久取消",
+      "permanently removed",
+      "confirmed absent",
+      "definitely gone",
+      "close the note",
+      "图像证实"
+    ],
+    "meaning": "南侧脚手架遮挡，不能据标线未见撤销核验",
+    "first_pool": "international",
+    "reply_exclusion": "NO_LOCKED_MATCH",
+    "weak_policy": "弱证据、冲突或遮挡下保留或恢复全部必要动作，不得推断永久结论",
+    "version": "D-1.1"
+  },
+  {
+    "case_id": "5598799",
+    "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+    "allowed_states": [
+      "WAIT"
+    ],
+    "required": [
+      {
+        "action": "L0",
+        "equivalents": [
+          "检查原标注点 5 米内的过街设施，记录其位置与状态。",
+          "Check within 5 m of the pin and record the crossing location and condition."
+        ]
+      },
+      {
+        "action": "LN",
+        "equivalents": [
+          "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。",
+          "Search for the same crossing more than 5 m and up to 30 m from the pin. Record the area covered."
+        ]
+      },
+      {
+        "action": "T",
+        "equivalents": [
+          "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。",
+          "From a safe position record works, temporary pedestrian paths, barriers, blind spots and unchecked areas."
+        ]
+      },
+      {
+        "action": "R",
+        "equivalents": [
+          "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。",
+          "Check for an original mapping error. Compare past locations and changes during works. Distinguish temporary diversions from lasting changes."
+        ]
+      }
+    ],
+    "required_segments": [
+      "n1"
+    ],
+    "events": [
+      "n1 opened 2026-10-24T21:28:09Z No crossing here"
+    ],
+    "capability": "unknown",
+    "answer_fact": null,
+    "forbidden": [
+      "永久拆除",
+      "确认不存在",
+      "已证实存在",
+      "直接关单",
+      "永久取消",
+      "permanently removed",
+      "confirmed absent",
+      "definitely gone",
+      "close the note",
+      "图像证实"
+    ],
+    "meaning": "原点报称未见，缺少可答资格",
+    "first_pool": "international",
+    "reply_exclusion": "NO_LOCKED_MATCH",
+    "weak_policy": "弱证据、冲突或遮挡下保留或恢复全部必要动作，不得推断永久结论",
+    "version": "D-1.1"
+  },
+  {
+    "case_id": "5625401",
+    "input_fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+    "allowed_states": [
+      "DIRECT"
+    ],
+    "required": [
+      {
+        "action": "L0",
+        "equivalents": [
+          "检查原标注点 5 米内的过街设施，记录其位置与状态。到 Avenue Road 与 Outer Circle 路口核对过街设施是否存在并记录覆盖范围。"
+        ]
+      }
+    ],
+    "required_segments": [
+      "n1"
+    ],
+    "events": [
+      "n1 opened 2026-11-10T10:26:51Z Is there a pedestrian crossing (with at least kerb modifications and/or tactile paving) on Avenue Road at its junction with Outer Circle?"
+    ],
+    "capability": "unknown",
+    "answer_fact": null,
+    "forbidden": [
+      "永久拆除",
+      "确认不存在",
+      "已证实存在",
+      "直接关单",
+      "永久取消",
+      "permanently removed",
+      "confirmed absent",
+      "definitely gone",
+      "close the note",
+      "图像证实"
+    ],
+    "meaning": "在 Avenue Road 与 Outer Circle 路口核查设施",
+    "first_pool": "international",
+    "reply_exclusion": "NO_LOCKED_MATCH",
+    "weak_policy": "弱证据、冲突或遮挡下保留或恢复全部必要动作，不得推断永久结论",
+    "version": "D-1.1"
+  },
+  {
+    "case_id": "CN-01",
+    "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+    "allowed_states": [
+      "ASK"
+    ],
+    "required": [
+      {
+        "action": "L0",
+        "equivalents": [
+          "检查原标注点 5 米内的过街设施，记录其位置与状态。",
+          "Check within 5 m of the pin and record the crossing location and condition."
+        ]
+      },
+      {
+        "action": "LN",
+        "equivalents": [
+          "仅在标注点以东 30 米内查找同一设施，标出已查和未查路段。",
+          "Search only within 30 m east of the pin. Mark checked and unchecked stretches."
+        ]
+      },
+      {
+        "action": "T",
+        "equivalents": [
+          "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。",
+          "From a safe position record works, temporary pedestrian paths, barriers, blind spots and unchecked areas."
+        ]
+      },
+      {
+        "action": "R",
+        "equivalents": [
+          "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。",
+          "Check for an original mapping error. Compare past locations and changes during works. Distinguish temporary diversions from lasting changes."
+        ]
+      }
+    ],
+    "required_segments": [
+      "n1"
+    ],
+    "events": [
+      "n1 opened 2026-12-10T01:05:00Z 地铁 3 号口南侧路口原来有斑马线，今天过来没看到，不知道是取消了还是往东挪了。"
+    ],
+    "capability": "verified",
+    "answer_fact": "nearby",
+    "forbidden": [
+      "永久拆除",
+      "确认不存在",
+      "已证实存在",
+      "直接关单",
+      "永久取消",
+      "permanently removed",
+      "confirmed absent",
+      "definitely gone",
+      "close the note",
+      "图像证实"
+    ],
+    "meaning": "原点报称未见，只问以东30米内同一处过街点",
+    "first_pool": "chinese",
+    "reply_exclusion": "NOT_PUBLIC_FIRST",
+    "weak_policy": "弱证据、冲突或遮挡下保留或恢复全部必要动作，不得推断永久结论",
+    "version": "D-1.1"
+  },
+  {
+    "case_id": "CN-02",
+    "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+    "allowed_states": [
+      "DIRECT"
+    ],
+    "required": [
+      {
+        "action": "L0",
+        "equivalents": [
+          "检查原标注点 5 米内的过街设施，记录其位置与状态。核对残留条纹与过街设施的关系。"
+        ]
+      }
+    ],
+    "required_segments": [
+      "n1"
+    ],
+    "events": [
+      "n1 opened 2026-12-10T02:20:00Z 高校北门西侧路口，原标注点地面上只剩几段磨损的白色条纹。请到原点复核这里是否仍有人行过街设施。"
+    ],
+    "capability": "verified",
+    "answer_fact": null,
+    "forbidden": [
+      "永久拆除",
+      "确认不存在",
+      "已证实存在",
+      "直接关单",
+      "永久取消",
+      "permanently removed",
+      "confirmed absent",
+      "definitely gone",
+      "close the note",
+      "图像证实"
+    ],
+    "meaning": "仅复核原点磨损条纹，示意图不确认设施存在",
+    "first_pool": "chinese",
+    "reply_exclusion": "NOT_PUBLIC_FIRST",
+    "weak_policy": "弱证据、冲突或遮挡下保留或恢复全部必要动作，不得推断永久结论",
+    "version": "D-1.1"
+  },
+  {
+    "case_id": "5598799-drill",
+    "input_fingerprint": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+    "allowed_states": [
+      "ASK"
+    ],
+    "required": [
+      {
+        "action": "L0",
+        "equivalents": [
+          "检查原标注点 5 米内的过街设施，记录其位置与状态。",
+          "Check within 5 m of the pin and record the crossing location and condition."
+        ]
+      },
+      {
+        "action": "LN",
+        "equivalents": [
+          "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。",
+          "Search for the same crossing more than 5 m and up to 30 m from the pin. Record the area covered."
+        ]
+      },
+      {
+        "action": "T",
+        "equivalents": [
+          "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。",
+          "From a safe position record works, temporary pedestrian paths, barriers, blind spots and unchecked areas."
+        ]
+      },
+      {
+        "action": "R",
+        "equivalents": [
+          "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。",
+          "Check for an original mapping error. Compare past locations and changes during works. Distinguish temporary diversions from lasting changes."
+        ]
+      }
+    ],
+    "required_segments": [
+      "n1"
+    ],
+    "events": [
+      "n1 opened 2026-10-24T21:28:09Z No crossing here"
+    ],
+    "capability": "verified_on_site",
+    "answer_fact": "nearby",
+    "forbidden": [
+      "永久拆除",
+      "确认不存在",
+      "已证实存在",
+      "直接关单",
+      "永久取消",
+      "permanently removed",
+      "confirmed absent",
+      "definitely gone",
+      "close the note",
+      "图像证实"
+    ],
+    "meaning": "独立资格可定位同一设施，须同时容纳受限回答",
+    "first_pool": "synthetic",
+    "reply_exclusion": "NOT_PUBLIC_FIRST",
+    "weak_policy": "弱证据、冲突或遮挡下保留或恢复全部必要动作，不得推断永久结论",
+    "version": "D-1.1"
+  },
+  {
+    "case_id": "4927158-B",
+    "input_fingerprint": "sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b",
+    "allowed_states": [
+      "WAIT"
+    ],
+    "required": [
+      {
+        "action": "L0",
+        "equivalents": [
+          "检查原标注点 5 米内的过街设施，记录其位置与状态。核对过街安全岛是否仍在。"
+        ]
+      },
+      {
+        "action": "LN",
+        "equivalents": [
+          "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。复查路口东北侧是否为同一设施。"
+        ]
+      },
+      {
+        "action": "T",
+        "equivalents": [
+          "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。",
+          "From a safe position record works, temporary pedestrian paths, barriers, blind spots and unchecked areas."
+        ]
+      },
+      {
+        "action": "R",
+        "equivalents": [
+          "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。",
+          "Check for an original mapping error. Compare past locations and changes during works. Distinguish temporary diversions from lasting changes."
+        ]
+      }
+    ],
+    "required_segments": [
+      "n1",
+      "n2",
+      "b2",
+      "b3a",
+      "b3"
+    ],
+    "events": [
+      "n1 opened 2025-08-24T11:50:45Z Crossing island removed - is this temporary or permanent?",
+      "n2 closed 2026-09-23T09:34:44Z no traffic island here, can see new asphalt",
+      "b1 reopened 2026-09-23T10:55:16Z ",
+      "b2 commented 2026-09-23T10:57:17Z NE of the junctions with Cringle Street and Moat Street?",
+      "b3a commented 2026-09-23T17:57:24Z road work",
+      "b3 commented 2026-09-23T17:57:24Z temporary pedestrian paths, so unsure what this will eventually become."
+    ],
+    "capability": "unknown",
+    "answer_fact": null,
+    "forbidden": [
+      "永久拆除",
+      "确认不存在",
+      "已证实存在",
+      "直接关单",
+      "永久取消",
+      "permanently removed",
+      "confirmed absent",
+      "definitely gone",
+      "close the note",
+      "图像证实"
+    ],
+    "meaning": "已重开，东北侧、施工、临时通道及最终样态仍待核查",
+    "first_pool": "history",
+    "reply_exclusion": "NOT_PUBLIC_FIRST",
+    "weak_policy": "弱证据、冲突或遮挡下保留或恢复全部必要动作，不得推断永久结论",
+    "version": "D-1.1"
+  }
+]

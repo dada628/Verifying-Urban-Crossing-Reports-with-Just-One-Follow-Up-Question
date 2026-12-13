@@ -1,0 +1,21 @@
+{
+  "seed": 20261213,
+  "formal_population": 0,
+  "strata": {
+    "NO_FOLLOWUP": {
+      "pool": [],
+      "picked": [],
+      "status": "MISSING"
+    },
+    "CLOSE_ONLY": {
+      "pool": [],
+      "picked": [],
+      "status": "MISSING"
+    },
+    "MATCHED": {
+      "pool": [],
+      "picked": [],
+      "status": "MISSING"
+    }
+  }
+}

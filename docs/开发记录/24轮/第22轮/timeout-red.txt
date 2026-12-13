@@ -1,0 +1,27 @@
+backend/.venv/Scripts/python.exe -m pytest backend/tests/test_r22_timeout.py -q
+F                                                                        [100%]
+================================== FAILURES ===================================
+______________ test_repair_receipt_published_before_http_cleanup ______________
+
+    def test_repair_receipt_published_before_http_cleanup():
+        now = [0.0]
+        adapter = ModelAdapter(clock=lambda:now[0])
+        adapter.begin("T01")
+        adapter.calls = [
+            Attempt(task="T01", start_ms=1, end_ms=6021, remaining_ms=7999, repair=False, outcome="FORMAT_ERROR"),
+            Attempt(task="T01", start_ms=6022, end_ms=0, remaining_ms=1978, repair=True, outcome="MODEL_FAILURE"),
+        ]
+        adapter.connection = object()
+        now[0] = 7.999
+        first, second = adapter.receipts()
+        assert first.outcome=="FORMAT_ERROR"
+>       assert second.outcome=="MODEL_TIMEOUT"
+E       AssertionError: assert 'MODEL_FAILURE' == 'MODEL_TIMEOUT'
+E         
+E         - MODEL_TIMEOUT
+E         + MODEL_FAILURE
+
+backend\tests\test_r22_timeout.py:17: AssertionError
+=========================== short test summary info ===========================
+FAILED backend/tests/test_r22_timeout.py::test_repair_receipt_published_before_http_cleanup
+1 failed in 0.39s

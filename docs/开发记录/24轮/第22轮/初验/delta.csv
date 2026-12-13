@@ -1,0 +1,17 @@
+﻿pool,comparison,main_minus_pp,scope
+chinese,B1,0.00,DEV_ONLY
+chinese,B2,N/A,CONTRACT_ONLY
+chinese,No-Gain-Ranker,0.00,DEV_ONLY
+chinese,Text-Only,0.00,DEV_ONLY
+history,B1,0.00,DEV_ONLY
+history,B2,N/A,CONTRACT_ONLY
+history,No-Gain-Ranker,0.00,DEV_ONLY
+history,Text-Only,0.00,DEV_ONLY
+international,B1,0.00,DEV_ONLY
+international,B2,N/A,CONTRACT_ONLY
+international,No-Gain-Ranker,0.00,DEV_ONLY
+international,Text-Only,0.00,DEV_ONLY
+synthetic,B1,0.00,DEV_ONLY
+synthetic,B2,N/A,CONTRACT_ONLY
+synthetic,No-Gain-Ranker,0.00,DEV_ONLY
+synthetic,Text-Only,0.00,DEV_ONLY

@@ -1,0 +1,17 @@
+@"
+from pathlib import Path
+import json,hashlib,sqlite3
+from contextlib import closing
+d=Path("docs/开发记录/24轮/第22轮")
+a=d/"开发验证"
+b=Path((d/"oneclick.txt").read_text("utf-8-sig").splitlines()[-1])
+import subprocess
+n='backend/app/t01/template.txt'
+blobs=[Path(n).read_bytes(), (b.parents[1]/n).read_bytes(),subprocess.check_output(['git','show','283529a:'+n])]
+for x in blobs:
+    print(len(x), x.count(bytes([13,10])),hashlib.sha256(x).hexdigest(),hashlib.sha256(x.replace(bytes([13,10]),bytes([10]))).hexdigest())
+assert blobs[1]==blobs[2] and blobs[0].replace(bytes([13,10]),bytes([10]))==blobs[1]
+"@ | backend/.venv/Scripts/python.exe -X utf8 -
+1481 4 f0677e877e25b6866ae7d461b1b11d4aaeef0afedc1651707d423218e59aff9f 63d4f8ccfcf59596cd3b4ba9ccfc3e1ab9d518a5340c9609fb603086159713e1
+1477 0 63d4f8ccfcf59596cd3b4ba9ccfc3e1ab9d518a5340c9609fb603086159713e1 63d4f8ccfcf59596cd3b4ba9ccfc3e1ab9d518a5340c9609fb603086159713e1
+1477 0 63d4f8ccfcf59596cd3b4ba9ccfc3e1ab9d518a5340c9609fb603086159713e1 63d4f8ccfcf59596cd3b4ba9ccfc3e1ab9d518a5340c9609fb603086159713e1

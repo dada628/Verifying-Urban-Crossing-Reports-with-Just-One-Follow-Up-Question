@@ -1,0 +1,30 @@
+@"
+from pathlib import Path
+import json,hashlib,sqlite3
+from contextlib import closing
+d=Path("docs/开发记录/24轮/第22轮")
+a=d/"开发验证"
+b=Path((d/"oneclick.txt").read_text("utf-8-sig").splitlines()[-1])
+for p in [b,Path("artifacts/r22-release")]:
+    for f in a.rglob("*"):
+        if not f.is_file() or f.name in ("report.json","order.json","cases.csv"): continue
+        assert f.read_bytes()==(p/f.relative_to(a)).read_bytes(),f
+    r=json.loads((p/"dev/report.json").read_bytes())
+    other=json.loads((a/"dev/report.json").read_bytes())
+    for x,y in zip(r['runs'],other['runs'],strict=True):
+        if p==b: assert x["run_id"]!=y["run_id"]
+        for row in [x,y]:
+            for k in ['run_id','experiment','elapsed_ms']: del row[k]
+            for stage in row["stages"]: del stage['ms']
+        assert x==y
+    with closing(sqlite3.connect((p/"dev/development.sqlite").resolve().as_uri()+"?mode=ro",uri=True)) as db:
+        assert db.execute("pragma integrity_check").fetchone()==("ok",)
+        assert db.execute('pragma foreign_key_check').fetchall()==[]
+        print('PASS stable results 45, SQLite runs scores reports', [db.execute("select count(*) from "+t).fetchone()[0] for t in ('runs','scores','reports')])
+for fig in sorted((d/'开发图表').iterdir()):
+    assert (b/'figures'/fig.name).read_bytes()==fig.read_bytes(),fig
+    print('PASS',fig.name,hashlib.sha256(fig.read_bytes()).hexdigest())
+"@ | backend/.venv/Scripts/python.exe -X utf8 -
+Traceback (most recent call last):
+  File "<stdin>", line 10, in <module>
+AssertionError: docs\开发记录\24轮\第22轮\开发验证\preflight.json

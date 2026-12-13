@@ -1,0 +1,33 @@
+@"
+from pathlib import Path
+import json,hashlib,sqlite3
+from contextlib import closing
+d=Path("docs/开发记录/24轮/第22轮")
+a=d/"开发验证"
+b=next(Path("artifacts/r22-bf64ef7/artifacts").glob('r22-*'))
+for p in [b,Path("artifacts/r22-v2")]:
+    for f in a.rglob("*"):
+        if not f.is_file() or f.name in ("report.json","order.json","cases.csv"): continue
+        assert f.read_bytes()==(p/f.relative_to(a)).read_bytes(),f
+    r=json.loads((p/"dev/report.json").read_bytes())
+    other=json.loads((a/"dev/report.json").read_bytes())
+    for x,y in zip(r['runs'],other['runs'],strict=True):
+        if p==b: assert x["run_id"]!=y["run_id"]
+        for row in [x,y]:
+            for k in ['run_id','experiment','elapsed_ms']: del row[k]
+            for stage in row["stages"]: del stage['ms']
+        assert x==y
+    with closing(sqlite3.connect((p/"dev/development.sqlite").resolve().as_uri()+"?mode=ro",uri=True)) as db:
+        assert db.execute("pragma integrity_check").fetchone()==("ok",)
+        assert db.execute('pragma foreign_key_check').fetchall()==[]
+        print('PASS stable results 45, SQLite runs scores reports', [db.execute("select count(*) from "+t).fetchone()[0] for t in ('runs','scores','reports')])
+for fig in sorted((d/'开发图表').iterdir()):
+    assert (b/'figures'/fig.name).read_bytes()==fig.read_bytes(),fig
+    print('PASS',fig.name,hashlib.sha256(fig.read_bytes()).hexdigest())
+"@ | backend/.venv/Scripts/python.exe -X utf8 -
+PASS stable results 45, SQLite runs scores reports [45, 45, 1]
+PASS stable results 45, SQLite runs scores reports [45, 45, 1]
+PASS 01-outcomes.png 255bc559a300b994dee8239db86bf2f4bc2cc01a35d391c2422f155a6a8d0970
+PASS 02-ablation.png 44bce921277f4c553db663f3da1d6d1e87adca126d04780014f527a970597987
+PASS 03-cohort.png 60a8abe2e8d7897a9c1f43f55522de2ee7dbaa473761c2407a911af88574f154
+PASS report.md e6973cd53b96fc1a88db50c956cc695f6f2bfdc100ad555a0aa362611eb0e740

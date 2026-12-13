@@ -1,0 +1,42 @@
+@"
+import hashlib, subprocess, os, json
+from pathlib import Path
+def git(*args): return subprocess.check_output(["git",*args])
+for ref in ['821b0b0','dcdb3d3','283529a']:
+    print(git("log","-1","--oneline",ref).decode().strip())
+    git('merge-base','--is-ancestor',ref,'HEAD')
+d=Path('docs/开发记录/24轮/第21轮')
+names=(d/'文件指纹.txt').read_text("utf8").splitlines()
+assert len(names)==80
+for line in names:
+    n,h=line.rsplit(" ",1)
+    assert hashlib.sha256(git("show","283529a:"+n)).hexdigest()==h,n
+print('PASS 80 pinned Git objects')
+for k in ("OPENAI_API_KEY","OPENAI_BASE_URL","OPENAI_MODEL","OPENAI_VISION_MODEL"):
+    print(k, bool(os.getenv(k,"").strip()))
+for n in ['backend/requirements.lock','backend/requirements-test.lock','frontend/package-lock.json',*map(str,Path("rules").glob("*.json")),'backend/evaluation/b2.txt','backend/evaluation/required_context.json','backend/evaluation/references.jsonl']:
+    print(n,hashlib.sha256(Path(n).read_bytes()).hexdigest())
+out=Path("artifacts/r22-dev21")
+for n in ['metrics','cards','negative','withdrawals','ablation','effective_references','diagnostics']:
+    assert (out/(n+'.json')).read_bytes()==(d/'最终复验'/(n+'.json')).read_bytes()
+print("PASS R21 seven identical artifacts, negative",len(json.loads((out/'negative.json').read_bytes())))
+"@ | backend/.venv/Scripts/python.exe -X utf8 -
+821b0b0 feat(r21): pair verified comments by identity, score reply actions separately and audit task recall
+dcdb3d3 docs(r21): preserve development reports, raw failures, audit logs and round 22 prompt
+283529a docs(r21): index checkpoints and pin 80 source, evidence and rule digests
+PASS 80 pinned Git objects
+OPENAI_API_KEY False
+OPENAI_BASE_URL False
+OPENAI_MODEL False
+OPENAI_VISION_MODEL False
+backend/requirements.lock 04984e73c923ef7d8fcd4fa0cab4f51909dc7914b6e76dc0176f8ae35f0aa0e9
+backend/requirements-test.lock 498edecf699b1c236ae74ec3e53a9e2567d4cf8bb630202a80078b2cc6114c16
+frontend/package-lock.json 238cad2efaf75e6edbb06e276a5afa83d50fa9fc04e831a356f682eb6b97cbb3
+rules\action_costs.json 72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609
+rules\branch_catalogs.json 09cee1247c00ce0d9ad729f0d44e6da8a0354394e0b5cf566f918afd3fc0e040
+rules\branch_matrix.json 8b7328b70165637477fffbc27cd49f974ad66a77e6f0bd095c2a54c7730aeee0
+rules\ranking.json 5bdef2ec0c0840cb664bb8d317f0ffd1938b346378dc415c42a52d68e1923180
+backend/evaluation/b2.txt ce2942b76c00a2a8847417f9d8f69d7b8c9d949828c53cd9bcb3810b4779d11e
+backend/evaluation/required_context.json 30c1130cd2e3f5731c677ffbbaca9154a529a21021406e2495434ab677b9452a
+backend/evaluation/references.jsonl 555aa29173be74c8069de2f131c57ee88332f4cbef80bc342887d56ac0e291d1
+PASS R21 seven identical artifacts, negative 27
