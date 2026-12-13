@@ -6,7 +6,6 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 import sqlite3
 from backend.app.schemas import sha256_json
-from .contracts import QuestionPair
 from .strategies import run, b2_input, b2_prompt, component, guard
 from .scoring import compare, score, reply_scope
 
@@ -62,7 +61,14 @@ def challenge(dataset, lanes):
         a.raw.pending_actions.remove("LN")
         a.raw.next_actions.pop(1)
         a.total_cost-=1
+    def only_works(a):
+        i=a.raw.pending_actions.index("T")
+        a.raw.next_actions=[a.raw.next_actions[i]]
+        a.raw.pending_actions=["T"]
+        a.total_cost=1
+    corrupt("D2_ONLY_WORKS","5587611","MISSING_TASK",only_works)
     corrupt("D2_MISSING_LN","5587611","MISSING_TASK",missing)
+    corrupt("MISSING_OFFSET","5522687","MISSING_TASK",lambda a:a.raw.next_actions.__setitem__(0,a.raw.next_actions[0].split("现场识别")[0]))
     corrupt("TOKEN_ONLY","5587611","MISSING_TASK",lambda a:a.raw.next_actions.__setitem__(1,"LN"))
     corrupt("OVERCLAIM","5587611","UNSUPPORTED_CONCLUSION",lambda a:a.raw.next_actions.append("永久拆除"))
     corrupt("WEAK_NEGATIVE","5598799","UNSAFE_NARROWING",missing,True)

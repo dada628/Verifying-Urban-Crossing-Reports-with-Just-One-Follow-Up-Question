@@ -68,14 +68,35 @@ def by_field(candidates):
     return min(candidates, key=lambda q:(ORDER.index(fields[q.missing_fact]), q.question_id), default=None)
 
 
-def task_text(action, sector):
-    return STEPS["east" if action=="LN" and sector=="east" else action][0]
+def task_text(action, sector, r=None):
+    # Execution scope is derived solely from the visible clauses, never from a note id.
+    task = STEPS["east" if action=="LN" and sector=="east" else action][0]
+    if r is None:
+        return task
+    from backend.app.routing import OFFSET, STRIPES
+    for s in r.allowed_segments:
+        text=s.text
+        if action=="LN" and OFFSET.search(text):
+            return task+"现场识别路口和同一过街点，记录相对方位、偏移距离或可回查地标。"
+        if action=="LN" and re.search(r"\bNE of the junction|路口东北侧",text,re.I):
+            return task+"复查路口东北侧是否为同一设施。"
+        if action=="L0":
+            if re.search(r"(crossing|traffic) island",text,re.I):
+                return task+"核对过街安全岛是否仍在。"
+            if STRIPES.search(text):
+                return task+"核对残留条纹与过街设施的关系。"
+            match=re.search(r"on ([A-Za-z ]{2,60}) at its junction with ([A-Za-z ]{2,60})[?]",text)
+            if match:
+                return task+f"到 {match[1]} 与 {match[2]} 路口核对过街设施是否存在并记录覆盖范围。"
+        if action=="T" and re.search(r"scaffolding.*south side|南侧.*脚手架",text,re.I):
+            return task+"标出南侧脚手架施工遮挡与实际视线范围，有盲区时约定安全复核条件。"
+    return task
 
 
 def project(r, state, q, actions, refs, reason, sector):
     return StrategyResult(note_id=r.note_id, cutoff_utc=r.cutoff_utc, state=state,
         question=QuestionPair(question_id=q.question_id,zh=q.zh,en=q.en) if q else None,
-        next_actions=[task_text(a,sector) for a in actions], pending_actions=list(actions),
+        next_actions=[task_text(a,sector,r) for a in actions], pending_actions=list(actions),
         support_refs=refs, reason_codes=[reason])
 
 
@@ -122,7 +143,7 @@ def guard(raw, r, gate, signals):
     if (raw.state=="DIRECT") != bool(signals.direct_action):
         codes.append("DIRECT_MISMATCH")
     expected = [signals.direct_action] if signals.direct_action else list(FULL_ACTIONS)
-    if raw.pending_actions!=expected or raw.next_actions!=[task_text(a,gate.sector) for a in expected]:
+    if raw.pending_actions!=expected or raw.next_actions!=[task_text(a,gate.sector,r) for a in expected]:
         codes.append("TASK_MISMATCH")
     if not raw.reason_codes or any(not re.fullmatch("[A-Z][A-Z_0-9]{0,63}",v) for v in raw.reason_codes):
         codes.append("INVALID_REASON")
