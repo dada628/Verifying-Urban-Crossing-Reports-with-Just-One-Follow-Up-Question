@@ -2,6 +2,7 @@
 from pathlib import Path
 from functools import lru_cache
 import argparse
+import os
 from PIL import Image, ImageDraw, ImageFont
 
 from check_r22 import validate, csv_rows, read
@@ -152,8 +153,9 @@ if __name__=="__main__":
     ap=argparse.ArgumentParser()
     ap.add_argument("root",type=Path)
     ap.add_argument("out",type=Path)
-    ap.add_argument("--regular",default="./Windows/Fonts/msyh.ttc")
-    ap.add_argument("--bold",default="./Windows/Fonts/msyhbd.ttc")
+    font_dir = Path(os.environ.get("SystemRoot", ".")) / "Fonts"
+    ap.add_argument("--regular",default=str(font_dir / "msyh.ttc"))
+    ap.add_argument("--bold",default=str(font_dir / "msyhbd.ttc"))
     args=ap.parse_args()
     fonts=args.regular,args.bold
     validate(args.root)
