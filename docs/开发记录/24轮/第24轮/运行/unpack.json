@@ -1,0 +1,15 @@
+{
+  "command": [
+    "py",
+    "-3.12",
+    "-m",
+    "zipfile",
+    "-e",
+    "artifacts/R23-offline.zip",
+    "artifacts/R24 zip"
+  ],
+  "start": "2026-12-13T07:54:59.973337+00:00",
+  "end": "2026-12-13T07:55:00.274252+00:00",
+  "wall": 0.312,
+  "code": 0
+}

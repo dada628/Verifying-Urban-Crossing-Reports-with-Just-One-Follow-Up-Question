@@ -1,0 +1,100 @@
+ancestor bba212f feat(r23): time an isolated offline judge rehearsal from local clone through independent scoring
+ancestor 966d1ad docs(r23): trace four real collaboration chains and R22 fixes to public messages, red runs and original code diffs
+ancestor 1ec7e15 docs(r23): add jury walkthrough, architecture and setup paths, resolve optional chart fonts portably
+ancestor 2fcc50c test(r23): cover unavailable dependencies, private env, lock drift, occupied ports and unauthorized online switches
+ancestor 9b7d3f5 fix(r23): select system Node before Chromium download and audit service interruption, locks and historical text copies
+ancestor 811dcb2 fix(r23): keep reused frontend dependencies inside Turbopack checkout root
+ancestor ba8f8bb feat(r23): verify captured runs offline and export a minimal credential-free rehearsal tree
+ancestor c5a1786 docs(r23): preserve timed cold, cached and installed runs, original failures, videos and replay receipts
+ancestor 09b3b65 docs(r23): record legacy startup, raw log mappings and scoped privacy checks
+ancestor 4c09120 docs(r23): pin 176 collaboration, source and rehearsal artifact hashes at 09b3b65
+PASS 176 historical blobs
+PASS chain 1 public round 5 sha256 b67505482c7ce820c204aab8f350ba06bc0c864d5a1f7aeeafe3392fafedbafd
+  historic ('timeRed', 'timeGreen') [1, 0]
+PASS chain 1 public round 15 sha256 5bcdbc78256fdbd40c379e29fb1ab88cf331c98c9456ab6efcf4c4bf6735f0b1
+  historic ('fault15', 'test15') [1, 0]
+  verified b013af3 7064 bytes
+  verified 7229172 6172 bytes
+PASS chain 2 public round 11 sha256 d61c1a47474e8088d239a710865c81452b1e2df6623897a8408d1161991200b4
+  historic ('red3', 'ranker') [1, 0]
+PASS chain 2 public round 12 sha256 dfaffae7571b7a2c59349208ad2e9cba2df0305096509ae1664a45119f9681ab
+  historic ('red', 'm3test') [1, 0]
+  verified d555b6c 2521 bytes
+  verified 8b38c23 16313 bytes
+PASS chain 3 public round 13 sha256 d28540c26a2053190e0ee8bba7047cdd529e8a9cc6778ff0435b34af9fc17317
+  historic ('faults13', 'test13') [1, 0]
+PASS chain 3 public round 14 sha256 2ffd88790f5520247a32f76dbaafeb640bdd511f50cb0391db2c40e30c9cf524
+  historic ('probe14', 'probe14e') [1, 0]
+  verified 0ffd380 7175 bytes
+  verified 5f29145 9393 bytes
+PASS chain 4 public round 17 sha256 c38106bbda11346c3211c0f2c38c314a86180948f01d9d7ea324806b397e3294
+  historic ('try17b', 'try17c') [1, 0]
+PASS chain 4 public round 18 sha256 a62e59fb569aae4a54f99eedf423db670a9f28a8883d40c46ca28e3d6cd126aa
+  verified 8be2b0f 23243 bytes
+  verified 40ee36e 4500 bytes
+PASS chain 5 public round 22 sha256 c607977c246db57b4ff2659557b937d9bcee6f2255a5a3598deb1b410f44efdd
+  verified 50d5d61 1553 bytes
+  verified bf64ef7 3331 bytes
+R23 cold2-trial 215.859
+R23 cache-trial 142.719
+R23 installed2-trial 83.375
+R23 zip-timing 116.547
+R23 cold-trial 127.781
+R23 installed-trial 17.657
+PASS 5 chains, 9 public excerpts, 10 diffs; no assertion about missing IDE footage
+f8b1f28 ['-X', 'utf8', '-m', 'pytest', '-q', 'backend/tests/test_ranker.py', '--tb=short', '-k', 'reserved_diagnostic_id or repeated_action'] exit 1
+FF                                                                       [100%]
+
+================================== FAILURES ===================================
+
+________________ test_reserved_diagnostic_id_is_never_a_winner ________________
+
+backend\tests\test_ranker.py:256: in test_reserved_diagnostic_id_is_never_a_winner
+
+    assert result.decision.question_id is None and result.handoff.state=="WAIT"
+
+E   AssertionError: assert ('q_date' is None)
+
+E    +  where 'q_date' = Decision(note_id=5598799, cutoff_utc='2026-10-24T21:28:09Z', input_fingerprint='sha256:2dc18f32630e9c23f7afde3f4326979... 'DEGRADED_FALLBACK'>, remaining_actions=['L0', 'LN', 'T', 'R'], gain=0)], support_refs=['o1'], visual_support_refs=[]).question_id
+
+E    +    where Decision(note_id=5598799, cutoff_utc='2026-10-24T21:28:09Z', input_fingerprint='sha256:2dc18f32630e9c23f7afde3f4326979... 'DEGRADED_FALLBACK'>, remaining_actions=['L0', 'LN', 'T', 'R'], gain=0)], support_refs=['o1'], visual_support_refs=[]) = ReviewPacket(review=ReviewInput(note_id=5598799, cutoff_utc='2026-10-24T21:28:09Z', source_tag=<SourceTag.SYNTHETIC_DR...side or stretch checked and any obstructions. Describe only the area you saw and mark any areas you could not see.']))).decision
+
+_________________ test_repeated_action_cannot_inflate_matrix __________________
+
+backend\tests\test_ranker.py:262: in test_repeated_action_cannot_inflate_matrix
+
+    scores,_=ranker.compare([scene[0].candidate],["L0","LN","T","R","LN"],["o1"])
+
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend\app\ranker.py:139: in compare
+
+    rows.append(score(q, registry, policy, full, blocker))
+
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend\app\ranker.py:118: in score
+
+    rows.append(MatrixRow(branch_id=branch, tier=tier, remaining_actions=left,
+
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for MatrixRow
+
+E   remaining_actions
+
+E     引用或编号重复 [type=DUPLICATE_ID, input_value=['L0', 'LN', 'T', 'R', 'LN'], input_type=list]
+
+=========================== short test summary info ===========================
+
+FAILED backend/tests/test_ranker.py::test_reserved_diagnostic_id_is_never_a_winner
+
+FAILED backend/tests/test_ranker.py::test_repeated_action_cannot_inflate_matrix
+
+2 failed, 42 deselected in 1.05s
+
+
+d555b6c ['-X', 'utf8', '-m', 'pytest', '-q', 'backend/tests/test_ranker.py', '--tb=short', '-k', 'reserved_diagnostic_id or repeated_action'] exit 0
+..                                                                       [100%]
+
+2 passed, 42 deselected in 0.83s
+
+

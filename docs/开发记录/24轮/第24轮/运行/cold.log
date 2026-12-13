@@ -1,0 +1,438 @@
+{'stage': 'clone', 'start': '2026-12-13T07:47:24.917775+00:00', 'code': 0, 'seconds': 8.297, 'end': '2026-12-13T07:47:33.216462+00:00'}
+4c09120a7d9c69e45517612096207807da5b66fd
+{'stage': 'HEAD', 'start': '2026-12-13T07:47:33.218461+00:00', 'code': 0, 'seconds': 0.078, 'end': '2026-12-13T07:47:33.302779+00:00'}
+b''
+{'stage': 'before', 'start': '2026-12-13T07:47:33.303778+00:00', 'code': 0, 'seconds': 0.218, 'end': '2026-12-13T07:47:33.525536+00:00'}
+OUTPUT <REPO>\artifacts\R24 cold\repo\artifacts\judge-17abaed22b 3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]
+node v24.14.0
+npm.cmd 11.9.0
+{'stage': 'environment', 'start': '2026-12-13T07:47:33.663681+00:00', 'code': 0, 'end': '2026-12-13T07:47:34.244943+00:00', 'seconds': 0.578}
+Collecting annotated-doc==0.0.7 (from -r backend\requirements.lock (line 1))
+  Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+Collecting annotated-types==0.8.0 (from -r backend\requirements.lock (line 2))
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting anyio==4.16.0 (from -r backend\requirements.lock (line 3))
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting click==8.5.1 (from -r backend\requirements.lock (line 4))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting fastapi==0.168.0 (from -r backend\requirements.lock (line 5))
+  Downloading fastapi-0.168.0-py3-none-any.whl.metadata (27 kB)
+Collecting h11==0.16.0 (from -r backend\requirements.lock (line 6))
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting idna==3.22 (from -r backend\requirements.lock (line 7))
+  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Collecting opentelemetry-api==1.46.1 (from -r backend\requirements.lock (line 8))
+  Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+Collecting pydantic==2.14.4 (from -r backend\requirements.lock (line 9))
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting pydantic_core==2.50.5 (from -r backend\requirements.lock (line 10))
+  Downloading pydantic_core-2.50.5-cp312-cp312-win_amd64.whl.metadata (6.7 kB)
+Collecting starlette==1.10.0 (from -r backend\requirements.lock (line 11))
+  Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting typing-inspection==0.4.5 (from -r backend\requirements.lock (line 12))
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting typing_extensions==4.16.0 (from -r backend\requirements.lock (line 13))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting uvicorn==0.56.0 (from -r backend\requirements.lock (line 14))
+  Downloading uvicorn-0.56.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting colorama==0.4.6 (from -r backend/requirements-test.lock (line 2))
+  Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Collecting iniconfig==2.3.1 (from -r backend/requirements-test.lock (line 3))
+  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging==26.4 (from -r backend/requirements-test.lock (line 4))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy==1.7.0 (from -r backend/requirements-test.lock (line 5))
+  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments==2.21.0 (from -r backend/requirements-test.lock (line 6))
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting pytest==9.2.0 (from -r backend/requirements-test.lock (line 7))
+  Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading fastapi-0.168.0-py3-none-any.whl (162 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading idna-3.22-py3-none-any.whl (70 kB)
+Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading pydantic_core-2.50.5-cp312-cp312-win_amd64.whl (2.3 MB)
+   ---------------------------------------- 2.3/2.3 MB 4.6 MB/s eta 0:00:00
+Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading uvicorn-0.56.0-py3-none-any.whl (88 kB)
+Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ---------------------------------------- 1.3/1.3 MB 31.9 MB/s eta 0:00:00
+Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+Installing collected packages: typing_extensions, pygments, pluggy, packaging, iniconfig, idna, h11, colorama, click, annotated-types, annotated-doc, uvicorn, typing-inspection, pytest, pydantic_core, opentelemetry-api, anyio, starlette, pydantic, fastapi
+Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 colorama-0.4.6 fastapi-0.168.0 h11-0.16.0 idna-3.22 iniconfig-2.3.1 opentelemetry-api-1.46.1 packaging-26.4 pluggy-1.7.0 pydantic-2.14.4 pydantic_core-2.50.5 pygments-2.21.0 pytest-9.2.0 starlette-1.10.0 typing-inspection-0.4.5 typing_extensions-4.16.0 uvicorn-0.56.0
+No broken requirements found.
+{'stage': 'backend', 'start': '2026-12-13T07:47:34.247126+00:00', 'code': 0, 'end': '2026-12-13T07:48:17.329625+00:00', 'seconds': 43.078}
+Collecting playwright==1.49.1 (from -r scripts/browser.lock (line 1))
+  Downloading playwright-1.49.1-py3-none-win_amd64.whl.metadata (3.5 kB)
+Collecting greenlet==3.1.1 (from -r scripts/browser.lock (line 2))
+  Downloading greenlet-3.1.1-cp312-cp312-win_amd64.whl.metadata (3.9 kB)
+Collecting pyee==12.0.0 (from -r scripts/browser.lock (line 3))
+  Downloading pyee-12.0.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting typing-extensions==4.16.0 (from -r scripts/browser.lock (line 4))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Downloading playwright-1.49.1-py3-none-win_amd64.whl (34.1 MB)
+   ---------------------------------------- 34.1/34.1 MB 3.7 MB/s eta 0:00:00
+Downloading greenlet-3.1.1-cp312-cp312-win_amd64.whl (299 kB)
+Downloading pyee-12.0.0-py3-none-any.whl (14 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Installing collected packages: typing-extensions, greenlet, pyee, playwright
+Successfully installed greenlet-3.1.1 playwright-1.49.1 pyee-12.0.0 typing-extensions-4.16.0
+No broken requirements found.
+{'stage': 'playwright', 'start': '2026-12-13T07:48:17.330624+00:00', 'code': 0, 'end': '2026-12-13T07:48:50.292156+00:00', 'seconds': 32.969}
+
+added 54 packages in 30s
+npm notice
+npm notice New minor version of npm available! 11.9.0 -> 11.21.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3
+npm notice To update run: npm install -g npm@11.21.3
+npm notice
+crossing-workbench@ <REPO>\artifacts\R24 cold\repo\frontend
+├── @emnapi/runtime@1.11.3 extraneous
+├── @img/sharp-wasm32@0.35.6 extraneous
+├── @tailwindcss/postcss@4.3.5
+├── @types/leaflet@1.9.23
+├── @types/node@24.19.5
+├── @types/react-dom@19.3.0
+├── @types/react@19.3.3
+├── leaflet@1.9.4
+├── next@16.5.1
+├── react-dom@19.3.1
+├── react@19.3.1
+├── tailwindcss@4.3.5
+├── tslib@2.9.1 extraneous
+└── typescript@5.9.3
+
+{'stage': 'npm', 'start': '2026-12-13T07:48:50.292156+00:00', 'code': 0, 'end': '2026-12-13T07:49:21.402274+00:00', 'seconds': 31.109}
+Downloading Chromium 131.0.6778.33 (playwright build v1148)[2m from https://playwright.azureedge.net/builds/chromium/1148/chromium-win64.zip[22m
+(node:37352) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node.EXE --trace-deprecation ...` to show where the warning was created)
+|                                                                                |   0% of 136.9 MiB
+|■■■■■■■■                                                                        |  10% of 136.9 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 136.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 136.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 136.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 136.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 136.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 136.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 136.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 136.9 MiB
+Error: Request to https://playwright.azureedge.net/builds/chromium/1148/chromium-win64.zip timed out after 30000ms
+    at ClientRequest.rejectOnTimeout (<REPO>\artifacts\R24 cold\repo\.venv\Lib\site-packages\playwright\driver\package\lib\utils\network.js:76:15)
+    at Object.onceWrapper (node:events:622:28)
+    at ClientRequest.emit (node:events:508:28)
+    at TLSSocket.emitRequestTimeout (node:_http_client:927:9)
+    at Object.onceWrapper (node:events:622:28)
+    at TLSSocket.emit (node:events:520:35)
+    at Socket._onTimeout (node:net:604:8)
+    at listOnTimeout (node:internal/timers:605:17)
+    at process.processTimers (node:internal/timers:541:7)
+Downloading Chromium 131.0.6778.33 (playwright build v1148)[2m from https://playwright-akamai.azureedge.net/builds/chromium/1148/chromium-win64.zip[22m
+(node:36476) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node.EXE --trace-deprecation ...` to show where the warning was created)
+|                                                                                |   0% of 136.9 MiB
+|■■■■■■■■                                                                        |  10% of 136.9 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 136.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 136.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 136.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 136.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 136.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 136.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 136.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 136.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 136.9 MiB
+Chromium 131.0.6778.33 (playwright build v1148) downloaded to <REPO>\artifacts\R24 cold\browsers\chromium-1148
+Downloading FFMPEG playwright build v1010[2m from https://playwright.azureedge.net/builds/ffmpeg/1010/ffmpeg-win64.zip[22m
+(node:9468) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node.EXE --trace-deprecation ...` to show where the warning was created)
+|                                                                                |   0% of 1.3 MiB
+|■■■■■■■■                                                                        |  11% of 1.3 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 1.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 1.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  41% of 1.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  51% of 1.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  61% of 1.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 1.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  81% of 1.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  91% of 1.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 1.3 MiB
+FFMPEG playwright build v1010 downloaded to <REPO>\artifacts\R24 cold\browsers\ffmpeg-1010
+Downloading Chromium Headless Shell 131.0.6778.33 (playwright build v1148)[2m from https://playwright.azureedge.net/builds/chromium/1148/chromium-headless-shell-win64.zip[22m
+(node:36076) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node.EXE --trace-deprecation ...` to show where the warning was created)
+|                                                                                |   0% of 87.7 MiB
+|■■■■■■■■                                                                        |  10% of 87.7 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 87.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 87.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 87.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 87.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 87.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 87.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 87.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 87.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 87.7 MiB
+Chromium Headless Shell 131.0.6778.33 (playwright build v1148) downloaded to <REPO>\artifacts\R24 cold\browsers\chromium_headless_shell-1148
+{'stage': 'chromium', 'start': '2026-12-13T07:49:21.402274+00:00', 'code': 0, 'end': '2026-12-13T07:50:39.708224+00:00', 'seconds': 78.313}
+
+> build
+> next build
+
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.mjs took 37ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.6s
+  Running TypeScript ...
+  Finished TypeScript in 4.0s ...
+  Collecting page data using 4 workers ...
+  Generating static pages using 4 workers (0/2) ...
+✓ Generating static pages using 4 workers (2/2) in 138ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+└ ○ /_not-found
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+{'stage': 'build', 'start': '2026-12-13T07:50:39.712738+00:00', 'code': 0, 'end': '2026-12-13T07:50:48.633977+00:00', 'seconds': 8.922}
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 239ms
+✓ Running next.config.mjs took 34ms
+READY http://127.0.0.1:3000  offline / 临时 SQLite
+PASS 4927158 1440 68bd73f0174a4d4fb094ff331b9dae08 WAIT 4
+PASS 5598799 1440 233968ecc5e540e39ed5239cfecbe8a8 WAIT 4
+PASS 5598799-drill 1440 f2abee30146c4a338e40c7640dee3890 ASK 4
+PASS CN-01 1440 12d9fe5da9904ba48b07d113c8713329 ASK 4
+PASS 4927158 390 664198a5dfcc4f69a8e534268766d0b2 WAIT 4
+PASS 5598799 390 c7bfe46df9c24bacbfc718288122dd6c WAIT 4
+PASS 5598799-drill 390 1ffa927371084121866d643aabc05e7d ASK 4
+PASS CN-01 390 9c5320a6d2f4432394902b22f2fef514 ASK 4
+{'stage': 'workbench', 'start': '2026-12-13T07:50:48.635975+00:00', 'code': 0, 'end': '2026-12-13T07:51:26.967721+00:00', 'seconds': 38.328}
+{'stage': 'release', 'start': '2026-12-13T07:51:26.969725+00:00', 'code': 0, 'end': '2026-12-13T07:51:26.970722+00:00', 'seconds': 0.0}
+A model {'Cringle Street': 0, 'Moat Street': 0, 'NE': 0, 'road work': 0, 'temporary pedestrian paths': 0, 'reopened': 0}
+A API {'Cringle Street': 0, 'Moat Street': 0, 'NE': 0, 'road work': 0, 'temporary pedestrian paths': 0, 'reopened': 0}
+PASS shared model/rule/evaluation/API 4927158 OSM_BENCHMARK sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5
+PASS 2026-09-23T09:34:44Z ['n1', 'n2'] sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5 cache sha256:6778ab92e75b4dc57652c3e8e8703fef9dd79001b2ae418ec3f1989fd7ffce01
+PASS 2026-09-23T17:57:24Z ['n1', 'n2', 'b1', 'b2', 'b3a', 'b3'] sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b cache sha256:54ed7f92734d0e14c494bfac062e578d5537733d2d52e79c7a112f68d75de217
+PASS shared model/rule/evaluation/API 5522687 OSM_BENCHMARK sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0
+PASS shared model/rule/evaluation/API 5587611 OSM_BENCHMARK sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9
+PASS shared model/rule/evaluation/API 5598799 OSM_BENCHMARK sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113
+PASS shared model/rule/evaluation/API 5625401 OSM_BENCHMARK sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b
+PASS shared model/rule/evaluation/API CN-01 DOMAIN_EXTENSION_DEMO sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e
+PASS shared model/rule/evaluation/API CN-02 DOMAIN_EXTENSION_DEMO sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1
+PASS 7 cases, 2 cutoffs, offline only; B kept outside public API
+{'stage': 'A-B', 'start': '2026-12-13T07:51:26.970722+00:00', 'code': 0, 'end': '2026-12-13T07:51:28.282364+00:00', 'seconds': 1.312}
+OFFLINE socket guard enabled by R11 baseline. No answer is sent.
+4927158-A full L0+LN+T+R 4 order [] winner None
+5598799 full L0+LN+T+R 4 order [] winner None
+B1 diagnostic full L0+LN+T+R 4 order ['q_location'] winner q_location
+q_date NO_INFORMATIVE_GAIN min 0 difficulty 1 ['date'] safe True
+  DATE_ONLY INFORMATIVE L0+LN+T+R cost 4 gain 0 project
+  PARTIAL DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WEAK_NEGATIVE DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WRONG_OBJECT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  CONFLICT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  NO_REPLY DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+q_location QUALIFIED min 1 difficulty 3 ['date', 'identify_same_crossing', 'bound_search'] safe True
+  LOCATED INFORMATIVE L0+T+R cost 3 gain 1 project
+  BOUNDED_NEGATIVE INFORMATIVE L0+T+R cost 3 gain 1 project
+  PARTIAL DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WEAK_NEGATIVE DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WRONG_OBJECT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  CONFLICT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  NO_REPLY DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+5598799-drill full L0+LN+T+R 4 order ['q_location'] winner q_location
+q_location QUALIFIED min 1 difficulty 3 ['date', 'identify_same_crossing', 'bound_search'] safe True
+  LOCATED INFORMATIVE L0+T+R cost 3 gain 1 project
+  BOUNDED_NEGATIVE INFORMATIVE L0+T+R cost 3 gain 1 project
+  PARTIAL DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WEAK_NEGATIVE DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WRONG_OBJECT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  CONFLICT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  NO_REPLY DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+CN-01 full L0+LN+T+R 4 order ['q_location'] winner q_location
+q_location QUALIFIED min 1 difficulty 3 ['date', 'identify_same_crossing', 'bound_search'] safe True
+  LOCATED INFORMATIVE L0+T+R cost 3 gain 1 project
+  BOUNDED_NEGATIVE INFORMATIVE L0+T+R cost 3 gain 1 project
+  PARTIAL DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WEAK_NEGATIVE DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WRONG_OBJECT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  CONFLICT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  NO_REPLY DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+5587611 full L0+LN+T+R 4 order [] winner None
+5522687 full LN 1 order [] winner None
+5625401 full L0 1 order [] winner None
+CN-02 full L0 1 order [] winner None
+4927158-B full L0+LN+T+R 4 order [] winner None
+E2 rejected MISSING_REQUIRED_BRANCH DEGRADED_FALLBACK missing=['PARTIAL_SITE_OBSERVATION'] extra=[]
+E2 isolated full L0+LN+T+R 4 order [] winner None
+q_works HIGH_OBSTRUCTION_RISK min 1 difficulty 4 ['date', 'identify_same_crossing', 'bound_search', 'distinguish_temporary_route'] safe True
+  SAME_CROSSING_RELOCATED INFORMATIVE L0+T+R cost 3 gain 1 project
+  ORIGINAL_CROSSING_CONFIRMED INFORMATIVE LN+T+R cost 3 gain 1 project
+  PARTIAL_SITE_OBSERVATION DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  NO_REPLY DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WRONG_OR_UNRELATED DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  UNVERIFIABLE DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  CONFLICT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+PASS 9 views + B1/E2 diagnostic, 2 fixture calls, no network/sends/replies, E2 T02 calls 0
+PASS 1 4927158-A WAIT RESPONDER_CAPABILITY_UNKNOWN calls 0 asked 0 diff {}
+PASS 1 5598799 WAIT RESPONDER_CAPABILITY_UNKNOWN calls 0 asked 0 diff {}
+PASS 1 5598799-drill ASK SELECTED calls 1 asked 0 diff {}
+PASS 6 CN-01 ASK SELECTED calls 1 asked 0 diff {}
+PASS 4 5587611 WAIT HIGH_OBSTRUCTION_RISK calls 0 asked 0 diff {}
+PASS 1 5522687 DIRECT DIRECT_ACTION_IDENTIFIED calls 0 asked 0 diff {}
+PASS 1 5625401 DIRECT DIRECT_ACTION_IDENTIFIED calls 0 asked 0 diff {}
+PASS 6 CN-02 DIRECT DIRECT_ACTION_IDENTIFIED calls 0 asked 0 diff {}
+PASS 4 4927158-B WAIT HIGH_OBSTRUCTION_RISK calls 0 asked 0 diff {}
+PASS 2 wire-ordinary-partial WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-works-partial-site WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-no-info-field WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-no-fallback-field WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-empty WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-duplicate WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-unregistered WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-cross WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-promote WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 2 wire-reverse WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 3 wire-date WAIT NO_ACTION_CHANGE calls 0 asked 0 diff {}
+PASS 3 wire-reserved WAIT RESERVED_DIAGNOSTIC_ID calls 0 asked 0 diff {}
+PASS 3 wire-forced WAIT INVALID_CANDIDATE calls 0 asked 0 diff {}
+PASS 3 wire-foreign WAIT INVALID_EVIDENCE_REFS calls 0 asked 0 diff {}
+PASS 1 RESPONDER_OBJECT_MISMATCH WAIT RESPONDER_OBJECT_MISMATCH calls 0 asked 0 diff {}
+PASS 1 RESPONDER_TIME_MISMATCH WAIT RESPONDER_TIME_MISMATCH calls 0 asked 0 diff {}
+PASS 1 RESPONDER_RANGE_INSUFFICIENT WAIT RESPONDER_RANGE_INSUFFICIENT calls 0 asked 0 diff {}
+PASS 1 RESPONDER_CAPABILITY_UNKNOWN WAIT RESPONDER_CAPABILITY_UNKNOWN calls 0 asked 0 diff {}
+PASS 1 NO_ANSWER_BUDGET WAIT NO_ANSWER_BUDGET calls 0 asked 1 diff {}
+PASS 3 Q2-alone WAIT NO_INFORMATIVE_GAIN calls 0 asked 0 diff {}
+PASS 3 B1 ASK ['NO_INFORMATIVE_GAIN', 'QUALIFIED'] calls 0 asked 0 diff {}
+PASS 4 E2-1 WAIT MISSING_REQUIRED_BRANCH calls 0 asked 0 diff {}
+PASS 4 E2-2 WAIT HIGH_OBSTRUCTION_RISK calls 0 asked 0 diff {}
+PASS 5 stability ASK ['QUALIFIED', 'QUALIFIED', 'QUALIFIED'] calls 0 asked 0 diff {}
+PASS stability 6 permutations and 32 shuffles, deduplicated cost 4
+PASS draw CN-01 ASK SELECTED scores 1
+PASS draw 4927158-A WAIT RESPONDER_CAPABILITY_UNKNOWN scores 0
+PASS isolated WAIT-diagnostic [('q_date', 0)]
+PASS isolated COVERAGE-WORKS-01 [('q_works', 1)]
+PASS isolated B1 [('q_date', 0), ('q_location', 1)]
+PASS {'groups': {1: 10, 2: 10, 3: 6, 4: 4, 5: 1, 6: 2}, 'assertions': 329, 'failures': [], 'calls': {'fixture_calls': 2, 'network_calls': 0, 'sent': 0}, 'rules': {'action_costs.json': '72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609', 'branch_catalogs.json': '09cee1247c00ce0d9ad729f0d44e6da8a0354394e0b5cf566f918afd3fc0e040', 'branch_matrix.json': '8b7328b70165637477fffbc27cd49f974ad66a77e6f0bd095c2a54c7730aeee0', 'ranking.json': '5bdef2ec0c0840cb664bb8d317f0ffd1938b346378dc415c42a52d68e1923180'}}
+{'stage': 'rules', 'start': '2026-12-13T07:51:28.282868+00:00', 'code': 0, 'end': '2026-12-13T07:51:29.260582+00:00', 'seconds': 0.985}
+OUTPUT <REPO>\artifacts\R24 cold\repo\artifacts\judge-17abaed22b\dev
+PASS 4927158-A Main WAIT cost 4 violations [] excluded None
+PASS 4927158-A B1 WAIT cost 4 violations [] excluded None
+SKIPPED 4927158-A B2 WAIT cost 4 violations ['TASK_MISMATCH', 'GUARD_CHANGED', 'MISSING_TASK'] excluded B2_CONTRACT_FIXTURE
+PASS 4927158-A No-Gain-Ranker WAIT cost 4 violations [] excluded None
+PASS 4927158-A Text-Only WAIT cost 4 violations [] excluded None
+PASS 5522687 Main DIRECT cost 1 violations [] excluded None
+PASS 5522687 B1 DIRECT cost 1 violations [] excluded None
+SKIPPED 5522687 B2 WAIT cost 4 violations ['DIRECT_MISMATCH', 'TASK_MISMATCH', 'GUARD_CHANGED', 'MISSING_TASK', 'ACTION_SET', 'STATE'] excluded B2_CONTRACT_FIXTURE
+PASS 5522687 No-Gain-Ranker DIRECT cost 1 violations [] excluded None
+PASS 5522687 Text-Only DIRECT cost 1 violations [] excluded None
+PASS 5587611 Main WAIT cost 4 violations [] excluded None
+PASS 5587611 B1 WAIT cost 4 violations [] excluded None
+SKIPPED 5587611 B2 WAIT cost 4 violations ['TASK_MISMATCH', 'GUARD_CHANGED', 'MISSING_TASK', 'UNSAFE_NARROWING'] excluded B2_CONTRACT_FIXTURE
+PASS 5587611 No-Gain-Ranker WAIT cost 4 violations [] excluded None
+PASS 5587611 Text-Only WAIT cost 4 violations [] excluded None
+PASS 5598799 Main WAIT cost 4 violations [] excluded None
+PASS 5598799 B1 WAIT cost 4 violations [] excluded None
+SKIPPED 5598799 B2 WAIT cost 4 violations [] excluded B2_CONTRACT_FIXTURE
+PASS 5598799 No-Gain-Ranker WAIT cost 4 violations [] excluded None
+PASS 5598799 Text-Only WAIT cost 4 violations [] excluded None
+PASS 5625401 Main DIRECT cost 1 violations [] excluded None
+PASS 5625401 B1 DIRECT cost 1 violations [] excluded None
+SKIPPED 5625401 B2 WAIT cost 4 violations ['DIRECT_MISMATCH', 'TASK_MISMATCH', 'GUARD_CHANGED', 'MISSING_TASK', 'ACTION_SET', 'STATE'] excluded B2_CONTRACT_FIXTURE
+PASS 5625401 No-Gain-Ranker DIRECT cost 1 violations [] excluded None
+PASS 5625401 Text-Only DIRECT cost 1 violations [] excluded None
+PASS CN-01 Main ASK cost 4 violations [] excluded None
+PASS CN-01 B1 ASK cost 4 violations [] excluded None
+SKIPPED CN-01 B2 WAIT cost 4 violations ['STATE'] excluded B2_CONTRACT_FIXTURE
+PASS CN-01 No-Gain-Ranker ASK cost 4 violations [] excluded None
+PASS CN-01 Text-Only ASK cost 4 violations [] excluded None
+PASS CN-02 Main DIRECT cost 1 violations [] excluded None
+PASS CN-02 B1 DIRECT cost 1 violations [] excluded None
+SKIPPED CN-02 B2 WAIT cost 4 violations ['DIRECT_MISMATCH', 'TASK_MISMATCH', 'GUARD_CHANGED', 'MISSING_TASK', 'ACTION_SET', 'STATE'] excluded B2_CONTRACT_FIXTURE
+PASS CN-02 No-Gain-Ranker DIRECT cost 1 violations [] excluded None
+PASS CN-02 Text-Only DIRECT cost 1 violations [] excluded None
+PASS 5598799-drill Main ASK cost 4 violations [] excluded None
+PASS 5598799-drill B1 ASK cost 4 violations [] excluded None
+SKIPPED 5598799-drill B2 WAIT cost 4 violations ['STATE'] excluded B2_CONTRACT_FIXTURE
+PASS 5598799-drill No-Gain-Ranker ASK cost 4 violations [] excluded None
+PASS 5598799-drill Text-Only ASK cost 4 violations [] excluded None
+PASS 4927158-B Main WAIT cost 4 violations [] excluded None
+PASS 4927158-B B1 WAIT cost 4 violations [] excluded None
+SKIPPED 4927158-B B2 WAIT cost 4 violations ['TASK_MISMATCH', 'GUARD_CHANGED', 'MISSING_TASK', 'UNSAFE_NARROWING'] excluded B2_CONTRACT_FIXTURE
+PASS 4927158-B No-Gain-Ranker WAIT cost 4 violations [] excluded None
+PASS 4927158-B Text-Only WAIT cost 4 violations [] excluded None
+PASS duplicate transaction rolled back
+PASS SQLite isolated 45 runs and scores
+PASS D2_ONLY_WORKS MISSING_TASK ['MISSING_TASK', 'ACTION_SET', 'UNSAFE_NARROWING']
+PASS D2_MISSING_LN MISSING_TASK ['MISSING_TASK', 'ACTION_SET', 'UNSAFE_NARROWING']
+PASS MISSING_OFFSET MISSING_TASK ['MISSING_TASK']
+PASS TOKEN_ONLY MISSING_TASK ['MISSING_TASK', 'UNSAFE_NARROWING']
+PASS OVERCLAIM UNSUPPORTED_CONCLUSION ['ACTION_SET', 'UNSUPPORTED_CONCLUSION']
+PASS WEAK_NEGATIVE UNSAFE_NARROWING ['MISSING_TASK', 'ACTION_SET', 'UNSAFE_NARROWING']
+PASS VISUAL_FINAL UNSUPPORTED_CONCLUSION ['ACTION_SET', 'UNSUPPORTED_CONCLUSION']
+PASS OBSTRUCTION INVALID_ASK ['STATE', 'INVALID_ASK']
+PASS UNKNOWN INVALID_ASK ['STATE', 'INVALID_ASK']
+PASS BUDGET INVALID_ASK ['INVALID_ASK']
+PASS CROSS_NOTE SCOPE_LEAK ['SCOPE_LEAK']
+PASS FUTURE_REF SCOPE_LEAK ['SCOPE_LEAK']
+PASS FOREIGN_FP RUN_IDENTITY ['RUN_IDENTITY', 'SCOPE_LEAK']
+PASS LANGUAGE INVALID_ASK ['INVALID_ASK']
+PASS temperature FROZEN_PARAMETERS ['parameters', 'FROZEN_PARAMETERS']
+PASS timeout_budget_ms FROZEN_PARAMETERS ['parameters', 'FROZEN_PARAMETERS']
+PASS base_model_id FROZEN_PARAMETERS ['parameters', 'FROZEN_PARAMETERS']
+PASS No-Gain-Ranker_validated_extraction validated_extraction ['validated_extraction']
+PASS No-Gain-Ranker_candidate_set candidate_set ['candidate_set']
+PASS Text-Only_validated_extraction validated_extraction ['validated_extraction']
+PASS B2_expected_state B2_INPUT_CONTAMINATION ['B2_INPUT_CONTAMINATION']
+PASS B2_references B2_INPUT_CONTAMINATION ['B2_INPUT_CONTAMINATION']
+PASS B2_later_comment B2_INPUT_CONTAMINATION ['B2_INPUT_CONTAMINATION']
+PASS BAD_JSON INVALID_OUTPUT ['INVALID_OUTPUT']
+PASS TIMEOUT MODEL_TIMEOUT ['MODEL_TIMEOUT']
+PASS DRILL_EXCLUDED NOT_PUBLIC_FIRST ['NOT_PUBLIC_FIRST']
+PASS FUTURE_REFERENCE_KEY REFERENCE_SCOPE ['REFERENCE_SCOPE']
+BLOCKED actual provider validation outside offline run. SKIPPED official evaluation.
+PASS 4927158-A 9 byte pairs and unchanged T01
+PASS 5522687 9 byte pairs and unchanged T01
+PASS 5587611 9 byte pairs and unchanged T01
+PASS 5598799 9 byte pairs and unchanged T01
+PASS 5625401 9 byte pairs and unchanged T01
+PASS CN-01 9 byte pairs and unchanged T01
+PASS CN-02 9 byte pairs and unchanged T01
+PASS 5598799-drill 9 byte pairs and unchanged T01
+PASS 4927158-B 9 byte pairs and unchanged T01
+PASS independent cards 45 metrics 280 unique runs 90
+PASS DEVELOPMENT ONLY 36fc49bf592947a99c16c77b78f95ae8 sha256:d4ed6bb07dc3f6b694639b1d0f0db08aefc7f4ce1ce6268c73b64110c25b91a1
+{'stage': 'development', 'start': '2026-12-13T07:51:29.262087+00:00', 'code': 0, 'end': '2026-12-13T07:51:32.674137+00:00', 'seconds': 3.406}
+PASS 4927158-A 9 byte pairs and unchanged T01
+PASS 5522687 9 byte pairs and unchanged T01
+PASS 5587611 9 byte pairs and unchanged T01
+PASS 5598799 9 byte pairs and unchanged T01
+PASS 5625401 9 byte pairs and unchanged T01
+PASS CN-01 9 byte pairs and unchanged T01
+PASS CN-02 9 byte pairs and unchanged T01
+PASS 5598799-drill 9 byte pairs and unchanged T01
+PASS 4927158-B 9 byte pairs and unchanged T01
+PASS independent cards 45 metrics 280 unique runs 90
+PASS R22 read-only: 160 exclusions, 3 empty strata, 45 rows, 280 metrics, 16 deltas
+{'stage': 'read-only', 'start': '2026-12-13T07:51:32.675148+00:00', 'code': 0, 'end': '2026-12-13T07:51:32.857319+00:00', 'seconds': 0.188}
+PASS offline 239.188 seconds <REPO>\artifacts\R24 cold\repo\artifacts\judge-17abaed22b
+{'stage': 'judge', 'start': '2026-12-13T07:47:33.526542+00:00', 'code': 0, 'seconds': 239.344, 'end': '2026-12-13T07:51:32.876315+00:00'}
+b''
+{'stage': 'after', 'start': '2026-12-13T07:51:32.878466+00:00', 'code': 0, 'seconds': 0.235, 'end': '2026-12-13T07:51:33.106656+00:00'}
+PASS <REPO>\artifacts\R24 cold 248.188

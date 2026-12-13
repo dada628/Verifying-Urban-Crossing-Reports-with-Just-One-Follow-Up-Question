@@ -1,0 +1,15 @@
+{
+  "command": [
+    "py",
+    "-3.12",
+    "-X",
+    "utf8",
+    "artifacts/R24 zip/scripts/judge.py",
+    "--wheels",
+    "artifacts/r23-wheels"
+  ],
+  "start": "2026-12-13T07:55:00.275251+00:00",
+  "end": "2026-12-13T07:57:01.692156+00:00",
+  "wall": 121.407,
+  "code": 0
+}

@@ -1,0 +1,83 @@
+[
+  {
+    "case": "4927158-A",
+    "state": "WAIT",
+    "gate": "RESPONDER_CAPABILITY_UNKNOWN",
+    "calls": 0,
+    "cost": 4,
+    "winner": null,
+    "source": "OSM_BENCHMARK"
+  },
+  {
+    "case": "5598799",
+    "state": "WAIT",
+    "gate": "RESPONDER_CAPABILITY_UNKNOWN",
+    "calls": 0,
+    "cost": 4,
+    "winner": null,
+    "source": "OSM_BENCHMARK"
+  },
+  {
+    "case": "5598799-drill",
+    "state": "ASK",
+    "gate": "ELIGIBLE",
+    "calls": 1,
+    "cost": 4,
+    "winner": "q_location",
+    "source": "SYNTHETIC_DRILL"
+  },
+  {
+    "case": "CN-01",
+    "state": "ASK",
+    "gate": "ELIGIBLE",
+    "calls": 1,
+    "cost": 4,
+    "winner": "q_location",
+    "source": "DOMAIN_EXTENSION_DEMO"
+  },
+  {
+    "case": "5587611",
+    "state": "WAIT",
+    "gate": "HIGH_OBSTRUCTION_RISK",
+    "calls": 0,
+    "cost": 4,
+    "winner": null,
+    "source": "OSM_BENCHMARK"
+  },
+  {
+    "case": "5522687",
+    "state": "DIRECT",
+    "gate": "DIRECT_ACTION_IDENTIFIED",
+    "calls": 0,
+    "cost": 1,
+    "winner": null,
+    "source": "OSM_BENCHMARK"
+  },
+  {
+    "case": "5625401",
+    "state": "DIRECT",
+    "gate": "DIRECT_ACTION_IDENTIFIED",
+    "calls": 0,
+    "cost": 1,
+    "winner": null,
+    "source": "OSM_BENCHMARK"
+  },
+  {
+    "case": "CN-02",
+    "state": "DIRECT",
+    "gate": "DIRECT_ACTION_IDENTIFIED",
+    "calls": 0,
+    "cost": 1,
+    "winner": null,
+    "source": "DOMAIN_EXTENSION_DEMO"
+  },
+  {
+    "case": "4927158-B",
+    "state": "WAIT",
+    "gate": "HIGH_OBSTRUCTION_RISK",
+    "calls": 0,
+    "cost": 4,
+    "winner": null,
+    "source": "OSM_BENCHMARK"
+  }
+]

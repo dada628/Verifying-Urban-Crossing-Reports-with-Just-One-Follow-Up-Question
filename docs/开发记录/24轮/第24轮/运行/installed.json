@@ -1,0 +1,15 @@
+{
+  "command": [
+    "py",
+    "-3.12",
+    "-X",
+    "utf8",
+    "scripts/judge_clone.py",
+    "artifacts/R24 installed",
+    "--installed"
+  ],
+  "start": "2026-12-13T07:53:37.706875+00:00",
+  "end": "2026-12-13T07:54:59.861792+00:00",
+  "wall": 82.157,
+  "code": 0
+}

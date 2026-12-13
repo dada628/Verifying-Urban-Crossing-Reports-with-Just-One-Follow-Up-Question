@@ -1,0 +1,16 @@
+{
+  "command": [
+    "py",
+    "-3.12",
+    "-X",
+    "utf8",
+    "scripts/judge_clone.py",
+    "artifacts/R24 cache",
+    "--wheels",
+    "artifacts/r23-wheels"
+  ],
+  "start": "2026-12-13T07:51:33.130047+00:00",
+  "end": "2026-12-13T07:53:37.705877+00:00",
+  "wall": 124.578,
+  "code": 0
+}

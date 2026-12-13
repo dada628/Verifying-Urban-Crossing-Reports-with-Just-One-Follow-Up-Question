@@ -1,0 +1,23 @@
+{
+  "groups": {
+    "1": 10,
+    "2": 10,
+    "3": 6,
+    "4": 4,
+    "5": 1,
+    "6": 2
+  },
+  "assertions": 329,
+  "failures": [],
+  "calls": {
+    "fixture_calls": 2,
+    "network_calls": 0,
+    "sent": 0
+  },
+  "rules": {
+    "action_costs.json": "72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+    "branch_catalogs.json": "09cee1247c00ce0d9ad729f0d44e6da8a0354394e0b5cf566f918afd3fc0e040",
+    "branch_matrix.json": "8b7328b70165637477fffbc27cd49f974ad66a77e6f0bd095c2a54c7730aeee0",
+    "ranking.json": "5bdef2ec0c0840cb664bb8d317f0ffd1938b346378dc415c42a52d68e1923180"
+  }
+}
