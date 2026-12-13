@@ -165,9 +165,16 @@ def exercise(page,row,folder,db,width):
     checks.extend(["map actions","gate","state","budget","branch safety"])
     row["stage"]="export"
     dual=case=="4927158"
-    if dual:
+    if dual and row["mode_requested"]=="online":
+        # Live A uses the submitted SSE parent. The separate R15 seal records historical replay.
+        md=download(page,"base",folder,db)
         lock(page)
-    md=download(page,"locked" if dual else "base",folder,db)
+        historic=download(page,"locked",folder,db)
+        assert historic["input_fingerprint"]==ui["input_fingerprint"]
+    else:
+        if dual:
+            lock(page)
+        md=download(page,"locked" if dual else "base",folder,db)
     ports=dict(ui=ui,sqlite=data,sse=trace,markdown=md)
     save(folder/"ports.json",ports)
     row["ports"]=ports
@@ -184,6 +191,31 @@ def exercise(page,row,folder,db,width):
         checks.append("reply withdrawal 4-3-4")
     row.update(stage="done",status="DEGRADED" if row.get("degraded") else "PASS")
     print(row["status"],case,width,row["run_id"],row["actual_state"],row["total_cost"],flush=True)
+
+
+def stale_transfer(page,folder):
+    def select(note):
+        page.locator(f'button[data-id="{note}"]').press("Enter")
+        expect(page.locator("article")).to_have_attribute("data-note-id",note)
+        expect(page.locator("aside .pipeline [data-step]")).to_have_count(6)
+    select("CN-02")
+    path="**/CN-02/transfer"
+    held=[]
+    page.route(path,lambda r:held.append(r),times=1)
+    with page.expect_request(path):
+        click(page.locator('.transfer[data-scope="base"]'),"生成双语交接单")
+    expect(page.locator('.transfer[data-scope="base"]')).to_have_attribute("aria-busy","true")
+    with page.expect_event("requestfailed",predicate=lambda r:r.url.endswith("/CN-02/transfer")) as cancelled:
+        select("5522687")
+    held[0].abort()
+    expect(page.locator(".paper-info")).to_have_count(0)
+    assert from_ui(page)[1]["note_id"]=="5522687"
+    page.reload(wait_until="domcontentloaded")
+    expect(page.locator("article")).to_have_attribute("data-note-id","4927158")
+    expect(page.locator("aside .pipeline [data-step]")).to_have_count(6)
+    expect(page.locator(".paper-info")).to_have_count(0)
+    save(folder/"stale.json",dict(pending="CN-02",cancel=cancelled.value.failure,
+        newer="5522687",reload=from_ui(page)[1],old_papers=0))
 
 
 def browser_run(browser,db,mode,cases,width,out,cfg):
@@ -218,6 +250,11 @@ def browser_run(browser,db,mode,cases,width,out,cfg):
             row.update(width=width,first_dom_ms=first_ms)
             try:
                 exercise(page,row,work,db,width)
+                if case==cases[-1] and len(cases)>1 and width==1440 and mode=="offline":
+                    row["stage"]="transfer cancellation and refresh"
+                    stale_transfer(page,folder)
+                    row["assertions"].append(row["stage"])
+                    row["stage"]="done"
                 assert not errors,errors
             except Exception as exc:
                 row.update(status="FAIL",failure_diff=[type(exc).__name__,str(exc)[:600] if mode=="offline" else row["stage"]])
@@ -234,6 +271,7 @@ def browser_run(browser,db,mode,cases,width,out,cfg):
             records=con.execute("select events_json from assessment_streams").fetchall()
             assert con.execute("pragma integrity_check").fetchone()==("ok",)
         save(folder/"network.json",dict(network,remote_tiles_sent=0,commits_cumulative=len(records),
+            fixture_calls_cumulative=sum(e["fixture_calls"] for r in records for e in json.loads(r[0])),
             network_calls_cumulative=sum(e["network_calls"] for r in records for e in json.loads(r[0]))))
     return rows
 

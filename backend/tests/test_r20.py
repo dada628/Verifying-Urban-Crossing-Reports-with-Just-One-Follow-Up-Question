@@ -6,7 +6,13 @@ from contextlib import closing
 
 import pytest
 from backend.tests.test_workbench import local_db
-from backend.tests.test_stream import consume
+from backend.tests.test_stream import consume, counts
+from backend.tests.test_adapter import server
+from backend.app import streaming, t05
+from backend.app.schemas import ReviewInput, input_fingerprint
+from backend.app.snapshots import Snapshots
+from backend.app.validator import manual_text
+from uuid import uuid4
 from backend.app.t04 import store
 from backend.app.schemas import sha256_json
 from scripts.verify_r16 import Client, transfer, CASE
@@ -49,3 +55,37 @@ def test_previous_document_is_immutable(local_db,monkeypatch):
         assert json.loads(original)==v
         assert db.execute("select zh_md from transfer_exports").fetchone()[0]==sha256_json(v["markdown_zh"])
     assert c.post("transfer",dict(ctx,operation="export",expected=v["digest"]))[0]==403
+
+
+def test_switch_during_format_repair(local_db, server):
+    async def scenario():
+        run = uuid4().hex
+        server.faults = ["bad", (.55, "ok")]
+        active = asyncio.create_task(consume("5587611", **{"x-review-run":run}))
+        for _ in range(150):
+            if len(server.hits) == 2:
+                break
+            await asyncio.sleep(.01)
+        assert len(server.hits) == 2
+        before = counts(local_db)
+        assert streaming.cancel("5587611", run)["reason"] == "CASE_SWITCH_CANCELLED"
+        assert (await active)[-1].reason == "CASE_SWITCH_CANCELLED"
+        await asyncio.sleep(.65)
+        assert counts(local_db) == before == [0]*8
+        assert len(server.hits) == 2 and server.hits[0]["payload_hash"] == server.hits[1]["payload_hash"]
+        assert not streaming.stored(local_db, run, "5587611")
+        print("REPAIR_CANCEL", run, server.hits, counts(local_db))
+    asyncio.run(scenario())
+
+
+def test_no_image_derivative():
+    original = Snapshots().initial("CN-02")
+    data = original.model_dump(mode="json")
+    data["attachment_refs"] = []
+    data["input_fingerprint"] = input_fingerprint(data)
+    review = ReviewInput.model_validate(data)
+    assert review.input_fingerprint != original.input_fingerprint
+    result = t05.assess(review, manual_text(review), audit={})
+    assert result.reason == "NO_ATTACHMENT" and result.output is None
+    assert Snapshots().initial("CN-02") == original
+    print("NO_IMAGE_DERIVATIVE", original.input_fingerprint, review.input_fingerprint, result.reason)
