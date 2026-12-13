@@ -90,7 +90,7 @@ export function verifyTrace(rows:StageEvent[],v:View){
     rows.flatMap(e=>e.attempts??[]).filter(a=>a.repair).length>1||
     live!==(v.t02.mode==="live_model")||a.reason!=="FROZEN"||a.status!=="completed"||a.evidence_refs.length||
     t.status!==(v.proof.manual?"blocked":"completed")||t.reason!==(v.proof.manual?"MANUAL_TEXT":"VERBATIM")||
-    !same(t.evidence_refs,segs)||(live?Math.max(1,t.network_calls):t.fixture_calls)!==v.proof.attempts||
+    !same(t.evidence_refs,segs)||(live?t.network_calls||((t.fallback==="MODEL_TIMEOUT"&&v.proof.attempts===0)?0:1):t.fixture_calls)!==v.proof.attempts||
     i.reason!==v.vision.reason||i.status!==({absent:"skipped",verified:"completed",unavailable:"blocked"})[v.vision.status]||
     !same(i.evidence_refs,v.vision.output?.visual_cues.map(c=>c.cue_id)??[])||
     g.reason!==v.t02.gate.reason||g.status!==(allowed?"completed":"blocked")||!same(g.evidence_refs,segs)||

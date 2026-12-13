@@ -42,8 +42,12 @@ export function Pipeline({rows,view}:{rows:StageEvent[];view?:View}){
                 k==="T05"?e.status==="skipped"?"无图 · 仅核对文本":e.status==="blocked"?"附件不可用 · 仅核对文本":"VISUAL_CANDIDATE · 待人工复核":
                 k==="rank"&&e.ranking?.winner?e.ranking.winner+" · 最低收益 "+e.ranking.scores.find(s=>s.question_id===e.ranking?.winner)?.min_informative_gain:
                 e.reason}
-              {e.attempts?.map(a=><small key={a.start_ms}>{a.task} · {a.repair?"格式修复":"调用"} {a.start_ms}–{a.end_ms} ms · {a.outcome}</small>)}
-              {e.fallback&&<small>{e.fallback}</small>}
+              {e.attempts?.map((a,i)=><small key={i} title={a.outcome}>
+                {a.repair?"格式修复":"模型调用"} {a.start_ms}–{a.end_ms} ms · {({
+                  RECEIVED:"已接收",FORMAT_ERROR:"格式错误",MODEL_TIMEOUT:"超时",MODEL_FAILURE:"调用失败",
+                  MODEL_INVALID_OUTPUT_EXHAUSTED:"修复耗尽",CASE_SWITCH_CANCELLED:"已取消"
+                })[a.outcome]}</small>)}
+              {e.fallback&&!view.proof.manual&&k==="T05"&&<small>{e.fallback}</small>}
               {e.evidence_refs.map(id=><a key={id} href={(view.handoff.visual_evidence.includes(id)?"#cue-":"#ref-")+id}>{id} ↗</a>)}
             </div>}
           </div><time>{e&&status!=="started"?e.elapsed_ms.toFixed(2)+" ms":"—"}</time>

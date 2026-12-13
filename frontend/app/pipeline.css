@@ -13,6 +13,11 @@
 .pipeline em{font-style:normal;color:var(--tone);font-size:12px}
 .pipeline .signal{position:relative;border-radius:50%;height:21px;text-align:center;color:var(--tone);background:var(--pale);font-weight:750}
 .stage-meta,.gates small{font:12px/1.6 system-ui;color:#526682}
+.stage-meta small{display:block;font:12px/1.6 system-ui;font-variant-numeric:tabular-nums}
+[data-sheets]{margin:16px;padding:12px;line-height:1.6;overflow-wrap:anywhere}
+[data-sheets] summary{color:#153d76;font-weight:600;cursor:pointer}
+[data-sheets] section{padding:10px 0;border-bottom:1px solid #dce5f0}
+[data-sheets] a{display:block;color:#154fa2;font-size:12px}
 .stage-meta a{display:inline-block;margin-left:6px;color:#154fa2;text-decoration:underline}
 .gates{border-top:1px solid #dce5f0;padding-top:10px;margin:6px 0 0;font-size:13px}
 .gates>div,.flow .choices{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}

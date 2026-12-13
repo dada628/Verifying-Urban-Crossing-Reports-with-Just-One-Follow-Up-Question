@@ -178,7 +178,7 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
   const price=status?.total_cost??plan.total_cost;
   const title=status?({LOCKED:"问句已锁定",AWAITING_REPLY:"等待答复",PRIORITIZED:"优先核验",WAIT:"待人工取证",SELECTED:"问句已选"})[status.phase]:stateLabels[h.state];
   const [copied,setCopied]=useState("");
-  const failure=view.proof.error??view.trace[9].fallback;
+  const failure=view.proof.error??view.trace[9].fallback??view.trace[1].fallback;
   const [opened,setOpened]=useState(!view.proof.manual&&!failure);
   async function copy() {
     try {
@@ -200,7 +200,7 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
     <div className="context" tabIndex={-1}>
       <strong>#{entry.case_id}</strong><span>{s.source_tag==="OSM_BENCHMARK"?"国际公开基准":s.source_tag==="SYNTHETIC_DRILL"?"独立合成演练":"中文迁移演示"}</span>
       <span><Icon name="clock"/> {b?"B":entry.checkpoint} · {s.cutoff_utc}</span>
-      <b>{title}</b><span>{dual?desk.seal.stage:"本地回放"}</span>
+      <b>{title}</b><span>{dual?desk.seal.stage:view.sheets?"模型辅助 · 人工复核":"本地回放"}</span>
     </div>
     <article data-note-id={entry.case_id}>
       <div className="case-meta"><b>#{entry.case_id}</b><span>{entry.source_tag}</span></div>
@@ -237,7 +237,7 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
           failure==="MODEL_TIMEOUT"?"模型响应超时，已保留可信原文和待核任务":
           failure==="MODEL_INVALID_OUTPUT_EXHAUSTED"?"AI 输出格式无效，修复次数已用尽":
           view.proof.manual?"已拒收无效抽取":"线索需复核"}</strong>
-        <code>{failure} {view.proof.field}</code>
+        <code>{failure} {view.proof.field==="$"?"":view.proof.field}</code>
         {!opened && <button onClick={()=>setOpened(true)}>查看人工核验草稿</button>}
       </div>}
       {opened && !status && <div className="draft">
@@ -321,7 +321,7 @@ export default function Workbench({entries,initial,issue}:{entries:Entry[];initi
           {...original,source_tag:"SYNTHETIC_DRILL",title:entry.case_id==="5598799"?"观察资格 · 合成演练":"施工遮挡 · 独立演练"});
       }}/> :
         <div className="notice" role={error?"alert":"status"}>
-          <h2>{entry?"#"+entry.case_id:"案例目录"}　{error?"读取失败":"正在读取快照与草稿…"}</h2>
+          <h2>{entry?"#"+entry.case_id:"案例目录"}　{error?"读取失败":"已切换案例，正在读取快照与草稿…"}</h2>
           {!error&&entry&&<><Pipeline rows={rows}/><button onClick={()=>{
             request.current?.abort();progress([]);setError("已取消本轮核验。");
           }}>取消本轮核验</button></>}
