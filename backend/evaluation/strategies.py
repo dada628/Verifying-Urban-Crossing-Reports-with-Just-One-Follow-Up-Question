@@ -1,7 +1,7 @@
 """No reference file, registry of answers, database or sibling result is available as input."""
 import re
 from hashlib import sha256
-from time import monotonic
+from time import monotonic, perf_counter
 from uuid import uuid4
 
 from backend.app import t02
@@ -160,19 +160,20 @@ def run(item, name, experiment, *, b2_fixture=contract_only, clock=monotonic):
     run_id = uuid4().hex
     adapter = ModelAdapter(clock=clock)
     adapter.live = False
-    start = clock()
+    timer = perf_counter if clock is monotonic else clock
+    start = timer()
     stages, parts, errors, degraded = [], [], [], []
     raw = guarded = gate = template_hash = request_hash = raw_hash = None
     audit = {}
 
     def timed(stage, fn, count=0):
         adapter.begin(stage)
-        t = clock()
+        t = timer()
         adapter.check(adapter.until)
         try:
             return fn()
         finally:
-            stages.append(StageTime(stage=stage, ms=round((clock()-t)*1000,4),
+            stages.append(StageTime(stage=stage, ms=round((timer()-t)*1000,4),
                 fixtures=count() if callable(count) else count, requests=0))
             adapter.check(adapter.until)
 
@@ -263,7 +264,7 @@ def run(item, name, experiment, *, b2_fixture=contract_only, clock=monotonic):
     return StrategyRun(experiment=experiment, strategy=name, run_id=run_id, case_id=item.case_id,
         event_group_id=item.event_group_id, input_fingerprint=r.input_fingerprint, cutoff_utc=r.cutoff_utc,
         parameters=item.parameters, gate=gate, raw=raw, guarded=guarded, violations=errors, pre_rank=parts,
-        stages=stages, total_cost=cost(guarded.pending_actions), elapsed_ms=round((clock()-start)*1000,4),
+        stages=stages, total_cost=cost(guarded.pending_actions), elapsed_ms=round((timer()-start)*1000,4),
         network_calls=len(adapter.calls), repairs=sum(int(a.repair) for a in adapter.calls),
         degraded=degraded, excluded="B2_CONTRACT_FIXTURE" if name=="B2" else None,
         template_hash=template_hash, request_hash=request_hash,raw_hash=raw_hash)
