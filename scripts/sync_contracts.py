@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from pydantic import TypeAdapter
+from backend.evaluation.contracts import EvaluationInput, ReferenceSpec, EvaluationReport
 from backend.app.workflow.examples import SampleSet
 from backend.app.streaming import StageEvent
 from backend.app.workflow.machine import WorkflowView
@@ -26,7 +27,7 @@ from backend.app.schemas import (
 )
 
 TARGET = Path(__file__).resolve().parents[1] / "frontend/src/types/contracts.ts"
-ROOTS = (SampleSet | StageEvent | TransferView | TransferCommand | AssessmentView | AssessmentLockRequest | EditAssessment | RevealRequest | RevealResult | WorkflowView | ReplyView | Submission | LockRequest | ReviewPacket | QuestionCandidates | ReplyExtraction | TextExtraction |
+ROOTS = (EvaluationInput | ReferenceSpec | EvaluationReport | SampleSet | StageEvent | TransferView | TransferCommand | AssessmentView | AssessmentLockRequest | EditAssessment | RevealRequest | RevealResult | WorkflowView | ReplyView | Submission | LockRequest | ReviewPacket | QuestionCandidates | ReplyExtraction | TextExtraction |
          VisualExtraction | ReplayEvent | LockReceipt | RunAudit | VisualReport | Proof | ActionPlan | T02View)
 
 
@@ -53,7 +54,7 @@ def render() -> str:
         if schema["type"] == "object":
             lines.append(f"export interface {name} {{")
             for key, field in schema["properties"].items():
-                suffix = "" if key in schema["required"] else "?"
+                suffix = "" if key in schema.get("required", ()) else "?"
                 lines.append(f"  {key}{suffix}: {type_name(field)};")
             lines.append("}")
         else:
