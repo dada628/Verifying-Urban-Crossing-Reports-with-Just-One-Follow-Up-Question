@@ -12,7 +12,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 DRIVE = re.compile(r"(?i)(?<!\w)[a-z]:[\\/]+")
 LOCAL = re.compile(r'(?i)(?<!\w)[a-z]:[\\/]+(?:users[\\/]+[^\\/\r\n"]+[\\/]*)?')
-NAME = re.compile(r'(?i)wxid_[a-z0-9_]+|(?<=/Users/)[a-z0-9_-]+')
+NAME = re.compile(r'(?i)wxid_[a-z0-9_]+|(?<=/Users/)[a-z0-9_-]+|(?<=pytest-of-)[\w.-]+')
 SECRET = re.compile(r'(?i)\bsk-[a-z_0-9-]{18,}|Bearer [a-z0-9._-]{20,}|(?:OPENAI_API_KEY|ACCESS_TOKEN)=[^\s"\\]{12,}|(?:set-cookie|cookie):\s*[\w-]+=[\w.%:-]{14,}|"(?:raw_payload|provider_payload|raw_response)"\s*:\s*[\[{"]')
 JUNK = re.compile(r"(^|/)(node_modules|\.venv|\.next|\.env(?!\.example)|artifacts|__pycache__|sealed)(/|$)|\.(sqlite3?|pyc|db|tsbuildinfo)(-|$)")
 BINARY = {".png", ".webm", ".jpg", ".jpeg", ".gif", ".woff2"}
@@ -101,7 +101,7 @@ def check(out):
         if not name.endswith("/"):
             counts["files"] += 1
             scan(name, archive.read(name))
-    report["media"] = {n:sha256(archive.read(n)).hexdigest() for n in tracked if Path(n).suffix in BINARY}
+    report["media"] = {n:sha256(archive.read(n)).hexdigest() for n in sorted(tracked) if Path(n).suffix in BINARY}
     (out/"audit.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf8")
     print(head, counts, "sanitized", len(report["derivatives"]), "review", report["review"][:5], "issues", bad[:10])
     if bad or report["review"] or counts["diffs"] != 10:
