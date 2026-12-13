@@ -4,6 +4,7 @@ from hashlib import sha256
 from http.client import HTTPException
 from pathlib import Path
 from threading import Thread
+from contextvars import copy_context
 from time import monotonic
 from typing import Literal
 
@@ -25,7 +26,7 @@ class T02View(Contract):
     prompt_hash: Fingerprint | None = None
     output_hash: Fingerprint | None = None
     fixture_calls: Literal[0, 1] = 0
-    network_calls: Literal[0, 1] = 0
+    network_calls: Literal[0, 1, 2] = 0
     sent: Literal[0] = 0
     replies: Literal[0] = 0
     candidates: list[QuestionCandidate]
@@ -71,9 +72,9 @@ def invoke(payload, prompt, live, remaining, log):
         except TimeoutError:
             result.append((None, "MODEL_TIMEOUT"))
         except (ValueError, OSError, HTTPException, TypeError, IndexError, KeyError, RecursionError) as exc:
-            result.append((None, "MODEL_KEY_MISSING" if str(exc) == "MISSING_MODEL_CONFIG" else "MODEL_FAILURE"))
+            result.append((None, "MODEL_INVALID_OUTPUT_EXHAUSTED" if str(exc) == "MODEL_INVALID_OUTPUT_EXHAUSTED" else "MODEL_KEY_MISSING" if str(exc) == "MISSING_MODEL_CONFIG" else "MODEL_FAILURE"))
 
-    task = Thread(target=run, daemon=True)
+    task = Thread(target=copy_context().run, args=(run,), daemon=True)
     task.start()
     task.join(remaining)
     return result[0] if result and not task.is_alive() else (None, "MODEL_TIMEOUT")
@@ -93,7 +94,7 @@ def generate(review, facts, run_id, deadline, *, degraded=False, live=False):
     remaining = deadline - monotonic()
     raw, error = invoke(payload, prompt, live, remaining, log) if remaining > 0 else (None, "MODEL_TIMEOUT")
     receipt.fixture_calls = int(bool(log.get("fixture")))
-    receipt.network_calls = int(bool(log.get("transport_attempted")))
+    receipt.network_calls = log.get("requests", int(bool(log.get("transport_attempted"))))
     if monotonic() >= deadline:
         error = "MODEL_TIMEOUT"
     if error:
@@ -102,6 +103,8 @@ def generate(review, facts, run_id, deadline, *, degraded=False, live=False):
         if isinstance(raw, str):
             receipt.output_hash = "sha256:" + sha256(raw.encode("utf8", "replace")).hexdigest()
         receipt.candidates, receipt.checks = validate(raw, payload)
+        if live and monotonic() >= deadline:
+            receipt.candidates, receipt.checks = [], [Check(index=-1, code="MODEL_TIMEOUT")]
     return receipt
 
 
@@ -125,7 +128,7 @@ def recheck(review, facts, stage, data, run_id):
             or (receipt.checks[0].index != -1 and [c.index for c in receipt.checks] != list(range(len(receipt.checks))))
             or (receipt.checks[0].index == -1 and (accepted or len(receipt.checks) != 1))
             or sum(c.code == "ACCEPTED" for c in receipt.checks) != len(accepted)
-            or (accepted and (not receipt.output_hash or receipt.fixture_calls + receipt.network_calls != 1))
+            or (accepted and (not receipt.output_hash or receipt.fixture_calls + min(1, receipt.network_calls) != 1))
             or validate(body, payload)[0] != accepted):
         raise ValueError("T02_VALIDATION_MISMATCH")
     return receipt

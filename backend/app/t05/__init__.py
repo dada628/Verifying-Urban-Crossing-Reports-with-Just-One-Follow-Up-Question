@@ -3,6 +3,8 @@ import base64
 from hashlib import sha256
 import os
 from threading import Thread
+from contextvars import copy_context
+from ..model_adapter import current
 from time import monotonic
 from typing import Literal
 
@@ -118,7 +120,9 @@ def assess(review, text, *, audit, live=False, fetch=False, deadline=None):
                 # Optional providers must not interrupt the validated text path.
                 completed.append((None, "VISUAL_PROVIDER_ERROR"))
 
-        task = Thread(target=worker, daemon=True)
+        if live and current.get():
+            deadline = min(deadline, current.get().until)
+        task = Thread(target=copy_context().run, args=(worker,), daemon=True)
         task.start()
         task.join(max(0, deadline - monotonic()))
         if task.is_alive() or monotonic() >= deadline:

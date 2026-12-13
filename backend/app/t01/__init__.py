@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from http.client import HTTPSConnection, HTTPException
 from pathlib import Path
 from time import monotonic
-from urllib.parse import urlsplit
+from ..model_adapter import ModelAdapter, current
 from uuid import uuid4
 
 from pydantic import ValidationError
@@ -49,32 +49,7 @@ def fixture(payload: dict) -> str:
 
 
 def request_completion(model: str, prompt: list[dict], log: dict, *, timeout=8) -> str:
-    endpoint = urlsplit(os.getenv("OPENAI_BASE_URL", ""))
-    key = os.getenv("OPENAI_API_KEY")
-    if not key or not model:
-        raise ValueError("MISSING_MODEL_CONFIG")
-    if (endpoint.scheme != "https" or not endpoint.hostname or endpoint.username is not None
-            or endpoint.query or endpoint.fragment or endpoint.hostname == "example.invalid"):
-        raise ValueError("INVALID_ENDPOINT")
-    body = dict(model=model, messages=prompt, temperature=0, response_format={"type": "json_object"})
-    log.update(provider_host=endpoint.hostname, request_hash=sha256_json(body))
-    connection = HTTPSConnection(endpoint.hostname, endpoint.port, timeout=timeout)
-    try:
-        log["transport_attempted"] = True
-        connection.request("POST", endpoint.path.rstrip("/") + "/chat/completions",
-                           canonical_json(body).encode(),
-                           {"Content-Type": "application/json", "Authorization": "Bearer " + key})
-        response = connection.getresponse()
-        log["http_status"] = response.status
-        if response.status != 200:
-            raise ValueError("MODEL_HTTP_ERROR")
-        reply = strict_object(response.read(65537).decode())
-        choice = reply["choices"][0]
-        if choice.get("finish_reason") != "stop":
-            raise ValueError("INCOMPLETE_RESPONSE")
-        return choice["message"]["content"]
-    finally:
-        connection.close()
+    return (current.get() or ModelAdapter()).complete(model, prompt, log, timeout, HTTPSConnection)
 
 
 def extract(review: ReviewInput, *, audit: dict, data_snapshot: str, live=False, timeout=8, repair=False) -> TextExtraction:
@@ -110,7 +85,8 @@ def extract(review: ReviewInput, *, audit: dict, data_snapshot: str, live=False,
         elif isinstance(exc, TimeoutError):
             code = "MODEL_TIMEOUT"
         elif str(exc) in {"MISSING_MODEL_CONFIG", "INVALID_ENDPOINT", "MODEL_HTTP_ERROR",
-                          "INCOMPLETE_RESPONSE", "T01_FIXTURE_MISMATCH"}:
+                          "INCOMPLETE_RESPONSE", "T01_FIXTURE_MISMATCH", "MODEL_FAILURE",
+                          "MODEL_INVALID_OUTPUT_EXHAUSTED", "CASE_SWITCH_CANCELLED"}:
             code = str(exc)
         else:
             code = getattr(exc, "type", "T01_INVALID_RESPONSE")

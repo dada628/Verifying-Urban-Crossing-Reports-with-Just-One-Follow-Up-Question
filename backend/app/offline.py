@@ -1,5 +1,7 @@
 """Replay validated evidence and deliver only server-certified actions."""
 from threading import Thread
+from contextvars import copy_context
+from .model_adapter import current
 from time import monotonic
 from uuid import uuid4
 
@@ -36,7 +38,7 @@ def guarded_text(review, audit, data_snapshot, live, deadline, run_id):
             except ValueError as exc:
                 log.setdefault("error", str(exc))
 
-        task = Thread(target=call, daemon=True)
+        task = Thread(target=copy_context().run, args=(call,), daemon=True)
         task.start()
         task.join(max(0, deadline - monotonic()))
         late = task.is_alive() or monotonic() >= deadline
@@ -44,6 +46,8 @@ def guarded_text(review, audit, data_snapshot, live, deadline, run_id):
                    if key in log}
         if late:
             summary["error"] = "MODEL_TIMEOUT"
+        if live and log.get("requests") == 2:
+            attempts.append(dict(transport_attempted=True, error="FORMAT_ERROR"))
         attempts.append(summary)
         if not late:
             audit.update(log)
@@ -57,7 +61,7 @@ def guarded_text(review, audit, data_snapshot, live, deadline, run_id):
             audit.update(wire_output=log["output"], wire_locations=log["locations"],
                          output=text.model_dump(), locations=locate(review, text))
             return text
-        if summary.get("error") != "SCHEMA_INVALID":
+        if (live and current.get()) or summary.get("error") != "SCHEMA_INVALID":
             break
     last = attempts[-1] if attempts else {}
     code = last.get("error", "MODEL_TIMEOUT")
@@ -92,7 +96,7 @@ def replay_steps(review: ReviewInput, *, audit=None, data_snapshot="r03.1", live
     key = dict(note_id=n, cutoff_utc=review.cutoff_utc)
     audit = {} if audit is None else audit
     audit.clear()
-    deadline = monotonic() + TEXT_BUDGET
+    deadline = current.get().until if current.get() and live_text else monotonic() + TEXT_BUDGET
     text = guarded_text(review, audit, data_snapshot, live_text, deadline, run_id)
     manual = audit["result"] == "REJECTED"
     yield text
