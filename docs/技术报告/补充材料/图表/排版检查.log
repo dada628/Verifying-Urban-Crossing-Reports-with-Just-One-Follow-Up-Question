@@ -1,0 +1,4 @@
+  summary        occl= 0 ovl= 0 blank= 6.3%  font>= 7.4pt  hues=2 chroma=0.26 neon= 0.0%  words= 49  PASS
+  cycle          occl= 0 ovl= 0 blank=11.2%  font>= 7.8pt  hues=2 chroma=0.10 neon= 0.0%  words= 36  PASS
+  arch           occl= 0 ovl= 0 blank= 5.8%  font>= 7.4pt  hues=2 chroma=0.26 neon= 0.0%  words= 56  PASS
+  compare        occl= 0 ovl= 0 blank= 9.8%  font>= 6.6pt  hues=1 chroma=0.26 neon= 0.0%  words= 51  PASS
