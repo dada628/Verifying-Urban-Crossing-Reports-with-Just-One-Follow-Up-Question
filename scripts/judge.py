@@ -26,7 +26,8 @@ def isolate():
         if name.upper().startswith(("OPENAI_", "CROSSING_", "PYTHONPATH", "PYTHONOPTIMIZE", "NODE_OPTIONS")):
             del os.environ[name]
     os.environ.update(CROSSING_MODEL_MODE="offline", NEXT_TELEMETRY_DISABLED="1",
-                      PYTHONUTF8="1", PYTHONUNBUFFERED="1", NO_PROXY="127.0.0.1,localhost")
+                      PYTHONUTF8="1", PYTHONUNBUFFERED="1", NO_PROXY="127.0.0.1,localhost",
+                      PLAYWRIGHT_NODEJS_PATH=shutil.which("node") or "node")
     os.chdir(ROOT)
 
 
@@ -59,7 +60,10 @@ def precheck():
     for base in (ROOT, FRONT, ROOT/"backend"):
         if any(f.is_file() and f.name != ".env.example" for f in base.glob(".env*")):
             raise RuntimeError("发现环境文件。为避免 Next 自动读取，请在干净 Git 副本中复跑")
-    for name, digest in json.loads((ROOT/"scripts/judge-lock.json").read_text()).items():
+    manifest = json.loads((ROOT/"scripts/judge-lock.json").read_text())
+    if set(manifest) != set(LOCKS):
+        raise RuntimeError("依赖锁列表不完整")
+    for name, digest in manifest.items():
         if hashlib.sha256((ROOT/name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() != digest:
             raise RuntimeError("依赖锁变动，请核对 Git 版本 " + name)
     ports()
