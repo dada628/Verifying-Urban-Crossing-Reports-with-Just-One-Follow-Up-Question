@@ -1,0 +1,964 @@
+{
+  "head": "c5a17860b8955160c1dd688d32d9f888a98ab734",
+  "counts": {
+    "files": 1744,
+    "text": 1348,
+    "links": 177,
+    "reviewed_loopback_generator": 1,
+    "diffs": 10,
+    "media_hash_only": 394,
+    "nested_text": 39
+  },
+  "review": [],
+  "derivatives": [
+    {
+      "source": "docs/开发记录/24轮/第02轮/pytest.txt",
+      "original": "874db9390bbc8bc13083a3181d8f2891710d07b45869844801c07cf3c2f74e54",
+      "copy": "copies/f28d8257ef855f874718.txt",
+      "digest": "b94e8eb9581df882535591faebba9528f73e0615c6cabf1f9d5b6ceb9a137dc7"
+    },
+    {
+      "source": "docs/开发记录/24轮/第02轮/运行证据.json",
+      "original": "60c7d3ed4c3c4263659b8ef5f9a69ab788c690cda7dd944ca4a64c44ee49777c",
+      "copy": "copies/2abe60b4e4a9ba8fbc43.txt",
+      "digest": "710a43b2b8f2c252ef43fc34a48efc7e777b5ca9dc3720110cd93a8389dfc159"
+    },
+    {
+      "source": "docs/开发记录/24轮/第03轮/pytest.txt",
+      "original": "fe54c40c8f03eae6a6b4359e8a8e7beb3c3ffae9bb8baae4b12e86ea0f1422cd",
+      "copy": "copies/5dd6d24e3441e418353e.txt",
+      "digest": "d87c21d5f3874505e49f50acd2a0025f8fbf41603b099f6841ba7b6ab7e2688b"
+    },
+    {
+      "source": "docs/开发记录/24轮/第03轮/运行证据.json",
+      "original": "cbab91ab6d1d97ffd12e135e2233d81a7f877accfdb664a4153b2d9629dd484e",
+      "copy": "copies/b2bbbadfeb3b4d3510c3.txt",
+      "digest": "d759528335222f3b76c3ef3e11d3c4da0975635bb7b7d72d0250245295e14c91"
+    },
+    {
+      "source": "docs/开发记录/24轮/第04轮/pytest.txt",
+      "original": "7b141fc373f115099e33483dfc85d53cdd0d33ad247fd3220e06cc8f20c08337",
+      "copy": "copies/9f1b9fd62ca8ab4083b6.txt",
+      "digest": "c37ff330659fda556d31e5d28db3c073a5e3a19c781326787ce53e90f2899ff2"
+    },
+    {
+      "source": "docs/开发记录/24轮/第04轮/运行证据.json",
+      "original": "cdbf3f44102e2a06ae2b1cc3f596740a8e5cc283bbccb0d5ca27545a37e370e3",
+      "copy": "copies/e854b6738fcbdc9f10bb.txt",
+      "digest": "7ca3f3e233454545b32133180660280188a701bf0ec83d0912b020a255129b73"
+    },
+    {
+      "source": "docs/开发记录/24轮/第05轮/pytest.txt",
+      "original": "f14d52ca58675d31dd390cad10f92930020e388cf58fe1c260e0f6a9a7784da4",
+      "copy": "copies/77f4ba849f0b29707e18.txt",
+      "digest": "b58060dfb1a57ca1da826ebd217750adce5e48165d6cc101799db11b52b06546"
+    },
+    {
+      "source": "docs/开发记录/24轮/第05轮/运行证据.json",
+      "original": "1ba2fbc4aab7127c7161d49fd0dbef800fd6dd49aca34ba23d93832e8355a1d6",
+      "copy": "copies/105e25d44ed6a3d562b0.txt",
+      "digest": "23da3fcef3e659905e7d20499d1d2f230f8632734ffab9f2435cc1fb5880151c"
+    },
+    {
+      "source": "docs/开发记录/24轮/第06轮/pytest.txt",
+      "original": "7ff926db61948b58f7ae4c5c05df57e041611247d337bf7cc3ade5f8e87ee4fe",
+      "copy": "copies/608e6eb51fa03fe02d2f.txt",
+      "digest": "988785361451753cc03f479ce38d84eab5ba38354cf8e245687a3b0c4812bd5e"
+    },
+    {
+      "source": "docs/开发记录/24轮/第06轮/运行证据.json",
+      "original": "4758df51404618ee223628bdf6ddf40d7324c5b3b301d6cde98a54025d2b455e",
+      "copy": "copies/0c7e72312f29f94765ea.txt",
+      "digest": "00e695b2569e52b510f2b8c9edb5fb1953e0e288444aabc5783f0c72100ec9bf"
+    },
+    {
+      "source": "docs/开发记录/24轮/第07轮/pytest.txt",
+      "original": "bc4e657e3266146542ecae068eec928c3f4d78df461b645b0c329d04e916e7ee",
+      "copy": "copies/c1621de35b0896f2fa81.txt",
+      "digest": "aaac1cb2e9dfa1a6cf309e1d5e56c08edb7f3a3c379e5637f666abfefe8bbd36"
+    },
+    {
+      "source": "docs/开发记录/24轮/第07轮/运行证据.json",
+      "original": "5fe38ecb50175d746b321b4672920f2de8741ffa2da49fa2a713c5e15f238807",
+      "copy": "copies/2f336ddb9b669b9c8655.txt",
+      "digest": "17c73d7e681d1861299dbfbc256e68ab36bdd09cfe7e935a858c5f6fa642dc8f"
+    },
+    {
+      "source": "docs/开发记录/24轮/第08轮/pytest.txt",
+      "original": "ebbccbdc605cee91d17e96d62e2c914ef7a94161842568ea5bfe4a6b823e6c35",
+      "copy": "copies/0146df2df8794d53ff99.txt",
+      "digest": "c9fc550237fc9d2ab582a53e8b36cacb82b27305f81b8f9d13a9a9e90cb8d48d"
+    },
+    {
+      "source": "docs/开发记录/24轮/第08轮/运行证据.json",
+      "original": "16e28154dd5aab8577155ed18c961d1c718129ef770681aaa6f28cfc0d875435",
+      "copy": "copies/833b10c7c75c2c236e84.txt",
+      "digest": "631e3fe3902d6ea623b1fa387f300015af7e632f5b293ea697507e408ac64ab9"
+    },
+    {
+      "source": "docs/开发记录/24轮/第09轮/pytest.txt",
+      "original": "c2dd6f3d28004c943c133054982c5760a8a62a93f320ca2eb0f4ac497eab0663",
+      "copy": "copies/a3c4e134ae30aeb60de6.txt",
+      "digest": "636cd8854fdcbf8e9c25adc72ff36b063c313dcab5828d3a0bbdaf206b57f801"
+    },
+    {
+      "source": "docs/开发记录/24轮/第09轮/运行证据.json",
+      "original": "28a71ebf6d5dca3906028821800104b8c962603e61c0c201c85c281aa9e85236",
+      "copy": "copies/acbc3c03570e20f59b22.txt",
+      "digest": "ef3fcd90f1446461006ee75515d87312019fc6f07865c95752520a2df885aaf6"
+    },
+    {
+      "source": "docs/开发记录/24轮/第10轮/pytest.txt",
+      "original": "ebc02857215a9c5f4ef9874ecde22cca1c3bf033e357e739355455ee6594fa03",
+      "copy": "copies/04d4d8d3b9294a72de2b.txt",
+      "digest": "dbae2e075b9f29e8b7c595a899e9f9cb502fc36a0bdf5e0ed98670d4dd647db4"
+    },
+    {
+      "source": "docs/开发记录/24轮/第10轮/运行证据.json",
+      "original": "827befdc9df0a34529359263fefceade3e14f176c3c92e483f495ade4adebd90",
+      "copy": "copies/fa6b8a2cea982de09e4d.txt",
+      "digest": "79fefc97744009b58d698a6be6b9dc765dfc2dca10ccf8701eeb7f290cacae63"
+    },
+    {
+      "source": "docs/开发记录/24轮/第11轮/pytest.txt",
+      "original": "3de3559a15d281b3ac38ed17ccd0a0b8d7bc51d966db87417e9a348e97e055bf",
+      "copy": "copies/4492ae1e11cbfaa99c49.txt",
+      "digest": "8014c52cd559fc43c77239f86e71014d3bb0fa5a8a4be02cefc872d7830d5a2d"
+    },
+    {
+      "source": "docs/开发记录/24轮/第11轮/运行证据.json",
+      "original": "f3bf53ab1d53ad894cc7d3b61a58a654c23b6b8e232038c8a8c8db9c93b5e994",
+      "copy": "copies/7b02ba4b196620763ec2.txt",
+      "digest": "cc720ecffc21c6a42adc30ec231f3e68295213f0681a3f7323cb0efcf4e117b0"
+    },
+    {
+      "source": "docs/开发记录/24轮/第12轮/pytest.txt",
+      "original": "8e1874837899c7b44491022b63ae97643e8e2435adc6e12378d5b512ff671c6c",
+      "copy": "copies/b73121be31490bc91faf.txt",
+      "digest": "ed8f9931567d9e07b5f8272b4826f63363f7e5478f83959e4404720211daba27"
+    },
+    {
+      "source": "docs/开发记录/24轮/第12轮/运行证据.json",
+      "original": "2923002e903bbc6828f0d7ea1a274aec271712feb54eda7d343c9db0bdd33c2a",
+      "copy": "copies/45225e5acfde880d1386.txt",
+      "digest": "10364ac3ca3c989811223b601e81fbaae260b5b339298cd475a38dfd8a8a7f39"
+    },
+    {
+      "source": "docs/开发记录/24轮/第13轮/pytest.txt",
+      "original": "914547e63b54bb073c65c1b486ea16fd803dc5fec233d54d53a104fd8950ffbd",
+      "copy": "copies/c6386a43f5ddc813ed3d.txt",
+      "digest": "1861cd86ef24d65f590903ce3d5cf9d22ce461bcf8f865c94358240200fbd163"
+    },
+    {
+      "source": "docs/开发记录/24轮/第13轮/运行证据.json",
+      "original": "8ed849f2e5c57ac4bd69b3c6e39a892ea7fef23c9f97d9fb247be907d3db7642",
+      "copy": "copies/f0ada277d79e803b74d9.txt",
+      "digest": "44ac6ad0c56372a547b988eb75ccf4edf54081676173a604d118348d49eb74d5"
+    },
+    {
+      "source": "docs/开发记录/24轮/第14轮/pytest.txt",
+      "original": "c9fd58a310232f6b673241202b418d1eb39a2f726c3195f0110ef04f87e06c9c",
+      "copy": "copies/f254ec55da4f3c05a0d8.txt",
+      "digest": "4667437f8960e658c33b305110f43259a8c73a28cf01c6f6b19fb2b36be93b05"
+    },
+    {
+      "source": "docs/开发记录/24轮/第14轮/归档检查.txt",
+      "original": "be57eb38b1d39a051fc235cd038452a34df424ae7567da98d6782d1aff5bae89",
+      "copy": "copies/9116b42ea683db90e3f0.txt",
+      "digest": "87d5fcc6e87702b865e20d335033b1892bc4f75d8c8cace3b00d4e2d204c066e"
+    },
+    {
+      "source": "docs/开发记录/24轮/第14轮/运行证据.json",
+      "original": "9fdbd700c384bda03052c18373643ec1347604e90ba64fef13917b01428fffe4",
+      "copy": "copies/45cf761ea365343fc477.txt",
+      "digest": "8fed6a246667ee4f8c7f2f4a8435a3bae3a8a5830e186a0ec7db67ff1cff814e"
+    },
+    {
+      "source": "docs/开发记录/24轮/第15轮/pytest.txt",
+      "original": "6e30f9195dd81aa30f0d45bcbe5e10d454824ace32fc1882ecdda3ead99684ab",
+      "copy": "copies/bfa1be072f2f2c4e4ed9.txt",
+      "digest": "b1758b5ae56b886b6f23e08e1d34a251de222b45c92ca05d0465eec22cee05f9"
+    },
+    {
+      "source": "docs/开发记录/24轮/第15轮/归档检查.txt",
+      "original": "548194218212c619610b8f5e6aad9f4877ca4d4e6dbcff5c200148abe54d6afe",
+      "copy": "copies/aaea0f9002001cfa0170.txt",
+      "digest": "62065892889fa8555c5e34455ec20b14cc0a71c6ce857323c49300ac75d7417a"
+    },
+    {
+      "source": "docs/开发记录/24轮/第15轮/运行证据.json",
+      "original": "5beb4d76836d071dd23dc68af7048b4eacc276095c8bfc08e524b7c86080ce12",
+      "copy": "copies/82cdd0055ce12fbd5b39.txt",
+      "digest": "dfbbd499c699ada35d7e1d51606bffbdcadbedeb315526671fa56da23478ca8f"
+    },
+    {
+      "source": "docs/开发记录/24轮/第16轮/pytest.txt",
+      "original": "e9a0a4562ff6a5b89c80d508a68f4f94bc432ac91fbb0348e30a44c99dfcef9a",
+      "copy": "copies/c081de7d7803b8f7c49e.txt",
+      "digest": "a9946d8795d4620a9823181c09b024c8d0135febe8f4da61841138979f139def"
+    },
+    {
+      "source": "docs/开发记录/24轮/第16轮/运行证据.json",
+      "original": "6a94832b392a6885f9cddb1ee562f1be62c41130fbe9fb3868443268ed3444f6",
+      "copy": "copies/9ee774579855259a1b5f.txt",
+      "digest": "4113703976edf60386b8f65a1c79202e892076186800635e6535eb3a0555502f"
+    },
+    {
+      "source": "docs/开发记录/24轮/第17轮/pytest.txt",
+      "original": "56cf8f9aea6e30e866ae9857e56a81465da92f86c33babdc38df2e064c577658",
+      "copy": "copies/2dba1ba18aa53ad8a415.txt",
+      "digest": "537b12f03b9108741b716ce432ce8b3adc57db5de6c13bf7612ece00563a20d0"
+    },
+    {
+      "source": "docs/开发记录/24轮/第17轮/冷启动复跑.txt",
+      "original": "24cd10e475f54e55d5f53038ec6fa7f8dd04449cae6fcf84eda1b7144ce83175",
+      "copy": "copies/9d90f4545a5d2fe9ce9d.txt",
+      "digest": "5101f34162e0fefac43eef58643e8d6e2edf8b8b76e6575fb1e5b7abe01aaab7"
+    },
+    {
+      "source": "docs/开发记录/24轮/第17轮/浏览器验收.txt",
+      "original": "22855683ffec4c02dc6231e2b90b821f6a3acfeca4140d3ad7cc2beab4e4f866",
+      "copy": "copies/98842309d5d1cc31dda5.txt",
+      "digest": "bff8c866bddebc56c062e0d80fce7e46e5fc8d28eac11efc737ca6286af70610"
+    },
+    {
+      "source": "docs/开发记录/24轮/第17轮/独立工作台复跑.txt",
+      "original": "17ea7d618b2d58ce49f36158c7efd08bc89a7516bd014cf074531b105c736776",
+      "copy": "copies/92bf5279eb37e3747325.txt",
+      "digest": "388937733bc32c9515e948a2d799c5c4a73531f60e5fac11c224d766a0b4fb40"
+    },
+    {
+      "source": "docs/开发记录/24轮/第17轮/运行证据.json",
+      "original": "1d81c55cc323fa7cdbfebb78939d692058557d939439caa2e041292eea49d610",
+      "copy": "copies/5f6fbd8e32e975492d37.txt",
+      "digest": "a9673f3264d3f1a7fb0caf45cb0bd93efce659c1085bce61d928cc6220cc6e44"
+    },
+    {
+      "source": "docs/开发记录/24轮/第18轮/baseline.txt",
+      "original": "eb7b7934b931fb2e95e2536eca7e61d533ee1daae6bb733944882e22b958ac9a",
+      "copy": "copies/b3d2f0ddf031c404ec42.txt",
+      "digest": "e5b61c673da5ff419e565528ab9f18c166122ca8d0a2888dffb22512e3d6cf8f"
+    },
+    {
+      "source": "docs/开发记录/24轮/第18轮/history-engine.txt",
+      "original": "b46cff389166aceec5c21c0577aafa7c934f3f1569449123c8c0dc338a2fed8b",
+      "copy": "copies/1e86152f6e6b1479d375.txt",
+      "digest": "cff6772cae049983a293d6b5f40904e927afd8c315f2ce8fe488126206f6f6b4"
+    },
+    {
+      "source": "docs/开发记录/24轮/第18轮/history-engine02.txt",
+      "original": "90441cebeac88cbd02857d9a84001a3c89c9db7dd6f8f8d2e855213f55d78f11",
+      "copy": "copies/15b297fa04b01891789b.txt",
+      "digest": "a72ec287e8836ca0a169fc6d30617603ed9cf9dce3488c03e6f0f6fa1aa57669"
+    },
+    {
+      "source": "docs/开发记录/24轮/第18轮/history-engine03.txt",
+      "original": "5712e51069e089edc7834dc8ff5d4e0a816f55b86a05d287b062875fd5e9332f",
+      "copy": "copies/5b105286722876cc79e7.txt",
+      "digest": "14b7d006cea883bf67976920af1ed451d1636ffbfc3ea1c12a6f432ec23ab9b6"
+    },
+    {
+      "source": "docs/开发记录/24轮/第18轮/history-ui01.txt",
+      "original": "64b099488229152a4fa0e052f10e8be68acbbe430b836822d8a84b09f4c6cc31",
+      "copy": "copies/cb69f43ba316ed419890.txt",
+      "digest": "f3fbcb352f343d8c8f7532036d4e662dc63655471c13b6950c24e4f279ad49d7"
+    },
+    {
+      "source": "docs/开发记录/24轮/第18轮/history-ui02.txt",
+      "original": "c20759d543974e982e2ace4c5dadcc76323d3e6e9ea8f820e74259c482b56fdc",
+      "copy": "copies/6e0fd60c5b1e05e37765.txt",
+      "digest": "d820b5b2bf10f57f2ba6d89644107712a2797de99248a736a9707596672c6115"
+    },
+    {
+      "source": "docs/开发记录/24轮/第18轮/isolated-history.txt",
+      "original": "309d57942e3ce92d5863e4ccea8c3186aa5a4a878780199c250a969c3575ad52",
+      "copy": "copies/6760ace98abc3fe57c8f.txt",
+      "digest": "2ad8e861890aa8ba4fcf5485e462b584ffdfec0bc2705620ebc87281ef5d72cb"
+    },
+    {
+      "source": "docs/开发记录/24轮/第18轮/r17.txt",
+      "original": "2140976f697ca3fae03a2ac8790f4e23deec398e03495c12e4e94b9130508d12",
+      "copy": "copies/19d3b04cfb9e9691c302.txt",
+      "digest": "001200fe665137400c30f9a627899a5519c0b5f2517e0ee6ec0253c2e43ee26e"
+    },
+    {
+      "source": "docs/开发记录/24轮/第18轮/run01.txt",
+      "original": "6f0c156a5883fa6cb2025b5d7effe39341b22fd576d9e8bef9a767297edb8579",
+      "copy": "copies/34be91af7226e2a7b238.txt",
+      "digest": "19cc3e35286afad4dac44a0f69acb1ff6ff69db6c5e770f2fc814d6bb96c0db3"
+    },
+    {
+      "source": "docs/开发记录/24轮/第18轮/原始日志.zip/baseline.txt",
+      "original": "eb7b7934b931fb2e95e2536eca7e61d533ee1daae6bb733944882e22b958ac9a",
+      "copy": "copies/d5c6ce4ae50e5ce04f62.txt",
+      "digest": "e5b61c673da5ff419e565528ab9f18c166122ca8d0a2888dffb22512e3d6cf8f"
+    },
+    {
+      "source": "docs/开发记录/24轮/第18轮/原始日志.zip/history-engine.txt",
+      "original": "b46cff389166aceec5c21c0577aafa7c934f3f1569449123c8c0dc338a2fed8b",
+      "copy": "copies/f0b443b0865971a61625.txt",
+      "digest": "cff6772cae049983a293d6b5f40904e927afd8c315f2ce8fe488126206f6f6b4"
+    },
+    {
+      "source": "docs/开发记录/24轮/第18轮/原始日志.zip/history-engine02.txt",
+      "original": "90441cebeac88cbd02857d9a84001a3c89c9db7dd6f8f8d2e855213f55d78f11",
+      "copy": "copies/ea0f3f471d57ecb4f24b.txt",
+      "digest": "a72ec287e8836ca0a169fc6d30617603ed9cf9dce3488c03e6f0f6fa1aa57669"
+    },
+    {
+      "source": "docs/开发记录/24轮/第18轮/原始日志.zip/history-engine03.txt",
+      "original": "5712e51069e089edc7834dc8ff5d4e0a816f55b86a05d287b062875fd5e9332f",
+      "copy": "copies/ca01a143e3c17fadc8e0.txt",
+      "digest": "14b7d006cea883bf67976920af1ed451d1636ffbfc3ea1c12a6f432ec23ab9b6"
+    },
+    {
+      "source": "docs/开发记录/24轮/第18轮/原始日志.zip/history-ui01.txt",
+      "original": "64b099488229152a4fa0e052f10e8be68acbbe430b836822d8a84b09f4c6cc31",
+      "copy": "copies/c69711351ad158d7a7f5.txt",
+      "digest": "f3fbcb352f343d8c8f7532036d4e662dc63655471c13b6950c24e4f279ad49d7"
+    },
+    {
+      "source": "docs/开发记录/24轮/第18轮/原始日志.zip/history-ui02.txt",
+      "original": "0501c505a4a3a7f45ae4d7dee609744138f9a3eda3805e005b517b2a82096774",
+      "copy": "copies/8152599aeec47a00d3b3.txt",
+      "digest": "23d49c1ee1b54eab227ff153ad50e30311ebfd0992366b6e5eaa6a97e7dccfbb"
+    },
+    {
+      "source": "docs/开发记录/24轮/第18轮/原始日志.zip/isolated-history.txt",
+      "original": "309d57942e3ce92d5863e4ccea8c3186aa5a4a878780199c250a969c3575ad52",
+      "copy": "copies/37cf7c0318ac96273d66.txt",
+      "digest": "2ad8e861890aa8ba4fcf5485e462b584ffdfec0bc2705620ebc87281ef5d72cb"
+    },
+    {
+      "source": "docs/开发记录/24轮/第18轮/原始日志.zip/r17.txt",
+      "original": "2140976f697ca3fae03a2ac8790f4e23deec398e03495c12e4e94b9130508d12",
+      "copy": "copies/0c045f79e42ac482d174.txt",
+      "digest": "001200fe665137400c30f9a627899a5519c0b5f2517e0ee6ec0253c2e43ee26e"
+    },
+    {
+      "source": "docs/开发记录/24轮/第18轮/原始日志.zip/run01.txt",
+      "original": "6f0c156a5883fa6cb2025b5d7effe39341b22fd576d9e8bef9a767297edb8579",
+      "copy": "copies/1937ba95387a069ece1d.txt",
+      "digest": "19cc3e35286afad4dac44a0f69acb1ff6ff69db6c5e770f2fc814d6bb96c0db3"
+    },
+    {
+      "source": "docs/开发记录/24轮/第19轮/base-ui.txt",
+      "original": "002514e6b31c25421d742a2bab9aa42afde655ad887fc2387f7ac7f8ccee1f3b",
+      "copy": "copies/5f9b5fe1c64c0f6f3546.txt",
+      "digest": "d427051ed9a9f51ed3c23995da0ed651de800f3c01825ac41dea606052b8283a"
+    },
+    {
+      "source": "docs/开发记录/24轮/第19轮/ex-final-run2.txt",
+      "original": "742097d047b8dfcd39be9aa31b0f78a8bd1ce1f2334561ca56402dd1ffcca443",
+      "copy": "copies/2f25e2d742f9b7431773.txt",
+      "digest": "09c729d463e3b5775bd04bd8baf4e71c0c7ee5887e67fa50ad0e36a83559a226"
+    },
+    {
+      "source": "docs/开发记录/24轮/第19轮/http-1.txt",
+      "original": "8b388718a34e38a3e03548a6f210fcf1e86208e2d7a51ffebe2512556add37e0",
+      "copy": "copies/5d4144b2d919f4e7944f.txt",
+      "digest": "6ad43937c79b72bf56c788b3c93b875327a92fa7fa274b6494d060bc2e1be1d5"
+    },
+    {
+      "source": "docs/开发记录/24轮/第19轮/manual-debug.txt",
+      "original": "33cf88815e342d357d4cd13b4d747c30a3fba180385e21e5bf434c6eea8c1374",
+      "copy": "copies/0b304c5074d702554743.txt",
+      "digest": "e7e48e63e78777d47eb7716795cecb34ae22f24d0a6077ca03495dcd17fc88db"
+    },
+    {
+      "source": "docs/开发记录/24轮/第19轮/old-ui.txt",
+      "original": "5fe3780fc671e7682952fd5679e581d2e842afc81bc9a30e6d3ac09be0a58176",
+      "copy": "copies/f6d44b2eddfa4f055884.txt",
+      "digest": "fc2056c390959c0107e45aba6578ae3f0fcb528f85c6c3bfd534f1393c801e88"
+    },
+    {
+      "source": "docs/开发记录/24轮/第19轮/old-ui2.txt",
+      "original": "6660f67be8a203336b80157f91e89cc9b7180fcab60c34f50ae75247a8f60028",
+      "copy": "copies/83a2de0685fa209096f2.txt",
+      "digest": "32995bffb3412228bedac4f082e26c08667351566b6bce041483e33a03236be6"
+    },
+    {
+      "source": "docs/开发记录/24轮/第19轮/ui-offline1.txt",
+      "original": "6ed9c36fac969423cc99336a02de44649b257ef37ec48c312cc118bcf940f48b",
+      "copy": "copies/c71d85736ed66fa4c4e0.txt",
+      "digest": "1bb934bb3e12aed1c24e5c58f94e8c764065b861879ec109dc6e85ae11d9cb3e"
+    },
+    {
+      "source": "docs/开发记录/24轮/第19轮/ui1.txt",
+      "original": "10926598d5e812d3525bf8bef78b28f1ef8d634b3e77465aee8194cc82e8a981",
+      "copy": "copies/3eb3e89a078e6c2bdd9a.txt",
+      "digest": "dd9eea2e0215b63e2bc1525717e60ea4036c7067d771a31402a2be5e56827013"
+    },
+    {
+      "source": "docs/开发记录/24轮/第20轮/check-workspace.txt",
+      "original": "6f4fb015168fc0a18880c8cfa85c8a66bffc7e7d0078e49e3345da73704daa7f",
+      "copy": "copies/cb0d4c6a90587651bd89.txt",
+      "digest": "15f4ed10837819b015a38af37f52255c7d3828f4ad9b64cb42617fcf29291dd3"
+    },
+    {
+      "source": "docs/开发记录/24轮/第20轮/different-days.txt",
+      "original": "8da4a1652a992076544e9a0d666a271ba30caff2d5510d74d6f09d1832d0a1f9",
+      "copy": "copies/8b8ac50076bf8afdecc1.txt",
+      "digest": "1c61a6d5a6a005987f7761f57125b70564113c85f03625e8fbaccc444222445b"
+    },
+    {
+      "source": "docs/开发记录/24轮/第20轮/export-red.txt",
+      "original": "485c5c6d4428ed3a5e26da638c3b3055f64348575684eb13cefcf892d3d5f055",
+      "copy": "copies/f85d5c5a5ba750512112.txt",
+      "digest": "3de2992dd67a3383654073c5089cc3aa0b9e958b113eff93a135dd0e2177c929"
+    },
+    {
+      "source": "docs/开发记录/24轮/第20轮/final-backend.txt",
+      "original": "9a9fa11e66ca480fbb3df8f359ca4d352f257e90fb0f4d9c2f6221cae8c95130",
+      "copy": "copies/f8d2648bf35955a51f15.txt",
+      "digest": "7c9bdd810cd561d21dfbb03736f32efedd9b4fb9c841aea93ffdae60706c71d4"
+    },
+    {
+      "source": "docs/开发记录/24轮/第20轮/final-export.txt",
+      "original": "87f053c5ec26739ab5cf648e030a6b0b03bb448a5fec11d8a54ac9a935b28ff5",
+      "copy": "copies/23c1e59e314562b507b5.txt",
+      "digest": "8a750c3f0185c81f8fb56fa71ea9cec3217374396457a1c863fb3d8d0416ab43"
+    },
+    {
+      "source": "docs/开发记录/24轮/第20轮/history.txt",
+      "original": "74bb3a1892d53779de2c11a51a3e424cffaa4b5c87a8b87ba034a8a2765ea01e",
+      "copy": "copies/a82fd52118bac6163fa1.txt",
+      "digest": "2fb4a5f5eadfe44c0ab54584380d6b9436ddf7c1380af80c17a62228d67e0723"
+    },
+    {
+      "source": "docs/开发记录/24轮/第20轮/old-ui.txt",
+      "original": "c5a5dd011f74d982c5a689d105700e33b4876e90797a6ca6df6f16c03b072bec",
+      "copy": "copies/939921359534b5021cbc.txt",
+      "digest": "5beea69d4fac4552a6fea40503ea875940ce6669fedc4da048b256cb21b55a90"
+    },
+    {
+      "source": "docs/开发记录/24轮/第20轮/run1.txt",
+      "original": "5564f436652b788d702e9f822f16e02ca6e8e470940d61020530ddfb57d8298b",
+      "copy": "copies/657e95b99fa61f271eed.txt",
+      "digest": "78472cac4107ff79bff7d2c89c54edcaf9d0ece342b5370b96734dd1d676a207"
+    },
+    {
+      "source": "docs/开发记录/24轮/第21轮/baseline.txt",
+      "original": "66ba425f78893f35d29d8bf58b77d5c061f58e6a6537308503144d642cea9975",
+      "copy": "copies/fce1d2a47899f2f3c8c6.txt",
+      "digest": "6bf11259d97cf72217a33099944ba28c39eb1e4fa051853bd37bed0c68bb92fe"
+    },
+    {
+      "source": "docs/开发记录/24轮/第21轮/check1.txt",
+      "original": "9c129fda43c78f9124396d8161e56d53946fac03d05334478339a10ca61d0a98",
+      "copy": "copies/914a5fe5e8ceb0ac820f.txt",
+      "digest": "4b4a7bd772067a961610f06cbf7417c36c89dcdc027445f76ca8a1b39639e8c4"
+    },
+    {
+      "source": "docs/开发记录/24轮/第21轮/context-green.txt",
+      "original": "5eb4c58c80f8a49bd74eb12752b51585f11ce82ea2b74868e55788b08fb2bb61",
+      "copy": "copies/798511f834ff58ef6fc1.txt",
+      "digest": "f178694a315bf4e2f9326bb414b051a86c36872ddba85b0ba1fa677624bc05ca"
+    },
+    {
+      "source": "docs/开发记录/24轮/第21轮/context-red.txt",
+      "original": "f1bacaa9c08148b00c06fe8912aeaa57149eb520713073cb507e1e59a362055d",
+      "copy": "copies/c5acc395121ee4e94e4f.txt",
+      "digest": "c4d0b4657719e0d687b36957bfcc5a6a9ae7acbe45705bb13b77316cdd1260a4"
+    },
+    {
+      "source": "docs/开发记录/24轮/第21轮/contract2.txt",
+      "original": "0ecfd0bb3f5a10485e8526449574ae8edaae3f84ebb6bf18f016378a747cee7a",
+      "copy": "copies/bf1876890a6dc3f831cc.txt",
+      "digest": "36328aae853d669f8fd00cc1946927ac05f1d92a89df43d641efac42141ba74b"
+    },
+    {
+      "source": "docs/开发记录/24轮/第21轮/export-final.txt",
+      "original": "d32c5bc107e6637491c4139c98eeccf9e0d2604f9f6578cda4ddc530646435be",
+      "copy": "copies/e762cccfba83e17ba87b.txt",
+      "digest": "cbe7c43aa7c856a2a4627fb7a3282508ed56d4fbc2d2e00d83eb075e4429bfdf"
+    },
+    {
+      "source": "docs/开发记录/24轮/第21轮/export21.txt",
+      "original": "71cf992244b1e7f1b8dedfef9136bbd367af95066640358f9e4f1efb2158617d",
+      "copy": "copies/6acd252532ea820e0c8a.txt",
+      "digest": "d35f88483a7f122aa3264cdfb2a0d540c6499da4e53b35a92d7bb101381f8b5a"
+    },
+    {
+      "source": "docs/开发记录/24轮/第21轮/final-r21.txt",
+      "original": "9a54b854350817df01239b4039317ade8401e34d58c1b30687e24329e46fa519",
+      "copy": "copies/a36f456429ed8a78be47.txt",
+      "digest": "7c6e0403b64e2114ab7a0545b72e9846864c2d14025ef5c81a18f672f6d2c252"
+    },
+    {
+      "source": "docs/开发记录/24轮/第21轮/final2.txt",
+      "original": "f1df1f3a4ca353ade5f4577999ef7601b4eeaf7603a483bbc3927df59a14870e",
+      "copy": "copies/8a56451d55b95a36cfe0.txt",
+      "digest": "f88420a8692d30e0a8790e4b4517b28a600b27a43eb1c4ebcc0be818f83bc92a"
+    },
+    {
+      "source": "docs/开发记录/24轮/第21轮/integrated1.txt",
+      "original": "07d9135c68a4913322100d89c829935888c44d8ca4c3bdc96f9297f5f960ebea",
+      "copy": "copies/130bf725ed864c7e38c0.txt",
+      "digest": "903b9ebe67fdac1a2daea36c8f433c847988c525dc669913e49886752880f617"
+    },
+    {
+      "source": "docs/开发记录/24轮/第21轮/special-fixed.txt",
+      "original": "fcf604b580743a9272b488b0b1c30045f24e1f34cb4469b1ef1ab9984e498aa3",
+      "copy": "copies/ec976a222fc86dbc8c10.txt",
+      "digest": "8582d8a2e9a3ddd359d40a37664abbe1890b8add248070a053c7f479af0ec97c"
+    },
+    {
+      "source": "docs/开发记录/24轮/第21轮/special.txt",
+      "original": "9b982dddabe28b84fc9de69c2725f9aec494efa4b4adfaba6d30a5f82b3da3d2",
+      "copy": "copies/4c5e03708cdd801f7864.txt",
+      "digest": "05690bb8986c3f03b2b5a07679c62fd2027cd8a6fa1ce32142b04e93956490bd"
+    },
+    {
+      "source": "docs/开发记录/24轮/第21轮/sync21.txt",
+      "original": "43e5c4769ac97d5621c1658198cd180a4fb135e1c555ee815667cad196839b08",
+      "copy": "copies/54e3b7e0758a27c0d8cc.txt",
+      "digest": "9c484503719e88aa6718a1ce8d975844638386d15880a6ce9af736c5b688668a"
+    },
+    {
+      "source": "docs/开发记录/24轮/第22轮/baseline.txt",
+      "original": "49f4f517aedcea189de04a883cbdc337775046d3122ec5ab497dd7dfbace72f9",
+      "copy": "copies/6406a787b838f002f967.txt",
+      "digest": "f39a2eeed1a8c48d1177b76e585ed82f12ba6f9409e22b893f76dfe97cf4d5b5"
+    },
+    {
+      "source": "docs/开发记录/24轮/第22轮/clean-v2.txt",
+      "original": "f029b25c84b4a1dc23d71dd69c67f2bf6daa861d9cec4a8ec4592a44d61ca982",
+      "copy": "copies/9bad8cccbaaba94c79f5.txt",
+      "digest": "f371af20c5d7af187b2308f9b0f01bc1b1d21edc008716d2928b9eaeb04952aa"
+    },
+    {
+      "source": "docs/开发记录/24轮/第22轮/dev-first.txt",
+      "original": "56cc3168cfeaee798764d03f314371a41bd53c40f38b881402d2658f8e0e798e",
+      "copy": "copies/e93f990211a1399e9419.txt",
+      "digest": "537144e3e7280dc75108a06d85c369f191289b9e2d086d62506d716e547c7834"
+    },
+    {
+      "source": "docs/开发记录/24轮/第22轮/dev-v2.txt",
+      "original": "1775e6f3fa2e5bb8f5f4f18a9586cd6644924574eb3c60c513aceb0524416269",
+      "copy": "copies/20b25ec73291b9d1b990.txt",
+      "digest": "373bf761ccf14ffbd20e79e7b57b09ebf9730d864c2b3b0ffce8bc276ed34f37"
+    },
+    {
+      "source": "docs/开发记录/24轮/第22轮/dev.txt",
+      "original": "b88d18a540b062849f5aceeb808cea24d6a510864f8e27112b91a522a3f2f292",
+      "copy": "copies/f4f964bf1aa4fe2fab56.txt",
+      "digest": "603a56d13affa651d5d1c36ae0413e75fb7d80bfb1b5189bd025a1855699019d"
+    },
+    {
+      "source": "docs/开发记录/24轮/第22轮/dev21.txt",
+      "original": "4e1aa7df255c07f804b7f5fd02bd0994def39bdc83d2fa5e9ebf8a61afa0ce9e",
+      "copy": "copies/66a60efadd238b16a5b6.txt",
+      "digest": "9dde14f59565ef4f16fa424f69add27d2f72f157f186396da46addb653dde750"
+    },
+    {
+      "source": "docs/开发记录/24轮/第22轮/export.txt",
+      "original": "de51b372eeaf756ebf2ec3f26be9fbc12a82a2ece019c304c5f1627c0c164b46",
+      "copy": "copies/bda09529a197ec9a5a42.txt",
+      "digest": "76abfe1ab3d0ef7c71eaa63de16eee4497280e3c5618baa8c4fc6fa24cfe84c4"
+    },
+    {
+      "source": "docs/开发记录/24轮/第22轮/oneclick.txt",
+      "original": "e662d244861536a878985d75df4458cdacf688da48fce9d4122a2f0b144e74da",
+      "copy": "copies/72962ec3577413f27ba7.txt",
+      "digest": "3cbe11423916ccc46beb76d5b2236350133cb533d9bc89cf1cb68232fd9fe25c"
+    }
+  ],
+  "failures": [],
+  "media": {
+    "docs/开发记录/24轮/第01轮/桌面工作台.png": "b54bed9e921920f2412cc79bcb221bbb8539e1697d3c810170ecc3d84eab728c",
+    "docs/开发记录/24轮/第01轮/窄屏工作台.png": "81a51085269248870f8cf67bfcd9b8a1db9c4f7eea5a360e780713c8653a1cfd",
+    "docs/开发记录/24轮/第04轮/01-A.png": "ac63e067d20da63ccbe4f1be5beeeed535cc85439870869cf20ccf93d7614101",
+    "docs/开发记录/24轮/第04轮/02-CN-01.png": "7722f4328b378ad173c9f4894a583f22dc6739f4264eec71e55850aa8ab45e1d",
+    "docs/开发记录/24轮/第04轮/03-CN-02.png": "27050f1b0ed8f3e73b2e67ba943d67aacf8cdde5c1859e54384f38a3ec60e6ab",
+    "docs/开发记录/24轮/第04轮/04-missing.png": "5ce5ca53144f61a7e93edda017d4d50d5df074996f699e1c4264517358d75ded",
+    "docs/开发记录/24轮/第04轮/05-mobile.png": "ce37c4f9aba00fdeee276cc3673275dc1dc31c6154370448406f430d968b91a5",
+    "docs/开发记录/24轮/第05轮/浏览器/A.png": "03b1aa8dabbd15422667e8a22f744c1089a62005bbaba6b53faf71112396bec8",
+    "docs/开发记录/24轮/第05轮/浏览器/mismatch.png": "49159f18222f69890b71476c7344d09de13a1cc5490a8338c0a6656255e6d523",
+    "docs/开发记录/24轮/第06轮/浏览器/4927158.png": "846c9a3d491a27c087d8347a63cca9ad3b3c547ceb36fc6edd41802a08cca7bb",
+    "docs/开发记录/24轮/第06轮/浏览器/5587611.png": "a0f7f03380eeec76f945d9476c08c374ba7f12df5eb6c520df63de35f5d6efde",
+    "docs/开发记录/24轮/第06轮/浏览器/5598799.png": "1bcf60e2a8bd6c05ed00b181f4f2c1c1d6248c0cfecf4d80ea4817055bd03d06",
+    "docs/开发记录/24轮/第06轮/浏览器/CN-01.png": "50d653db51702cf73d62195af99fcf10b3c971769f64018c5b01a52cdd0e801b",
+    "docs/开发记录/24轮/第06轮/浏览器/mobile.png": "9e8868f8cc6cc752ef4604b224bd71929d5e69712d5298f00600abb55a505ddd",
+    "docs/开发记录/24轮/第07轮/浏览器/4927158-unavailable.png": "0bd2707ea05cd5d164570159d9b3f47f73ee9cc892085b0b9142537f6e35ce63",
+    "docs/开发记录/24轮/第07轮/浏览器/5587611-drill-verified.png": "7e3a4b788aa24bcd3faef2dd05d8fed8766d3d044fde4fad78d145b6e1822d51",
+    "docs/开发记录/24轮/第07轮/浏览器/5587611-unavailable.png": "9fd3fba86a9cc5ea28cb6037ad5b8d84ac7812dcd704e8668d20b72452c22417",
+    "docs/开发记录/24轮/第07轮/浏览器/CN-01-absent.png": "e0a318995fab75f6500b407cee75c6de0e35f2fdd7f0b2dc48b9933cf5de0451",
+    "docs/开发记录/24轮/第07轮/浏览器/CN-02-unavailable.png": "fec1a5ae394fdb4ed47b3335c50f5c4ec4ef8b41500567a0b9c55763c755f439",
+    "docs/开发记录/24轮/第07轮/浏览器/CN-02-verified.png": "395a1654eced617f18bcbb8496e0cf2809cc4bb3db922bd41019d1b5df72312d",
+    "docs/开发记录/24轮/第07轮/浏览器/mobile.png": "2f5828e910ee85a0c051adbffaa1a585eeea9880f503b36eb8283f06d7b2684a",
+    "docs/开发记录/24轮/第08轮/浏览器/4927158.png": "69d7916f44af3355839b817252c43e61c720a9eade72ac0d2e5d5cf0872b0d35",
+    "docs/开发记录/24轮/第08轮/浏览器/5587611-manual.png": "698ab8c72a36ac5cf06167b9fa58377f97e45943b4193f9fe9ab42312f9b9ef9",
+    "docs/开发记录/24轮/第08轮/浏览器/5587611.png": "030a79f788e5edb85d73ab3217206701fbaa9a64c5971c687c77b12b3da3ab36",
+    "docs/开发记录/24轮/第08轮/浏览器/5598799.png": "cd0aceb3777c6b2b8e6665bba1cebcbcee4bc164592e462ffae133538d0aefef",
+    "docs/开发记录/24轮/第08轮/浏览器/CN-01.png": "32ff775b01c40d09937c8a1c54b83a8d4fa4db38e88a63ef52dad64c0ddb1d0e",
+    "docs/开发记录/24轮/第08轮/浏览器/CN-02.png": "6dbc7cb4b64cacb0eb054839233ff0d76d66dc1c6dac8f5eeafef163e402d713",
+    "docs/开发记录/24轮/第08轮/浏览器/mobile.png": "4afc842aa98023a690fa199749176eee0f175e6f6bd20cf2d870b627223f6446",
+    "docs/开发记录/24轮/第09轮/浏览器/4927158.png": "de9e95b9bbbcdc2ad4526504c1a6b5ce172faef29f0dba4c4e37c47c4f91bee9",
+    "docs/开发记录/24轮/第09轮/浏览器/5522687.png": "be24725e3d35a91a118ace9ab5f4dc1788bb12f0dd377c929c75cafb6edf5631",
+    "docs/开发记录/24轮/第09轮/浏览器/5587611-drill.png": "a4ce78a6cf420043db351264c9d17b0b7d9dfd1a16f0c6d8ef5668d2113ea75f",
+    "docs/开发记录/24轮/第09轮/浏览器/5587611.png": "81b7e7a06b7ceeccf7438ccd85a4b7b5fcd855207a438f4a26223ee7ef160b5e",
+    "docs/开发记录/24轮/第09轮/浏览器/5598799.png": "f7c5cd63d0d4b68c744ed0354277267eaa4eebfd296d1ad9b85066620f9a342c",
+    "docs/开发记录/24轮/第09轮/浏览器/5625401.png": "df4c1c3e0a44af79b785c0c017174a8eaf3816206d81c7526fe74644ff46f6c5",
+    "docs/开发记录/24轮/第09轮/浏览器/CN-01.png": "ea416524898cf8958e995724f19bfad9859cc1a09b8b953b668121fa8025df2f",
+    "docs/开发记录/24轮/第09轮/浏览器/CN-02.png": "dfd2590f98a6db9ef34e70005e131c95996d2f66b8aa8b2a8657ca0d21bd9f4a",
+    "docs/开发记录/24轮/第09轮/浏览器/mobile.png": "acb683859636622dd2593afeb54710481dffa9312a5259db9a39989653f44b59",
+    "docs/开发记录/24轮/第10轮/浏览器/4927158.png": "c9225a9e7e5cab93f8b668292de78535a3ee5f9f6ddcda309193308283808357",
+    "docs/开发记录/24轮/第10轮/浏览器/5522687.png": "574134bd5e1ca56e9acf65caa00c13a722d5da284b005841a1d5f66bd2637fdc",
+    "docs/开发记录/24轮/第10轮/浏览器/5587611.png": "a2e3e91ddabbab80079048f35b8db4e4e09ae0c41466901147b51ee923343e4f",
+    "docs/开发记录/24轮/第10轮/浏览器/5598799-drill.png": "f48b634e526ebb9471d1b53fead2beab341fc1c6f338e96d2a1d782ec3f70333",
+    "docs/开发记录/24轮/第10轮/浏览器/5598799.png": "1243a2b6f0f84cd064e5723f529ef7663057728f3f59c9c43276ee1fdc5030a8",
+    "docs/开发记录/24轮/第10轮/浏览器/5625401.png": "1b022f41257a12e25a83506a24e4bc6545245408e2b7dea1ebda67347bd88034",
+    "docs/开发记录/24轮/第10轮/浏览器/CN-01.png": "294ef4d615e4a84d60a66b32d471ad0d6b3c448a3d0e1e2d4e5aee4ef6dd733d",
+    "docs/开发记录/24轮/第10轮/浏览器/CN-02.png": "94664bc9a15d525d772c38f1e90e002998c73ec5450bf813eca5948fecd4a07b",
+    "docs/开发记录/24轮/第10轮/浏览器/mobile.png": "b7a89cc961e288cc292cadac86ee1a433b9428a80ab4d1c08b60b0266ac171a6",
+    "docs/开发记录/24轮/第11轮/浏览器/4927158.png": "b970990de16ce09f75d520d9bef60df9fe1f582d4c9b0907ff5a8364c6b18516",
+    "docs/开发记录/24轮/第11轮/浏览器/5522687.png": "ebcf36097b0e58f68f2d1de57d9ab71615601e8efa1087e9d74305be0c8fd697",
+    "docs/开发记录/24轮/第11轮/浏览器/5587611.png": "066d67c0e96b49b4cd750522311546d9912b8c8a1701757d673474e2ad977fe6",
+    "docs/开发记录/24轮/第11轮/浏览器/5598799-drill.png": "2a5d85e8e13a0349d77e176b8a0df656337dbd358646a3618f964ba3b2aef843",
+    "docs/开发记录/24轮/第11轮/浏览器/5598799.png": "d759696cd4f699500109dd44563b0ea932d50261849a4561becd48eb9d577dde",
+    "docs/开发记录/24轮/第11轮/浏览器/5625401.png": "200c673f0c095b949d703ad959952a10094b450bec12ae369dd26a36634141eb",
+    "docs/开发记录/24轮/第11轮/浏览器/B1.png": "58eda82ee10e4f83b92b7ac4099e96194f534d9d2dd01a1ebdd04dcbefcc184d",
+    "docs/开发记录/24轮/第11轮/浏览器/CN-01.png": "c6778ae8ce32a9c0237c5652a4c3366b8f228db8d299d5802372b6e25d36ae65",
+    "docs/开发记录/24轮/第11轮/浏览器/CN-02.png": "a759bd9413d6714732acc1f390c94c8dc3bbc7c150fcc09f44ab84af7766037e",
+    "docs/开发记录/24轮/第11轮/浏览器/mobile.png": "097385f0c29b61cbbd7f01a1536209d6d20c2552bcb3712cb30924cb9d63a4ab",
+    "docs/开发记录/24轮/第12轮/浏览器/4927158.png": "d412b5ec9fba17e009967198061aea83968020a9c8874e88618209eccfbe5436",
+    "docs/开发记录/24轮/第12轮/浏览器/5522687.png": "f6d20684443096b216afb948722f08c32ffb60ac31a3dda51db126957b8fed5f",
+    "docs/开发记录/24轮/第12轮/浏览器/5587611.png": "c33c8975cfb33527a4fe9db5370a320e56c8d7ac03cced4a8b95e2f29d889524",
+    "docs/开发记录/24轮/第12轮/浏览器/5598799-drill.png": "6580fa2e911b9e58e57c4fafbe1b3c0b36323191dbfcd574486b4624c699bd53",
+    "docs/开发记录/24轮/第12轮/浏览器/5598799.png": "a0551d00128248a7039c579b121a77fa531fc32e418b6ff21b39c2203c3a2383",
+    "docs/开发记录/24轮/第12轮/浏览器/5625401.png": "f3f62753bd86440881a220d864c0c26a9ca239e4934ef1460f374d821c539e59",
+    "docs/开发记录/24轮/第12轮/浏览器/B1.png": "262a28dc2034c09affd3768590ff200a414ba5c49ec52227cf5d005721fef7cf",
+    "docs/开发记录/24轮/第12轮/浏览器/CN-01.png": "e28f74807c83c540d67839d7f797495993cfbc275cafe60b300400cbd20c98f4",
+    "docs/开发记录/24轮/第12轮/浏览器/CN-02.png": "a27732151b8a7b00cc559d83b9b72495a9236e658979e7dd785335feeaf04800",
+    "docs/开发记录/24轮/第12轮/浏览器/conditions-1440.png": "0eb7c4b5d9bd0156a26bfb7e97270fd50f8b8b6e17059afc3e4b519d7cd01ffa",
+    "docs/开发记录/24轮/第12轮/浏览器/conditions-390.png": "2189158434a9d75efd74d966ccc915e900c6d288b6ccb40d2d4ae40bf139e276",
+    "docs/开发记录/24轮/第12轮/浏览器/mobile.png": "852a43e202c6b52e4ac078df5e1ba19ec77f2fc1a41bc4ff0bac5bc77d7d79b6",
+    "docs/开发记录/24轮/第13轮/浏览器/H1-1480.png": "7a65c88d773a402dd922d8bb87fc9e20ae7bce0651bb25cf5123a3547ec6fb87",
+    "docs/开发记录/24轮/第13轮/浏览器/H1-390.png": "200c7ea69a7247146dbe4627c40a60620e59adb5a0d03b2bf75832ba5899e823",
+    "docs/开发记录/24轮/第13轮/浏览器/H2-1480.png": "3dd5890545d667e0216b39c132fa637a951ad71bf6d3b0b5b82107670210c384",
+    "docs/开发记录/24轮/第13轮/浏览器/H2-390.png": "a1dce04d36673ef000928207aa1751e0fdeff4fbe26383eaa66c2223b836047a",
+    "docs/开发记录/24轮/第13轮/浏览器/H3-1480.png": "4ad163ced39fdf253b48f2283b46f77e4196853444f38e7735eb7fd2244ff09e",
+    "docs/开发记录/24轮/第13轮/浏览器/H3-390.png": "e9f74c2d4f3de0f6f05e64c5952e99ff188b62c000dbb58cae86c5648c656df3",
+    "docs/开发记录/24轮/第13轮/浏览器/H4-1480.png": "7da9ef147129651948abc487862110a42700786cd0f8a759a00d26d7f7d07937",
+    "docs/开发记录/24轮/第13轮/浏览器/H4-390.png": "5e6474aab7ff753deb0daba5b25dcba07b5ec6d416dadabb7ee0e0ce05ff8233",
+    "docs/开发记录/24轮/第13轮/浏览器/H5-1480.png": "cc38f87abf227495da7eabbe7776a031379566043cb27ab967346e504342dca5",
+    "docs/开发记录/24轮/第13轮/浏览器/H5-390.png": "974a49374a2f1480046dbe943ee254baf3101e41552d93ec1894e4f02c1ecbc7",
+    "docs/开发记录/24轮/第13轮/浏览器/H6-1480.png": "e6aa2bb5d1c873b80dbeee3d7338bfaa1598eae94d704b67faccc73667bb69d3",
+    "docs/开发记录/24轮/第13轮/浏览器/H6-390.png": "a321d39e6a72793a46cb9224c43648c7e074249426e2caee42bf176e9d2025af",
+    "docs/开发记录/24轮/第13轮/浏览器/H7-1480.png": "34a8b997422745452252fdf055f5b84bf464751095b9a890204109fd65d0752a",
+    "docs/开发记录/24轮/第13轮/浏览器/H7-390.png": "92b4d61634e28d957c1f81d5d6331c918991abc4420f48ca0cd1ea51fb3d8f72",
+    "docs/开发记录/24轮/第13轮/浏览器/east-1480.png": "636a6304106ad964b8f35b3296a53483bef84046b2ddaefe3bc23aaef516b757",
+    "docs/开发记录/24轮/第13轮/浏览器/east-390.png": "18b07e9ddb39c4a24351a16bab4981e5a658db81ae62e3bbbaecf1c64dcbc6b6",
+    "docs/开发记录/24轮/第13轮/浏览器/workbench-1480.png": "88a11a0122683aebfcf6530aa0c4c3257fd2bcc66217eb27594babfaf3ee6a9d",
+    "docs/开发记录/24轮/第13轮/浏览器/workbench-390.png": "e927cfbd8b70bf1b32b8a34e8949055831b9bb4c482377230fc5f0bb96222212",
+    "docs/开发记录/24轮/第14轮/复测截图/page-progress-1480.png": "e6399ff5e9820cf41bf353d5a3c066ec354254fdc687ddea1b48ff41c218ebae",
+    "docs/开发记录/24轮/第14轮/复测截图/page-progress-390.png": "35dafd2f0301b2fe0fce19e283081a885a3c4d4765c548a0de67f8ab15185866",
+    "docs/开发记录/24轮/第14轮/复测截图/page-withdrawn-1480.png": "9d3a8894ffd4780a17b9d3952e190eea65bac9e883968fad56ca463318530c57",
+    "docs/开发记录/24轮/第14轮/复测截图/page-withdrawn-390.png": "cde7685c4750682ad78f455d32e6c481b1956deccbf54e22329fc4b638a7c1f9",
+    "docs/开发记录/24轮/第14轮/复测截图/progress-1480.png": "1bdd1e816aa299df584b98a0ef34f4ce39e0dacc680b6e9eb2c62db199b8bbfb",
+    "docs/开发记录/24轮/第14轮/复测截图/progress-390.png": "59137359ca20c15011c3edbbdf743442e159416e63b77e65f0039f1d1b2a1e4c",
+    "docs/开发记录/24轮/第14轮/复测截图/withdrawn-1480.png": "47ef2c6d5bdec375d00c50941f54e3b4d97f5219086cfd6608f52a901d1ce6e1",
+    "docs/开发记录/24轮/第14轮/复测截图/withdrawn-390.png": "25176f8d3a017d0f67c83de71405abb45c3e763271fa4b0a826c91acdccef005",
+    "docs/开发记录/24轮/第14轮/浏览器/page-progress-1480.png": "e6399ff5e9820cf41bf353d5a3c066ec354254fdc687ddea1b48ff41c218ebae",
+    "docs/开发记录/24轮/第14轮/浏览器/page-progress-390.png": "35dafd2f0301b2fe0fce19e283081a885a3c4d4765c548a0de67f8ab15185866",
+    "docs/开发记录/24轮/第14轮/浏览器/page-withdrawn-1480.png": "fd4eba392f0225be7e157dd32b304631aff28f07b323c3818d0d6772008fa337",
+    "docs/开发记录/24轮/第14轮/浏览器/page-withdrawn-390.png": "fb1150783e9b815e80c468a54f1e1726e4594b361657a9501454d1e64cbf4a34",
+    "docs/开发记录/24轮/第14轮/浏览器/progress-1480.png": "1bdd1e816aa299df584b98a0ef34f4ce39e0dacc680b6e9eb2c62db199b8bbfb",
+    "docs/开发记录/24轮/第14轮/浏览器/progress-390.png": "59137359ca20c15011c3edbbdf743442e159416e63b77e65f0039f1d1b2a1e4c",
+    "docs/开发记录/24轮/第14轮/浏览器/withdrawn-1480.png": "e8f9e5399d8a9c87e57d539233864474bd1955c440fe7e01220fb3d8b30de0c9",
+    "docs/开发记录/24轮/第14轮/浏览器/withdrawn-390.png": "9afadaab70202d9b808d1394d6fb6b35b071d0fb7ee01a142338eee9e90d309b",
+    "docs/开发记录/24轮/第15轮/浏览器/blocked-1480.png": "cee69737048b996bb013344758596414b21bcd3f23841a591680acdb2d8db5e7",
+    "docs/开发记录/24轮/第15轮/浏览器/blocked-390.png": "764c1205f7e2981a8a45ed453f4b29f5bf8712ebb591e4a44930c511bc1d9c42",
+    "docs/开发记录/24轮/第15轮/浏览器/comparison-1480.png": "7c24f7b426726cbe208dd7d88fc39acb2efc1745ad0b282811b7c7a4aaadf10d",
+    "docs/开发记录/24轮/第15轮/浏览器/comparison-390.png": "b39fb072d601fb4343ef0f25be2272af4b7cfe2cfa0bd080e902294232300ac7",
+    "docs/开发记录/24轮/第15轮/浏览器/initial-1480.png": "a9b46f66ea0bb5e5fa8f36ce777ce9ab530256762c98d3a2696d9c321e1106ab",
+    "docs/开发记录/24轮/第15轮/浏览器/initial-390.png": "2bd519be8bc3bce8663daaf21e0498ebc6d028fce034810894c25c63d44e0262",
+    "docs/开发记录/24轮/第15轮/浏览器/locked-1480.png": "c7888962739f7ba4441d911f3b6db1b2d3e2992ddfe21989b4a754b1e8ad3c9c",
+    "docs/开发记录/24轮/第15轮/浏览器/locked-390.png": "95cfc5cc26bd9ab902e96f338fbcbce2ae0325bd2eff8e6f8e9c8a925f8aebc2",
+    "docs/开发记录/24轮/第15轮/浏览器/overview-1480.png": "406c4268b6ecdda8d9057c7e02b990c4471a2e5ccbac9ac5575ff214abb1ec42",
+    "docs/开发记录/24轮/第15轮/浏览器/overview-390.png": "b3e3d178e32d64bd32e50416a712b68d8206b817dc7d1ecd5033b35fb8354628",
+    "docs/开发记录/24轮/第15轮/浏览器/page-1480.png": "c5ce7d74279d4541ff374b3f2ea6f344a5a215d1338f624380b0ce7d9c51f64c",
+    "docs/开发记录/24轮/第15轮/浏览器/page-390.png": "cbdf3433fa1435d1dc08d40c989422abbcc5de5c43b5b9d2f214a9dbdda0246f",
+    "docs/开发记录/24轮/第16轮/浏览器/A-1440.png": "59989f5a89e0ca78df0315710f4b410db57327203900953dd8ae9d642daf4911",
+    "docs/开发记录/24轮/第16轮/浏览器/A-390.png": "f0d1057beb58ca44dcdb94d8e4cf6da0ac5b465087a8191ef0604e71aa08b6ef",
+    "docs/开发记录/24轮/第16轮/浏览器/B-1440.png": "aabc2aeda25f84e53000a542fbdc0a8872ecb9d78498cb92a17f51a0b8fbc262",
+    "docs/开发记录/24轮/第16轮/浏览器/B-390.png": "29a8b1f054bda9cc9237198c5a4d4487153b788ae47a94939e64f9934e2ea0da",
+    "docs/开发记录/24轮/第16轮/浏览器/ask-1440.png": "60c63f212f8f06554dbee14a3bd9318f5743793ff7279e7f34e6c604b43a7afa",
+    "docs/开发记录/24轮/第16轮/浏览器/ask-390.png": "64239dbc8731019a4222b3abb6acb6108f36551dee8edc1f8d7a6afea3587517",
+    "docs/开发记录/24轮/第16轮/浏览器/located-1440.png": "372c0b77b54f141302ab38f398a7757d4adb022330bb093a0f880d9ad1b972c7",
+    "docs/开发记录/24轮/第16轮/浏览器/located-390.png": "6711e5fa31ff2c3e29cec434a5a0e9f07dc00800ab74618050a9c1e1c181f1b9",
+    "docs/开发记录/24轮/第16轮/浏览器/visual-1440.png": "b10a0abf5b2769c1fcb32ad19ccae89e138a277cd15a0bc0ceb3cdf39c5cff0b",
+    "docs/开发记录/24轮/第16轮/浏览器/visual-390.png": "37af1b24de576b8f2cbdc3c6ad0a511166bd67b6597cc21bff4367d6c6142812",
+    "docs/开发记录/24轮/第16轮/浏览器/withdrawn-1440.png": "9229c878e6e5b87efd3e19d299219dc915b6b1513360ccdc0d2de71d8ec30e0f",
+    "docs/开发记录/24轮/第16轮/浏览器/withdrawn-390.png": "718306b6f6d3dfdaf0c3914d03f93aa3710d8aa1552349f848f20571c3bd84e4",
+    "docs/开发记录/24轮/第17轮/浏览器/01-initial-1280.png": "dbccc51a3fb0071b5c10b7ccc9d89cb582a8b0e48dd23911ed0e6d8398891fcb",
+    "docs/开发记录/24轮/第17轮/浏览器/01-initial-1440.png": "c8fa7408b457b60ab1f46155e1763d22da00a52d21d5c47d6a668bc1a1815c57",
+    "docs/开发记录/24轮/第17轮/浏览器/01-initial-390.png": "76cadb7c52e843df4bf4aa61c05ee07299f8d0ef212852ef0f7dd33475393e89",
+    "docs/开发记录/24轮/第17轮/浏览器/02-map-1280.png": "f1a18ec7d4250510620979e71975ff7048b6a8539852c3daa94af490daccea47",
+    "docs/开发记录/24轮/第17轮/浏览器/02-map-1440.png": "6a79621a08955312f294230bd530108c6edc4100c2215fd478eb4bf7add09a23",
+    "docs/开发记录/24轮/第17轮/浏览器/02-map-390.png": "487015acbb7f5c5997e6ba5bbc2a2f13c3ef42a0ddc554d023a202ec4278587e",
+    "docs/开发记录/24轮/第17轮/浏览器/03-receipt-1280.png": "35df9033e02c5e994cea893208722db8323f6bae842dede0e196e3b01bec31c4",
+    "docs/开发记录/24轮/第17轮/浏览器/03-receipt-1440.png": "97a467ddfbd310db7a0b697e758782d35100adb1d0058419f4a2478526503e54",
+    "docs/开发记录/24轮/第17轮/浏览器/03-receipt-390.png": "c19262930f8747361a5697f2a0a7dff84d8623f4ceb2a90cc3e37e1948fa10dd",
+    "docs/开发记录/24轮/第17轮/浏览器/04-revealed-1280.png": "87fcc8891ef95c7a64f0487558eea747df31f32c45c982a821efaaf4d3a8e754",
+    "docs/开发记录/24轮/第17轮/浏览器/04-revealed-1440.png": "58a7ad012d06412246492a4e22ee6be5442bb9617249f201f6ebef71d7bfb43b",
+    "docs/开发记录/24轮/第17轮/浏览器/04-revealed-390.png": "c67f2ddff919b430c8db591bd26f2835138c6a435aaa22050c2ca4783c7edddc",
+    "docs/开发记录/24轮/第17轮/浏览器/05-sector-1280.png": "e6e7d58797d941028e1e7ae908c78dec7504f03747d34fd2b19262d2c52fcacd",
+    "docs/开发记录/24轮/第17轮/浏览器/05-sector-1440.png": "0c6400fb46a16eb37f2e42d30afde375f4a8a9d67807bc2c7873b971e9191d0d",
+    "docs/开发记录/24轮/第17轮/浏览器/05-sector-390.png": "7e84b1de1ba93d91059c8eced47ebc5433f061aec444d2105ed91f7c6b951532",
+    "docs/开发记录/24轮/第17轮/浏览器/06-diff-1280.png": "5ee46786ad17861bd82a82dc490d1f6de534848865e4b53e464b11b4f6110174",
+    "docs/开发记录/24轮/第17轮/浏览器/06-diff-1440.png": "5a5fd9abc728eaacf9ff0d1d299a9b78dc72d7b6fe3464b7b0c0eba38b163ea1",
+    "docs/开发记录/24轮/第17轮/浏览器/06-diff-390.png": "5526d134f4515156ff284d6569356e0a0a85e42b4d48c1b05e09edfa38f0f2a2",
+    "docs/开发记录/24轮/第17轮/浏览器/07-citation-1280.png": "ef05ec2bb781ec8c396aad8fd351c6842cab9b4c67d0effa521e5f5f80b8b0c9",
+    "docs/开发记录/24轮/第17轮/浏览器/07-citation-1440.png": "8cec55dc98ae253eedca096c300279039f2fb24acb293725fdbaa02ff99acc7a",
+    "docs/开发记录/24轮/第17轮/浏览器/07-citation-390.png": "d43bcd32f2c0b1cfb7d05c9bdb9ab4d49614b3fda7860592fb243caf5ddaee4e",
+    "docs/开发记录/24轮/第17轮/浏览器/08-offline-1280.png": "04a098ad5b02deec0287daae4b0de5caccb5ae429038fca1938e7c7674d47a57",
+    "docs/开发记录/24轮/第17轮/浏览器/08-offline-1440.png": "28365448b10b5e71024142259aa7673772da5ba5b372a2805be74df6c77f76e0",
+    "docs/开发记录/24轮/第17轮/浏览器/08-offline-390.png": "dfe4c8d3ff71e095a79a93b2da12a30ce0e219e455661337e80021c50a3d03e6",
+    "docs/开发记录/24轮/第17轮/浏览器/09-ask-1280.png": "50a91bf335d0f472a82afe13ee0e433013558ae1acc1a04de957fd4aa609c93f",
+    "docs/开发记录/24轮/第17轮/浏览器/09-ask-1440.png": "b432a84d220caf63dd0cf709a96e2ef01e47076209047ec787eabefcdc739b49",
+    "docs/开发记录/24轮/第17轮/浏览器/09-ask-390.png": "3297a6302b22c0dba1e097b0a6d3569ffe3d08abf7ee091e616a8744aebfcb76",
+    "docs/开发记录/24轮/第17轮/浏览器/09-question-1280.png": "264f665b5e91873a307fcc58695c9b2028ddc0889b7b27cc035282e0dcb3ee77",
+    "docs/开发记录/24轮/第17轮/浏览器/09-question-1440.png": "5fc0ee45c9f7c93a72bd8c1efaed482feee50bed87f1bfdd6945757e19b4f0eb",
+    "docs/开发记录/24轮/第17轮/浏览器/09-question-390.png": "348376511d08ebdd11253eafd67724474f390a72f586ca5d76905daedf0ceaa1",
+    "docs/开发记录/24轮/第17轮/浏览器/10-located-1280.png": "2ddc0535b4b7d6d9a56e7242534038b44531466ff64b3182ee6c507009ce7490",
+    "docs/开发记录/24轮/第17轮/浏览器/10-located-1440.png": "a440fed94230e0fb770f1942351cac95f33abf84104f3f7c9cf0792c94e1f683",
+    "docs/开发记录/24轮/第17轮/浏览器/10-located-390.png": "7426b4b370fe28d085cdfb4711f5235b1ca4274e29411f58b9b22bd94a6c1773",
+    "docs/开发记录/24轮/第17轮/浏览器/11-restored-1280.png": "8663854741ba8f18825ee0102d719447d395f19372114a4adc563a921458499c",
+    "docs/开发记录/24轮/第17轮/浏览器/11-restored-1440.png": "7a47757f1ce91f3d8ee3196fd061b12d1899f20ab43e28d536033c8c99aa5257",
+    "docs/开发记录/24轮/第17轮/浏览器/11-restored-390.png": "5c03542e8956c03dca2046d3042b1c81d64eb3a8c28c65f6718174dfcd5a7c29",
+    "docs/开发记录/24轮/第17轮/浏览器/11-withdrawal-1280.png": "f32b8b85aee307a57a0bb0b1e09a66a586c173ae96ff062773263236f17985c7",
+    "docs/开发记录/24轮/第17轮/浏览器/11-withdrawal-1440.png": "abb4e6f1773d648883d5d66b226bfaed6a04002db1369ad1ac30e2cd6e0cd98e",
+    "docs/开发记录/24轮/第17轮/浏览器/11-withdrawal-390.png": "ac83fc96237bdddfe73455b30eac91d4e5b64c8ea5059af4719b2d1d6acb1ad1",
+    "docs/开发记录/24轮/第17轮/浏览器/12-works-1280.png": "f180bcd55daf2a096deb7fe4dfa37da0a13673d2c3eff12f4366993b3690231e",
+    "docs/开发记录/24轮/第17轮/浏览器/12-works-1440.png": "a04ff44b71a892486ef269cf337ed9a1d55c3fd1de3832107df0bb5f04ce6154",
+    "docs/开发记录/24轮/第17轮/浏览器/12-works-390.png": "30051505cb7b9d125ec641ad8017d8e5fa9597ca25d5a4d12d0a5856b1334802",
+    "docs/开发记录/24轮/第17轮/浏览器/13-east-1280.png": "7aea1e9c65b64a9927a15303b7e568396b91da691178dd7695eca049bbe72289",
+    "docs/开发记录/24轮/第17轮/浏览器/13-east-1440.png": "7ccfb8959840c3a950fe619dc9499433f72f12936baf85b92b58442e681c17d3",
+    "docs/开发记录/24轮/第17轮/浏览器/13-east-390.png": "fda6fe93b218e0ec1bde5d1e37252c830875ea59e371e7f31c8639bc6e01f44d",
+    "docs/开发记录/24轮/第17轮/浏览器/14-cue-1280.png": "baa7a721c1091420fd07e16a5dc2174fc6f4a788ae686612f8093119309bb24b",
+    "docs/开发记录/24轮/第17轮/浏览器/14-cue-1440.png": "70c9ebe1b99388030d176479fec6d6b418a68f584f2d6f1d39ef315f2502d494",
+    "docs/开发记录/24轮/第17轮/浏览器/14-cue-390.png": "17660ed2c13b20b18bdcbe62f4d424a828b9401900e3ea0e8409ee450715b03b",
+    "docs/开发记录/24轮/第17轮/浏览器/14-image-1280.png": "77d12d2cc58bbd319cbb58eb16b46d1e5e3a64fbe14f9cf9cdd5ee73524995a3",
+    "docs/开发记录/24轮/第17轮/浏览器/14-image-1440.png": "4c0b54b6b6343268a656dfda10d2d7a1c2cb9207a6e143789683eb5b1659ed24",
+    "docs/开发记录/24轮/第17轮/浏览器/14-image-390.png": "87c50f3230d09b966ca9fa8fd674e32949290a3d23edfc416300c2b4780403b4",
+    "docs/开发记录/24轮/第17轮/浏览器/street-1280.png": "3640f6872b568e7c2dc45be1a120c85f0d060c21a1dcc7af18f0f05f8cc3323c",
+    "docs/开发记录/24轮/第18轮/复验/1280-5598799-desk.png": "7afa85a1d7c990194a4c2bd65f8604e07a37f9599fdd9da64b06da0cb1f98dfc",
+    "docs/开发记录/24轮/第18轮/复验/1280-5598799-en.png": "5388b5246bfe1999124c69c4c791be13e6df6d7a0f0235abdde3a569253303c7",
+    "docs/开发记录/24轮/第18轮/复验/1280-5598799-matrix.png": "c1c3cfe5ac67d04be12759ad68226d6e19993ff11b54718f4db3081178ee50b6",
+    "docs/开发记录/24轮/第18轮/复验/1280-5598799-partial.png": "a163b8fe5c6ae4ec44173035f5b1732d6f168e1faf31bd23b7a3ed5784bf487a",
+    "docs/开发记录/24轮/第18轮/复验/1280-5598799-pipeline.png": "841b7e172d125f35f1e88fb36da3810cc92b4b4bdcc109065d73a9799bc9adc0",
+    "docs/开发记录/24轮/第18轮/复验/1280-5598799-point.png": "a8ed5d7fdfdd2a3f1072d5bee530ec1c8128655189e4d5bc11c20bc71f0e7497",
+    "docs/开发记录/24轮/第18轮/复验/1280-5598799-restore.png": "99bb9b862c481e853305a10c8d88169a6079c25aa9da18fa3cc7094cbc2a5c56",
+    "docs/开发记录/24轮/第18轮/复验/1280-5598799-zh.png": "2869366df259f7b31f4d5053d2ee7e5a7460237d9ad726ef8182920b28d0dadb",
+    "docs/开发记录/24轮/第18轮/复验/1280-79ba76.webm": "4d0b0dd8334c3289f2b075429b12e029ab2a415354d0d4f02c50e220da5626e2",
+    "docs/开发记录/24轮/第18轮/复验/1280-CN-01-desk.png": "a4b1d5681ecdfa6544022897fca0c8719b65c6bf2d321b6b8905d5917bc096f0",
+    "docs/开发记录/24轮/第18轮/复验/1280-CN-01-en.png": "cc107d04cde0b83192c9fb2bf0b61fb01a8fc77aa32ff15effaa3486d16cb53e",
+    "docs/开发记录/24轮/第18轮/复验/1280-CN-01-matrix.png": "2efe7bc9274f77b9e720ef55d10a42679ade1b9fbe4aef75f58b1f6621311c6b",
+    "docs/开发记录/24轮/第18轮/复验/1280-CN-01-partial.png": "7da508aa840b9ba92ce75f7adb3d65e7c681d13452a68ebde843f66b867e240a",
+    "docs/开发记录/24轮/第18轮/复验/1280-CN-01-pipeline.png": "952acc4113099778e7f207afc9cd97854375827784f77587a30901df4c7855ec",
+    "docs/开发记录/24轮/第18轮/复验/1280-CN-01-point.png": "34e621fd8e864f5701b0523a6287e761ff97c33ab04ddd1aa7d94abeb8ca9528",
+    "docs/开发记录/24轮/第18轮/复验/1280-CN-01-restore.png": "af9124c06d99b606f1118b15228c4101c5572c883ed50a1b1ccd497276ea2db9",
+    "docs/开发记录/24轮/第18轮/复验/1280-CN-01-zh.png": "0dde9264a01425f72a83c53b95a96b912da1fafd94aaa5cb4fd48a357adbd9fd",
+    "docs/开发记录/24轮/第18轮/复验/1280-blocked.png": "7d1de0b2b648f1b19c7405312af38887ff3cfb9c7e312f0db9e4e66b2aa9451f",
+    "docs/开发记录/24轮/第18轮/复验/1440-5598799-desk.png": "e4108baaefe86368e9f444b1033a59ee7638d2e7b498124a54f6b4886257d48a",
+    "docs/开发记录/24轮/第18轮/复验/1440-5598799-en.png": "376c20747546d221f9ec87b6004a2fd4202a4c0db32aab9155f7938828a16608",
+    "docs/开发记录/24轮/第18轮/复验/1440-5598799-matrix.png": "82b360396cef9f5a1bf49c363a0db0c2cc751411767ec40832f276bfd00ebf2c",
+    "docs/开发记录/24轮/第18轮/复验/1440-5598799-partial.png": "35a8d12c8a1ef7dd96609a68224319b395be43c3990cbaf39b8f46c05e124417",
+    "docs/开发记录/24轮/第18轮/复验/1440-5598799-pipeline.png": "4662f017729a7db521eae58f722451b293704b07a4ca22a46b04edf5399db02f",
+    "docs/开发记录/24轮/第18轮/复验/1440-5598799-point.png": "2965af5db231d6e7c80057a0958c77b2c33128f991def547589676a8c1fbc389",
+    "docs/开发记录/24轮/第18轮/复验/1440-5598799-restore.png": "aeb2d46a0a7e88282d79056cb782edf0e2aa7acdf16eb9b9f63869b9ca60f70e",
+    "docs/开发记录/24轮/第18轮/复验/1440-5598799-zh.png": "bfa73819fe356d45385eae9184535550ece3474853fe231098cbf6cd8cf5bb26",
+    "docs/开发记录/24轮/第18轮/复验/1440-CN-01-desk.png": "5ad20ac997ebf36f52b31de88d40b07ad545847cd82dd593b0c26f77df642a43",
+    "docs/开发记录/24轮/第18轮/复验/1440-CN-01-en.png": "9fc1654b8b50c51cf6329dcb8f08fc4deea9fba41ba7896d80930a75879391d8",
+    "docs/开发记录/24轮/第18轮/复验/1440-CN-01-matrix.png": "f75bdc3509ad049ca7254c0e9a05a784ba757cfcd4744898c23d87b92620b2cb",
+    "docs/开发记录/24轮/第18轮/复验/1440-CN-01-partial.png": "93f634da7534dec9ec907f4c17f834a1d9a8e16c1e499033c9be8f71fa785e01",
+    "docs/开发记录/24轮/第18轮/复验/1440-CN-01-pipeline.png": "63b230f7d92471305905e4292e5748ddaca4af1f70c3b35e59bf7ecf3f4f4dfb",
+    "docs/开发记录/24轮/第18轮/复验/1440-CN-01-point.png": "7675c049d5f8a2d349f48f70ac9b5562122ddd91bdfbbbb8c3da1b154b7ebbfa",
+    "docs/开发记录/24轮/第18轮/复验/1440-CN-01-restore.png": "621257bb3cb4f3960b3cca0138707b55f8afc6fe2ad65bc2bff61f170b5e82f5",
+    "docs/开发记录/24轮/第18轮/复验/1440-CN-01-zh.png": "f77a9c98cf28a6f139f284d5bc21f6452af6421fbf141f03f11011a26a0572e2",
+    "docs/开发记录/24轮/第18轮/复验/1440-blocked.png": "9b7a71c602562b0c94d1110fde81ec44dd05d56fa5d39eed82907af6f6ec9571",
+    "docs/开发记录/24轮/第18轮/复验/1440-e3648b.webm": "78c28664a44fbf96a96b52d19188abaa5a87ae166af628dcdae6fc0d6ae1d851",
+    "docs/开发记录/24轮/第18轮/复验/390-0bbf98.webm": "b7cf2dc0a9b64821df5112b0a5934f36ed6df91f28ecb328dc2e0431d4092ae6",
+    "docs/开发记录/24轮/第18轮/复验/390-5598799-desk.png": "3cd43acfe991d2817e35fb310a7cb317e64827db21193d7b4c43abbb36008d84",
+    "docs/开发记录/24轮/第18轮/复验/390-5598799-en.png": "6413e87717adaed67598a318f3ac1988cf8f63a864e335762549ce9cc6ea0cea",
+    "docs/开发记录/24轮/第18轮/复验/390-5598799-matrix.png": "aba9104c7e9ac98e5cdd8ad59ca979b77727e724992b6b09dadaf96e8003cf5e",
+    "docs/开发记录/24轮/第18轮/复验/390-5598799-partial.png": "c7487f0868169ed6dedf8411b3350d33e5835ecfd913293b6784c0a991e5937e",
+    "docs/开发记录/24轮/第18轮/复验/390-5598799-pipeline.png": "1a78e4c798572d451f07c55ab070ee3a21821c9f15d2e46cc4ad5bc0d116561d",
+    "docs/开发记录/24轮/第18轮/复验/390-5598799-point.png": "fc03049cd6d3315f7a02c418cc98e18d09f909d9bd9c897ade0810a96ca95d9a",
+    "docs/开发记录/24轮/第18轮/复验/390-5598799-restore.png": "69b4ed4e2dfa9d8b7b7d7d76e3a30d398f365ae0a62acecdef18c9888e011edd",
+    "docs/开发记录/24轮/第18轮/复验/390-5598799-zh.png": "e9460b9269a32b059875f61c784ba6989b828c1c6fb1c99302a8ab1a182cc1b8",
+    "docs/开发记录/24轮/第18轮/复验/390-CN-01-desk.png": "61cfa223c5af244a5b56565cda4ffb94054c09f657019b6d5738ae354ffacac4",
+    "docs/开发记录/24轮/第18轮/复验/390-CN-01-en.png": "fc7caa5dea4c8d5f6dc220ac61a8abef623d01a64e3894ec4404d36b8fd29169",
+    "docs/开发记录/24轮/第18轮/复验/390-CN-01-matrix.png": "d0c6e3797ed475cb3f798b132a3ead658c8e267e4ce6dd6ee6515dcb17a478e8",
+    "docs/开发记录/24轮/第18轮/复验/390-CN-01-partial.png": "aad7eca789eb9e96a70df20a6be8f02adc3d99902850570d8ec80fbf2deffac4",
+    "docs/开发记录/24轮/第18轮/复验/390-CN-01-pipeline.png": "db47c442ce6dcf95222dc5be2bd937f7b6533ac0bf5eaa5bd5d9c23a9f7674f2",
+    "docs/开发记录/24轮/第18轮/复验/390-CN-01-point.png": "055244ceba073c70d63e21fe808aff0117b0b5a09ac55b2bf35c7301db3ee70d",
+    "docs/开发记录/24轮/第18轮/复验/390-CN-01-restore.png": "a026d0794f047eadf5ba19083aec8a2163055486e0c559bbad3454b32d5402b4",
+    "docs/开发记录/24轮/第18轮/复验/390-CN-01-zh.png": "ffab7b2d5d5fc0b6b319f58de39db02eddd92e417e751451b40e82e1ff970d02",
+    "docs/开发记录/24轮/第18轮/复验/390-blocked.png": "7f47db6cb8d1a995ebc47434f426640df20ae5121af5ca6473db06b441eb0dc9",
+    "docs/开发记录/24轮/第19轮/复验/local-1280-draft.png": "8f19ab62e279af11d0a66abc1d835529884964d7405128a6a72dbd7b085716e7",
+    "docs/开发记录/24轮/第19轮/复验/local-1280-notice.png": "398f478860d15a50658ee64feb85d7194f684f278ac9c78bd718a33faa2a86f1",
+    "docs/开发记录/24轮/第19轮/复验/local-1280.webm": "a440a2239c5e61f1c2e38da51938dbc0787624f97803cb919f690f615463c44e",
+    "docs/开发记录/24轮/第19轮/复验/local-1440-draft.png": "42ed6059b089d9a08584b5587dd73b1df41e5a549f95a0d1c7a2231b19074a9c",
+    "docs/开发记录/24轮/第19轮/复验/local-1440-notice.png": "e81b09a384b1e4ec263507e9378676e2264cc78c43281cf28b0e5494966361b1",
+    "docs/开发记录/24轮/第19轮/复验/local-1440.webm": "e3440cae09025cb949588e8e841ed27f28ffa2875d312c6267e62cc5ff519890",
+    "docs/开发记录/24轮/第19轮/复验/local-390-draft.png": "bd9d4e9105b9726483bd0adc7896e1bca0b5c22056e72e477216c5a7de0db4a7",
+    "docs/开发记录/24轮/第19轮/复验/local-390-notice.png": "0d3324be7b8c88a917bf834f1d60f7cfef75d6d1792e6742935fb448e06e5c5f",
+    "docs/开发记录/24轮/第19轮/复验/local-390.webm": "59b6c4060937f1f18380015a4d290f139a447d0a9620c4886fde0b1f676f2c9b",
+    "docs/开发记录/24轮/第19轮/复验/missing-1280-draft.png": "681fcb972d66d3fce0abc46a03b242a37c740cca161aa3d6e5af6681e0c19ab4",
+    "docs/开发记录/24轮/第19轮/复验/missing-1280-notice.png": "5c6b5b4e235a3653ce31a171db9a59dce7141554e0c6a2245da172ad8e416f59",
+    "docs/开发记录/24轮/第19轮/复验/missing-1280.webm": "1cf0b9068c3e2443b1efb80c3f72c7bc7b88707d08dd97265113ea2843aae39a",
+    "docs/开发记录/24轮/第19轮/复验/missing-1440-draft.png": "66d4fe94b727315f88ec25a780771ac987643c28a6eb943711970aa8667e78e5",
+    "docs/开发记录/24轮/第19轮/复验/missing-1440-notice.png": "49a7ff287c6c64d79b8490f10705f68b954e7714e1e0d17840aeefd923798e45",
+    "docs/开发记录/24轮/第19轮/复验/missing-1440.webm": "4a4e0e291e1ba1d29d0dbfea2ba4bb3e46613edc80f867bb4a6842aeb750f519",
+    "docs/开发记录/24轮/第19轮/复验/missing-390-draft.png": "d33f981c002ed3e11e202d465fbda065092e69daf98177aa3d88c866f38372b4",
+    "docs/开发记录/24轮/第19轮/复验/missing-390-notice.png": "543fc132c00683c39fda667a7eac9e95409e821a95474ca789d14838b19d3235",
+    "docs/开发记录/24轮/第19轮/复验/missing-390.webm": "e399764f8b89f510adf9b525dd4ea8af0c5a8269d31baae85b34e4e181abc353",
+    "docs/开发记录/24轮/第20轮/双语故障/local-1280-draft.png": "8f19ab62e279af11d0a66abc1d835529884964d7405128a6a72dbd7b085716e7",
+    "docs/开发记录/24轮/第20轮/双语故障/local-1280-notice.png": "f24e931d1408aa848246b0a17f06bd263621fd3f75af7b42bee223bb91455141",
+    "docs/开发记录/24轮/第20轮/双语故障/local-1280.webm": "0a60349dd54334cf1bd7a80ac1d14a63e2db3bb70e5551990109eb7a35332a7f",
+    "docs/开发记录/24轮/第20轮/双语故障/local-1440-draft.png": "42ed6059b089d9a08584b5587dd73b1df41e5a549f95a0d1c7a2231b19074a9c",
+    "docs/开发记录/24轮/第20轮/双语故障/local-1440-notice.png": "d7bda030c7806582bce0022d634510b8af881e5f5b8688bde35257a7c22abc98",
+    "docs/开发记录/24轮/第20轮/双语故障/local-1440.webm": "28cc9749f040f7aa96e448228f50c7771a8d701cf6240250dff633883157a4f8",
+    "docs/开发记录/24轮/第20轮/双语故障/local-390-draft.png": "bd9d4e9105b9726483bd0adc7896e1bca0b5c22056e72e477216c5a7de0db4a7",
+    "docs/开发记录/24轮/第20轮/双语故障/local-390-notice.png": "11c6ca7f3a268d5ad8b79afa0f191e7744ba8b68c682f4d07b454032fd18b299",
+    "docs/开发记录/24轮/第20轮/双语故障/local-390.webm": "f7408922d2c9f5fc437bd5a55c43343c57f5c366d4a6b4e5363001ec9f402658",
+    "docs/开发记录/24轮/第20轮/双语故障/missing-1280-draft.png": "681fcb972d66d3fce0abc46a03b242a37c740cca161aa3d6e5af6681e0c19ab4",
+    "docs/开发记录/24轮/第20轮/双语故障/missing-1280-notice.png": "867ff6b58fd2b0fa51f3581ea6e3b35ca24a66be816e2c724ea8140f55f75dbe",
+    "docs/开发记录/24轮/第20轮/双语故障/missing-1280.webm": "3e20eecbce8a7a788f8ae7109c1a7496349ed24a3b4ef81ca06b64e03a674c6a",
+    "docs/开发记录/24轮/第20轮/双语故障/missing-1440-draft.png": "66d4fe94b727315f88ec25a780771ac987643c28a6eb943711970aa8667e78e5",
+    "docs/开发记录/24轮/第20轮/双语故障/missing-1440-notice.png": "b3a44fe43389beb36c1eaf867aeb043a0c2fc55bc55c18391b56e4a1b9d51a07",
+    "docs/开发记录/24轮/第20轮/双语故障/missing-1440.webm": "6a2c640b478ff7fa146b5896c13bcb08c4447fa1427f0c2e656458cb71d99e9a",
+    "docs/开发记录/24轮/第20轮/双语故障/missing-390-draft.png": "d33f981c002ed3e11e202d465fbda065092e69daf98177aa3d88c866f38372b4",
+    "docs/开发记录/24轮/第20轮/双语故障/missing-390-notice.png": "98a90aaf67d776a187501de9d0704beadfd0ffc14eef3e2610985f279de92c48",
+    "docs/开发记录/24轮/第20轮/双语故障/missing-390.webm": "d9c813306e1ed1055edb2f212a8388aa371a568cbb5c634f5c52a52473872584",
+    "docs/开发记录/24轮/第20轮/复验/faults/local-1280-draft.png": "8f19ab62e279af11d0a66abc1d835529884964d7405128a6a72dbd7b085716e7",
+    "docs/开发记录/24轮/第20轮/复验/faults/local-1280-notice.png": "665cdb63bbd2923ab1be705adc7d46e464f8ff8ba36b9e731be44220380eba8c",
+    "docs/开发记录/24轮/第20轮/复验/faults/local-1280.webm": "2fbcbfa981137ea2d0d91fe12e86c82826e0a33eacdcb3ef4a4edad7ba23ce01",
+    "docs/开发记录/24轮/第20轮/复验/faults/local-1440-draft.png": "42ed6059b089d9a08584b5587dd73b1df41e5a549f95a0d1c7a2231b19074a9c",
+    "docs/开发记录/24轮/第20轮/复验/faults/local-1440-notice.png": "c7a31d7f56d749df01ca1230002a7664038b66292cdc5b30084caab59f1717d4",
+    "docs/开发记录/24轮/第20轮/复验/faults/local-1440.webm": "bf81aa31f9826780d5291974aed0aa9082c7ba01594c332caa26aa8542654666",
+    "docs/开发记录/24轮/第20轮/复验/faults/local-390-draft.png": "bd9d4e9105b9726483bd0adc7896e1bca0b5c22056e72e477216c5a7de0db4a7",
+    "docs/开发记录/24轮/第20轮/复验/faults/local-390-notice.png": "e4a68a5c66e15386d074e51cc62fd8e9e2ab4f4fd9bf8d579edad0566cdfebc7",
+    "docs/开发记录/24轮/第20轮/复验/faults/local-390.webm": "bd91dbe7b8a533303e09c685fa76d25bb5b8550bf1e35d3cc46c3ec409718391",
+    "docs/开发记录/24轮/第20轮/复验/faults/missing-1280-draft.png": "681fcb972d66d3fce0abc46a03b242a37c740cca161aa3d6e5af6681e0c19ab4",
+    "docs/开发记录/24轮/第20轮/复验/faults/missing-1280-notice.png": "0cb22b748714cf4f1975b7b44f926b73213c5c282f707f5b8a9f72bbb11916f6",
+    "docs/开发记录/24轮/第20轮/复验/faults/missing-1280.webm": "6760e896cd3299d673aad5bebb286877db89753ed7880e00ae3084db4fee7141",
+    "docs/开发记录/24轮/第20轮/复验/faults/missing-1440-draft.png": "66d4fe94b727315f88ec25a780771ac987643c28a6eb943711970aa8667e78e5",
+    "docs/开发记录/24轮/第20轮/复验/faults/missing-1440-notice.png": "83b8c8968791b537b2b103a6b14d448871cbee0f74e6edb61ed1e804efcff63e",
+    "docs/开发记录/24轮/第20轮/复验/faults/missing-1440.webm": "e43d9ec81729eff193e26443cd7c99a87c7e912b8acbeac9e1ac45aaaa3b39e4",
+    "docs/开发记录/24轮/第20轮/复验/faults/missing-390-draft.png": "d33f981c002ed3e11e202d465fbda065092e69daf98177aa3d88c866f38372b4",
+    "docs/开发记录/24轮/第20轮/复验/faults/missing-390-notice.png": "d3dc749ee53247ff22ab18ace50a4e53cc7f708c38c24a46225d0c1e699d0a14",
+    "docs/开发记录/24轮/第20轮/复验/faults/missing-390.webm": "3036bee127e2ad82b87f04299cc1c22a23199e520ad2b28bd8a36319ebaee134",
+    "docs/开发记录/24轮/第20轮/复验/offline-1280/4927158/B.png": "c4eca929d0a8ae3271a9e7121d41f7ec1e47ecdfa54a02c5aa74544b6df61d47",
+    "docs/开发记录/24轮/第20轮/复验/offline-1280/4927158/desk.png": "7b9f61c4928a0a03b2673bb5423fd6f00daf1ab9eb2d70d9c0ff44dc54107c40",
+    "docs/开发记录/24轮/第20轮/复验/offline-1280/5522687/desk.png": "8dbd996694773d418b6879500ec400c5898f08eb7ee23598be45a5d93fb4d129",
+    "docs/开发记录/24轮/第20轮/复验/offline-1280/5587611/desk.png": "2592b02665739617d84561c01b38dddc500a801d918d9b1d4e25a90023ffc94f",
+    "docs/开发记录/24轮/第20轮/复验/offline-1280/5598799-drill/BOUNDED_NEGATIVE.png": "1d0cd6129b7417a30976ddd4a146140703fecbf1860a75ee2a2202882ab1ea3a",
+    "docs/开发记录/24轮/第20轮/复验/offline-1280/5598799-drill/CONFLICT.png": "0b7449e02594d3f6ab945a0879a9a5efd2ed831623c1449b26a10420bf58e31b",
+    "docs/开发记录/24轮/第20轮/复验/offline-1280/5598799-drill/LOCATED.png": "fed5d5a0656557b458b84c46719217e4fb39fadc98888aba58fc84f1c9002fab",
+    "docs/开发记录/24轮/第20轮/复验/offline-1280/5598799-drill/PARTIAL.png": "d779e609f30d347948ce1a6a9165b359df9cd6ce947cad4f43946c3a8bea116a",
+    "docs/开发记录/24轮/第20轮/复验/offline-1280/5598799-drill/WRONG_OBJECT.png": "8de06f113e669a5fd829d51b26e8944a33014d1cc1c6c6472b04f59b6c37a202",
+    "docs/开发记录/24轮/第20轮/复验/offline-1280/5598799-drill/desk.png": "efafdcf6b33004700866952f081a3bf6a36b7c76cb38d878a760f4cb82ea2b3f",
+    "docs/开发记录/24轮/第20轮/复验/offline-1280/5598799/desk.png": "06f60dd83cdd619c4656ffc248b35c56ee54dead7a2a61d6c9b9bbcb669068ea",
+    "docs/开发记录/24轮/第20轮/复验/offline-1280/5625401/desk.png": "682d07b1dd977e50b23dac0f7d226f0315e2b34f59443c241c8d8f18c0f9cbfd",
+    "docs/开发记录/24轮/第20轮/复验/offline-1280/CN-01/BOUNDED_NEGATIVE.png": "e705aa63272136cc89ca4b784f700b4d34da612fbaa8371701967746c046e4b5",
+    "docs/开发记录/24轮/第20轮/复验/offline-1280/CN-01/CONFLICT.png": "2c797031f65ee2d3c78b9ed0a9cd82116646e1f94fd91161d293ff2c0290338f",
+    "docs/开发记录/24轮/第20轮/复验/offline-1280/CN-01/LOCATED.png": "6631c39f10d319b16a8308cca93a6c09150955190807fa0be1e6f306e397de24",
+    "docs/开发记录/24轮/第20轮/复验/offline-1280/CN-01/PARTIAL.png": "2e853e14a19c5a98196191b6277f2f608d1551b33fa69dfe12c9c443a023990c",
+    "docs/开发记录/24轮/第20轮/复验/offline-1280/CN-01/WRONG_OBJECT.png": "ab3eda15277fd7d4c6e3cbc1fe6ad163400f3bbcb35320465b4b70f72b78c3a8",
+    "docs/开发记录/24轮/第20轮/复验/offline-1280/CN-01/desk.png": "926d9d397d8f03567d0b711d64bc1847d9ec9f23121daa72480a27b493af9921",
+    "docs/开发记录/24轮/第20轮/复验/offline-1280/CN-02/desk.png": "ec1e7c19f7e9a5a117d9af3358c4214ee5433e4582fd21bfe5230103b06fc192",
+    "docs/开发记录/24轮/第20轮/复验/offline-1280/interaction.webm": "5ac3da8018ca280a40bcd53403f2eceb66383d10e05e3bc650e53c5f0a65b8bc",
+    "docs/开发记录/24轮/第20轮/复验/offline-1440/4927158/B.png": "d2b07c53db934568adf282a8f6f9e5f367d9f92688a5b2cb294c1dea8afab9fd",
+    "docs/开发记录/24轮/第20轮/复验/offline-1440/4927158/desk.png": "c4437c4f42727912c5795d0da77dd440fd711ba6d0cd54c7e3a1714b591eeccd",
+    "docs/开发记录/24轮/第20轮/复验/offline-1440/5522687/desk.png": "3918290d9ec43236fa4ac7710929c5b923fe6e8e8acc6136bb0f46c8afb4b116",
+    "docs/开发记录/24轮/第20轮/复验/offline-1440/5587611/desk.png": "b4acb78261759f43383ac884ddda21dc1e07649b1026e57944642886365e6c45",
+    "docs/开发记录/24轮/第20轮/复验/offline-1440/5598799-drill/BOUNDED_NEGATIVE.png": "5900ad83e553380227aabfcdb8e85ef0f5a0a119abb1810dc89ba4c114097665",
+    "docs/开发记录/24轮/第20轮/复验/offline-1440/5598799-drill/CONFLICT.png": "d68ecd00dc513584371aba56fb936d5623ee2c4a2223157c9840f02f58c1f006",
+    "docs/开发记录/24轮/第20轮/复验/offline-1440/5598799-drill/LOCATED.png": "98ba284dafd9d236565108cd398408f4dbcba2002a52477e0eb9e681bf28f0e7",
+    "docs/开发记录/24轮/第20轮/复验/offline-1440/5598799-drill/PARTIAL.png": "630a899cb50ad6a26c49b87ff78b8f3cc1dd649af86cfe3fb33ad272a79e684c",
+    "docs/开发记录/24轮/第20轮/复验/offline-1440/5598799-drill/WRONG_OBJECT.png": "5f43294a5c39667288aafe43dbb35d884c86177449a4b78bc5ad3c76db1c9fa2",
+    "docs/开发记录/24轮/第20轮/复验/offline-1440/5598799-drill/desk.png": "d2d8e0dd0441dffd68420dadb3b385172ff1c4eedab5126cef78dc29c4e80469",
+    "docs/开发记录/24轮/第20轮/复验/offline-1440/5598799/desk.png": "4749336e0a0eec8c07a6737f970b3f9f8db9a10b32cff41fc06cc43fc830baea",
+    "docs/开发记录/24轮/第20轮/复验/offline-1440/5625401/desk.png": "9e8a8dc8938369e677d416f1b53648d193f764fd52035eda3615805fa57a5fc2",
+    "docs/开发记录/24轮/第20轮/复验/offline-1440/CN-01/BOUNDED_NEGATIVE.png": "af6ea623df39926fe72da00d58236149852d968d295d72955e12176f30a0a7cc",
+    "docs/开发记录/24轮/第20轮/复验/offline-1440/CN-01/CONFLICT.png": "7381604f7a041791709c1ef9aaa23c8ee40241bcff73827b6dfe9f1bbdb5d568",
+    "docs/开发记录/24轮/第20轮/复验/offline-1440/CN-01/LOCATED.png": "a6713092313004b77eeda2d9733a13c3cbfce13bf8cc2d23afa008703bbe2427",
+    "docs/开发记录/24轮/第20轮/复验/offline-1440/CN-01/PARTIAL.png": "72661abdb89a0931b2e89ad5ca2869b7c14a3e890a401de40e7c6fcbaa11e6d0",
+    "docs/开发记录/24轮/第20轮/复验/offline-1440/CN-01/WRONG_OBJECT.png": "672d24c1310d8cce964921a21d45ee5c95ccf98dfcd73d360da3783fe78a303d",
+    "docs/开发记录/24轮/第20轮/复验/offline-1440/CN-01/desk.png": "342d3d8ee97a6076c7312d57df965cd44707a50027eeefca17b617f6c8ee0c89",
+    "docs/开发记录/24轮/第20轮/复验/offline-1440/CN-02/desk.png": "e40b800a7ea9756d0e798094cebfa788a5ccd94e830404280488723a26ac7c4f",
+    "docs/开发记录/24轮/第20轮/复验/offline-1440/interaction.webm": "d43f97935d70007037ace45aa4cde6ea86aadf9f541904d3a8b9f71d1f0582f3",
+    "docs/开发记录/24轮/第20轮/复验/offline-390/4927158/B.png": "34e0187a57d48cb1473646450c2b0b291694862f411eddb797cd0523a0f2966e",
+    "docs/开发记录/24轮/第20轮/复验/offline-390/4927158/desk.png": "0d1adcd8b0646b7d19ff89ed697e109a490f2fbb9e51cc3932dfe664f6b0efc6",
+    "docs/开发记录/24轮/第20轮/复验/offline-390/5522687/desk.png": "6e698c1ad2b586f263128ae86a0b340a2e9184743d497ea090b577f30ae1e92d",
+    "docs/开发记录/24轮/第20轮/复验/offline-390/5587611/desk.png": "074118280041161461658681f51b15a6b128b324350c969c716b5dcae181c815",
+    "docs/开发记录/24轮/第20轮/复验/offline-390/5598799-drill/BOUNDED_NEGATIVE.png": "8147511b3e1a1931c9ede08150568a6e57f68ba180fe904e2082b1bec7c0d4fe",
+    "docs/开发记录/24轮/第20轮/复验/offline-390/5598799-drill/CONFLICT.png": "69c2debc38d10707348c037f73022585791a8348bec059f9d937772769618c11",
+    "docs/开发记录/24轮/第20轮/复验/offline-390/5598799-drill/LOCATED.png": "e7713b83f1fa3727b432c4332586ffe43c929a632c511eb00ac91dab8f00c0ea",
+    "docs/开发记录/24轮/第20轮/复验/offline-390/5598799-drill/PARTIAL.png": "100adf293c8f53b6287e5541140d8216d9d6f1e4ceffc20a49ce5e611b3f6527",
+    "docs/开发记录/24轮/第20轮/复验/offline-390/5598799-drill/WRONG_OBJECT.png": "81afbefa542fefba78835f06633f963f66e2600afb192c2e22d23710ac0e8701",
+    "docs/开发记录/24轮/第20轮/复验/offline-390/5598799-drill/desk.png": "b2434d6f1172af0004c822173c8c2bacfea9b09b6e60e72500ac138a7410bff3",
+    "docs/开发记录/24轮/第20轮/复验/offline-390/5598799/desk.png": "8f51fff62304d0e3383f73f8a178a95ec33d6a4ecd9a2cbc7421701a3ac7c873",
+    "docs/开发记录/24轮/第20轮/复验/offline-390/5625401/desk.png": "5c920601fbc2701b0d811aafa59201724eec9b7acabfa84021697ad31df7bf6a",
+    "docs/开发记录/24轮/第20轮/复验/offline-390/CN-01/BOUNDED_NEGATIVE.png": "a4e8df9091a388d1060efc20b052e979432bf555d12633b80b1f6f825722721f",
+    "docs/开发记录/24轮/第20轮/复验/offline-390/CN-01/CONFLICT.png": "3c8e8e6824b9effea022a394559cee864ea66f45e79855580fb5446dcb501096",
+    "docs/开发记录/24轮/第20轮/复验/offline-390/CN-01/LOCATED.png": "62d8f3e6f62e2b7096c837c09517b42010e555469e03d007745563fb6784b05f",
+    "docs/开发记录/24轮/第20轮/复验/offline-390/CN-01/PARTIAL.png": "16a1c72c97ecac33a7d6f9e90fd3d2ff70b9be6b18f766f1474d32426c4117da",
+    "docs/开发记录/24轮/第20轮/复验/offline-390/CN-01/WRONG_OBJECT.png": "c92d7f6448e1ea93681fe34b7e92765046e21fcea47138a3e3285146a990c832",
+    "docs/开发记录/24轮/第20轮/复验/offline-390/CN-01/desk.png": "84f436d3f9ce96f6c7e005ec6b3e34e8970e7dc67450b555ce74531618adb6ed",
+    "docs/开发记录/24轮/第20轮/复验/offline-390/CN-02/desk.png": "84c7cc7defbbd9c3daa7559ac5885488bede3ad4c80e5872f8591f08509bc1d3",
+    "docs/开发记录/24轮/第20轮/复验/offline-390/interaction.webm": "2afca1ab36c89c9f1e8b72eb9908ee147615a1cf76a93f2e6acc130feaf86ff2",
+    "docs/开发记录/24轮/第22轮/开发图表/01-outcomes.png": "255bc559a300b994dee8239db86bf2f4bc2cc01a35d391c2422f155a6a8d0970",
+    "docs/开发记录/24轮/第22轮/开发图表/02-ablation.png": "44bce921277f4c553db663f3da1d6d1e87adca126d04780014f527a970597987",
+    "docs/开发记录/24轮/第22轮/开发图表/03-cohort.png": "60a8abe2e8d7897a9c1f43f55522de2ee7dbaa473761c2407a911af88574f154",
+    "docs/开发记录/24轮/第22轮/浏览器回归/1280-A.png": "9ad06514f6a4ad4efbb8927a5b288cb85826f378050d84ebfbf08595e0fb60b1",
+    "docs/开发记录/24轮/第22轮/浏览器回归/1280.webm": "a8a78bd9a1481e5dde136e57759855e11b75e9770214ebc0ffbee1b915b4709a",
+    "docs/开发记录/24轮/第22轮/浏览器回归/1440-A.png": "506e665befa3e806d02c117a6548f4aced226c6b9005d82990e002fff7caed16",
+    "docs/开发记录/24轮/第22轮/浏览器回归/1440.webm": "2d4b7f31b50485e84a0e20edabd2d8d38c3a8c4e1f7be63f4fa47ccea438f564",
+    "docs/开发记录/24轮/第22轮/浏览器回归/390-A.png": "0d1adcd8b0646b7d19ff89ed697e109a490f2fbb9e51cc3932dfe664f6b0efc6",
+    "docs/开发记录/24轮/第22轮/浏览器回归/390.webm": "bc718b7f4b03914ddd022ef6f29258af68fb0bdd8e41caa6fe44f16b509bd5bf",
+    "docs/开发记录/24轮/第22轮/浏览器回归/B.png": "d356da6990c5eee62e7a204e634f9e5da666325d740a673a943c68e2b863abc0",
+    "docs/开发记录/24轮/第22轮/浏览器回归/local-1440-draft.png": "42ed6059b089d9a08584b5587dd73b1df41e5a549f95a0d1c7a2231b19074a9c",
+    "docs/开发记录/24轮/第22轮/浏览器回归/missing-390-notice.png": "58af3f50ea55df2fd26f9a84eab5882b082a46bc24cea2d8c1602d1102511103",
+    "docs/开发记录/24轮/第23轮/1440/4927158/B.png": "d2b07c53db934568adf282a8f6f9e5f367d9f92688a5b2cb294c1dea8afab9fd",
+    "docs/开发记录/24轮/第23轮/1440/4927158/desk.png": "3876be615ab001dcda47b3d3f93fe0823ca6e68276082e7603d9dfb7c05a3974",
+    "docs/开发记录/24轮/第23轮/1440/5598799-drill/BOUNDED_NEGATIVE.png": "5900ad83e553380227aabfcdb8e85ef0f5a0a119abb1810dc89ba4c114097665",
+    "docs/开发记录/24轮/第23轮/1440/5598799-drill/CONFLICT.png": "8f92c408829002186bcd47614adff4d24bd23a00fd06c8892a382a31ffc3e518",
+    "docs/开发记录/24轮/第23轮/1440/5598799-drill/LOCATED.png": "98ba284dafd9d236565108cd398408f4dbcba2002a52477e0eb9e681bf28f0e7",
+    "docs/开发记录/24轮/第23轮/1440/5598799-drill/PARTIAL.png": "630a899cb50ad6a26c49b87ff78b8f3cc1dd649af86cfe3fb33ad272a79e684c",
+    "docs/开发记录/24轮/第23轮/1440/5598799-drill/WRONG_OBJECT.png": "0327a6905298fcf9ec8fe520c67cc1a76cd24572368c2523b8ffcac07680de88",
+    "docs/开发记录/24轮/第23轮/1440/5598799-drill/desk.png": "4a2859df1ef656a2c77767d44f65c15f30cb6795e63ea6df685e57dfbdd186a2",
+    "docs/开发记录/24轮/第23轮/1440/5598799/desk.png": "3fb16b003195f997195a0e72352c6ec987276b3625943069ad75b1e0bc1090e8",
+    "docs/开发记录/24轮/第23轮/1440/CN-01/BOUNDED_NEGATIVE.png": "af6ea623df39926fe72da00d58236149852d968d295d72955e12176f30a0a7cc",
+    "docs/开发记录/24轮/第23轮/1440/CN-01/CONFLICT.png": "73dee33ca99280628e9c2a9112d5bf4db64096a030ea0e43c33e619a1b7f44cd",
+    "docs/开发记录/24轮/第23轮/1440/CN-01/LOCATED.png": "a6713092313004b77eeda2d9733a13c3cbfce13bf8cc2d23afa008703bbe2427",
+    "docs/开发记录/24轮/第23轮/1440/CN-01/PARTIAL.png": "72661abdb89a0931b2e89ad5ca2869b7c14a3e890a401de40e7c6fcbaa11e6d0",
+    "docs/开发记录/24轮/第23轮/1440/CN-01/WRONG_OBJECT.png": "2328e32ed94fbed22f0b6531ada5a81640d9a412b9616128dd8f4c86156ceac6",
+    "docs/开发记录/24轮/第23轮/1440/CN-01/desk.png": "c5c5e5cc46b6ccf62d123a331c31a8a2af4b9389fff49095df24c4feb7c17ee5",
+    "docs/开发记录/24轮/第23轮/1440/interaction.webm": "ada36775a0f7a77038e86df6567317d020c700732411f79bbb5857957616ada3",
+    "docs/开发记录/24轮/第23轮/390/4927158/B.png": "dce6bc80e6f68b15187bea060b1d6a2c537ca960646238bdf1cbaa1c9a51f6a2",
+    "docs/开发记录/24轮/第23轮/390/4927158/desk.png": "0d1adcd8b0646b7d19ff89ed697e109a490f2fbb9e51cc3932dfe664f6b0efc6",
+    "docs/开发记录/24轮/第23轮/390/5598799-drill/BOUNDED_NEGATIVE.png": "8147511b3e1a1931c9ede08150568a6e57f68ba180fe904e2082b1bec7c0d4fe",
+    "docs/开发记录/24轮/第23轮/390/5598799-drill/CONFLICT.png": "d90ed4ed55d89175692a07f22b215fec3073b89a06282ee779cdd7d4cfdbb0c0",
+    "docs/开发记录/24轮/第23轮/390/5598799-drill/LOCATED.png": "e7713b83f1fa3727b432c4332586ffe43c929a632c511eb00ac91dab8f00c0ea",
+    "docs/开发记录/24轮/第23轮/390/5598799-drill/PARTIAL.png": "100adf293c8f53b6287e5541140d8216d9d6f1e4ceffc20a49ce5e611b3f6527",
+    "docs/开发记录/24轮/第23轮/390/5598799-drill/WRONG_OBJECT.png": "f3c9e83381eb3bad2ebeea0befcca4f9a38dd18e23fa176e9e14128bf218b410",
+    "docs/开发记录/24轮/第23轮/390/5598799-drill/desk.png": "b2434d6f1172af0004c822173c8c2bacfea9b09b6e60e72500ac138a7410bff3",
+    "docs/开发记录/24轮/第23轮/390/5598799/desk.png": "8f51fff62304d0e3383f73f8a178a95ec33d6a4ecd9a2cbc7421701a3ac7c873",
+    "docs/开发记录/24轮/第23轮/390/CN-01/BOUNDED_NEGATIVE.png": "a4e8df9091a388d1060efc20b052e979432bf555d12633b80b1f6f825722721f",
+    "docs/开发记录/24轮/第23轮/390/CN-01/CONFLICT.png": "ca079259cf80ddec57132e64bc48f25bf0fce1a77c2859d8436e882f5db06cb6",
+    "docs/开发记录/24轮/第23轮/390/CN-01/LOCATED.png": "62d8f3e6f62e2b7096c837c09517b42010e555469e03d007745563fb6784b05f",
+    "docs/开发记录/24轮/第23轮/390/CN-01/PARTIAL.png": "16a1c72c97ecac33a7d6f9e90fd3d2ff70b9be6b18f766f1474d32426c4117da",
+    "docs/开发记录/24轮/第23轮/390/CN-01/WRONG_OBJECT.png": "b1ebb5f460f85c8003628108c956166a2865f2889f572bee3b5aef363256f4c0",
+    "docs/开发记录/24轮/第23轮/390/CN-01/desk.png": "84f436d3f9ce96f6c7e005ec6b3e34e8970e7dc67450b555ce74531618adb6ed",
+    "docs/开发记录/24轮/第23轮/390/interaction.webm": "b6692a4f01a6957c71d4bcc6a3ca62427ae4c9b9089b28d95e6dd37cf2a08289",
+    "docs/开发记录/24轮/第23轮/pytest-log.png": "7c25683dc9e01efc349c404c8fd990dafb6f1d73857e21acdb8ff5c640eba5f6",
+    "fixtures/t05/cn02.png": "7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74",
+    "fixtures/t05/injection.png": "16aca42201cd6eba33a135c56b802587ce221b63738c6626e0d1dd1d4f01945e",
+    "fixtures/t05/scaffold.png": "33bd3675e06cab7e6ef70b1c1f4df327c052ae249adbee7d1b78e85001f61c94"
+  }
+}
