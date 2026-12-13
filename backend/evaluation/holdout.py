@@ -3,7 +3,6 @@ from collections import Counter, defaultdict
 from hashlib import sha256
 import json
 import os
-from pathlib import Path
 
 from scripts.group_pool import POOL, ROOT, encoded, group, previous_development
 
@@ -81,7 +80,10 @@ def preflight():
     return dict(version="r22.dev.1",status="BLOCKED",blockers=blockers,configured=configured,
                 requests=0,fee=None,formal_scores=None,temperature=0,timeout_ms=8000,vision_ms=3000,
                 actual_provider=None, seed=SEED, objective_pp=10, sample_count=len(archive["selected"]),
-                pins={n:digest((ROOT/n).read_bytes()) for n in PATHS})
+                pin_policy="LF for .py, .lock and package-lock.json, exact bytes otherwise",
+                pins={n:digest((ROOT/n).read_bytes().replace(b"\r\n",b"\n")
+                              if n.endswith((".py",".lock","package-lock.json")) else (ROOT/n).read_bytes())
+                      for n in PATHS})
 
 
 def sample_strata(records):
