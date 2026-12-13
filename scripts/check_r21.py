@@ -31,6 +31,14 @@ def check(out):
         assert len(rows)==len(set(r["case_id"] for r in rows))==9
         return {r["case_id"]:r for r in rows}
     inputs,refs=manifest("inputs"),manifest("references")
+    extra=json.loads((HOME/"required_context.json").read_bytes())
+    for key,ref in refs.items():
+        for task in ref["required"]:
+            suffix=extra.get(key,{}).get(task["action"])
+            if suffix:
+                task["equivalents"]=[task["equivalents"][0]+suffix]
+        ref["version"]="D-1.1"
+    assert list(refs.values())==read("effective_references")
     assert report["cards"]==read("cards") and report["metrics"]==read("metrics")
     assert report["ablations"]==read("ablation") and len(report["ablations"])==36
     assert all(not row["mismatches"] for row in report["ablations"])

@@ -25,9 +25,18 @@ def frozen(key, schema):
 def cases():
     inputs = frozen("inputs", EvaluationInput)
     refs = frozen("references", ReferenceSpec)
+    context = (HOME/"required_context.json").read_bytes()
+    if sha256(context).hexdigest()!="30c1130cd2e3f5731c677ffbbaca9154a529a21021406e2495434ab677b9452a":
+        raise ValueError("UNPINNED_CONTEXT")
+    required = json.loads(context)
     for item, ref, actual in zip(inputs, refs, development(), strict=True):
         if item!=actual or item.case_id!=ref.case_id or item.review.input_fingerprint!=ref.input_fingerprint:
             raise ValueError("CROSS_CASE_OR_INPUT_DRIFT")
+        for task in ref.required:
+            suffix = required.get(item.case_id,{}).get(task.action)
+            if suffix:
+                task.equivalents = [task.equivalents[0]+suffix]
+        ref.version = "D-1.1"
         yield item, ref
 
 

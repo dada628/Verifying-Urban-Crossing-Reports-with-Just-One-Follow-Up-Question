@@ -93,6 +93,7 @@ def execute(out, seed):
                 elapsed_ms=repeated.elapsed_ms,fixture_calls=sum(s.fixtures for s in repeated.stages),
                 network_calls=repeated.network_calls,status="PASS" if a==b else "FAIL"))
         assert sha256_json(item)==before
+    save(out,"effective_references.json",[ref.model_dump(mode="json") for _,ref in data.values()])
     report=EvaluationReport(experiment=experiment,inputs_hash="sha256:"+PINS["inputs"],
         references_hash="sha256:"+PINS["references"],runs=all_runs,cards=cards,ablations=diffs,metrics=metrics(cards))
     save(out,"report.json",report.model_dump(mode="json"))
