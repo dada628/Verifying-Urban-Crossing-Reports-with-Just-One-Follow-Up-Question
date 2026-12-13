@@ -80,6 +80,27 @@ def exercise(browser, out, mode, width):
             download.value.save_as(target)
             md=target.read_text("utf8")
             assert all(x in md for x in ("5587611","WAIT","n1","n2a","n2b","8373690824"))
+            # R20 F2: verify both real downloads against the same committed parent.
+            from r20_browser import markdown, from_ui
+            run, displayed=from_ui(p)
+            assert markdown(md)==displayed
+            for lang in ("zh","en"):
+                if lang=="en":
+                    paper.get_by_text("English",exact=True).click()
+                    with p.expect_download() as en:
+                        paper.get_by_text("Markdown",exact=True).click()
+                    path=out/f"{name}-confirmed-en.md"
+                    en.value.save_as(path)
+                    assert markdown(path.read_text("utf8"))==displayed
+                with p.expect_download() as sheet:
+                    paper.get_by_text("JSON",exact=True).click()
+                path=out/f"{name}-confirmed-{lang}.json"
+                sheet.value.save_as(path)
+                raw=json.loads(path.read_bytes())
+                assert raw["confirmed"] and raw["input_fingerprint"]==displayed["input_fingerprint"]
+                assert raw["handoff"]["state"]=="WAIT" and raw["pending_actions"]==["L0","LN","T","R"]
+                assert raw["language"]==lang
+            print("PASS F2 zh/en Markdown + JSON",name,run,displayed,flush=True)
         choose("CN-01")
         expect(p.locator("aside")).to_have_attribute("data-state","ASK")
         if mode=="missing":
