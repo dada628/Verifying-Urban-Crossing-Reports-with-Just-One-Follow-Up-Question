@@ -71,7 +71,7 @@ function VisualEvidence({entry,view,toggle,photo,selected}:{entry:Entry;view:Vie
   const [broken,setBroken]=useState(false);
   return <div className="vision" data-visual={v.status}>
     <div className="photo"><Icon name="image"/>图像线索<span>{v.status==="absent"?"无附件 · 仅核对文本":
-      out?"离线夹具 · 待人工复核":v.reason==="NO_CACHED_IMAGE"?"公开链接 · 无离线缓存":"附件不可用"}</span></div>
+      out?v.mode==="live_model"?"模型线索 · 待人工复核":"离线夹具 · 待人工复核":v.reason==="NO_CACHED_IMAGE"?"公开链接 · 无离线缓存":"附件不可用"}</span></div>
     {v.status==="unavailable" && <p className="fallback">图片暂不可用，已切换纯文本核验</p>}
     <div id="panel-1" role="tabpanel" aria-labelledby="tab-1" hidden={!photo}>
     {photo&&!out&&<p>当前截点没有已核可用图片。请查阅原始文本。</p>}
@@ -178,10 +178,11 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
   const price=status?.total_cost??plan.total_cost;
   const title=status?({LOCKED:"问句已锁定",AWAITING_REPLY:"等待答复",PRIORITIZED:"优先核验",WAIT:"待人工取证",SELECTED:"问句已选"})[status.phase]:stateLabels[h.state];
   const [copied,setCopied]=useState("");
-  const [opened,setOpened]=useState(!view.proof.manual);
+  const failure=view.proof.error??view.trace[9].fallback;
+  const [opened,setOpened]=useState(!view.proof.manual&&!failure);
   async function copy() {
     try {
-      await navigator.clipboard.writeText(["#"+entry.case_id, entry.source_tag,entry.mode,h.cutoff_utc,
+      await navigator.clipboard.writeText(["#"+entry.case_id, entry.source_tag,view.trace[0].adapter,h.cutoff_utc,
         h.state+" · "+stateLabels[h.state],view.proof.error,h.assignee_role,h.target,
         ...(h.question?["补问草稿 · 未发送",h.question.zh,...h.question.input_hints_zh,h.question.en,...h.question.input_hints_en]:[]),
         ...h.next_actions,
@@ -231,10 +232,12 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
         {actions.map(id=><p key={id}>{id}　{actionRules.actions.find(x=>x.id===id)?.task}</p>)}
         {last?.draft.filter(d=>!actionRules.actions.some(a=>d===a.task)).map((d,i)=><p key={i}>{d}</p>)}
       </div>}
-      {view.proof.error && <div className="guard-notice" role="status">
-        <strong>{view.proof.error==="MODEL_INVALID_OUTPUT_EXHAUSTED"?"AI 输出格式无效，修复次数已用尽":
+      {failure && !b && <div className="guard-notice" role="status">
+        <strong>{failure==="MODEL_KEY_MISSING"?"未配置密钥，已启用离线确定性回放":
+          failure==="MODEL_TIMEOUT"?"模型响应超时，已保留可信原文和待核任务":
+          failure==="MODEL_INVALID_OUTPUT_EXHAUSTED"?"AI 输出格式无效，修复次数已用尽":
           view.proof.manual?"已拒收无效抽取":"线索需复核"}</strong>
-        <code>{view.proof.error} · {view.proof.field}</code>
+        <code>{failure} {view.proof.field}</code>
         {!opened && <button onClick={()=>setOpened(true)}>查看人工核验草稿</button>}
       </div>}
       {opened && !status && <div className="draft">
@@ -252,14 +255,23 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
           {h.visual_evidence.map(id=><a href={"#cue-"+id} key={id}>{id}</a>)}<small>示意图 · 仅供复核</small></div>}
         {!b&&<EvidencePath view={view}/>}
         {!b&&<details className="trace"><summary>查看指纹与判定依据</summary>
-          <p>{entry.mode} · {h.reason_codes[0]}</p><p>输入指纹</p><code>{s.input_fingerprint}</code><p>草稿指纹</p><code>{view.draft_fingerprint}</code>
+          <p>{view.trace[0].adapter} · {h.reason_codes[0]}</p><p>输入指纹</p><code>{s.input_fingerprint}</code><p>草稿指纹</p><code>{view.draft_fingerprint}</code>
           <p>截点缓存键</p><code>{view.cache_key}</code>
           <p>T05 · {view.vision.reason} · {view.vision.origin}</p>
           {view.vision.image_sha256 && <code>{view.vision.image_sha256}</code>}
         </details>}
       </div>}
     {h.question && <Workflow language={{en,setEn}} view={view} route={routeId(entry)} onFlow={desk.setFlow}/>}
-      {!dual&&!h.question&&<div className="paper-area"><Transfer route={routeId(entry)} context={{scope:"base"}} fingerprint={view.snapshot.input_fingerprint}/></div>}
+      {opened&&!b&&!status&&view.sheets&&<details className="trace" data-sheets>
+        <summary>本次核验交接 · 中文 / English</summary>
+        {view.sheets.map(z=><section key={z.language} lang={z.language}>
+          <h3>{z.status_text} · {z.pending_actions.join(" / ")} · {z.total_cost}</h3>
+          <p>{z.handoff.target}</p>
+          {z.handoff.next_actions.map(a=><p key={a}>{a}</p>)}
+          {z.evidence_index.map(p=><a key={p.segment_id} href={"#ref-"+p.segment_id}>{p.segment_id} · {p.visible_at_utc} </a>)}
+        </section>)}
+      </details>}
+      {!view.sheets&&!dual&&!h.question&&<div className="paper-area"><Transfer route={routeId(entry)} context={{scope:"base"}} fingerprint={view.snapshot.input_fingerprint}/></div>}
     </aside>
     {dual&&<Disclosure view={view} update={desk.setSeal}/>}
   </div>;
@@ -285,10 +297,11 @@ export default function Workbench({entries,initial,issue}:{entries:Entry[];initi
       if(!current.signal.aborted) setView(data);
     } catch(e) {if(!current.signal.aborted) setError(message(e));}
   }
+  const mode=(view?.trace??rows)[0]?.adapter;
   return <>
     <a className="skip" href="#task-desk">跳至核验操作</a><header><div className="brand"><span className="crosswalk"/><strong>只补问一句</strong>
       <span className="subtitle">过街设施核验工作台</span>
-      <span className="offline">离线回放 <small>免 Key</small></span></div></header>
+      <span className="offline">{mode==="local"?"本机兼容模型":mode==="online"?"在线模型":mode?"离线确定性回放":"核验准备中"} <small>{mode==="missing_key"?"缺少密钥":mode==="offline"?"免 Key":view?.proof.manual?"转人工":""}</small></span></div></header>
     <main>
       <nav aria-label="案例列表">
         <h2><Icon name="queue"/>核验案例<small>{entries.length} 例</small></h2>

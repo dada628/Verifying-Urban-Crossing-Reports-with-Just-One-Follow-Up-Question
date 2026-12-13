@@ -42,6 +42,8 @@ export function Pipeline({rows,view}:{rows:StageEvent[];view?:View}){
                 k==="T05"?e.status==="skipped"?"无图 · 仅核对文本":e.status==="blocked"?"附件不可用 · 仅核对文本":"VISUAL_CANDIDATE · 待人工复核":
                 k==="rank"&&e.ranking?.winner?e.ranking.winner+" · 最低收益 "+e.ranking.scores.find(s=>s.question_id===e.ranking?.winner)?.min_informative_gain:
                 e.reason}
+              {e.attempts?.map(a=><small key={a.start_ms}>{a.task} · {a.repair?"格式修复":"调用"} {a.start_ms}–{a.end_ms} ms · {a.outcome}</small>)}
+              {e.fallback&&<small>{e.fallback}</small>}
               {e.evidence_refs.map(id=><a key={id} href={(view.handoff.visual_evidence.includes(id)?"#cue-":"#ref-")+id}>{id} ↗</a>)}
             </div>}
           </div><time>{e&&status!=="started"?e.elapsed_ms.toFixed(2)+" ms":"—"}</time>

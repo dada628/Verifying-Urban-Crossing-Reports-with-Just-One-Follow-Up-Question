@@ -1,5 +1,7 @@
 """Controlled parallel text keyed by approved policy phrases and action units."""
 TERMS={
+    "OSM node/8373690824 原标注点、相邻过街候选位置与南侧施工区域":
+        "Original pin for OSM node/8373690824, nearby crossing candidates and the works area to the south",
     "原报错点及其邻近过街位置":"Original report pin and nearby crossings",
     "原标注点与沿街邻近位置":"Map pin and nearby locations along the street",
     "原标注位置与南侧人行道":"Map pin and pavement to the south",

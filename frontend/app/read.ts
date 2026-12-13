@@ -1,5 +1,5 @@
 import {stream, verifyTrace} from "./stage-stream";
-import type {StageEvent} from "../src/types/contracts";
+import type {StageEvent,FieldSheet} from "../src/types/contracts";
 import {digest} from "./digest";
 import {validPin} from "./geography";
 import { matchesRanking } from "./ranking";
@@ -8,17 +8,17 @@ import { actionRules, configHash, t02Rules, type T02View, type ActionPlan } from
 
 type Badge = { source_tag: ReviewInput["source_tag"]; mode: "offline_replay" };
 export type Entry = Badge & {case_id: string; checkpoint: string; title: string};
-export type View = {trace:StageEvent[]; snapshot: ReviewInput; handoff: Handoff; extraction: TextExtraction; vision: VisualReport; proof:Proof; plan:ActionPlan; t02:T02View; draft_fingerprint: string; cache_key: string};
+export type View = {sheets?:FieldSheet[]|null;trace:StageEvent[]; snapshot: ReviewInput; handoff: Handoff; extraction: TextExtraction; vision: VisualReport; proof:Proof; plan:ActionPlan; t02:T02View; draft_fingerprint: string; cache_key: string};
 
 function matchesGate(s:ReviewInput,h:Handoff,a:ActionPlan,r:T02View,t:TextExtraction) {
   const g=r?.gate, proof=g?.proof, same=(x:unknown,y:unknown)=>JSON.stringify(x)===JSON.stringify(y);
-  if (!g || r.mode!=="offline_replay" || r.network_calls!==0 || r.sent!==0 || r.replies!==0 ||
+  if (!g || (r.mode==="live_model"?r.fixture_calls!==0:r.mode!=="offline_replay" || r.network_calls!==0) || r.sent!==0 || r.replies!==0 ||
       r.catalog_hash!==t02Rules.digest || g.input_fingerprint!==s.input_fingerprint ||
       g.source_tag!==s.source_tag || g.cutoff_utc!==s.cutoff_utc || g.note_id!==s.note_id ||
       g.asked_count!==s.asked_count || g.remaining!==1-s.asked_count || !same(g.declared,s.responder_context)) return false;
   const prior={EVIDENCE:"EVIDENCE_BLOCKED",DIRECT:"DIRECT_ACTION_IDENTIFIED",OBSTRUCTION:"HIGH_OBSTRUCTION_RISK",CONTINUE:""}[a.gate];
   if ((prior && g.reason!==prior) || (g.reason==="ELIGIBLE")!==!!(g.verified && g.remaining && !prior)) return false;
-  if (g.reason!=="ELIGIBLE") return !h.question && !r.candidates.length && !r.fixture_calls && !r.prompt_hash && !r.checks.length;
+  if (g.reason!=="ELIGIBLE") return !h.question && !r.candidates.length && !r.fixture_calls && !r.network_calls && !r.prompt_hash && !r.checks.length;
   const east=t.observations.some(o=>o.kind==="POSITION_CLUE" && o.refs.some(x=>x.quote.includes("往东")));
   if (!proof || !proof.on_site || !proof.can_identify || proof.observed_at<g.window_start ||
       proof.observed_at>proof.visible_at || proof.visible_at>s.cutoff_utc || proof.note_id!==s.note_id ||
@@ -32,7 +32,7 @@ function matchesGate(s:ReviewInput,h:Handoff,a:ActionPlan,r:T02View,t:TextExtrac
       new Set(r.candidates.map(q=>q.missing_fact)).size!==r.candidates.length) return false;
   if (r.candidates.length===0) return !h.question && h.state==="WAIT";
   const candidate=r.candidates.find(q=>q.question_id===a.ranking?.winner), draft=h.question;
-  if (r.fixture_calls!==1 || !r.output_hash || !!draft!==!!candidate ||
+  if (r.fixture_calls===undefined||r.network_calls===undefined||r.fixture_calls+Math.min(1,r.network_calls)!==1 || !r.output_hash || !!draft!==!!candidate ||
       (draft && (!candidate || draft.question_id!==candidate.question_id || draft.zh!==candidate.zh || draft.en!==candidate.en ||
       !same(draft.input_hints_zh,candidate.input_hints_zh) || !same(draft.input_hints_en,candidate.input_hints_en)))) return false;
   const required=t.observations.filter(o=>o.kind==="REPORTED_ABSENCE" || o.kind==="WORKS_CLUE" ||
@@ -91,7 +91,7 @@ export function routeId(entry: Entry) {
 
 function matchesImage(s: ReviewInput, h: Handoff, v: VisualReport) {
   if (!v || v.note_id!==s.note_id || v.cutoff_utc!==s.cutoff_utc || v.source_tag!==s.source_tag ||
-      v.input_fingerprint!==s.input_fingerprint || v.mode!=="offline_replay") return false;
+      v.input_fingerprint!==s.input_fingerprint || !["live_model","offline_replay"].includes(v.mode)) return false;
   const out=v.output;
   if (!out) return v.status!=="verified" && !v.visual_obstruction_signal && !h.visual_evidence.length;
   return v.status==="verified" && !!v.visible_at_utc && v.visible_at_utc<=s.cutoff_utc &&
@@ -137,7 +137,7 @@ export async function read(entry: Entry, signal?: AbortSignal, update?:(rows:Sta
   const {rows:trace,receipt}=await stream(typeof window==="undefined"?"http://127.0.0.1:8000":"",routeId(entry),a.snapshot,
     signal?AbortSignal.any([signal,timeout]):timeout,update);
   let trusted=false;
-  const b=await get<Badge & Omit<View,"snapshot"|"trace"> & {input_fingerprint:string}>(path+"/handoff",signal,trace[0].run_id,value=>{trusted=value===receipt;});
+  const b=await get<{mode:string;source_tag:Badge["source_tag"]} & Omit<View,"snapshot"|"trace"> & {input_fingerprint:string}>(path+"/handoff",signal,trace[0].run_id,value=>{trusted=value===receipt;});
   const s = a.snapshot, h = b.handoff, t = b.extraction;
   if (s.note_id !== h.note_id || s.cutoff_utc !== h.cutoff_utc ||
       !t || s.note_id !== t.note_id || s.cutoff_utc !== t.cutoff_utc ||
@@ -147,11 +147,19 @@ export async function read(entry: Entry, signal?: AbortSignal, update?:(rows:Sta
       !matchesChain(s,h,t,b.proof) || !matchesImage(s,h,b.vision) || !matchesPlan(s,h,b.proof,b.vision,t,b.plan) ||
       !matchesGate(s,h,b.plan,b.t02,t) || !matchesRanking(b.plan,b.t02) || !a.cache_key || a.cache_key !== b.cache_key ||
       s.input_fingerprint !== b.input_fingerprint || s.source_tag !== entry.source_tag ||
-      [a,b,entry].some(x => x.mode !== "offline_replay" || x.source_tag !== s.source_tag) ||
+      b.source_tag!==s.source_tag||b.mode!==b.t02.mode||(!b.proof.manual&&b.mode!==b.vision.mode)||
+      (b.mode==="live_model" ? b.sheets?.length!==2||b.sheets.some((z,i)=>
+        z.language!==["zh","en"][i]||z.input_fingerprint!==fp||z.handoff.state!==h.state||
+        z.handoff.cutoff_utc!==s.cutoff_utc||z.total_cost!==b.plan.total_cost||
+        JSON.stringify(z.pending_actions)!==JSON.stringify(b.proof.pending_actions)||
+        z.evidence_index.some(p=>!h.evidence.includes(p.segment_id)||
+          !s.allowed_segments.some(x=>x.segment_id===p.segment_id&&p.visible_at_utc===x.visible_at_utc&&
+            p.citations.every(c=>x.text.includes(c.quote))))) : !!b.sheets)||
+      [a,entry].some(x => x.mode !== "offline_replay" || x.source_tag !== s.source_tag) ||
       !h.evidence.every(id => s.allowed_segments.some(segment => segment.segment_id === id))) {
     throw new Error("MISMATCH");
   }
-  const view={trace,snapshot:s, handoff:h, extraction:t, vision:b.vision, proof:b.proof, plan:b.plan, t02:b.t02, draft_fingerprint:b.draft_fingerprint,cache_key:a.cache_key};
+  const view={trace,sheets:b.sheets,snapshot:s, handoff:h, extraction:t, vision:b.vision, proof:b.proof, plan:b.plan, t02:b.t02, draft_fingerprint:b.draft_fingerprint,cache_key:a.cache_key};
   verifyTrace(trace,view);
   if(!trusted)throw Error("MISMATCH");
   return view;
