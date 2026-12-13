@@ -1,0 +1,1337 @@
+[
+  {
+    "kind": "LOCATED",
+    "fixture_calls": 1,
+    "state": {
+      "workflow_id": "ab35a3b1594f487ba8b3e2d7ff8e63c1",
+      "note_id": "CN-01",
+      "object_refs": [],
+      "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+      "lock_hash": "sha256:59f3368d05bedd424dd678ba916f6e3247bc0a0700008b07c5cec6714f95f40e",
+      "source_tag": "DOMAIN_EXTENSION_DEMO",
+      "cutoff_utc": "2026-12-10T01:05:00Z",
+      "visible_at_utc": "2026-12-10T01:06:01Z",
+      "version": 3,
+      "phase": "PRIORITIZED",
+      "question_id": null,
+      "asked_count": 1,
+      "full_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "pending_actions": [
+        "L0",
+        "T",
+        "R"
+      ],
+      "discharged_actions": [
+        "LN"
+      ],
+      "total_cost": 3,
+      "priority_id": "priority-2738cbc3845e4867bea9eb6e6b6152d4",
+      "withdrawn_action_ids": [],
+      "reply_ids": [
+        "2738cbc3845e4867bea9eb6e6b6152d4"
+      ],
+      "history": [
+        "bf15a70d-1fdc-48b1-bf5d-b1def059f90b",
+        "c6538e95-db05-480e-9ab3-5896496ecf67",
+        "d80dbdcd-229e-41ab-8fad-9e4244028d8e"
+      ],
+      "evidence_refs": [
+        "o2",
+        "o3"
+      ],
+      "matrix": [
+        {
+          "branch_id": "LOCATED",
+          "tier": "INFORMATIVE",
+          "remaining_actions": [
+            "L0",
+            "T",
+            "R"
+          ],
+          "gain": 1,
+          "name": "同一设施已定位",
+          "condition": "能确认同一设施，有可复查的位置和观察日期。",
+          "strategy": "免去邻近查找",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 3,
+          "handler": "project"
+        },
+        {
+          "branch_id": "BOUNDED_NEGATIVE",
+          "tier": "INFORMATIVE",
+          "remaining_actions": [
+            "L0",
+            "T",
+            "R"
+          ],
+          "gain": 1,
+          "name": "完整覆盖后未见",
+          "condition": "日期与路口明确，完整查过距原点大于 5 米至 30 米的范围，无遮挡且未见同一设施。",
+          "strategy": "免去邻近查找",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 3,
+          "handler": "project"
+        },
+        {
+          "branch_id": "PARTIAL",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0,
+          "name": "仅部分可见",
+          "condition": "能核对地点和时间，但有盲区或无法辨认同一设施。",
+          "strategy": "保留全部动作",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 4,
+          "handler": "retain_all"
+        },
+        {
+          "branch_id": "WEAK_NEGATIVE",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0,
+          "name": "笼统称未见",
+          "condition": "只称未见，无法核实查找范围或观察条件。",
+          "strategy": "保留全部动作",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 4,
+          "handler": "retain_all"
+        },
+        {
+          "branch_id": "WRONG_OBJECT",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0,
+          "name": "目标不符",
+          "condition": "描述的是另一处设施或另一个路口。",
+          "strategy": "保留全部动作",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 4,
+          "handler": "retain_all"
+        },
+        {
+          "branch_id": "CONFLICT",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0,
+          "name": "信息冲突",
+          "condition": "同一时段的可核查观察互相矛盾，冲突尚未消解。",
+          "strategy": "保留全部动作",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 4,
+          "handler": "retain_all"
+        },
+        {
+          "branch_id": "NO_REPLY",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0,
+          "name": "没有回复",
+          "condition": "截至约定时间没有收到答复。",
+          "strategy": "保留全部动作",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 4,
+          "handler": "retain_all"
+        }
+      ],
+      "reason": "LOCATED",
+      "rule_version": "workflow-1.0"
+    }
+  },
+  {
+    "kind": "WRONG_OBJECT",
+    "fixture_calls": 1,
+    "state": {
+      "workflow_id": "ab35a3b1594f487ba8b3e2d7ff8e63c1",
+      "note_id": "CN-01",
+      "object_refs": [],
+      "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+      "lock_hash": "sha256:59f3368d05bedd424dd678ba916f6e3247bc0a0700008b07c5cec6714f95f40e",
+      "source_tag": "DOMAIN_EXTENSION_DEMO",
+      "cutoff_utc": "2026-12-10T01:05:00Z",
+      "visible_at_utc": "2026-12-10T01:07:01Z",
+      "version": 4,
+      "phase": "WAIT",
+      "question_id": null,
+      "asked_count": 1,
+      "full_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "pending_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "discharged_actions": [],
+      "total_cost": 4,
+      "priority_id": null,
+      "withdrawn_action_ids": [
+        "priority-2738cbc3845e4867bea9eb6e6b6152d4"
+      ],
+      "reply_ids": [
+        "2738cbc3845e4867bea9eb6e6b6152d4",
+        "7fd40517592443b6b5a750f1c4ed38c7"
+      ],
+      "history": [
+        "bf15a70d-1fdc-48b1-bf5d-b1def059f90b",
+        "c6538e95-db05-480e-9ab3-5896496ecf67",
+        "d80dbdcd-229e-41ab-8fad-9e4244028d8e",
+        "4e202510-a8ba-4371-967f-1d74391fca20"
+      ],
+      "evidence_refs": [
+        "o2",
+        "o3"
+      ],
+      "matrix": [
+        {
+          "branch_id": "LOCATED",
+          "tier": "INFORMATIVE",
+          "remaining_actions": [
+            "L0",
+            "T",
+            "R"
+          ],
+          "gain": 1,
+          "name": "同一设施已定位",
+          "condition": "能确认同一设施，有可复查的位置和观察日期。",
+          "strategy": "免去邻近查找",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 3,
+          "handler": "project"
+        },
+        {
+          "branch_id": "BOUNDED_NEGATIVE",
+          "tier": "INFORMATIVE",
+          "remaining_actions": [
+            "L0",
+            "T",
+            "R"
+          ],
+          "gain": 1,
+          "name": "完整覆盖后未见",
+          "condition": "日期与路口明确，完整查过距原点大于 5 米至 30 米的范围，无遮挡且未见同一设施。",
+          "strategy": "免去邻近查找",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 3,
+          "handler": "project"
+        },
+        {
+          "branch_id": "PARTIAL",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0,
+          "name": "仅部分可见",
+          "condition": "能核对地点和时间，但有盲区或无法辨认同一设施。",
+          "strategy": "保留全部动作",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 4,
+          "handler": "retain_all"
+        },
+        {
+          "branch_id": "WEAK_NEGATIVE",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0,
+          "name": "笼统称未见",
+          "condition": "只称未见，无法核实查找范围或观察条件。",
+          "strategy": "保留全部动作",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 4,
+          "handler": "retain_all"
+        },
+        {
+          "branch_id": "WRONG_OBJECT",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0,
+          "name": "目标不符",
+          "condition": "描述的是另一处设施或另一个路口。",
+          "strategy": "保留全部动作",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 4,
+          "handler": "retain_all"
+        },
+        {
+          "branch_id": "CONFLICT",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0,
+          "name": "信息冲突",
+          "condition": "同一时段的可核查观察互相矛盾，冲突尚未消解。",
+          "strategy": "保留全部动作",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 4,
+          "handler": "retain_all"
+        },
+        {
+          "branch_id": "NO_REPLY",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0,
+          "name": "没有回复",
+          "condition": "截至约定时间没有收到答复。",
+          "strategy": "保留全部动作",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 4,
+          "handler": "retain_all"
+        }
+      ],
+      "reason": "WRONG_OBJECT",
+      "rule_version": "workflow-1.0"
+    }
+  },
+  {
+    "kind": "BOUNDED_NEGATIVE",
+    "fixture_calls": 1,
+    "state": {
+      "workflow_id": "8a0fa398038245239192fce32dd6c634",
+      "note_id": "CN-01",
+      "object_refs": [],
+      "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+      "lock_hash": "sha256:58dd756c3fcc9f37e05d041add079ebdbcad337009b0fa5e47c629fb46a0ff4f",
+      "source_tag": "DOMAIN_EXTENSION_DEMO",
+      "cutoff_utc": "2026-12-10T01:05:00Z",
+      "visible_at_utc": "2026-12-10T01:06:01Z",
+      "version": 3,
+      "phase": "PRIORITIZED",
+      "question_id": null,
+      "asked_count": 1,
+      "full_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "pending_actions": [
+        "L0",
+        "T",
+        "R"
+      ],
+      "discharged_actions": [
+        "LN"
+      ],
+      "total_cost": 3,
+      "priority_id": "priority-4fc8b6c9d03640048d37758fc9443e8d",
+      "withdrawn_action_ids": [],
+      "reply_ids": [
+        "4fc8b6c9d03640048d37758fc9443e8d"
+      ],
+      "history": [
+        "fb710a03-26a4-45c8-b0f3-d07ec834fd16",
+        "d2688e36-2286-40fb-8ae1-c12cbf9f2715",
+        "eccee078-ee0f-4691-8ee3-dfca9b4f9015"
+      ],
+      "evidence_refs": [
+        "o2",
+        "o3"
+      ],
+      "matrix": [
+        {
+          "branch_id": "LOCATED",
+          "tier": "INFORMATIVE",
+          "remaining_actions": [
+            "L0",
+            "T",
+            "R"
+          ],
+          "gain": 1,
+          "name": "同一设施已定位",
+          "condition": "能确认同一设施，有可复查的位置和观察日期。",
+          "strategy": "免去邻近查找",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 3,
+          "handler": "project"
+        },
+        {
+          "branch_id": "BOUNDED_NEGATIVE",
+          "tier": "INFORMATIVE",
+          "remaining_actions": [
+            "L0",
+            "T",
+            "R"
+          ],
+          "gain": 1,
+          "name": "完整覆盖后未见",
+          "condition": "日期与路口明确，完整查过距原点大于 5 米至 30 米的范围，无遮挡且未见同一设施。",
+          "strategy": "免去邻近查找",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 3,
+          "handler": "project"
+        },
+        {
+          "branch_id": "PARTIAL",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0,
+          "name": "仅部分可见",
+          "condition": "能核对地点和时间，但有盲区或无法辨认同一设施。",
+          "strategy": "保留全部动作",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 4,
+          "handler": "retain_all"
+        },
+        {
+          "branch_id": "WEAK_NEGATIVE",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0,
+          "name": "笼统称未见",
+          "condition": "只称未见，无法核实查找范围或观察条件。",
+          "strategy": "保留全部动作",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 4,
+          "handler": "retain_all"
+        },
+        {
+          "branch_id": "WRONG_OBJECT",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0,
+          "name": "目标不符",
+          "condition": "描述的是另一处设施或另一个路口。",
+          "strategy": "保留全部动作",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 4,
+          "handler": "retain_all"
+        },
+        {
+          "branch_id": "CONFLICT",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0,
+          "name": "信息冲突",
+          "condition": "同一时段的可核查观察互相矛盾，冲突尚未消解。",
+          "strategy": "保留全部动作",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 4,
+          "handler": "retain_all"
+        },
+        {
+          "branch_id": "NO_REPLY",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0,
+          "name": "没有回复",
+          "condition": "截至约定时间没有收到答复。",
+          "strategy": "保留全部动作",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 4,
+          "handler": "retain_all"
+        }
+      ],
+      "reason": "BOUNDED_NEGATIVE",
+      "rule_version": "workflow-1.0"
+    }
+  },
+  {
+    "kind": "CONFLICT",
+    "fixture_calls": 1,
+    "state": {
+      "workflow_id": "8a0fa398038245239192fce32dd6c634",
+      "note_id": "CN-01",
+      "object_refs": [],
+      "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+      "lock_hash": "sha256:58dd756c3fcc9f37e05d041add079ebdbcad337009b0fa5e47c629fb46a0ff4f",
+      "source_tag": "DOMAIN_EXTENSION_DEMO",
+      "cutoff_utc": "2026-12-10T01:05:00Z",
+      "visible_at_utc": "2026-12-10T01:07:01Z",
+      "version": 4,
+      "phase": "WAIT",
+      "question_id": null,
+      "asked_count": 1,
+      "full_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "pending_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "discharged_actions": [],
+      "total_cost": 4,
+      "priority_id": null,
+      "withdrawn_action_ids": [
+        "priority-4fc8b6c9d03640048d37758fc9443e8d"
+      ],
+      "reply_ids": [
+        "4fc8b6c9d03640048d37758fc9443e8d",
+        "a1cf1036864745f88dacccbe440067d8"
+      ],
+      "history": [
+        "fb710a03-26a4-45c8-b0f3-d07ec834fd16",
+        "d2688e36-2286-40fb-8ae1-c12cbf9f2715",
+        "eccee078-ee0f-4691-8ee3-dfca9b4f9015",
+        "05ea2675-707e-4dcb-b814-6191b5ff78d2"
+      ],
+      "evidence_refs": [
+        "o2",
+        "o3"
+      ],
+      "matrix": [
+        {
+          "branch_id": "LOCATED",
+          "tier": "INFORMATIVE",
+          "remaining_actions": [
+            "L0",
+            "T",
+            "R"
+          ],
+          "gain": 1,
+          "name": "同一设施已定位",
+          "condition": "能确认同一设施，有可复查的位置和观察日期。",
+          "strategy": "免去邻近查找",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 3,
+          "handler": "project"
+        },
+        {
+          "branch_id": "BOUNDED_NEGATIVE",
+          "tier": "INFORMATIVE",
+          "remaining_actions": [
+            "L0",
+            "T",
+            "R"
+          ],
+          "gain": 1,
+          "name": "完整覆盖后未见",
+          "condition": "日期与路口明确，完整查过距原点大于 5 米至 30 米的范围，无遮挡且未见同一设施。",
+          "strategy": "免去邻近查找",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 3,
+          "handler": "project"
+        },
+        {
+          "branch_id": "PARTIAL",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0,
+          "name": "仅部分可见",
+          "condition": "能核对地点和时间，但有盲区或无法辨认同一设施。",
+          "strategy": "保留全部动作",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 4,
+          "handler": "retain_all"
+        },
+        {
+          "branch_id": "WEAK_NEGATIVE",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0,
+          "name": "笼统称未见",
+          "condition": "只称未见，无法核实查找范围或观察条件。",
+          "strategy": "保留全部动作",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 4,
+          "handler": "retain_all"
+        },
+        {
+          "branch_id": "WRONG_OBJECT",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0,
+          "name": "目标不符",
+          "condition": "描述的是另一处设施或另一个路口。",
+          "strategy": "保留全部动作",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 4,
+          "handler": "retain_all"
+        },
+        {
+          "branch_id": "CONFLICT",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0,
+          "name": "信息冲突",
+          "condition": "同一时段的可核查观察互相矛盾，冲突尚未消解。",
+          "strategy": "保留全部动作",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 4,
+          "handler": "retain_all"
+        },
+        {
+          "branch_id": "NO_REPLY",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0,
+          "name": "没有回复",
+          "condition": "截至约定时间没有收到答复。",
+          "strategy": "保留全部动作",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 4,
+          "handler": "retain_all"
+        }
+      ],
+      "reason": "CONFLICT",
+      "rule_version": "workflow-1.0"
+    }
+  },
+  {
+    "kind": "PARTIAL",
+    "fixture_calls": 1,
+    "state": {
+      "workflow_id": "cf807ae4958a479d855bf9675b16316c",
+      "note_id": "CN-01",
+      "object_refs": [],
+      "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+      "lock_hash": "sha256:bf68f498bcc328c9b6797ab02cd02609e376d0c6b7171f15afa9163cc0c4a2ca",
+      "source_tag": "DOMAIN_EXTENSION_DEMO",
+      "cutoff_utc": "2026-12-10T01:05:00Z",
+      "visible_at_utc": "2026-12-10T01:06:01Z",
+      "version": 3,
+      "phase": "WAIT",
+      "question_id": null,
+      "asked_count": 1,
+      "full_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "pending_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "discharged_actions": [],
+      "total_cost": 4,
+      "priority_id": null,
+      "withdrawn_action_ids": [],
+      "reply_ids": [
+        "3c0194ec3cdf47af91b176d87767413a"
+      ],
+      "history": [
+        "49987348-6fce-4bd4-9415-be409f5fc070",
+        "d016f5e0-0713-433b-846b-b7e9569e2ab0",
+        "ff5075f4-d765-4bfa-9d95-d6bec40dcbe5"
+      ],
+      "evidence_refs": [
+        "o2",
+        "o3"
+      ],
+      "matrix": [
+        {
+          "branch_id": "LOCATED",
+          "tier": "INFORMATIVE",
+          "remaining_actions": [
+            "L0",
+            "T",
+            "R"
+          ],
+          "gain": 1,
+          "name": "同一设施已定位",
+          "condition": "能确认同一设施，有可复查的位置和观察日期。",
+          "strategy": "免去邻近查找",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 3,
+          "handler": "project"
+        },
+        {
+          "branch_id": "BOUNDED_NEGATIVE",
+          "tier": "INFORMATIVE",
+          "remaining_actions": [
+            "L0",
+            "T",
+            "R"
+          ],
+          "gain": 1,
+          "name": "完整覆盖后未见",
+          "condition": "日期与路口明确，完整查过距原点大于 5 米至 30 米的范围，无遮挡且未见同一设施。",
+          "strategy": "免去邻近查找",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 3,
+          "handler": "project"
+        },
+        {
+          "branch_id": "PARTIAL",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0,
+          "name": "仅部分可见",
+          "condition": "能核对地点和时间，但有盲区或无法辨认同一设施。",
+          "strategy": "保留全部动作",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 4,
+          "handler": "retain_all"
+        },
+        {
+          "branch_id": "WEAK_NEGATIVE",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0,
+          "name": "笼统称未见",
+          "condition": "只称未见，无法核实查找范围或观察条件。",
+          "strategy": "保留全部动作",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 4,
+          "handler": "retain_all"
+        },
+        {
+          "branch_id": "WRONG_OBJECT",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0,
+          "name": "目标不符",
+          "condition": "描述的是另一处设施或另一个路口。",
+          "strategy": "保留全部动作",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 4,
+          "handler": "retain_all"
+        },
+        {
+          "branch_id": "CONFLICT",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0,
+          "name": "信息冲突",
+          "condition": "同一时段的可核查观察互相矛盾，冲突尚未消解。",
+          "strategy": "保留全部动作",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 4,
+          "handler": "retain_all"
+        },
+        {
+          "branch_id": "NO_REPLY",
+          "tier": "DEGRADED_FALLBACK",
+          "remaining_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "gain": 0,
+          "name": "没有回复",
+          "condition": "截至约定时间没有收到答复。",
+          "strategy": "保留全部动作",
+          "question_id": "q_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "catalog_id": "cat_nearby_location_1.0",
+          "rule_version": "single-question-1.0",
+          "matrix_version": "matrix-1.0",
+          "full_actions": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "total_cost": 4,
+          "remaining_cost": 4,
+          "handler": "retain_all"
+        }
+      ],
+      "reason": "PARTIAL",
+      "rule_version": "workflow-1.0"
+    }
+  }
+]

@@ -1,0 +1,89 @@
+{
+  "language": "zh",
+  "source": "OSM_BENCHMARK",
+  "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+  "coordinates": {
+    "lat": 51.5141903,
+    "lon": -0.1063843
+  },
+  "objects": [
+    "node/8373690824"
+  ],
+  "handoff": {
+    "note_id": 5587611,
+    "cutoff_utc": "2026-10-19T10:30:37Z",
+    "state": "WAIT",
+    "assignee_role": "可到场的 OSM 编辑者",
+    "target": "OSM node/8373690824 原标注点、相邻过街候选位置与南侧施工区域",
+    "next_actions": [
+      "L0 · 检查原标注点 5 米内的过街设施，记录其位置与状态。",
+      "LN · 在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。",
+      "T · 从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。 标出脚手架遮挡的区域。",
+      "R · 复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+    ],
+    "evidence": [
+      "n1",
+      "n2a",
+      "n2b"
+    ],
+    "visual_evidence": [],
+    "completion_checks": [
+      "逐处记录坐标或路口侧、观察日期、设施状态、施工遮挡和可见范围。未查区域单独标明，不能据此判定设施不存在。"
+    ],
+    "unknowns": [
+      "施工期限",
+      "过街设施是否仍在使用"
+    ],
+    "reopen_when": "取得可定位且有日期的现场记录后复核。遮挡未消除时，约定视线恢复后的复查时间。",
+    "reason_codes": [
+      "EVIDENCE_DEGRADED",
+      "MODEL_INVALID_OUTPUT_EXHAUSTED"
+    ],
+    "question": null
+  },
+  "evidence_index": [
+    {
+      "segment_id": "n1",
+      "visible_at_utc": "2026-10-18T15:25:20Z",
+      "citations": [
+        {
+          "observation_id": "o1",
+          "quote": "Crossing does not exist"
+        }
+      ]
+    },
+    {
+      "segment_id": "n2a",
+      "visible_at_utc": "2026-10-19T10:30:37Z",
+      "citations": [
+        {
+          "observation_id": "o2",
+          "quote": "scaffolding over the pavement on the south side"
+        }
+      ]
+    },
+    {
+      "segment_id": "n2b",
+      "visible_at_utc": "2026-10-19T10:30:37Z",
+      "citations": [
+        {
+          "observation_id": "o3",
+          "quote": "I can't see any markings where a crossing *used* to be"
+        }
+      ]
+    }
+  ],
+  "visual_index": [],
+  "drill_history": [],
+  "pending_actions": [
+    "L0",
+    "LN",
+    "T",
+    "R"
+  ],
+  "total_cost": 4,
+  "asked_count": 0,
+  "revision": 1,
+  "confirmed": true,
+  "status_text": "等待人工核验，不再追问。"
+}

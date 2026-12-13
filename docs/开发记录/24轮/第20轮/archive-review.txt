@@ -1,0 +1,34 @@
+@"
+from pathlib import Path
+import json,re,hashlib
+root=Path("docs/开发记录/24轮/第20轮")
+files=list((root/"复验").rglob("*"))+list((root/"双语故障").rglob("*"))
+seen=0
+for p in files:
+    if not p.is_file():continue
+    assert p.suffix in {".png",".webm",".json",".md",".sse"}
+    data=p.read_bytes()
+    if p.suffix==".webm":
+        assert data.startswith(bytes.fromhex("1a45dfa3"))
+    elif p.suffix==".png":
+        assert data.startswith(bytes.fromhex("89504e47"))
+    else:
+        assert not re.search(r'(?i)(authorization\s*:|cookie\s*[:=]|bearer\s+\S+|sk-[a-z0-9_-]{15,}|system_prompt|wire_output|api_key|session_id|reasoning_content)',data.decode("utf8")),p
+        seen+=1
+print("PASS",seen,"textual artifacts, forbidden field scan; media signatures only")
+for p in (root/"复验").rglob("*"):
+    if p.is_file():
+        assert p.read_bytes()==(Path("artifacts/r20-export/receipts")/p.relative_to(root/"复验")).read_bytes()
+for w in ("1440","1280","390"):
+    directory=root/"复验"/("offline-"+w)
+    for p in directory.glob("*/receipt.json"):
+        x=json.loads(p.read_bytes())
+        y=json.loads((Path("artifacts/r20-clean-final")/p.relative_to(root/"复验")).read_bytes())
+        keys="input_fingerprint draft_fingerprint actual_state total_cost evidence_refs question_id pending_actions asked_count reason_codes".split()
+        assert x["run_id"]!=y["run_id"] and all(x[k]==y[k] for k in keys)
+    print("PASS",w,"independent run ids and identical decision fields")
+print("PASS all archived primary files byte equal to original capture")
+"@ | .venv/Scripts/python.exe -X utf8 -
+Traceback (most recent call last):
+  File "<stdin>", line 15, in <module>
+AssertionError: docs\开发记录\24轮\第20轮\复验\matrix.json

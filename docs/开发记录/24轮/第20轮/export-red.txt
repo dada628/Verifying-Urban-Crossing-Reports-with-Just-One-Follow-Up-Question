@@ -1,0 +1,148 @@
+backend/.venv/Scripts/python.exe -X utf8 -m pytest -q backend/tests/test_r20.py --tb=short
+FFFFFFFFF                                                                [100%]
+================================== FAILURES ===================================
+________________________ test_export_identity[4927158] ________________________
+backend\tests\test_r20.py:26: in test_export_identity
+    assert "input_fingerprint = "+stream[-1].input_fingerprint in md
+E   AssertionError: assert ('input_fingerprint = ' + 'sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5') in '# 现场核验交接单 · #4927158\n\nWAIT · 2026-09-23T09:34:44Z · OSM_BENCHMARK · v1\n\n已在本地确认\n\n等待人工核验，不再追问。\n\n可到场的 OSM 编辑者\n\...-09-23T09:34:44Z · o2\n\n    no traffic island here, can see new asphalt\n\n来源 · © OpenStreetMap contributors · ODbL\n'
+E    +  where 'sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5' = StageEvent(run_id='ca7e985c073a4da28f201a5a513ac309', seq=12, case_id='4927158', stage='T04', status='completed', term...llback=None, ranking=None, draft_fingerprint='sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e').input_fingerprint
+________________________ test_export_identity[5522687] ________________________
+backend\tests\test_r20.py:26: in test_export_identity
+    assert "input_fingerprint = "+stream[-1].input_fingerprint in md
+E   AssertionError: assert ('input_fingerprint = ' + 'sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0') in '# 现场核验交接单 · #5522687\n\nDIRECT · 2026-09-16T16:14:29Z · OSM_BENCHMARK · v1\n\n已在本地确认\n\n交由现场人员核验，不发问。\n\n可到场的 OSM 编辑者...n\nn1 · 2026-09-16T16:14:29Z · o1\n\n    Crossing set back from junction\n\n来源 · © OpenStreetMap contributors · ODbL\n'
+E    +  where 'sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0' = StageEvent(run_id='2bc59c524fc645af91afe3c04d2b8ef0', seq=12, case_id='5522687', stage='T04', status='completed', term...llback=None, ranking=None, draft_fingerprint='sha256:3033e7bc1defbab4f47a84f142bd4b3825ee5d2785d773c872ab31cd3e77bd93').input_fingerprint
+________________________ test_export_identity[5587611] ________________________
+backend\tests\test_r20.py:26: in test_export_identity
+    assert "input_fingerprint = "+stream[-1].input_fingerprint in md
+E   assert ('input_fingerprint = ' + 'sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9') in "# 现场核验交接单 · #5587611\n\nWAIT · 2026-10-19T10:30:37Z · OSM_BENCHMARK · v1\n\n已在本地确认\n\n等待人工核验，不再追问。\n\n可到场的 OSM 编辑者\n\... side\n\nn2b · 2026-10-19T10:30:37Z · o3\n\n    I can't see any markings\n\n来源 · © OpenStreetMap contributors · ODbL\n"
+E    +  where 'sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9' = StageEvent(run_id='f6c0b63897b743bd97313e6d7e2a2512', seq=12, case_id='5587611', stage='T04', status='completed', term...llback=None, ranking=None, draft_fingerprint='sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8').input_fingerprint
+________________________ test_export_identity[5598799] ________________________
+backend\tests\test_r20.py:26: in test_export_identity
+    assert "input_fingerprint = "+stream[-1].input_fingerprint in md
+E   AssertionError: assert ('input_fingerprint = ' + 'sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113') in '# 现场核验交接单 · #5598799\n\nWAIT · 2026-10-24T21:28:09Z · OSM_BENCHMARK · v1\n\n已在本地确认\n\n等待人工核验，不再追问。\n\n可到场的 OSM 编辑者\n\...时间。\n\n## 原始依据\n\nn1 · 2026-10-24T21:28:09Z · o1\n\n    No crossing here\n\n来源 · © OpenStreetMap contributors · ODbL\n'
+E    +  where 'sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113' = StageEvent(run_id='76f6b6cb7e9b49568f994a532945795d', seq=12, case_id='5598799', stage='T04', status='completed', term...llback=None, ranking=None, draft_fingerprint='sha256:4aedeb04b93ce19f4461d2a11fd1a185f4e8415f244afc263980a02cd278f90b').input_fingerprint
+________________________ test_export_identity[5625401] ________________________
+backend\tests\test_r20.py:26: in test_export_identity
+    assert "input_fingerprint = "+stream[-1].input_fingerprint in md
+E   AssertionError: assert ('input_fingerprint = ' + 'sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b') in '# 现场核验交接单 · #5625401\n\nDIRECT · 2026-11-10T10:26:51Z · OSM_BENCHMARK · v1\n\n已在本地确认\n\n交由现场人员核验，不发问。\n\n可到场的 OSM 编辑者...0T10:26:51Z · o1\n\n    on Avenue Road at its junction with Outer Circle\n\n来源 · © OpenStreetMap contributors · ODbL\n'
+E    +  where 'sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b' = StageEvent(run_id='ace00bd40af143d9b977d9d3fa03949b', seq=12, case_id='5625401', stage='T04', status='completed', term...llback=None, ranking=None, draft_fingerprint='sha256:dcfee2bd20c66428cbdda6080daa31030ccaac70b69e03f28bcd09b1e1460633').input_fingerprint
+_________________________ test_export_identity[CN-01] _________________________
+backend\tests\test_r20.py:26: in test_export_identity
+    assert "input_fingerprint = "+stream[-1].input_fingerprint in md
+E   AssertionError: assert ('input_fingerprint = ' + 'sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e') in '# 现场核验交接单 · #CN-01\n\nASK · 2026-12-10T01:05:00Z · DOMAIN_EXTENSION_DEMO · v1\n\n已在本地确认\n\n联系报料者前先人工核对对象和范围，唯一补问尚未发送。...# 原始依据\n\nn1 · 2026-12-10T01:05:00Z · o1, o2, o3\n\n    地铁 3 号口南侧路口\n\n    今天过来没看到\n\n    不知道是取消了还是往东挪了\n\n来源 · 本地演练\n'
+E    +  where 'sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e' = StageEvent(run_id='c310002d3d774dd490a1a60e7f38384f', seq=12, case_id='CN-01', stage='T04', status='completed', termin...llback=None, ranking=None, draft_fingerprint='sha256:a63db3df66fe0e63e2fad1f47ff621a3c46751b3b654087c05d980da9ebd3301').input_fingerprint
+_________________________ test_export_identity[CN-02] _________________________
+backend\tests\test_r20.py:26: in test_export_identity
+    assert "input_fingerprint = "+stream[-1].input_fingerprint in md
+E   AssertionError: assert ('input_fingerprint = ' + 'sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1') in '# 现场核验交接单 · #CN-02\n\nDIRECT · 2026-12-10T02:20:00Z · DOMAIN_EXTENSION_DEMO · v1\n\n已在本地确认\n\n交由现场人员核验，不发问。\n\n现场巡检员\...n    高校北门西侧路口\n\n    只剩几段磨损的白色条纹\n\n## 图像候选 · 示意资料，待核实\n\nv1 · 2026-12-10T02:20:00Z · 路面可见残留白色条纹，标线用途待核\n\n来源 · 本地演练\n'
+E    +  where 'sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1' = StageEvent(run_id='ed2843d7933748098f59cb9a84f7d0c7', seq=12, case_id='CN-02', stage='T04', status='completed', termin...llback=None, ranking=None, draft_fingerprint='sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a').input_fingerprint
+_____________________ test_export_identity[5598799-drill] _____________________
+backend\tests\test_r20.py:26: in test_export_identity
+    assert "input_fingerprint = "+stream[-1].input_fingerprint in md
+E   AssertionError: assert ('input_fingerprint = ' + 'sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf') in '# 现场核验交接单 · #5598799\n\nASK · 2026-10-24T21:28:09Z · SYNTHETIC_DRILL · v1\n\n已在本地确认\n\n联系报料者前先人工核对对象和范围，唯一补问尚未发送。\n\n...日期、已查路侧或路段及有无遮挡。只写实际看过的范围，标明未看清区域。\n\n## 原始依据\n\nn1 · 2026-10-24T21:28:09Z · o1\n\n    No crossing here\n\n来源 · 本地演练\n'
+E    +  where 'sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf' = StageEvent(run_id='f8c38e981a864401b23c3fd8e9b34749', seq=12, case_id='5598799-drill', stage='T04', status='completed'...llback=None, ranking=None, draft_fingerprint='sha256:7c8c7cb332294fcc4e033af4a993e4442eee1b055241251a6447d803bb856aee').input_fingerprint
+_____________________ test_previous_document_is_immutable _____________________
+backend\tests\test_r20.py:41: in test_previous_document_is_immutable
+    v=transfer(c,CASE,ctx)
+      ^^^^^^^^^^^^^^^^^^^^
+scripts\verify_r16.py:17: in transfer
+    code,data=c.post("transfer",dict(context,operation=op,wording=wording,
+scripts\verify_r15.py:47: in post
+    return self.loop.run_until_complete(call()) if self.loop else asyncio.run(call())
+                                                                  ^^^^^^^^^^^^^^^^^^^
+./AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+./AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+./AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+scripts\verify_r15.py:38: in call
+    await main.app(dict(type="http",path=path,method="POST",headers=headers,
+backend\.venv\Lib\site-packages\fastapi\applications.py:1222: in __call__
+    await super().__call__(scope, receive, send)
+backend\.venv\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+backend\.venv\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+backend\.venv\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+backend\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:164: in __call__
+    await self.app(scope, receive, send)
+backend\.venv\Lib\site-packages\fastapi\_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+backend\.venv\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+backend\.venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+backend\.venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+backend\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+backend\.venv\Lib\site-packages\starlette\routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+backend\.venv\Lib\site-packages\fastapi\routing.py:2965: in app
+    await route.handle(scope, receive, send)
+backend\.venv\Lib\site-packages\fastapi\routing.py:1381: in handle
+    await super().handle(scope, receive, send)
+backend\.venv\Lib\site-packages\starlette\routing.py:289: in handle
+    await self.app(scope, receive, send)
+backend\.venv\Lib\site-packages\fastapi\routing.py:179: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+backend\.venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+backend\.venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+backend\.venv\Lib\site-packages\fastapi\routing.py:165: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+backend\.venv\Lib\site-packages\fastapi\routing.py:769: in app
+    raw_response = await run_endpoint_function(
+backend\.venv\Lib\site-packages\fastapi\routing.py:390: in run_endpoint_function
+    return await run_in_threadpool(
+backend\.venv\Lib\site-packages\starlette\concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\.venv\Lib\site-packages\anyio\to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+backend\.venv\Lib\site-packages\fastapi\telemetry\_api.py:251: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+backend\main.py:350: in transfer
+    return journal(case_id,request,response,"transfer",body)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\main.py:325: in journal
+    return transfers.submit(DATABASE,sid,load(case_id)[0],body)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\app\t04\store.py:151: in submit
+    return execute(db,sid,review,cmd,stream)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\app\t04\store.py:115: in execute
+    v=assemble(a,flow,origin,rev,style,bool(confirmed))
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\app\t04\store.py:97: in assemble
+    markdown_zh=markdown(zh),markdown_en=markdown(en),wording=wording,origin_hash=origin,
+                ^^^^^^^^^^^^
+backend\tests\test_r20.py:40: in <lambda>
+    patch.setattr(store,"markdown",lambda sheet,*args:store.legacy_markdown(sheet))
+                                                      ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'backend.app.t04.store' has no attribute 'legacy_markdown'
+=========================== short test summary info ===========================
+FAILED backend/tests/test_r20.py::test_export_identity[4927158] - AssertionEr...
+FAILED backend/tests/test_r20.py::test_export_identity[5522687] - AssertionEr...
+FAILED backend/tests/test_r20.py::test_export_identity[5587611] - assert ('in...
+FAILED backend/tests/test_r20.py::test_export_identity[5598799] - AssertionEr...
+FAILED backend/tests/test_r20.py::test_export_identity[5625401] - AssertionEr...
+FAILED backend/tests/test_r20.py::test_export_identity[CN-01] - AssertionErro...
+FAILED backend/tests/test_r20.py::test_export_identity[CN-02] - AssertionErro...
+FAILED backend/tests/test_r20.py::test_export_identity[5598799-drill] - Asser...
+FAILED backend/tests/test_r20.py::test_previous_document_is_immutable - Attri...
+9 failed in 6.04s

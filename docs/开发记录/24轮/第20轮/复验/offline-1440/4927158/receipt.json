@@ -1,0 +1,155 @@
+{
+  "run_id": "ce2f6db129b2430daf85bd552eb7ece6",
+  "cutoff_utc": "2026-09-23T09:34:44Z",
+  "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+  "draft_fingerprint": "sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e",
+  "rule_version": "crossing-rule-1.1",
+  "actual_state": "WAIT",
+  "reason_codes": [
+    "KEY_BRANCH_UNVERIFIED"
+  ],
+  "pending_actions": [
+    "L0",
+    "LN",
+    "T",
+    "R"
+  ],
+  "total_cost": 4,
+  "asked_count": 0,
+  "question_id": null,
+  "branch_matrix": null,
+  "evidence_refs": [
+    "n1",
+    "n2"
+  ],
+  "elapsed_ms": 32.43,
+  "sqlite_consistency": true,
+  "sse_consistency": true,
+  "export_consistency": true,
+  "test_id": "offline-4927158",
+  "case_id": "4927158",
+  "note_id": "4927158",
+  "source_tag": "OSM_BENCHMARK",
+  "mode_requested": "offline",
+  "mode_effective": "offline",
+  "expected_state": "WAIT",
+  "status": "PASS",
+  "model_provider": null,
+  "text_model_id": null,
+  "vision_model_id": null,
+  "fixture_calls": 1,
+  "network_calls": 0,
+  "repair_calls": 0,
+  "fallback_reason": [
+    "VISUAL_DEGRADED_TEXT_ONLY"
+  ],
+  "assertions": [
+    "six stages",
+    "8 SQLite receipts",
+    "cursor replay",
+    "map actions",
+    "gate",
+    "state",
+    "budget",
+    "branch safety",
+    "4 sources x 9 fields, zh/en downloads",
+    "authorized B diff, jump and downloads"
+  ],
+  "failure_diff": [],
+  "width": 1440,
+  "first_dom_ms": 402.34,
+  "stage": "done",
+  "ui_ready_ms": 194.98,
+  "gate": "RESPONDER_CAPABILITY_UNKNOWN",
+  "visual": "NO_CACHED_IMAGE",
+  "stages": [
+    {
+      "stage": "snapshot",
+      "status": "completed",
+      "fixture": 0,
+      "network": 0,
+      "ms": 3.225
+    },
+    {
+      "stage": "T01",
+      "status": "completed",
+      "fixture": 1,
+      "network": 0,
+      "ms": 10.08
+    },
+    {
+      "stage": "T05",
+      "status": "blocked",
+      "fixture": 0,
+      "network": 0,
+      "ms": 4.555
+    },
+    {
+      "stage": "gate",
+      "status": "blocked",
+      "fixture": 0,
+      "network": 0,
+      "ms": 1.404
+    },
+    {
+      "stage": "rank",
+      "status": "skipped",
+      "fixture": 0,
+      "network": 0,
+      "ms": 4.125
+    },
+    {
+      "stage": "T04",
+      "status": "completed",
+      "fixture": 0,
+      "network": 0,
+      "ms": 9.041
+    }
+  ],
+  "ports": {
+    "ui": {
+      "note_id": "4927158",
+      "cutoff_utc": "2026-09-23T09:34:44Z",
+      "source_tag": "OSM_BENCHMARK",
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft_fingerprint": "sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e",
+      "state": "WAIT",
+      "pending_actions": "L0,LN,T,R",
+      "total_cost": "4",
+      "evidence_refs": "n1,n2"
+    },
+    "sqlite": {
+      "note_id": "4927158",
+      "cutoff_utc": "2026-09-23T09:34:44Z",
+      "source_tag": "OSM_BENCHMARK",
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft_fingerprint": "sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e",
+      "state": "WAIT",
+      "total_cost": "4",
+      "pending_actions": "L0,LN,T,R",
+      "evidence_refs": "n1,n2"
+    },
+    "sse": {
+      "note_id": "4927158",
+      "cutoff_utc": "2026-09-23T09:34:44Z",
+      "source_tag": "OSM_BENCHMARK",
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft_fingerprint": "sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e",
+      "state": "WAIT",
+      "pending_actions": "L0,LN,T,R",
+      "total_cost": "4",
+      "evidence_refs": "n1,n2"
+    },
+    "markdown": {
+      "note_id": "4927158",
+      "cutoff_utc": "2026-09-23T09:34:44Z",
+      "source_tag": "OSM_BENCHMARK",
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "draft_fingerprint": "sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e",
+      "state": "WAIT",
+      "pending_actions": "L0,LN,T,R",
+      "total_cost": "4",
+      "evidence_refs": "n1,n2"
+    }
+  }
+}

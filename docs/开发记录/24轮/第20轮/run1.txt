@@ -1,0 +1,25 @@
+.venv/Scripts/python.exe -X utf8 scripts/verify_replay.py --m5 --reuse-build --width 1440 --out artifacts/r20-a
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 220ms
+✓ Running next.config.mjs took 28ms
+PASS 4927158 1440 723f879ff4424f059e863dc8362cc1cf WAIT 4
+PASS CN-01 1440 b390a7cbb41e4fa4b0b70b5379ac0987 ASK 4
+PASS 5522687 1440 606bf22237d042e293c44646c977794b DIRECT 1
+PASS 5587611 1440 b931864a58174142a41b9831ad6f296e WAIT 4
+PASS 5598799 1440 df20126951494cdaa94524fbd1d1c75e WAIT 4
+PASS 5625401 1440 bb8f7214791e4ed78a9d8d010ec60a02 DIRECT 1
+PASS CN-02 1440 1d43cb5d76674182b2685c614b7fb9dd DIRECT 1
+PASS 5598799-drill 1440 87453a78d8a84e85a2f672a057f44733 ASK 4
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\verify_replay.py", line 9, in <module>
+    raise SystemExit(run_m5())
+                     ^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\r20.py", line 294, in main
+    batch=browser_run(browser,db,mode,cases,width,out,cfg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\r20.py", line 231, in browser_run
+    with closing(sqlite3.connect(db)) as con:
+         ^^^^^^^
+NameError: name 'closing' is not defined

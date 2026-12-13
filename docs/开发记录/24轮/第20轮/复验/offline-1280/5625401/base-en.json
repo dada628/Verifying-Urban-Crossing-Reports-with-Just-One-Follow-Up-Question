@@ -1,0 +1,57 @@
+{
+  "language": "en",
+  "source": "OSM_BENCHMARK",
+  "input_fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+  "coordinates": {
+    "lat": 51.5341486,
+    "lon": -0.1627725
+  },
+  "objects": [],
+  "handoff": {
+    "note_id": 5625401,
+    "cutoff_utc": "2026-11-10T10:26:51Z",
+    "state": "DIRECT",
+    "assignee_role": "OSM contributor able to visit the site",
+    "target": "Junction of Avenue Road and Outer Circle",
+    "next_actions": [
+      "L0 · Check the specified junction for a pedestrian crossing and record its position and the area covered. Check within 5 m of the pin and record the crossing location and condition."
+    ],
+    "evidence": [
+      "n1"
+    ],
+    "visual_evidence": [],
+    "completion_checks": [
+      "For each site record coordinates or junction side, date, facility condition, works, obstructions and visibility. Mark unchecked areas separately. They do not establish absence."
+    ],
+    "unknowns": [
+      "Whether there is a crossing"
+    ],
+    "reopen_when": "Reopen with dated, locatable field evidence. If visibility remains limited, schedule a revisit when it clears.",
+    "reason_codes": [
+      "DIRECT_ACTION_IDENTIFIED"
+    ],
+    "question": null
+  },
+  "evidence_index": [
+    {
+      "segment_id": "n1",
+      "visible_at_utc": "2026-11-10T10:26:51Z",
+      "citations": [
+        {
+          "observation_id": "o1",
+          "quote": "on Avenue Road at its junction with Outer Circle"
+        }
+      ]
+    }
+  ],
+  "visual_index": [],
+  "drill_history": [],
+  "pending_actions": [
+    "L0"
+  ],
+  "total_cost": 1,
+  "asked_count": 0,
+  "revision": 1,
+  "confirmed": true,
+  "status_text": "Proceed to field verification without a question."
+}

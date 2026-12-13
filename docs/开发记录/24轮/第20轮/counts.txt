@@ -1,0 +1,35 @@
+@"
+from pathlib import Path
+import json,re,ast
+from collections import Counter
+root=Path("docs/开发记录/24轮/第20轮")
+def collect(f):
+    lines=(root/f).read_text("utf-8-sig").splitlines()
+    rows=[json.loads(l.lstrip(".")) for l in lines if l.lstrip(".").startswith('{"case":')]
+    extra=[ast.literal_eval(l[l.index("["):l.rindex("] [")+1]) for l in lines if l.lstrip(".").startswith(("CANCEL ","COMMIT_RACE "))]
+    totals=Counter(a["task"] for r in rows for a in r["received"])
+    normal=Counter(a["task"] for r in rows[:8] for a in r["received"])
+    totals.update(a["task"] for group in extra for a in group)
+    repairs=Counter(a["task"] for r in rows for a in r["attempts"] if a["repair"])
+    assert len(rows)==25 and len(extra)==2
+    print(f,len(rows),totals,normal,repairs)
+    for r in rows:
+        if r["wall_ms"]>2000 or r["faults"]==["bad","bad"]:
+            print(r["case"], r["wall_ms"],[(a["start_ms"],a["end_ms"],a["remaining_ms"],a["outcome"]) for a in r["attempts"]])
+    return rows,extra
+rows,extra=collect("final-export.txt")
+print("browser",Counter(r["task"] for r in json.loads(Path("artifacts/r20-export/receipts/faults/local-receiver.json").read_text())))
+for r in rows:
+    assert len(r['received'])==len(r['attempts'])
+print('F2 enhanced', Counter(r["task"] for r in json.loads(Path("artifacts/r20-f2/local-receiver.json").read_text())))
+print('NO KEY',json.loads(Path("artifacts/r20-f2/missing-receiver.json").read_text()))
+"@ | .venv/Scripts/python.exe -X utf8 -
+final-export.txt 25 Counter({'T01': 30, 'T02': 7, 'T05': 4}) Counter({'T01': 8, 'T02': 2, 'T05': 1}) Counter({'T01': 4, 'T02': 1, 'T05': 1})
+5587611 47 [(4, 6, 8000, 'FORMAT_ERROR'), (6, 8, 8000, 'MODEL_INVALID_OUTPUT_EXHAUSTED')]
+5587611 8172 [(4, 8018, 8000, 'MODEL_TIMEOUT')]
+5587611 8047 [(4, 6007, 8000, 'FORMAT_ERROR'), (6007, 8009, 2000, 'MODEL_TIMEOUT')]
+CN-01 8063 [(3, 5006, 7984, 'RECEIVED'), (5015, 8012, 2984, 'MODEL_TIMEOUT')]
+CN-02 3047 [(5, 7, 8000, 'RECEIVED'), (14, 3006, 2984, 'MODEL_TIMEOUT')]
+browser Counter({'T01': 15, 'T02': 3})
+F2 enhanced Counter({'T01': 15, 'T02': 3})
+NO KEY []

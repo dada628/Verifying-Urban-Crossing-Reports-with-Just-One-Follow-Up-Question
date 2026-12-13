@@ -1,0 +1,22 @@
+.venv/Scripts/python.exe -X utf8 scripts/verify_r19.py --ui-only --reuse-build --out artifacts/r20-f2
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 317ms
+✓ Running next.config.mjs took 33ms
+PASS F2 zh/en Markdown + JSON local-1440 0d303837b80547d3af8b271537905a37 {'note_id': '5587611', 'cutoff_utc': '2026-10-19T10:30:37Z', 'source_tag': 'OSM_BENCHMARK', 'input_fingerprint': 'sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9', 'draft_fingerprint': 'sha256:e6e92e96ddd96bd2426e7f8a0a348f98e6bcd739a2b61ba74b00115673dfd1f5', 'state': 'WAIT', 'pending_actions': 'L0,LN,T,R', 'total_cost': '4', 'evidence_refs': 'n1,n2a,n2b'}
+PASS local-1440 MODEL_INVALID_OUTPUT_EXHAUSTED keyboard, bilingual projection or offline draft, restored ASK
+PASS F2 zh/en Markdown + JSON local-1280 70f06fb7214345cd876b9f64d7247bef {'note_id': '5587611', 'cutoff_utc': '2026-10-19T10:30:37Z', 'source_tag': 'OSM_BENCHMARK', 'input_fingerprint': 'sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9', 'draft_fingerprint': 'sha256:e6e92e96ddd96bd2426e7f8a0a348f98e6bcd739a2b61ba74b00115673dfd1f5', 'state': 'WAIT', 'pending_actions': 'L0,LN,T,R', 'total_cost': '4', 'evidence_refs': 'n1,n2a,n2b'}
+PASS local-1280 MODEL_INVALID_OUTPUT_EXHAUSTED keyboard, bilingual projection or offline draft, restored ASK
+PASS F2 zh/en Markdown + JSON local-390 558b5b377560456ca4d74f626d79bbdd {'note_id': '5587611', 'cutoff_utc': '2026-10-19T10:30:37Z', 'source_tag': 'OSM_BENCHMARK', 'input_fingerprint': 'sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9', 'draft_fingerprint': 'sha256:e6e92e96ddd96bd2426e7f8a0a348f98e6bcd739a2b61ba74b00115673dfd1f5', 'state': 'WAIT', 'pending_actions': 'L0,LN,T,R', 'total_cost': '4', 'evidence_refs': 'n1,n2a,n2b'}
+PASS local-390 MODEL_INVALID_OUTPUT_EXHAUSTED keyboard, bilingual projection or offline draft, restored ASK
+PASS local 18 HTTP requests 11 commits, cancelled drafts 0
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 247ms
+✓ Running next.config.mjs took 31ms
+PASS missing-1440 MODEL_KEY_MISSING keyboard, bilingual projection or offline draft, restored ASK
+PASS missing-1280 MODEL_KEY_MISSING keyboard, bilingual projection or offline draft, restored ASK
+PASS missing-390 MODEL_KEY_MISSING keyboard, bilingual projection or offline draft, restored ASK
+PASS missing 0 HTTP requests 10 commits, cancelled drafts 0

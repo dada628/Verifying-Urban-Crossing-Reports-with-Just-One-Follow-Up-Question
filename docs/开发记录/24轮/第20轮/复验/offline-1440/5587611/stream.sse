@@ -1,0 +1,48 @@
+id: 656be905717c4031b53a579459e9c534:1
+event: stage
+data: {"run_id":"656be905717c4031b53a579459e9c534","seq":1,"case_id":"5587611","stage":"snapshot","status":"started","terminal":false,"cutoff_utc":null,"input_fingerprint":null,"source":null,"elapsed_ms":0.0,"reason":"START","evidence_refs":[],"actions":[],"fixture_calls":0,"network_calls":0,"adapter":"offline","attempts":[],"fallback":null,"total_cost":null,"ranking":null,"draft_fingerprint":null}
+
+id: 656be905717c4031b53a579459e9c534:2
+event: stage
+data: {"run_id":"656be905717c4031b53a579459e9c534","seq":2,"case_id":"5587611","stage":"snapshot","status":"completed","terminal":false,"cutoff_utc":"2026-10-19T10:30:37Z","input_fingerprint":"sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9","source":"OSM_BENCHMARK","elapsed_ms":4.359,"reason":"FROZEN","evidence_refs":[],"actions":[],"fixture_calls":0,"network_calls":0,"adapter":"offline","attempts":[],"fallback":null,"total_cost":null,"ranking":null,"draft_fingerprint":null}
+
+id: 656be905717c4031b53a579459e9c534:3
+event: stage
+data: {"run_id":"656be905717c4031b53a579459e9c534","seq":3,"case_id":"5587611","stage":"T01","status":"started","terminal":false,"cutoff_utc":"2026-10-19T10:30:37Z","input_fingerprint":"sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9","source":"OSM_BENCHMARK","elapsed_ms":0.0,"reason":"START","evidence_refs":[],"actions":[],"fixture_calls":0,"network_calls":0,"adapter":"offline","attempts":[],"fallback":null,"total_cost":null,"ranking":null,"draft_fingerprint":null}
+
+id: 656be905717c4031b53a579459e9c534:4
+event: stage
+data: {"run_id":"656be905717c4031b53a579459e9c534","seq":4,"case_id":"5587611","stage":"T01","status":"completed","terminal":false,"cutoff_utc":"2026-10-19T10:30:37Z","input_fingerprint":"sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9","source":"OSM_BENCHMARK","elapsed_ms":7.598,"reason":"VERBATIM","evidence_refs":["n1","n2a","n2b"],"actions":[],"fixture_calls":1,"network_calls":0,"adapter":"offline","attempts":[],"fallback":null,"total_cost":null,"ranking":null,"draft_fingerprint":null}
+
+id: 656be905717c4031b53a579459e9c534:5
+event: stage
+data: {"run_id":"656be905717c4031b53a579459e9c534","seq":5,"case_id":"5587611","stage":"T05","status":"started","terminal":false,"cutoff_utc":"2026-10-19T10:30:37Z","input_fingerprint":"sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9","source":"OSM_BENCHMARK","elapsed_ms":0.0,"reason":"START","evidence_refs":[],"actions":[],"fixture_calls":0,"network_calls":0,"adapter":"offline","attempts":[],"fallback":null,"total_cost":null,"ranking":null,"draft_fingerprint":null}
+
+id: 656be905717c4031b53a579459e9c534:6
+event: stage
+data: {"run_id":"656be905717c4031b53a579459e9c534","seq":6,"case_id":"5587611","stage":"T05","status":"blocked","terminal":false,"cutoff_utc":"2026-10-19T10:30:37Z","input_fingerprint":"sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9","source":"OSM_BENCHMARK","elapsed_ms":6.77,"reason":"NO_CACHED_IMAGE","evidence_refs":[],"actions":[],"fixture_calls":0,"network_calls":0,"adapter":"offline","attempts":[],"fallback":"VISUAL_DEGRADED_TEXT_ONLY","total_cost":null,"ranking":null,"draft_fingerprint":null}
+
+id: 656be905717c4031b53a579459e9c534:7
+event: stage
+data: {"run_id":"656be905717c4031b53a579459e9c534","seq":7,"case_id":"5587611","stage":"gate","status":"started","terminal":false,"cutoff_utc":"2026-10-19T10:30:37Z","input_fingerprint":"sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9","source":"OSM_BENCHMARK","elapsed_ms":0.0,"reason":"START","evidence_refs":[],"actions":[],"fixture_calls":0,"network_calls":0,"adapter":"offline","attempts":[],"fallback":null,"total_cost":null,"ranking":null,"draft_fingerprint":null}
+
+id: 656be905717c4031b53a579459e9c534:8
+event: stage
+data: {"run_id":"656be905717c4031b53a579459e9c534","seq":8,"case_id":"5587611","stage":"gate","status":"blocked","terminal":false,"cutoff_utc":"2026-10-19T10:30:37Z","input_fingerprint":"sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9","source":"OSM_BENCHMARK","elapsed_ms":1.272,"reason":"HIGH_OBSTRUCTION_RISK","evidence_refs":["n1","n2a","n2b"],"actions":[],"fixture_calls":0,"network_calls":0,"adapter":"offline","attempts":[],"fallback":null,"total_cost":null,"ranking":null,"draft_fingerprint":null}
+
+id: 656be905717c4031b53a579459e9c534:9
+event: stage
+data: {"run_id":"656be905717c4031b53a579459e9c534","seq":9,"case_id":"5587611","stage":"rank","status":"started","terminal":false,"cutoff_utc":"2026-10-19T10:30:37Z","input_fingerprint":"sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9","source":"OSM_BENCHMARK","elapsed_ms":0.0,"reason":"START","evidence_refs":[],"actions":[],"fixture_calls":0,"network_calls":0,"adapter":"offline","attempts":[],"fallback":null,"total_cost":null,"ranking":null,"draft_fingerprint":null}
+
+id: 656be905717c4031b53a579459e9c534:10
+event: stage
+data: {"run_id":"656be905717c4031b53a579459e9c534","seq":10,"case_id":"5587611","stage":"rank","status":"skipped","terminal":false,"cutoff_utc":"2026-10-19T10:30:37Z","input_fingerprint":"sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9","source":"OSM_BENCHMARK","elapsed_ms":3.401,"reason":"HIGH_OBSTRUCTION_RISK","evidence_refs":[],"actions":["L0","LN","T","R"],"fixture_calls":0,"network_calls":0,"adapter":"offline","attempts":[],"fallback":null,"total_cost":4,"ranking":null,"draft_fingerprint":null}
+
+id: 656be905717c4031b53a579459e9c534:11
+event: stage
+data: {"run_id":"656be905717c4031b53a579459e9c534","seq":11,"case_id":"5587611","stage":"T04","status":"started","terminal":false,"cutoff_utc":"2026-10-19T10:30:37Z","input_fingerprint":"sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9","source":"OSM_BENCHMARK","elapsed_ms":0.0,"reason":"START","evidence_refs":[],"actions":[],"fixture_calls":0,"network_calls":0,"adapter":"offline","attempts":[],"fallback":null,"total_cost":null,"ranking":null,"draft_fingerprint":null}
+
+id: 656be905717c4031b53a579459e9c534:12
+event: stage
+data: {"run_id":"656be905717c4031b53a579459e9c534","seq":12,"case_id":"5587611","stage":"T04","status":"completed","terminal":true,"cutoff_utc":"2026-10-19T10:30:37Z","input_fingerprint":"sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9","source":"OSM_BENCHMARK","elapsed_ms":10.441,"reason":"WAIT","evidence_refs":["n1","n2a","n2b"],"actions":["L0","LN","T","R"],"fixture_calls":0,"network_calls":0,"adapter":"offline","attempts":[],"fallback":null,"total_cost":4,"ranking":null,"draft_fingerprint":"sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8"}
+

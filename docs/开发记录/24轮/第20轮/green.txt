@@ -1,0 +1,3 @@
+backend/.venv/Scripts/python.exe -X utf8 -m pytest -q backend/tests/test_r20.py backend/tests/test_stream.py backend/tests/test_t04.py --tb=short
+....................................................................     [100%]
+68 passed in 19.53s

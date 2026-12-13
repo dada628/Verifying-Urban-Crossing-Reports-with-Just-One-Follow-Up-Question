@@ -1,0 +1,5 @@
+backend/.venv/Scripts/python.exe -X utf8 -m pytest backend/tests/test_r20.py -q -s --tb=short
+.........REPAIR_CANCEL 4ac09c863bab4ed1980dbdccc1778a4b [{'task': 'T01', 'note': 5587611, 'start_ms': 0, 'payload_hash': '5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627', 'end_ms': 0}, {'task': 'T01', 'note': 5587611, 'start_ms': 0, 'payload_hash': '5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627', 'end_ms': 563}] [0, 0, 0, 0, 0, 0, 0, 0]
+.NO_IMAGE_DERIVATIVE sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1 sha256:60af0a147270e6d58c8975ac9ff5edf0663233ab1648835e8273d8ed7157d402 NO_ATTACHMENT
+.
+11 passed in 6.20s

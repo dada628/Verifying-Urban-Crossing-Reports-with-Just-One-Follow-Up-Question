@@ -1,0 +1,3 @@
+backend/.venv/Scripts/python.exe -X utf8 -m scripts.check_r20_conflict
+2026 年 10 月 24 日，我在标注点北侧找到同一路口的同一处过街点，定位是 51.5197896, -0.0890307。 2026 年 10 月 23 日，前述有误，原点仍有同一处过街点。 3 CONFLICT WAIT 4 ['LN']
+PASS duplicate idempotent, 4-3-4, different observation dates, offline

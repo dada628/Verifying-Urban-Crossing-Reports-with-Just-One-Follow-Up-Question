@@ -1,0 +1,57 @@
+{
+  "language": "en",
+  "source": "OSM_BENCHMARK",
+  "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+  "coordinates": {
+    "lat": 51.521573,
+    "lon": -0.0971407
+  },
+  "objects": [],
+  "handoff": {
+    "note_id": 5522687,
+    "cutoff_utc": "2026-09-16T16:14:29Z",
+    "state": "DIRECT",
+    "assignee_role": "OSM contributor able to visit the site",
+    "target": "Junction and the crossing set back from it",
+    "next_actions": [
+      "LN · Search both sides of the junction for the same crossing. Record direction, offset or a reference landmark. Search for the same crossing more than 5 m and up to 30 m from the pin. Record the area covered."
+    ],
+    "evidence": [
+      "n1"
+    ],
+    "visual_evidence": [],
+    "completion_checks": [
+      "For each site record coordinates or junction side, date, facility condition, works, obstructions and visibility. Mark unchecked areas separately. They do not establish absence."
+    ],
+    "unknowns": [
+      "Actual offset"
+    ],
+    "reopen_when": "Reopen with dated, locatable field evidence. If visibility remains limited, schedule a revisit when it clears.",
+    "reason_codes": [
+      "DIRECT_ACTION_IDENTIFIED"
+    ],
+    "question": null
+  },
+  "evidence_index": [
+    {
+      "segment_id": "n1",
+      "visible_at_utc": "2026-09-16T16:14:29Z",
+      "citations": [
+        {
+          "observation_id": "o1",
+          "quote": "Crossing set back from junction"
+        }
+      ]
+    }
+  ],
+  "visual_index": [],
+  "drill_history": [],
+  "pending_actions": [
+    "LN"
+  ],
+  "total_cost": 1,
+  "asked_count": 0,
+  "revision": 1,
+  "confirmed": true,
+  "status_text": "Proceed to field verification without a question."
+}

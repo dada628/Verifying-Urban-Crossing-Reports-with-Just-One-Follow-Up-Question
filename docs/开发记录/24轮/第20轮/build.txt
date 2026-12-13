@@ -1,0 +1,30 @@
+backend/.venv/Scripts/python.exe -m scripts.sync_contracts --check && npm.cmd --prefix frontend run typecheck && npm.cmd --prefix frontend run build
+PASS TypeScript matches Pydantic JSON Schema
+
+> typecheck
+> tsc --noEmit
+
+
+> build
+> next build
+
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.mjs took 33ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 878ms
+  Running TypeScript ...
+  Finished TypeScript in 3.4s ...
+  Collecting page data using 4 workers ...
+  Generating static pages using 4 workers (0/2) ...
+✓ Generating static pages using 4 workers (2/2) in 155ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+└ ○ /_not-found
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

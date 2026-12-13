@@ -1,0 +1,37 @@
+@"
+from scripts.verify_r14 import main,start,command,apply,H,tables,TemporaryDirectory,Path,patch,FULL
+with TemporaryDirectory() as tmp, patch.object(main,"DATABASE",Path(tmp)/"r20.sqlite"):
+    lock=start()
+    earlier=apply(command(lock,"ANSWER",H[0]))
+    text="2026 年 10 月 23 日，前述有误，原点仍有同一处过街点。"
+    cmd=command(lock,"SUPPLEMENT",text)
+    after=apply(cmd)
+    before=tables()
+    assert apply(cmd)==after and before==tables()
+    last=after.steps[-1]
+    print(H[0],text,earlier.steps[-1].state.total_cost,last.event.reply.result.kind,last.state.phase,last.state.total_cost,last.restored_action_ids)
+    assert last.state.phase=="WAIT" and last.state.pending_actions==FULL
+    assert last.restored_action_ids==["LN"] and last.state.asked_count==1
+    assert last.event.reply.result.kind=="CONFLICT"
+    print("PASS duplicate idempotent, 4-3-4, different observation dates, offline")
+"@ | backend/.venv/Scripts/python.exe -X utf8 -
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\backend\main.py", line 207, in finish
+    insert("INSERT INTO t01_runs(run_id, result, audit_json) VALUES (?,?,?)",
+  File "./传智杯数智创新与AI应用挑战赛1\backend\main.py", line 206, in insert
+    db.execute(sql, args)
+sqlite3.OperationalError: no such table: t01_runs
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\verify_r14.py", line 57, in start
+    parent=main.handoff(case,Response())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\backend\main.py", line 168, in handoff
+    return finish(review, audit, run_id, packet)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\backend\main.py", line 235, in finish
+    raise HTTPException(503, "AUDIT_UNAVAILABLE") from error
+fastapi.exceptions.HTTPException: 503: AUDIT_UNAVAILABLE

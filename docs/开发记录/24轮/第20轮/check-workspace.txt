@@ -1,0 +1,9 @@
+py -3 -X utf8 scripts/check_r20.py artifacts/r20-b
+DRAW {'seed': 20261213, 'pools': [['4927158', '5522687', '5587611', '5598799', '5625401'], ['CN-01', 'CN-02']], 'algorithm': 'Python random.Random(seed), choice in listed order per stratum', 'selected': ['5587611', 'CN-02']}
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\check_r20.py", line 89, in <module>
+    verify(Path(sys.argv[1]))
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\check_r20.py", line 65, in verify
+    assert (quote in raw) == (scope == "later")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,152 @@
+.venv/Scripts/python.exe -X utf8 scripts/verify_replay.py --m5 --git-export --faults --out artifacts/r20-export
+EXPORT a0f510dbb756d1090576c5bddb984a5f0f7aea03 ./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r20-188f8bb035
+RUN ./npm.cmd --prefix frontend ci --offline --no-audit --no-fund
+
+added 54 packages in 31s
+RUN ./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r20-188f8bb035\backend\.venv\Scripts\python.exe -m scripts.sync_contracts --check
+PASS TypeScript matches Pydantic JSON Schema
+RUN ./npm.cmd --prefix frontend run typecheck
+
+> typecheck
+> tsc --noEmit
+
+RUN ./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r20-188f8bb035\backend\.venv\Scripts\python.exe -m pytest -q backend/tests --tb=short
+........................................................................ [  9%]
+........................................................................ [ 18%]
+........................................................................ [ 27%]
+........................................................................ [ 36%]
+........................................................................ [ 45%]
+........................................................................ [ 54%]
+........................................................................ [ 63%]
+........................................................................ [ 73%]
+........................................................................ [ 82%]
+........................................................................ [ 91%]
+.....................................................................    [100%]
+789 passed in 179.55s (0:02:59)
+PASS TypeScript matches Pydantic JSON Schema
+{"case": "4927158", "faults": [], "run": "7f7c8bef1e4b4baf94497b3afc7927e2", "wall_ms": 62, "received": [{"task": "T01", "note": 4927158, "start_ms": 31, "payload_hash": "897f2305b1ae95bfcd008de4ded9d18281a0f364d3f3646cfe93a2f2331eefb4", "end_ms": 31}], "attempts": [{"task": "T01", "start_ms": 5, "end_ms": 7, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.{"case": "5598799", "faults": [], "run": "b6ca2babbc37463b82d14756e43eee8a", "wall_ms": 47, "received": [{"task": "T01", "note": 5598799, "start_ms": 16, "payload_hash": "d6070f189b87c2bbf82bdcce5b05293aa6b9851474c1caf3ec4f6f59e6d5b45c", "end_ms": 16}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 9, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.{"case": "5598799-drill", "faults": [], "run": "0d78d152f0ff4483b0a94c7da1cbec80", "wall_ms": 93, "received": [{"task": "T01", "note": 5598799, "start_ms": 16, "payload_hash": "d6070f189b87c2bbf82bdcce5b05293aa6b9851474c1caf3ec4f6f59e6d5b45c", "end_ms": 16}, {"task": "T02", "note": 5598799, "start_ms": 47, "payload_hash": "78decb1960a9a2feddbd7a70201cc56ef45a340115771b7ce5a7fa920016879a", "end_ms": 47}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 7, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}, {"task": "T02", "start_ms": 17, "end_ms": 36, "remaining_ms": 7985, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "ASK", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.{"case": "CN-01", "faults": [], "run": "adbb69c784eb462ab83fd8882c4b58f2", "wall_ms": 125, "received": [{"task": "T01", "note": "CN-01", "start_ms": 31, "payload_hash": "f3642320b16f284f8a889a953d48d9d7c8aba13b3ba9772e5efd9fac0e59f80f", "end_ms": 31}, {"task": "T02", "note": "CN-01", "start_ms": 62, "payload_hash": "370b00e52f0f71bf313dbff964355a775b3ad317aaa7b5adda3d1dba2c1bb55c", "end_ms": 62}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 29, "remaining_ms": 7985, "repair": false, "outcome": "RECEIVED"}, {"task": "T02", "start_ms": 37, "end_ms": 59, "remaining_ms": 7953, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "ASK", "fallback": []}
+.{"case": "CN-02", "faults": [], "run": "89aec284c67c471ba6c4c76623990611", "wall_ms": 78, "received": [{"task": "T01", "note": "CN-02", "start_ms": 16, "payload_hash": "af6ff3a78b6fe3b5ebbf37fc72a5370563726a50897e9f920942733040e3be11", "end_ms": 31}, {"task": "T05", "note": "CN-02", "start_ms": 47, "payload_hash": "48ad64ca0fd6c1fc89806e87c0359e642eaa78092706accdda62bbbfe784b0a8", "end_ms": 47}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 7, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}, {"task": "T05", "start_ms": 14, "end_ms": 33, "remaining_ms": 3000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "DIRECT", "fallback": []}
+.{"case": "5522687", "faults": [], "run": "84bc66e9d71140ef82836c1d2a9ed382", "wall_ms": 62, "received": [{"task": "T01", "note": 5522687, "start_ms": 15, "payload_hash": "a64f821816c0cfc1557e647cb39d344f3fd24ff195111ffcc9e742598b74fe47", "end_ms": 15}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 7, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "DIRECT", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.{"case": "5625401", "faults": [], "run": "5c0ecf15b2334ad78ef460db2497b05f", "wall_ms": 47, "received": [{"task": "T01", "note": 5625401, "start_ms": 16, "payload_hash": "ed102923ac75951f3fddeba9410d1fae44194bb08f5983956c46556a9a607b78", "end_ms": 16}], "attempts": [{"task": "T01", "start_ms": 2, "end_ms": 5, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "DIRECT", "fallback": []}
+.{"case": "5587611", "faults": [], "run": "78d7f8349176467a93fca5b49e75bb75", "wall_ms": 62, "received": [{"task": "T01", "note": 5587611, "start_ms": 15, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 15}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 6, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.{"case": "5587611", "faults": ["bad", "bad"], "run": "0f8eaf4b32d645178457f39948123b44", "wall_ms": 47, "received": [{"task": "T01", "note": 5587611, "start_ms": 15, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 15}, {"task": "T01", "note": 5587611, "start_ms": 31, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 31}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 6, "remaining_ms": 8000, "repair": false, "outcome": "FORMAT_ERROR"}, {"task": "T01", "start_ms": 6, "end_ms": 8, "remaining_ms": 8000, "repair": true, "outcome": "MODEL_INVALID_OUTPUT_EXHAUSTED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_INVALID_OUTPUT_EXHAUSTED"]}
+.{"case": "5587611", "faults": ["close", "close"], "run": "a6701da6426e4b9a927f3944363626c7", "wall_ms": 78, "received": [{"task": "T01", "note": 5587611, "start_ms": 15, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627"}], "attempts": [{"task": "T01", "start_ms": 6, "end_ms": 10, "remaining_ms": 8000, "repair": false, "outcome": "MODEL_FAILURE"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_FAILURE"]}
+.{"case": "5587611", "faults": ["foreign", "foreign"], "run": "a1608befa4244217a11db556f73facd8", "wall_ms": 47, "received": [{"task": "T01", "note": 5587611, "start_ms": 16, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 16}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 7, "remaining_ms": 7984, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["CROSS_NOTE_REF"]}
+.{"case": "5587611", "faults": ["future", "future"], "run": "9b4a4d00b3ce4d338355a307f5ca87f4", "wall_ms": 47, "received": [{"task": "T01", "note": 5587611, "start_ms": 31, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 31}], "attempts": [{"task": "T01", "start_ms": 6, "end_ms": 8, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["SEGMENT_NOT_VISIBLE_AT_CUTOFF"]}
+.{"case": "5587611", "faults": ["gain", "gain"], "run": "1cb2b600664e4f65ae7291218864dc8f", "wall_ms": 47, "received": [{"task": "T01", "note": 5587611, "start_ms": 16, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 16}], "attempts": [{"task": "T01", "start_ms": 3, "end_ms": 16, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_INVALID_OUTPUT_EXHAUSTED"]}
+.{"case": "5587611", "faults": ["level", "level"], "run": "c3d18e3f317248b7ac31492bc981441d", "wall_ms": 63, "received": [{"task": "T01", "note": 5587611, "start_ms": 16, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 16}], "attempts": [{"task": "T01", "start_ms": 5, "end_ms": 7, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_INVALID_OUTPUT_EXHAUSTED"]}
+.{"case": "5587611", "faults": ["state", "state"], "run": "954e66d35efd497bb8afad1a83823738", "wall_ms": 47, "received": [{"task": "T01", "note": 5587611, "start_ms": 16, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 16}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 7, "remaining_ms": 7984, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["DECISION_FIELD_FORBIDDEN"]}
+.{"case": "CN-01", "faults": ["bad", "ok"], "run": "27755c991fa548d4a410c0e26908bb7b", "wall_ms": 110, "received": [{"task": "T01", "note": "CN-01", "start_ms": 16, "payload_hash": "f3642320b16f284f8a889a953d48d9d7c8aba13b3ba9772e5efd9fac0e59f80f", "end_ms": 16}, {"task": "T01", "note": "CN-01", "start_ms": 16, "payload_hash": "f3642320b16f284f8a889a953d48d9d7c8aba13b3ba9772e5efd9fac0e59f80f", "end_ms": 16}, {"task": "T02", "note": "CN-01", "start_ms": 47, "payload_hash": "370b00e52f0f71bf313dbff964355a775b3ad317aaa7b5adda3d1dba2c1bb55c", "end_ms": 47}], "attempts": [{"task": "T01", "start_ms": 3, "end_ms": 5, "remaining_ms": 8000, "repair": false, "outcome": "FORMAT_ERROR"}, {"task": "T01", "start_ms": 5, "end_ms": 8, "remaining_ms": 7984, "repair": true, "outcome": "RECEIVED"}, {"task": "T02", "start_ms": 14, "end_ms": 40, "remaining_ms": 7984, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "ASK", "fallback": []}
+.{"case": "CN-01", "faults": ["ok", "bad", "ok"], "run": "92bfd31b72bc4d8d90107ce738e535a6", "wall_ms": 79, "received": [{"task": "T01", "note": "CN-01", "start_ms": 16, "payload_hash": "f3642320b16f284f8a889a953d48d9d7c8aba13b3ba9772e5efd9fac0e59f80f", "end_ms": 16}, {"task": "T02", "note": "CN-01", "start_ms": 16, "payload_hash": "370b00e52f0f71bf313dbff964355a775b3ad317aaa7b5adda3d1dba2c1bb55c", "end_ms": 16}, {"task": "T02", "note": "CN-01", "start_ms": 16, "payload_hash": "370b00e52f0f71bf313dbff964355a775b3ad317aaa7b5adda3d1dba2c1bb55c", "end_ms": 16}], "attempts": [{"task": "T01", "start_ms": 3, "end_ms": 5, "remaining_ms": 7984, "repair": false, "outcome": "RECEIVED"}, {"task": "T02", "start_ms": 12, "end_ms": 15, "remaining_ms": 7984, "repair": false, "outcome": "FORMAT_ERROR"}, {"task": "T02", "start_ms": 15, "end_ms": 17, "remaining_ms": 7984, "repair": true, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "ASK", "fallback": []}
+.{"case": "CN-01", "faults": [], "run": "ceeb1d2dd6414a0f8a55ecfa83840cd2", "wall_ms": 63, "received": [], "attempts": [], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "ASK", "fallback": ["MODEL_KEY_MISSING"]}
+.{"case": "5587611", "faults": [[8.5, "ok"]], "run": "7952b5f0ef314dcc990fa81bf53688a6", "wall_ms": 8172, "received": [{"task": "T01", "note": 5587611, "start_ms": 16, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627"}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 8018, "remaining_ms": 8000, "repair": false, "outcome": "MODEL_TIMEOUT"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_TIMEOUT"]}
+.{"case": "5587611", "faults": [[6, "bad"], [3, "ok"]], "run": "fde662cae6884fb2acea498c7e274afe", "wall_ms": 8047, "received": [{"task": "T01", "note": 5587611, "start_ms": 15, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 6015}, {"task": "T01", "note": 5587611, "start_ms": 6031, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627"}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 6007, "remaining_ms": 8000, "repair": false, "outcome": "FORMAT_ERROR"}, {"task": "T01", "start_ms": 6007, "end_ms": 8009, "remaining_ms": 2000, "repair": true, "outcome": "MODEL_TIMEOUT"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_TIMEOUT"]}
+.{"case": "CN-01", "faults": [[5, "ok"], [4, "ok"]], "run": "d84850520ad1410bbfd6bb87a6832985", "wall_ms": 8063, "received": [{"task": "T01", "note": "CN-01", "start_ms": 16, "payload_hash": "f3642320b16f284f8a889a953d48d9d7c8aba13b3ba9772e5efd9fac0e59f80f", "end_ms": 5016}, {"task": "T02", "note": "CN-01", "start_ms": 5016, "payload_hash": "370b00e52f0f71bf313dbff964355a775b3ad317aaa7b5adda3d1dba2c1bb55c"}], "attempts": [{"task": "T01", "start_ms": 3, "end_ms": 5006, "remaining_ms": 7984, "repair": false, "outcome": "RECEIVED"}, {"task": "T02", "start_ms": 5015, "end_ms": 8012, "remaining_ms": 2984, "repair": false, "outcome": "MODEL_TIMEOUT"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_TIMEOUT"]}
+.{"case": "CN-02", "faults": ["ok", [3.6, "ok"]], "run": "aefee04d15724243903776a1844d9e7d", "wall_ms": 3047, "received": [{"task": "T01", "note": "CN-02", "start_ms": 15, "payload_hash": "af6ff3a78b6fe3b5ebbf37fc72a5370563726a50897e9f920942733040e3be11", "end_ms": 15}, {"task": "T05", "note": "CN-02", "start_ms": 31, "payload_hash": "48ad64ca0fd6c1fc89806e87c0359e642eaa78092706accdda62bbbfe784b0a8"}], "attempts": [{"task": "T01", "start_ms": 5, "end_ms": 7, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}, {"task": "T05", "start_ms": 14, "end_ms": 3006, "remaining_ms": 2984, "repair": false, "outcome": "MODEL_TIMEOUT"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "DIRECT", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.CANCEL [{'task': 'T01', 'note': 5587611, 'start_ms': 16, 'payload_hash': '5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627', 'end_ms': 516}, {'task': 'T01', 'note': 5522687, 'start_ms': 31, 'payload_hash': 'a64f821816c0cfc1557e647cb39d344f3fd24ff195111ffcc9e742598b74fe47', 'end_ms': 31}] [1, 1, 1, 1, 1, 1, 1, 1]
+..PHOTO_404 ['/p/378778.jpg'] VLM 0
+.COMMIT_RACE [{'task': 'T01', 'note': 5522687, 'start_ms': 16, 'payload_hash': 'a64f821816c0cfc1557e647cb39d344f3fd24ff195111ffcc9e742598b74fe47', 'end_ms': 16}] [0, 0, 0, 0, 0, 0, 0, 0]
+.{"case": "CN-01", "faults": ["bad", "ok", "bad"], "run": "14d4a738088240d4a6d0a34ef5c87239", "wall_ms": 78, "received": [{"task": "T01", "note": "CN-01", "start_ms": 15, "payload_hash": "f3642320b16f284f8a889a953d48d9d7c8aba13b3ba9772e5efd9fac0e59f80f", "end_ms": 15}, {"task": "T01", "note": "CN-01", "start_ms": 15, "payload_hash": "f3642320b16f284f8a889a953d48d9d7c8aba13b3ba9772e5efd9fac0e59f80f", "end_ms": 15}, {"task": "T02", "note": "CN-01", "start_ms": 31, "payload_hash": "370b00e52f0f71bf313dbff964355a775b3ad317aaa7b5adda3d1dba2c1bb55c", "end_ms": 31}], "attempts": [{"task": "T01", "start_ms": 3, "end_ms": 6, "remaining_ms": 8000, "repair": false, "outcome": "FORMAT_ERROR"}, {"task": "T01", "start_ms": 6, "end_ms": 8, "remaining_ms": 8000, "repair": true, "outcome": "RECEIVED"}, {"task": "T02", "start_ms": 15, "end_ms": 17, "remaining_ms": 7984, "repair": false, "outcome": "MODEL_INVALID_OUTPUT_EXHAUSTED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_INVALID_OUTPUT_EXHAUSTED"]}
+.{"case": "CN-02", "faults": ["ok", "bad", "bad"], "run": "5efd01030c8b42f188d9e2a4726a5751", "wall_ms": 63, "received": [{"task": "T01", "note": "CN-02", "start_ms": 16, "payload_hash": "af6ff3a78b6fe3b5ebbf37fc72a5370563726a50897e9f920942733040e3be11", "end_ms": 16}, {"task": "T05", "note": "CN-02", "start_ms": 16, "payload_hash": "48ad64ca0fd6c1fc89806e87c0359e642eaa78092706accdda62bbbfe784b0a8", "end_ms": 16}, {"task": "T05", "note": "CN-02", "start_ms": 31, "payload_hash": "48ad64ca0fd6c1fc89806e87c0359e642eaa78092706accdda62bbbfe784b0a8", "end_ms": 31}], "attempts": [{"task": "T01", "start_ms": 3, "end_ms": 6, "remaining_ms": 7984, "repair": false, "outcome": "RECEIVED"}, {"task": "T05", "start_ms": 13, "end_ms": 17, "remaining_ms": 3000, "repair": false, "outcome": "FORMAT_ERROR"}, {"task": "T05", "start_ms": 17, "end_ms": 20, "remaining_ms": 2985, "repair": true, "outcome": "MODEL_INVALID_OUTPUT_EXHAUSTED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "DIRECT", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.{"case": "5587611", "faults": [], "run": "95b36a8d132b41448ad2b8d39874f248", "wall_ms": 62, "received": [], "attempts": [], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_NOT_CONFIGURED"]}
+..................
+46 passed in 44.68s
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.mjs took 40ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 8.8s
+  Running TypeScript ...
+  Finished TypeScript in 3.8s ...
+  Collecting page data using 4 workers ...
+  Generating static pages using 4 workers (0/2) ...
+✓ Generating static pages using 4 workers (2/2) in 128ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+└ ○ /_not-found
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 280ms
+✓ Running next.config.mjs took 33ms
+PASS local-1440 MODEL_INVALID_OUTPUT_EXHAUSTED keyboard, bilingual projection or offline draft, restored ASK
+PASS local-1280 MODEL_INVALID_OUTPUT_EXHAUSTED keyboard, bilingual projection or offline draft, restored ASK
+PASS local-390 MODEL_INVALID_OUTPUT_EXHAUSTED keyboard, bilingual projection or offline draft, restored ASK
+PASS local 18 HTTP requests 11 commits, cancelled drafts 0
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 260ms
+✓ Running next.config.mjs took 36ms
+PASS missing-1440 MODEL_KEY_MISSING keyboard, bilingual projection or offline draft, restored ASK
+PASS missing-1280 MODEL_KEY_MISSING keyboard, bilingual projection or offline draft, restored ASK
+PASS missing-390 MODEL_KEY_MISSING keyboard, bilingual projection or offline draft, restored ASK
+PASS missing 0 HTTP requests 10 commits, cancelled drafts 0
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.mjs took 39ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 789ms
+  Running TypeScript ...
+  Finished TypeScript in 1912ms ...
+  Collecting page data using 4 workers ...
+  Generating static pages using 4 workers (0/2) ...
+✓ Generating static pages using 4 workers (2/2) in 128ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+└ ○ /_not-found
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 234ms
+✓ Running next.config.mjs took 36ms
+PASS 4927158 1440 ce2f6db129b2430daf85bd552eb7ece6 WAIT 4
+PASS CN-01 1440 9b60c6c2627a47bbb177372191f3a82a ASK 4
+PASS 5522687 1440 156a1d8643774dba83c7f8fe37afc463 DIRECT 1
+PASS 5587611 1440 656be905717c4031b53a579459e9c534 WAIT 4
+PASS 5598799 1440 865bae4a0b054934aced25bdd57c5021 WAIT 4
+PASS 5625401 1440 da35ca5383a4444bab33cbbb8d56f5db DIRECT 1
+PASS CN-02 1440 cdf9b04cef7a426a855cc06fc5e0a966 DIRECT 1
+PASS 5598799-drill 1440 99e2da93e7264d658d6cad9a03339ffe ASK 4
+PASS 4927158 1280 eacb7cbe2e304b78b8f97e7865b6cdcd WAIT 4
+PASS CN-01 1280 e279761ae9cb480f9f265ea3fa444261 ASK 4
+PASS 5522687 1280 f6ddbf87582a48ba8397ea2f7ff14818 DIRECT 1
+PASS 5587611 1280 069078b7dfb3493c94a9c5355bd65d3e WAIT 4
+PASS 5598799 1280 fb694ea310e14fa2a29d2d3385209c4a WAIT 4
+PASS 5625401 1280 99d3dac3cd9b4100a6d5ebb6b8c5d892 DIRECT 1
+PASS CN-02 1280 9b5c9c5e37a648ac90dabfae4d75b0ea DIRECT 1
+PASS 5598799-drill 1280 a6836e97228b44f5b4556cb2e47958b1 ASK 4
+PASS 4927158 390 197777a99bd046dc8f092af7cc94dde7 WAIT 4
+PASS CN-01 390 268c25f62879427dbe3adde23efe7224 ASK 4
+PASS 5522687 390 77a5a50b23714ede8f2f47e08013e3fa DIRECT 1
+PASS 5587611 390 533c26daca5d4fb6970655bea385c0e8 WAIT 4
+PASS 5598799 390 bf6a097c051543bcbe5d023f74a65f80 WAIT 4
+PASS 5625401 390 ae23047bfaf84455a8ca803c9b334fd4 DIRECT 1
+PASS CN-02 390 db144c7c83024e818429c0e54078f171 DIRECT 1
+PASS 5598799-drill 390 87385c44f3574a1193eb628ebd5e11e9 ASK 4
+BLOCKED online 4927158 ['OPENAI_API_KEY', 'OPENAI_BASE_URL', 'OPENAI_MODEL', 'OPENAI_VISION_MODEL', 'REMOTE_HTTPS_ENDPOINT']
+BLOCKED online CN-01 ['OPENAI_API_KEY', 'OPENAI_BASE_URL', 'OPENAI_MODEL', 'OPENAI_VISION_MODEL', 'REMOTE_HTTPS_ENDPOINT']
+BLOCKED online 5522687 ['OPENAI_API_KEY', 'OPENAI_BASE_URL', 'OPENAI_MODEL', 'OPENAI_VISION_MODEL', 'REMOTE_HTTPS_ENDPOINT']
+BLOCKED online 5587611 ['OPENAI_API_KEY', 'OPENAI_BASE_URL', 'OPENAI_MODEL', 'OPENAI_VISION_MODEL', 'REMOTE_HTTPS_ENDPOINT']
+BLOCKED online 5598799 ['OPENAI_API_KEY', 'OPENAI_BASE_URL', 'OPENAI_MODEL', 'OPENAI_VISION_MODEL', 'REMOTE_HTTPS_ENDPOINT']
+BLOCKED online 5625401 ['OPENAI_API_KEY', 'OPENAI_BASE_URL', 'OPENAI_MODEL', 'OPENAI_VISION_MODEL', 'REMOTE_HTTPS_ENDPOINT']
+BLOCKED online CN-02 ['OPENAI_API_KEY', 'OPENAI_BASE_URL', 'OPENAI_MODEL', 'OPENAI_VISION_MODEL', 'REMOTE_HTTPS_ENDPOINT']
+BLOCKED online 5598799-drill ['OPENAI_API_KEY', 'OPENAI_BASE_URL', 'OPENAI_MODEL', 'OPENAI_VISION_MODEL', 'REMOTE_HTTPS_ENDPOINT']
+{'offline': {'planned': 7, 'executed': 7, 'passed': 7, 'failed': 0, 'degraded': 0, 'blocked': 0, 'pass_rate': 1.0}, 'online': {'planned': 7, 'executed': 0, 'passed': 0, 'failed': 0, 'degraded': 0, 'blocked': 7, 'pass_rate': None}}

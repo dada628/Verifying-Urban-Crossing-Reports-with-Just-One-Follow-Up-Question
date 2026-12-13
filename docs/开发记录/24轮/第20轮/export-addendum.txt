@@ -1,0 +1,158 @@
+$ErrorActionPreference='Stop';$root=(Get-Location).Path;$ex='artifacts/workbench-m1-r20-5c2f9bf';if(Test-Path $ex){throw 'export exists'};git archive -o artifacts/clean-5c2f9bf.zip 5c2f9bf;py -3 -X utf8 -m zipfile -e artifacts/clean-5c2f9bf.zip $ex;foreach($v in @('.venv','backend/.venv')){New-Item -ItemType Junction -Path "$ex/$v" -Target "$root/$v" | Out-Null};Push-Location $ex;try{npm.cmd --prefix frontend ci --offline --no-audit --no-fund;if($LASTEXITCODE){throw "offline npm"};$env:PLAYWRIGHT_NODEJS_PATH=(Get-Command node).Source;backend/.venv/Scripts/python.exe -X utf8 -m scripts.check_r20_conflict;if($LASTEXITCODE){throw 'dates'};.venv/Scripts/python.exe -X utf8 scripts/check_r20.py "$root/docs/开发记录/24轮/第20轮/复验";if($LASTEXITCODE){throw 'checks'};.venv/Scripts/python.exe -X utf8 scripts/verify_replay.py --m5 --mode offline --faults --out "$root/artifacts/r20-clean-final"}finally{Pop-Location}
+
+added 54 packages in 28s
+2026 年 10 月 24 日，我在标注点北侧找到同一路口的同一处过街点，定位是 51.5197896, -0.0890307。 2026 年 10 月 23 日，前述有误，原点仍有同一处过街点。 3 CONFLICT WAIT 4 ['LN']
+PASS duplicate idempotent, 4-3-4, different observation dates, offline
+DRAW {'seed': 20261213, 'pools': [['4927158', '5522687', '5587611', '5598799', '5625401'], ['CN-01', 'CN-02']], 'algorithm': 'Python random.Random(seed), choice in listed order per stratum', 'selected': ['5587611', 'CN-02']}
+PASS 1440 4927158 WAIT 4 sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5 sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e
+PASS 1440 5522687 DIRECT 1 sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0 sha256:3033e7bc1defbab4f47a84f142bd4b3825ee5d2785d773c872ab31cd3e77bd93
+PASS 1440 5587611 WAIT 4 sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9 sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8
+PASS 1440 5598799 WAIT 4 sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113 sha256:4aedeb04b93ce19f4461d2a11fd1a185f4e8415f244afc263980a02cd278f90b
+PASS 1440 5625401 DIRECT 1 sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b sha256:dcfee2bd20c66428cbdda6080daa31030ccaac70b69e03f28bcd09b1e1460633
+PASS 1440 CN-01 ASK 4 sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e sha256:a63db3df66fe0e63e2fad1f47ff621a3c46751b3b654087c05d980da9ebd3301
+PASS 1440 CN-02 DIRECT 1 sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1 sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a
+PASS 1440 5598799-drill ASK 4 sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf sha256:7c8c7cb332294fcc4e033af4a993e4442eee1b055241251a6447d803bb856aee
+NETWORK 1440 {'image_preview': 2, 'remote_tiles_sent': 0, 'commits_cumulative': 12, 'fixture_calls_cumulative': 16, 'network_calls_cumulative': 0}
+PASS 1280 4927158 WAIT 4 sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5 sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e
+PASS 1280 5522687 DIRECT 1 sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0 sha256:3033e7bc1defbab4f47a84f142bd4b3825ee5d2785d773c872ab31cd3e77bd93
+PASS 1280 5587611 WAIT 4 sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9 sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8
+PASS 1280 5598799 WAIT 4 sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113 sha256:4aedeb04b93ce19f4461d2a11fd1a185f4e8415f244afc263980a02cd278f90b
+PASS 1280 5625401 DIRECT 1 sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b sha256:dcfee2bd20c66428cbdda6080daa31030ccaac70b69e03f28bcd09b1e1460633
+PASS 1280 CN-01 ASK 4 sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e sha256:a63db3df66fe0e63e2fad1f47ff621a3c46751b3b654087c05d980da9ebd3301
+PASS 1280 CN-02 DIRECT 1 sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1 sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a
+PASS 1280 5598799-drill ASK 4 sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf sha256:7c8c7cb332294fcc4e033af4a993e4442eee1b055241251a6447d803bb856aee
+NETWORK 1280 {'image_preview': 1, 'remote_tiles_sent': 0, 'commits_cumulative': 21, 'fixture_calls_cumulative': 28, 'network_calls_cumulative': 0}
+PASS 390 4927158 WAIT 4 sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5 sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e
+PASS 390 5522687 DIRECT 1 sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0 sha256:3033e7bc1defbab4f47a84f142bd4b3825ee5d2785d773c872ab31cd3e77bd93
+PASS 390 5587611 WAIT 4 sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9 sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8
+PASS 390 5598799 WAIT 4 sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113 sha256:4aedeb04b93ce19f4461d2a11fd1a185f4e8415f244afc263980a02cd278f90b
+PASS 390 5625401 DIRECT 1 sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b sha256:dcfee2bd20c66428cbdda6080daa31030ccaac70b69e03f28bcd09b1e1460633
+PASS 390 CN-01 ASK 4 sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e sha256:a63db3df66fe0e63e2fad1f47ff621a3c46751b3b654087c05d980da9ebd3301
+PASS 390 CN-02 DIRECT 1 sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1 sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a
+PASS 390 5598799-drill ASK 4 sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf sha256:7c8c7cb332294fcc4e033af4a993e4442eee1b055241251a6447d803bb856aee
+NETWORK 390 {'image_preview': 1, 'remote_tiles_sent': 0, 'commits_cumulative': 30, 'fixture_calls_cumulative': 40, 'network_calls_cumulative': 0}
+PASS 24 distinct runs, 4 sources x 9 fields, 108 downloads, selected fixtures Counter({'T03': 30, 'T01': 24, 'rank': 6, 'T05': 3, 'snapshot': 0, 'gate': 0, 'T04': 0})
+2026 年 10 月 24 日，我在标注点北侧找到同一路口的同一处过街点，定位是 51.5197896, -0.0890307。 2026 年 10 月 23 日，前述有误，原点仍有同一处过街点。 3 CONFLICT WAIT 4 ['LN']
+PASS duplicate idempotent, 4-3-4, different observation dates, offline
+PASS TypeScript matches Pydantic JSON Schema
+{"case": "4927158", "faults": [], "run": "5f18259fba6e4199afec8b6a4816d8b6", "wall_ms": 79, "received": [{"task": "T01", "note": 4927158, "start_ms": 32, "payload_hash": "897f2305b1ae95bfcd008de4ded9d18281a0f364d3f3646cfe93a2f2331eefb4", "end_ms": 32}], "attempts": [{"task": "T01", "start_ms": 6, "end_ms": 10, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.{"case": "5598799", "faults": [], "run": "3dd0f431a9ad40c78eb2ddbd88c4967a", "wall_ms": 47, "received": [{"task": "T01", "note": 5598799, "start_ms": 31, "payload_hash": "d6070f189b87c2bbf82bdcce5b05293aa6b9851474c1caf3ec4f6f59e6d5b45c", "end_ms": 31}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 7, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.{"case": "5598799-drill", "faults": [], "run": "39e84f67e35b472089e81deefd05cb86", "wall_ms": 78, "received": [{"task": "T01", "note": 5598799, "start_ms": 15, "payload_hash": "d6070f189b87c2bbf82bdcce5b05293aa6b9851474c1caf3ec4f6f59e6d5b45c", "end_ms": 15}, {"task": "T02", "note": 5598799, "start_ms": 15, "payload_hash": "78decb1960a9a2feddbd7a70201cc56ef45a340115771b7ce5a7fa920016879a", "end_ms": 15}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 6, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}, {"task": "T02", "start_ms": 17, "end_ms": 19, "remaining_ms": 7985, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "ASK", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.{"case": "CN-01", "faults": [], "run": "2969dc1781b940b4b6b5568e0b4a35c1", "wall_ms": 94, "received": [{"task": "T01", "note": "CN-01", "start_ms": 16, "payload_hash": "f3642320b16f284f8a889a953d48d9d7c8aba13b3ba9772e5efd9fac0e59f80f", "end_ms": 16}, {"task": "T02", "note": "CN-01", "start_ms": 47, "payload_hash": "370b00e52f0f71bf313dbff964355a775b3ad317aaa7b5adda3d1dba2c1bb55c", "end_ms": 47}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 7, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}, {"task": "T02", "start_ms": 14, "end_ms": 38, "remaining_ms": 7984, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "ASK", "fallback": []}
+.{"case": "CN-02", "faults": [], "run": "3e8a95025dcb463488a1e0c2426f9ad0", "wall_ms": 62, "received": [{"task": "T01", "note": "CN-02", "start_ms": 31, "payload_hash": "af6ff3a78b6fe3b5ebbf37fc72a5370563726a50897e9f920942733040e3be11", "end_ms": 31}, {"task": "T05", "note": "CN-02", "start_ms": 31, "payload_hash": "48ad64ca0fd6c1fc89806e87c0359e642eaa78092706accdda62bbbfe784b0a8", "end_ms": 31}], "attempts": [{"task": "T01", "start_ms": 5, "end_ms": 7, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}, {"task": "T05", "start_ms": 15, "end_ms": 20, "remaining_ms": 3000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "DIRECT", "fallback": []}
+.{"case": "5522687", "faults": [], "run": "fe5e0f4d33654568ac6aa6380a1cb050", "wall_ms": 47, "received": [{"task": "T01", "note": 5522687, "start_ms": 16, "payload_hash": "a64f821816c0cfc1557e647cb39d344f3fd24ff195111ffcc9e742598b74fe47", "end_ms": 16}], "attempts": [{"task": "T01", "start_ms": 5, "end_ms": 7, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "DIRECT", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.{"case": "5625401", "faults": [], "run": "a9bf59a09dcf40769e95cadad75f92f0", "wall_ms": 47, "received": [{"task": "T01", "note": 5625401, "start_ms": 15, "payload_hash": "ed102923ac75951f3fddeba9410d1fae44194bb08f5983956c46556a9a607b78", "end_ms": 15}], "attempts": [{"task": "T01", "start_ms": 3, "end_ms": 6, "remaining_ms": 7985, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "DIRECT", "fallback": []}
+.{"case": "5587611", "faults": [], "run": "d1251ac3e78a419b9b2c22b06f4876fd", "wall_ms": 63, "received": [{"task": "T01", "note": 5587611, "start_ms": 16, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 16}], "attempts": [{"task": "T01", "start_ms": 5, "end_ms": 7, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.{"case": "5587611", "faults": ["bad", "bad"], "run": "4194104680d24250be6bfcbf26fb4e9c", "wall_ms": 62, "received": [{"task": "T01", "note": 5587611, "start_ms": 15, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 15}, {"task": "T01", "note": 5587611, "start_ms": 15, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 15}], "attempts": [{"task": "T01", "start_ms": 5, "end_ms": 9, "remaining_ms": 7985, "repair": false, "outcome": "FORMAT_ERROR"}, {"task": "T01", "start_ms": 9, "end_ms": 11, "remaining_ms": 7985, "repair": true, "outcome": "MODEL_INVALID_OUTPUT_EXHAUSTED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_INVALID_OUTPUT_EXHAUSTED"]}
+.{"case": "5587611", "faults": ["close", "close"], "run": "f9838a7d1b714d37977badb3b1c7b5fc", "wall_ms": 47, "received": [{"task": "T01", "note": 5587611, "start_ms": 16, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627"}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 6, "remaining_ms": 7984, "repair": false, "outcome": "MODEL_FAILURE"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_FAILURE"]}
+.{"case": "5587611", "faults": ["foreign", "foreign"], "run": "c670989eaf5140ab96d60d2c277de9d5", "wall_ms": 47, "received": [{"task": "T01", "note": 5587611, "start_ms": 15, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 15}], "attempts": [{"task": "T01", "start_ms": 5, "end_ms": 7, "remaining_ms": 7985, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["CROSS_NOTE_REF"]}
+.{"case": "5587611", "faults": ["future", "future"], "run": "79991bf641c34d6e8f634d514e1fe088", "wall_ms": 62, "received": [{"task": "T01", "note": 5587611, "start_ms": 16, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 16}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 7, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["SEGMENT_NOT_VISIBLE_AT_CUTOFF"]}
+.{"case": "5587611", "faults": ["gain", "gain"], "run": "54112c0fb29c47498754ccf5507f2637", "wall_ms": 47, "received": [{"task": "T01", "note": 5587611, "start_ms": 32, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 32}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 7, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_INVALID_OUTPUT_EXHAUSTED"]}
+.{"case": "5587611", "faults": ["level", "level"], "run": "d4193a83808b417bbacc6d2eb159d882", "wall_ms": 62, "received": [{"task": "T01", "note": 5587611, "start_ms": 15, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 15}], "attempts": [{"task": "T01", "start_ms": 5, "end_ms": 8, "remaining_ms": 7985, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_INVALID_OUTPUT_EXHAUSTED"]}
+.{"case": "5587611", "faults": ["state", "state"], "run": "4f5543dbd0384e2d9275e86e1e4fc4f1", "wall_ms": 78, "received": [{"task": "T01", "note": 5587611, "start_ms": 31, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 31}], "attempts": [{"task": "T01", "start_ms": 5, "end_ms": 24, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["DECISION_FIELD_FORBIDDEN"]}
+.{"case": "CN-01", "faults": ["bad", "ok"], "run": "fa6e7af613cb4fe3900a01d35d616413", "wall_ms": 110, "received": [{"task": "T01", "note": "CN-01", "start_ms": 31, "payload_hash": "f3642320b16f284f8a889a953d48d9d7c8aba13b3ba9772e5efd9fac0e59f80f", "end_ms": 31}, {"task": "T01", "note": "CN-01", "start_ms": 31, "payload_hash": "f3642320b16f284f8a889a953d48d9d7c8aba13b3ba9772e5efd9fac0e59f80f", "end_ms": 31}, {"task": "T02", "note": "CN-01", "start_ms": 63, "payload_hash": "370b00e52f0f71bf313dbff964355a775b3ad317aaa7b5adda3d1dba2c1bb55c", "end_ms": 63}], "attempts": [{"task": "T01", "start_ms": 3, "end_ms": 26, "remaining_ms": 7984, "repair": false, "outcome": "FORMAT_ERROR"}, {"task": "T01", "start_ms": 27, "end_ms": 29, "remaining_ms": 7969, "repair": true, "outcome": "RECEIVED"}, {"task": "T02", "start_ms": 36, "end_ms": 56, "remaining_ms": 7953, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "ASK", "fallback": []}
+.{"case": "CN-01", "faults": ["ok", "bad", "ok"], "run": "f9f3c876e0c64804bc3132e95aac3a85", "wall_ms": 94, "received": [{"task": "T01", "note": "CN-01", "start_ms": 16, "payload_hash": "f3642320b16f284f8a889a953d48d9d7c8aba13b3ba9772e5efd9fac0e59f80f", "end_ms": 16}, {"task": "T02", "note": "CN-01", "start_ms": 32, "payload_hash": "370b00e52f0f71bf313dbff964355a775b3ad317aaa7b5adda3d1dba2c1bb55c", "end_ms": 32}, {"task": "T02", "note": "CN-01", "start_ms": 32, "payload_hash": "370b00e52f0f71bf313dbff964355a775b3ad317aaa7b5adda3d1dba2c1bb55c", "end_ms": 32}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 7, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}, {"task": "T02", "start_ms": 15, "end_ms": 17, "remaining_ms": 7984, "repair": false, "outcome": "FORMAT_ERROR"}, {"task": "T02", "start_ms": 17, "end_ms": 21, "remaining_ms": 7984, "repair": true, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "ASK", "fallback": []}
+.{"case": "CN-01", "faults": [], "run": "6a27b0e064764a6f90c5a6a531ebe72f", "wall_ms": 93, "received": [], "attempts": [], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "ASK", "fallback": ["MODEL_KEY_MISSING"]}
+.{"case": "5587611", "faults": [[8.5, "ok"]], "run": "a92ed1c898824388a3c673a15e2389fd", "wall_ms": 8047, "received": [{"task": "T01", "note": 5587611, "start_ms": 31, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627"}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 7995, "remaining_ms": 7984, "repair": false, "outcome": "MODEL_TIMEOUT"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_TIMEOUT"]}
+.{"case": "5587611", "faults": [[6, "bad"], [3, "ok"]], "run": "4f207ceebd4447018009ebe6ac037397", "wall_ms": 8078, "received": [{"task": "T01", "note": 5587611, "start_ms": 16, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 6016}, {"task": "T01", "note": 5587611, "start_ms": 6031, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627"}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 6008, "remaining_ms": 8000, "repair": false, "outcome": "FORMAT_ERROR"}, {"task": "T01", "start_ms": 6008, "end_ms": 8016, "remaining_ms": 2000, "repair": true, "outcome": "MODEL_TIMEOUT"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_TIMEOUT"]}
+.{"case": "CN-01", "faults": [[5, "ok"], [4, "ok"]], "run": "c4b86f66158346ab82d4e39f1b9cf1db", "wall_ms": 8062, "received": [{"task": "T01", "note": "CN-01", "start_ms": 16, "payload_hash": "f3642320b16f284f8a889a953d48d9d7c8aba13b3ba9772e5efd9fac0e59f80f", "end_ms": 5016}, {"task": "T02", "note": "CN-01", "start_ms": 5031, "payload_hash": "370b00e52f0f71bf313dbff964355a775b3ad317aaa7b5adda3d1dba2c1bb55c"}], "attempts": [{"task": "T01", "start_ms": 3, "end_ms": 5006, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}, {"task": "T02", "start_ms": 5015, "end_ms": 8014, "remaining_ms": 2985, "repair": false, "outcome": "MODEL_TIMEOUT"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_TIMEOUT"]}
+.{"case": "CN-02", "faults": ["ok", [3.6, "ok"]], "run": "7938b9927a584243a5d90281d4918644", "wall_ms": 3078, "received": [{"task": "T01", "note": "CN-02", "start_ms": 32, "payload_hash": "af6ff3a78b6fe3b5ebbf37fc72a5370563726a50897e9f920942733040e3be11", "end_ms": 32}, {"task": "T05", "note": "CN-02", "start_ms": 63, "payload_hash": "48ad64ca0fd6c1fc89806e87c0359e642eaa78092706accdda62bbbfe784b0a8"}], "attempts": [{"task": "T01", "start_ms": 8, "end_ms": 13, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}, {"task": "T05", "start_ms": 29, "end_ms": 3022, "remaining_ms": 3000, "repair": false, "outcome": "MODEL_TIMEOUT"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "DIRECT", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.CANCEL [{'task': 'T01', 'note': 5587611, 'start_ms': 16, 'payload_hash': '5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627', 'end_ms': 516}, {'task': 'T01', 'note': 5522687, 'start_ms': 47, 'payload_hash': 'a64f821816c0cfc1557e647cb39d344f3fd24ff195111ffcc9e742598b74fe47', 'end_ms': 47}] [1, 1, 1, 1, 1, 1, 1, 1]
+..PHOTO_404 ['/p/378778.jpg'] VLM 0
+.COMMIT_RACE [{'task': 'T01', 'note': 5522687, 'start_ms': 16, 'payload_hash': 'a64f821816c0cfc1557e647cb39d344f3fd24ff195111ffcc9e742598b74fe47', 'end_ms': 16}] [0, 0, 0, 0, 0, 0, 0, 0]
+.{"case": "CN-01", "faults": ["bad", "ok", "bad"], "run": "537d943439d74be39698aba57f54886b", "wall_ms": 79, "received": [{"task": "T01", "note": "CN-01", "start_ms": 32, "payload_hash": "f3642320b16f284f8a889a953d48d9d7c8aba13b3ba9772e5efd9fac0e59f80f", "end_ms": 32}, {"task": "T01", "note": "CN-01", "start_ms": 47, "payload_hash": "f3642320b16f284f8a889a953d48d9d7c8aba13b3ba9772e5efd9fac0e59f80f", "end_ms": 47}, {"task": "T02", "note": "CN-01", "start_ms": 47, "payload_hash": "370b00e52f0f71bf313dbff964355a775b3ad317aaa7b5adda3d1dba2c1bb55c", "end_ms": 47}], "attempts": [{"task": "T01", "start_ms": 2, "end_ms": 17, "remaining_ms": 7984, "repair": false, "outcome": "FORMAT_ERROR"}, {"task": "T01", "start_ms": 17, "end_ms": 32, "remaining_ms": 7968, "repair": true, "outcome": "RECEIVED"}, {"task": "T02", "start_ms": 39, "end_ms": 41, "remaining_ms": 7953, "repair": false, "outcome": "MODEL_INVALID_OUTPUT_EXHAUSTED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_INVALID_OUTPUT_EXHAUSTED"]}
+.{"case": "CN-02", "faults": ["ok", "bad", "bad"], "run": "d44295b5286a4676b5cf4e3879c8b736", "wall_ms": 94, "received": [{"task": "T01", "note": "CN-02", "start_ms": 31, "payload_hash": "af6ff3a78b6fe3b5ebbf37fc72a5370563726a50897e9f920942733040e3be11", "end_ms": 31}, {"task": "T05", "note": "CN-02", "start_ms": 63, "payload_hash": "48ad64ca0fd6c1fc89806e87c0359e642eaa78092706accdda62bbbfe784b0a8", "end_ms": 63}, {"task": "T05", "note": "CN-02", "start_ms": 63, "payload_hash": "48ad64ca0fd6c1fc89806e87c0359e642eaa78092706accdda62bbbfe784b0a8", "end_ms": 63}], "attempts": [{"task": "T01", "start_ms": 3, "end_ms": 19, "remaining_ms": 7984, "repair": false, "outcome": "RECEIVED"}, {"task": "T05", "start_ms": 26, "end_ms": 51, "remaining_ms": 3000, "repair": false, "outcome": "FORMAT_ERROR"}, {"task": "T05", "start_ms": 52, "end_ms": 55, "remaining_ms": 2968, "repair": true, "outcome": "MODEL_INVALID_OUTPUT_EXHAUSTED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "DIRECT", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.{"case": "5587611", "faults": [], "run": "8bfc284c05e34684ab5b9baa7231ac68", "wall_ms": 47, "received": [], "attempts": [], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_NOT_CONFIGURED"]}
+..................
+46 passed in 45.32s
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.mjs took 37ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 9.5s
+  Running TypeScript ...
+  Finished TypeScript in 3.6s ...
+  Collecting page data using 4 workers ...
+  Generating static pages using 4 workers (0/2) ...
+✓ Generating static pages using 4 workers (2/2) in 116ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+└ ○ /_not-found
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 305ms
+✓ Running next.config.mjs took 44ms
+PASS F2 zh/en Markdown + JSON local-1440 e68acb1a3bad4041910fa28001f771d1 {'note_id': '5587611', 'cutoff_utc': '2026-10-19T10:30:37Z', 'source_tag': 'OSM_BENCHMARK', 'input_fingerprint': 'sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9', 'draft_fingerprint': 'sha256:e6e92e96ddd96bd2426e7f8a0a348f98e6bcd739a2b61ba74b00115673dfd1f5', 'state': 'WAIT', 'pending_actions': 'L0,LN,T,R', 'total_cost': '4', 'evidence_refs': 'n1,n2a,n2b'}
+PASS local-1440 MODEL_INVALID_OUTPUT_EXHAUSTED keyboard, bilingual projection or offline draft, restored ASK
+PASS F2 zh/en Markdown + JSON local-1280 8e7f23e39e264d5a8b2e2a98c6c75fea {'note_id': '5587611', 'cutoff_utc': '2026-10-19T10:30:37Z', 'source_tag': 'OSM_BENCHMARK', 'input_fingerprint': 'sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9', 'draft_fingerprint': 'sha256:e6e92e96ddd96bd2426e7f8a0a348f98e6bcd739a2b61ba74b00115673dfd1f5', 'state': 'WAIT', 'pending_actions': 'L0,LN,T,R', 'total_cost': '4', 'evidence_refs': 'n1,n2a,n2b'}
+PASS local-1280 MODEL_INVALID_OUTPUT_EXHAUSTED keyboard, bilingual projection or offline draft, restored ASK
+PASS F2 zh/en Markdown + JSON local-390 9cf0ab8f72fc4d6cb28ea9fc5494c824 {'note_id': '5587611', 'cutoff_utc': '2026-10-19T10:30:37Z', 'source_tag': 'OSM_BENCHMARK', 'input_fingerprint': 'sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9', 'draft_fingerprint': 'sha256:e6e92e96ddd96bd2426e7f8a0a348f98e6bcd739a2b61ba74b00115673dfd1f5', 'state': 'WAIT', 'pending_actions': 'L0,LN,T,R', 'total_cost': '4', 'evidence_refs': 'n1,n2a,n2b'}
+PASS local-390 MODEL_INVALID_OUTPUT_EXHAUSTED keyboard, bilingual projection or offline draft, restored ASK
+PASS local 18 HTTP requests 11 commits, cancelled drafts 0
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 272ms
+✓ Running next.config.mjs took 35ms
+PASS missing-1440 MODEL_KEY_MISSING keyboard, bilingual projection or offline draft, restored ASK
+PASS missing-1280 MODEL_KEY_MISSING keyboard, bilingual projection or offline draft, restored ASK
+PASS missing-390 MODEL_KEY_MISSING keyboard, bilingual projection or offline draft, restored ASK
+PASS missing 0 HTTP requests 10 commits, cancelled drafts 0
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.mjs took 36ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 585ms
+  Running TypeScript ...
+  Finished TypeScript in 1864ms ...
+  Collecting page data using 4 workers ...
+  Generating static pages using 4 workers (0/2) ...
+✓ Generating static pages using 4 workers (2/2) in 131ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+└ ○ /_not-found
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 270ms
+✓ Running next.config.mjs took 33ms
+PASS 4927158 1440 f932095e743b46d09f08c82632dd9b36 WAIT 4
+PASS CN-01 1440 6c9bea89f4bd475d9cae74ae1f6fd95f ASK 4
+PASS 5522687 1440 13bce30cf1fe4ba596145c9ab8790571 DIRECT 1
+PASS 5587611 1440 cd40d0db2654404cb7f677fdee6843d5 WAIT 4
+PASS 5598799 1440 a8071f377bc94daab372113da388b29e WAIT 4
+PASS 5625401 1440 21f3219fb7c848e8a89d2957067066b5 DIRECT 1
+PASS CN-02 1440 b47b1f0d9a7f434091e9badf9d627e5c DIRECT 1
+PASS 5598799-drill 1440 80c19e4acee545479a18565bd84fdd63 ASK 4
+PASS 4927158 1280 aa120838b9ae4e75a67d00ee951adedc WAIT 4
+PASS CN-01 1280 d34279acc0ce47388e23be4fedadec80 ASK 4
+PASS 5522687 1280 9d3972bd559f4c9f8b19330f816f40b5 DIRECT 1
+PASS 5587611 1280 106b36c529b243338bb3b6f1e91cab22 WAIT 4
+PASS 5598799 1280 41dbdb103b1546488fcbcb51a604be46 WAIT 4
+PASS 5625401 1280 18078812c6a0447d9360b3998ca54eb0 DIRECT 1
+PASS CN-02 1280 4e57ea7c9f144a5392ac985ec557a561 DIRECT 1
+PASS 5598799-drill 1280 e4c19870e3724fa5a1a0f282f442a93a ASK 4
+PASS 4927158 390 a38b031c4bfe4dd89bcf3fb8e9efbe72 WAIT 4
+PASS CN-01 390 65b925f0e2904f6e8d888aa5ab3d099f ASK 4
+PASS 5522687 390 75a307e762d8489f9b31ad7f3853e362 DIRECT 1
+PASS 5587611 390 bcffb82356184fe78260f90f290f8902 WAIT 4
+PASS 5598799 390 d7c3a2cb965f4b7799faf004d714e9d8 WAIT 4
+PASS 5625401 390 fbf90723d8104faeb4605e627a0f812a DIRECT 1
+PASS CN-02 390 ef0c7f454dec4840b5b97ab4da31f94e DIRECT 1
+PASS 5598799-drill 390 a0f8ad7fbc004df086a290549d4cb90c ASK 4
+{'offline': {'planned': 7, 'executed': 7, 'passed': 7, 'failed': 0, 'degraded': 0, 'blocked': 0, 'pass_rate': 1.0}}
