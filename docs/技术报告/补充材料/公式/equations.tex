@@ -1,0 +1,22 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath}
+\usepackage[a4paper,margin=30mm]{geometry}
+\pagestyle{empty}
+\begin{document}
+% (1) Records visible at cutoff, Section 3.2
+\begin{equation}
+E(n,\tau)=\{e\in W(n)\mid t(e)\leq\tau\}
+\end{equation}
+% (2) Distinct tasks and conditional gain, Section 4.1
+\begin{equation}
+C(A)=\sum_{a\in A}c(a),\qquad g(q,b)=C(A)-C(A(q,b))
+\end{equation}
+% (3) Admission rule, Section 4.2. Require a nonempty I(q).
+\begin{equation}
+G(q)=\min_{b\in I(q)}g(q,b)\geq 1
+\end{equation}
+% (4) Fallback invariant, Section 4.2
+\begin{equation}
+A(q,b)=A,\qquad g(q,b)=0,\qquad \forall b\in F(q)
+\end{equation}
+\end{document}
