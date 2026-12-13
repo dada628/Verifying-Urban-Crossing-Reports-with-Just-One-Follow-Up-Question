@@ -316,6 +316,7 @@ def main():
     modes=["offline","online"] if args.mode=="both" else [args.mode]
     if args.faults:
         require_ports()
+        DEV["run"](DEV["PY"],"-X","utf8","-m","scripts.check_r20_conflict")
         DEV["run"](sys.executable,"-X","utf8","scripts/verify_r19.py","--out",out/"faults")
     if not args.reuse_build and ("offline" in modes or cfg["status"]=="CONFIGURED"):
         require_ports()
