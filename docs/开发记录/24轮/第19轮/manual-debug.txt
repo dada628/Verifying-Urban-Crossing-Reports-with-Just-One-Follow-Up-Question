@@ -1,0 +1,35 @@
+@"
+from backend import main
+from backend.app.model_adapter import ModelAdapter
+from backend.tests.compatible_server import mock
+from backend.app.offline import replay_steps
+import os
+with mock() as s:
+    os.environ.update(s.config)
+    s.faults=['bad','bad']
+    r,v=main.load('5587611')
+    m=ModelAdapter()
+    a={}
+    it=replay_steps(r,audit=a,run_id='manualtest',data_snapshot=v,live_text=True, live_vision=True, live_t02=True)
+    for stage in main.streaming.STAGES[1:]:
+        print(stage)
+        m.begin(stage)
+        p=m.advance(it)
+    main.render(p,p.handoff)
+"@|backend/.venv/Scripts/python.exe -X utf8 -
+T01
+T05
+gate
+rank
+T04
+Traceback (most recent call last):
+  File "<stdin>", line 17, in <module>
+  File "./传智杯数智创新与AI应用挑战赛1\backend\app\t04\__init__.py", line 188, in render
+    task=wording(h,actions,lang,brief,facts,phase,index)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\backend\app\t04\__init__.py", line 112, in wording
+    target=tr(h.target)
+           ^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\backend\app\t04\__init__.py", line 111, in tr
+    raise ValueError("UNAPPROVED_WORDING")
+ValueError: UNAPPROVED_WORDING

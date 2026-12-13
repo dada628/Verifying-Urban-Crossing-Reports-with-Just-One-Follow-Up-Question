@@ -1,0 +1,102 @@
+.venv/Scripts/python.exe -X utf8 scripts/verify_r18.py --out artifacts/pre19 && .venv/Scripts/python.exe -X utf8 scripts/verify_r17.py --width 1280 --out artifacts/pre19-r17
+Using existing workbench
+PASS 4927158-proxy WAIT RESPONDER_CAPABILITY_UNKNOWN first/last ms 44.313 170.583 calls [0, 1, 0, 0, 0, 0]
+PASS CN-01-proxy ASK ELIGIBLE first/last ms 6.053 74.766 calls [0, 1, 0, 0, 1, 0]
+PASS 5522687-proxy DIRECT DIRECT_ACTION_IDENTIFIED first/last ms 7.864 60.028 calls [0, 1, 0, 0, 0, 0]
+PASS 5587611-proxy WAIT HIGH_OBSTRUCTION_RISK first/last ms 6.193 66.414 calls [0, 1, 0, 0, 0, 0]
+PASS 5598799-proxy WAIT RESPONDER_CAPABILITY_UNKNOWN first/last ms 7.288 62.807 calls [0, 1, 0, 0, 0, 0]
+PASS 5625401-proxy DIRECT DIRECT_ACTION_IDENTIFIED first/last ms 9.227 61.54 calls [0, 1, 0, 0, 0, 0]
+PASS CN-02-proxy DIRECT DIRECT_ACTION_IDENTIFIED first/last ms 6.44 68.066 calls [0, 1, 1, 0, 0, 0]
+PASS 5598799-drill-proxy ASK ELIGIBLE first/last ms 7.175 95.67 calls [0, 1, 0, 0, 1, 0]
+PASS 5587611-drill-proxy WAIT HIGH_OBSTRUCTION_RISK first/last ms 6.462 68.171 calls [0, 1, 1, 0, 0, 0]
+PASS 5598799-drill-direct ASK ELIGIBLE first/last ms 16.63 89.211 calls [0, 1, 0, 0, 1, 0]
+PASS TCP reader closed after first id; no audit for 983e447c7f7545a2a652472d79e7f810
+PASS SQLite 7+1, idempotent reconnect, scope boundaries
+PASS 1440 5598799 LOCATED 3 []
+PASS 1440 5598799 WRONG_OBJECT 4 ['priority-fa8e9321f4b44cbdb512513361ed861d']
+PASS 1440 5598799 BOUNDED_NEGATIVE 3 []
+PASS 1440 5598799 CONFLICT 4 ['priority-a2fcd835bbbe4efabe5d061f20787298']
+PASS 1440 5598799 PARTIAL 4 []
+PASS 1440 5598799 WEAK_NEGATIVE 4 []
+PASS 1440 CN-01 LOCATED 3 []
+PASS 1440 CN-01 WRONG_OBJECT 4 ['priority-599dde64f8694665af1e497722acfbf0']
+PASS 1440 CN-01 BOUNDED_NEGATIVE 3 []
+PASS 1440 CN-01 CONFLICT 4 ['priority-0648b2008b734fb7a70fb66a28869881']
+PASS 1440 CN-01 PARTIAL 4 []
+PASS 1440 CN-01 WEAK_NEGATIVE 4 []
+PASS actual SSE parsed at one-byte UTF-8 boundaries
+PASS rejected elapsed_ms
+PASS rejected seq
+PASS rejected run_id
+PASS rejected input_fingerprint
+PASS rejected gain
+PASS rejected missing
+PASS rejected extra
+PASS rejected invalid
+PASS reconnect, cancel and switch
+PASS 12 T03 excluded + workflow final hashes
+PASS 1280 5598799 LOCATED 3 []
+PASS 1280 5598799 WRONG_OBJECT 4 ['priority-ad700009ebf34a6793f53194d0fc98f5']
+PASS 1280 5598799 BOUNDED_NEGATIVE 3 []
+PASS 1280 5598799 CONFLICT 4 ['priority-42fd22dd47f34313aecfe54f503d1d7d']
+PASS 1280 5598799 PARTIAL 4 []
+PASS 1280 5598799 WEAK_NEGATIVE 4 []
+PASS 1280 CN-01 LOCATED 3 []
+PASS 1280 CN-01 WRONG_OBJECT 4 ['priority-7ff516ca142d4f02b8535b79bf1d9171']
+PASS 1280 CN-01 BOUNDED_NEGATIVE 3 []
+PASS 1280 CN-01 CONFLICT 4 ['priority-cad490423eb041809ae8616f3c2a45a8']
+PASS 1280 CN-01 PARTIAL 4 []
+PASS 1280 CN-01 WEAK_NEGATIVE 4 []
+PASS 12 T03 excluded + workflow final hashes
+PASS 390 5598799 LOCATED 3 []
+PASS 390 5598799 WRONG_OBJECT 4 ['priority-ab24f3bd72b741b38a982b5e2d416c62']
+PASS 390 5598799 BOUNDED_NEGATIVE 3 []
+PASS 390 5598799 CONFLICT 4 ['priority-03055c31480945288e7e87d64a201786']
+PASS 390 5598799 PARTIAL 4 []
+PASS 390 5598799 WEAK_NEGATIVE 4 []
+PASS 390 CN-01 LOCATED 3 []
+PASS 390 CN-01 WRONG_OBJECT 4 ['priority-8921e368d3714462952c932617ca2570']
+PASS 390 CN-01 BOUNDED_NEGATIVE 3 []
+PASS 390 CN-01 CONFLICT 4 ['priority-d09d938745634816ad0a8af3ad6daad4']
+PASS 390 CN-01 PARTIAL 4 []
+PASS 390 CN-01 WEAK_NEGATIVE 4 []
+PASS 12 T03 excluded + workflow final hashes
+PASS R18
+(node:5724) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of ./frontend/app/geography.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to ./传智杯数智创新与AI应用挑战赛1\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS 51.4809798 inner 121 vertices max radial error (m) 7.2e-10
+PASS 51.4809798 outer 121 vertices max radial error (m) 1.7e-09
+PASS 51.4809798 east 61 vertices max radial error (m) 1.7e-09
+PASS 51.4809798 eastPin 61 vertices max radial error (m) 7.2e-10
+PASS 51.4809798 quadrant 31 vertices max radial error (m) 1.7e-09
+PASS 31.23456 inner 121 vertices max radial error (m) 6.96e-10
+PASS 31.23456 outer 121 vertices max radial error (m) 8.55e-10
+PASS 31.23456 east 61 vertices max radial error (m) 8.55e-10
+PASS 31.23456 eastPin 61 vertices max radial error (m) 6.96e-10
+PASS 31.23456 quadrant 31 vertices max radial error (m) 8.55e-10
+PASS -67 inner 121 vertices max radial error (m) 2.63e-09
+PASS -67 outer 121 vertices max radial error (m) 1.34e-09
+PASS -67 east 61 vertices max radial error (m) 1.34e-09
+PASS -67 eastPin 61 vertices max radial error (m) 2.63e-09
+PASS -67 quadrant 31 vertices max radial error (m) 1.34e-09
+PASS substitutions rejected 5 boundary classes ['L0', 'L0', 'LN', 'LN', 'LN', None]
+Using existing workbench
+PASS 1280 A scoped DOM/AX/storage/cache keys and 12 responses clean
+KEY .review-entry 首判未锁定 · 进入审阅  Enter
+KEY .seal-actions button:first-child 审阅首判 Space
+KEY .seal-actions button:first-child 锁定首判 Enter
+KEY .disclosure textarea  End
+KEY .seal-actions button:first-child 保存新版本 Space
+KEY .seal-actions button:first-child 锁定首判 Enter
+PASS 1280 relocked scoped DOM/AX/storage/cache keys and 28 responses clean
+KEY .seal-actions button:first-child 揭晓历史 Enter
+KEY .draft .refs a[href="#B-b2"] b2 Enter
+KEY .go-back ↩ 返回草稿 Space
+PASS 1280 Tab Enter Space Shift+Tab edit relock reveal + authorized NE sector and diff + return
+PASS 1280 five scope-bound jumps, B transfer, return focus, edit and bilingual downloads
+PASS 1280 6 anonymous tile attempts blocked before network, SVG then grid
+PASS 1280 4 -> 3 -> 4, priority removed; no second question
+PASS 1280 works, eastern range, three observation refs, visual candidate + keyboard tab switch
+PASS R17 interaction and geometry suite

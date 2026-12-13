@@ -1,0 +1,219 @@
+backend/.venv/Scripts/python.exe -X utf8 -m pytest -q -s backend/tests/test_adapter.py --tb=short
+FFFFFFFFFFFFFFFFFFFFFFCANCEL [{'task': 'T01', 'note': 5587611, 'start_ms': 0, 'payload_hash': '5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627', 'end_ms': 500}, {'task': 'T01', 'note': 5522687, 'start_ms': 31, 'payload_hash': 'a64f821816c0cfc1557e647cb39d344f3fd24ff195111ffcc9e742598b74fe47', 'end_ms': 31}] [1, 1, 1, 1, 1, 1, 1, 1]
+..
+================================== FAILURES ===================================
+_______________________ test_compatible[4927158-WAIT-1] _______________________
+backend\tests\test_adapter.py:64: in test_compatible
+    rows,v,_=exercise(local_db,server,case,[],n,state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\tests\test_adapter.py:32: in exercise
+    print(json.dumps(dict(case=case, faults=faults, run=run, wall_ms=elapsed, received=srv.hits,
+./AppData\Local\Programs\Python\Python312\Lib\json\__init__.py:234: in dumps
+    return cls(
+E   TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'
+_______________________ test_compatible[5598799-WAIT-1] _______________________
+backend\tests\test_adapter.py:64: in test_compatible
+    rows,v,_=exercise(local_db,server,case,[],n,state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\tests\test_adapter.py:32: in exercise
+    print(json.dumps(dict(case=case, faults=faults, run=run, wall_ms=elapsed, received=srv.hits,
+./AppData\Local\Programs\Python\Python312\Lib\json\__init__.py:234: in dumps
+    return cls(
+E   TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'
+____________________ test_compatible[5598799-drill-ASK-2] _____________________
+backend\tests\test_adapter.py:64: in test_compatible
+    rows,v,_=exercise(local_db,server,case,[],n,state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\tests\test_adapter.py:32: in exercise
+    print(json.dumps(dict(case=case, faults=faults, run=run, wall_ms=elapsed, received=srv.hits,
+./AppData\Local\Programs\Python\Python312\Lib\json\__init__.py:234: in dumps
+    return cls(
+E   TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'
+________________________ test_compatible[CN-01-ASK-2] _________________________
+backend\tests\test_adapter.py:64: in test_compatible
+    rows,v,_=exercise(local_db,server,case,[],n,state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\tests\test_adapter.py:32: in exercise
+    print(json.dumps(dict(case=case, faults=faults, run=run, wall_ms=elapsed, received=srv.hits,
+./AppData\Local\Programs\Python\Python312\Lib\json\__init__.py:234: in dumps
+    return cls(
+E   TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'
+_______________________ test_compatible[CN-02-DIRECT-2] _______________________
+backend\tests\test_adapter.py:64: in test_compatible
+    rows,v,_=exercise(local_db,server,case,[],n,state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\tests\test_adapter.py:32: in exercise
+    print(json.dumps(dict(case=case, faults=faults, run=run, wall_ms=elapsed, received=srv.hits,
+./AppData\Local\Programs\Python\Python312\Lib\json\__init__.py:234: in dumps
+    return cls(
+E   TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'
+______________________ test_compatible[5522687-DIRECT-1] ______________________
+backend\tests\test_adapter.py:64: in test_compatible
+    rows,v,_=exercise(local_db,server,case,[],n,state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\tests\test_adapter.py:32: in exercise
+    print(json.dumps(dict(case=case, faults=faults, run=run, wall_ms=elapsed, received=srv.hits,
+./AppData\Local\Programs\Python\Python312\Lib\json\__init__.py:234: in dumps
+    return cls(
+E   TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'
+______________________ test_compatible[5625401-DIRECT-1] ______________________
+backend\tests\test_adapter.py:64: in test_compatible
+    rows,v,_=exercise(local_db,server,case,[],n,state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\tests\test_adapter.py:32: in exercise
+    print(json.dumps(dict(case=case, faults=faults, run=run, wall_ms=elapsed, received=srv.hits,
+./AppData\Local\Programs\Python\Python312\Lib\json\__init__.py:234: in dumps
+    return cls(
+E   TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'
+_______________________ test_compatible[5587611-WAIT-1] _______________________
+backend\tests\test_adapter.py:64: in test_compatible
+    rows,v,_=exercise(local_db,server,case,[],n,state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\tests\test_adapter.py:32: in exercise
+    print(json.dumps(dict(case=case, faults=faults, run=run, wall_ms=elapsed, received=srv.hits,
+./AppData\Local\Programs\Python\Python312\Lib\json\__init__.py:234: in dumps
+    return cls(
+E   TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'
+______________________________ test_manual[bad] _______________________________
+backend\tests\test_adapter.py:77: in test_manual
+    rows,v,_=exercise(local_db,server,"5587611",[fault]*2,2 if bad else 1,"WAIT",
+backend\tests\test_adapter.py:32: in exercise
+    print(json.dumps(dict(case=case, faults=faults, run=run, wall_ms=elapsed, received=srv.hits,
+./AppData\Local\Programs\Python\Python312\Lib\json\__init__.py:234: in dumps
+    return cls(
+E   TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'
+_____________________________ test_manual[close] ______________________________
+backend\tests\test_adapter.py:77: in test_manual
+    rows,v,_=exercise(local_db,server,"5587611",[fault]*2,2 if bad else 1,"WAIT",
+backend\tests\test_adapter.py:32: in exercise
+    print(json.dumps(dict(case=case, faults=faults, run=run, wall_ms=elapsed, received=srv.hits,
+./AppData\Local\Programs\Python\Python312\Lib\json\__init__.py:234: in dumps
+    return cls(
+E   TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'
+____________________________ test_manual[foreign] _____________________________
+backend\tests\test_adapter.py:77: in test_manual
+    rows,v,_=exercise(local_db,server,"5587611",[fault]*2,2 if bad else 1,"WAIT",
+backend\tests\test_adapter.py:32: in exercise
+    print(json.dumps(dict(case=case, faults=faults, run=run, wall_ms=elapsed, received=srv.hits,
+./AppData\Local\Programs\Python\Python312\Lib\json\__init__.py:234: in dumps
+    return cls(
+E   TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'
+_____________________________ test_manual[future] _____________________________
+backend\tests\test_adapter.py:77: in test_manual
+    rows,v,_=exercise(local_db,server,"5587611",[fault]*2,2 if bad else 1,"WAIT",
+backend\tests\test_adapter.py:32: in exercise
+    print(json.dumps(dict(case=case, faults=faults, run=run, wall_ms=elapsed, received=srv.hits,
+./AppData\Local\Programs\Python\Python312\Lib\json\__init__.py:234: in dumps
+    return cls(
+E   TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'
+______________________________ test_manual[gain] ______________________________
+backend\tests\test_adapter.py:77: in test_manual
+    rows,v,_=exercise(local_db,server,"5587611",[fault]*2,2 if bad else 1,"WAIT",
+backend\tests\test_adapter.py:32: in exercise
+    print(json.dumps(dict(case=case, faults=faults, run=run, wall_ms=elapsed, received=srv.hits,
+./AppData\Local\Programs\Python\Python312\Lib\json\__init__.py:234: in dumps
+    return cls(
+E   TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'
+_____________________________ test_manual[level] ______________________________
+backend\tests\test_adapter.py:77: in test_manual
+    rows,v,_=exercise(local_db,server,"5587611",[fault]*2,2 if bad else 1,"WAIT",
+backend\tests\test_adapter.py:32: in exercise
+    print(json.dumps(dict(case=case, faults=faults, run=run, wall_ms=elapsed, received=srv.hits,
+./AppData\Local\Programs\Python\Python312\Lib\json\__init__.py:234: in dumps
+    return cls(
+E   TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'
+_____________________________ test_manual[state] ______________________________
+backend\tests\test_adapter.py:77: in test_manual
+    rows,v,_=exercise(local_db,server,"5587611",[fault]*2,2 if bad else 1,"WAIT",
+backend\tests\test_adapter.py:32: in exercise
+    print(json.dumps(dict(case=case, faults=faults, run=run, wall_ms=elapsed, received=srv.hits,
+./AppData\Local\Programs\Python\Python312\Lib\json\__init__.py:234: in dumps
+    return cls(
+E   TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'
+____________________________ test_repair[faults0] _____________________________
+backend\tests\test_adapter.py:87: in test_repair
+    rows,v,_=exercise(local_db,server,"CN-01",faults,3,"ASK")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\tests\test_adapter.py:32: in exercise
+    print(json.dumps(dict(case=case, faults=faults, run=run, wall_ms=elapsed, received=srv.hits,
+./AppData\Local\Programs\Python\Python312\Lib\json\__init__.py:234: in dumps
+    return cls(
+E   TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'
+____________________________ test_repair[faults1] _____________________________
+backend\tests\test_adapter.py:87: in test_repair
+    rows,v,_=exercise(local_db,server,"CN-01",faults,3,"ASK")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\tests\test_adapter.py:32: in exercise
+    print(json.dumps(dict(case=case, faults=faults, run=run, wall_ms=elapsed, received=srv.hits,
+./AppData\Local\Programs\Python\Python312\Lib\json\__init__.py:234: in dumps
+    return cls(
+E   TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'
+_________________________________ test_no_key _________________________________
+backend\tests\test_adapter.py:95: in test_no_key
+    rows,v,_=exercise(local_db,server,"CN-01",[],0,"ASK","MODEL_KEY_MISSING")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\tests\test_adapter.py:32: in exercise
+    print(json.dumps(dict(case=case, faults=faults, run=run, wall_ms=elapsed, received=srv.hits,
+./AppData\Local\Programs\Python\Python312\Lib\json\__init__.py:234: in dumps
+    return cls(
+E   TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'
+______________ test_wall[5587611-faults0-1-WAIT-MODEL_TIMEOUT-8] ______________
+backend\tests\test_adapter.py:105: in test_wall
+    rows,v,ms=exercise(local_db,server,case,faults,n,state,code)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\tests\test_adapter.py:32: in exercise
+    print(json.dumps(dict(case=case, faults=faults, run=run, wall_ms=elapsed, received=srv.hits,
+./AppData\Local\Programs\Python\Python312\Lib\json\__init__.py:234: in dumps
+    return cls(
+E   TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'
+______________ test_wall[5587611-faults1-2-WAIT-MODEL_TIMEOUT-8] ______________
+backend\tests\test_adapter.py:105: in test_wall
+    rows,v,ms=exercise(local_db,server,case,faults,n,state,code)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\tests\test_adapter.py:32: in exercise
+    print(json.dumps(dict(case=case, faults=faults, run=run, wall_ms=elapsed, received=srv.hits,
+./AppData\Local\Programs\Python\Python312\Lib\json\__init__.py:234: in dumps
+    return cls(
+E   TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'
+_______________ test_wall[CN-01-faults2-2-WAIT-MODEL_TIMEOUT-8] _______________
+backend\tests\test_adapter.py:105: in test_wall
+    rows,v,ms=exercise(local_db,server,case,faults,n,state,code)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\tests\test_adapter.py:32: in exercise
+    print(json.dumps(dict(case=case, faults=faults, run=run, wall_ms=elapsed, received=srv.hits,
+./AppData\Local\Programs\Python\Python312\Lib\json\__init__.py:234: in dumps
+    return cls(
+E   TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'
+________ test_wall[CN-02-faults3-2-DIRECT-VISUAL_DEGRADED_TEXT_ONLY-3] ________
+backend\tests\test_adapter.py:105: in test_wall
+    rows,v,ms=exercise(local_db,server,case,faults,n,state,code)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\tests\test_adapter.py:32: in exercise
+    print(json.dumps(dict(case=case, faults=faults, run=run, wall_ms=elapsed, received=srv.hits,
+./AppData\Local\Programs\Python\Python312\Lib\json\__init__.py:234: in dumps
+    return cls(
+E   TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'
+=========================== short test summary info ===========================
+FAILED backend/tests/test_adapter.py::test_compatible[4927158-WAIT-1] - TypeE...
+FAILED backend/tests/test_adapter.py::test_compatible[5598799-WAIT-1] - TypeE...
+FAILED backend/tests/test_adapter.py::test_compatible[5598799-drill-ASK-2] - ...
+FAILED backend/tests/test_adapter.py::test_compatible[CN-01-ASK-2] - TypeErro...
+FAILED backend/tests/test_adapter.py::test_compatible[CN-02-DIRECT-2] - TypeE...
+FAILED backend/tests/test_adapter.py::test_compatible[5522687-DIRECT-1] - Typ...
+FAILED backend/tests/test_adapter.py::test_compatible[5625401-DIRECT-1] - Typ...
+FAILED backend/tests/test_adapter.py::test_compatible[5587611-WAIT-1] - TypeE...
+FAILED backend/tests/test_adapter.py::test_manual[bad] - TypeError: JSONEncod...
+FAILED backend/tests/test_adapter.py::test_manual[close] - TypeError: JSONEnc...
+FAILED backend/tests/test_adapter.py::test_manual[foreign] - TypeError: JSONE...
+FAILED backend/tests/test_adapter.py::test_manual[future] - TypeError: JSONEn...
+FAILED backend/tests/test_adapter.py::test_manual[gain] - TypeError: JSONEnco...
+FAILED backend/tests/test_adapter.py::test_manual[level] - TypeError: JSONEnc...
+FAILED backend/tests/test_adapter.py::test_manual[state] - TypeError: JSONEnc...
+FAILED backend/tests/test_adapter.py::test_repair[faults0] - TypeError: JSONE...
+FAILED backend/tests/test_adapter.py::test_repair[faults1] - TypeError: JSONE...
+FAILED backend/tests/test_adapter.py::test_no_key - TypeError: JSONEncoder.__...
+FAILED backend/tests/test_adapter.py::test_wall[5587611-faults0-1-WAIT-MODEL_TIMEOUT-8]
+FAILED backend/tests/test_adapter.py::test_wall[5587611-faults1-2-WAIT-MODEL_TIMEOUT-8]
+FAILED backend/tests/test_adapter.py::test_wall[CN-01-faults2-2-WAIT-MODEL_TIMEOUT-8]
+FAILED backend/tests/test_adapter.py::test_wall[CN-02-faults3-2-DIRECT-VISUAL_DEGRADED_TEXT_ONLY-3]
+22 failed, 2 passed in 37.01s

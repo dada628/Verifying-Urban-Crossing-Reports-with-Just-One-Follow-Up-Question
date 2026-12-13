@@ -1,0 +1,5 @@
+backend/.venv/Scripts/python.exe -X utf8 -m pytest -q -s backend/tests/test_adapter.py --tb=short -k "manual and bad or during_commit"
+{"case": "5587611", "faults": ["bad", "bad"], "run": "dc866c0c649f4b8594f4ccc58c109758", "wall_ms": 62, "received": [{"task": "T01", "note": 5587611, "start_ms": 31, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 31}, {"task": "T01", "note": 5587611, "start_ms": 31, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 31}], "attempts": [{"task": "T01", "start_ms": 6, "end_ms": 8, "remaining_ms": 7985, "repair": false, "outcome": "FORMAT_ERROR"}, {"task": "T01", "start_ms": 8, "end_ms": 10, "remaining_ms": 7985, "repair": true, "outcome": "MODEL_INVALID_OUTPUT_EXHAUSTED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_INVALID_OUTPUT_EXHAUSTED"]}
+.COMMIT_RACE [{'task': 'T01', 'note': 5522687, 'start_ms': 16, 'payload_hash': 'a64f821816c0cfc1557e647cb39d344f3fd24ff195111ffcc9e742598b74fe47', 'end_ms': 16}] [0, 0, 0, 0, 0, 0, 0, 0]
+.
+2 passed, 27 deselected in 1.68s

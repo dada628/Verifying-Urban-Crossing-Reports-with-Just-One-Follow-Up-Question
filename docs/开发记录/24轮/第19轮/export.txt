@@ -1,0 +1,8 @@
+$ErrorActionPreference='Stop';$root=(Get-Location).Path;$ex='artifacts/workbench-m1-r19-4586545';if(Test-Path $ex){throw 'export exists'};git archive -o artifacts/clean-4586545.zip 4586545;py -3 -X utf8 -m zipfile -e artifacts/clean-4586545.zip $ex;foreach($v in @('.venv','backend/.venv')){New-Item -ItemType Junction -Path "$ex/$v" -Target "$root/$v" | Out-Null};Push-Location $ex;try{npm.cmd --prefix frontend ci --offline --no-audit --no-fund;if($LASTEXITCODE){throw "offline npm"};backend/.venv/Scripts/python.exe -m scripts.sync_contracts --check && npm.cmd --prefix frontend run typecheck}finally{Pop-Location}
+
+added 54 packages in 30s
+PASS TypeScript matches Pydantic JSON Schema
+
+> typecheck
+> tsc --noEmit
+

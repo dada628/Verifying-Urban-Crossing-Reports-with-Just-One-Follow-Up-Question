@@ -1,0 +1,2 @@
+Push-Location artifacts/workbench-m1-r19-f5d9545;try {.venv/Scripts/python.exe -X utf8 scripts/verify_r19.py --out artifacts/r19-final} finally {Pop-Location}
+Port 8000 busy. Stop local workbench before isolated replay.

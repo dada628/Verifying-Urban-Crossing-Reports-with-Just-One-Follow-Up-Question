@@ -1,0 +1,366 @@
+for($i=0;$i -lt 140;$i++){if(Select-String -Path docs/开发记录/24轮/第19轮/ex-final-run2.txt -Pattern 'PASS missing 0 HTTP|Traceback|^FAILED ' -Quiet){break}; Start-Sleep -Seconds 2};Start-Sleep -Seconds 2;$ErrorActionPreference='Stop';$env:PLAYWRIGHT_NODEJS_PATH=(Get-Command node).Source;Push-Location artifacts/workbench-m1-r19-f5d9545;try {
+@"
+import sys,subprocess,concurrent.futures, time
+from pathlib import Path
+sys.path.insert(0, "scripts")
+from verify_r17 import local_server, ROOT
+assert ROOT.name.startswith('workbench-m1-') and not (ROOT/'.git').exists()
+def run(i,extra=()):
+    cmd=[sys.executable,"-X","utf8","scripts/browser_"+i+".py",*extra]
+    print("RUN",cmd)
+    subprocess.run(cmd,check=True)
+with local_server():
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+        list(pool.map(run,["r05","r06","r09","r10","r11","r12","r13","r14","r15","r16"]))
+    for i in ("m1","r07","r08"):
+        run(i,["--export",str(ROOT)])
+print("PASS R04-R16 including physical faults")
+"@ | .venv/Scripts/python.exe -X utf8 -
+} finally {Pop-Location}
+Using existing workbench
+RUN ['./传智杯数智创新与AI应用挑战赛1\\artifacts\\workbench-m1-r19-f5d9545\\.venv\\Scripts\\python.exe', '-X', 'utf8', 'scripts/browser_r05.py']
+RUN ['./传智杯数智创新与AI应用挑战赛1\\artifacts\\workbench-m1-r19-f5d9545\\.venv\\Scripts\\python.exe', '-X', 'utf8', 'scripts/browser_r06.py']
+RUN ['./传智杯数智创新与AI应用挑战赛1\\artifacts\\workbench-m1-r19-f5d9545\\.venv\\Scripts\\python.exe', '-X', 'utf8', 'scripts/browser_r09.py']
+Chromium 131.0.6778.33
+Chromium 131.0.6778.33
+Chromium 131.0.6778.33
+PASS shell 12 responses; no later evidence markers or case prefetch
+Traceback (most recent call last):
+  File "./AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 1344, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "./AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 1336, in request
+Traceback (most recent call last):
+  File "./AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 1344, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "./AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 1336, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "./AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 1382, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "./AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 1331, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "./AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 1091, in _send_output
+    self.send(msg)
+  File "./AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 1035, in send
+    self.connect()
+  File "./AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 1001, in connect
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./AppData\Local\Programs\Python\Python312\Lib\socket.py", line 865, in create_connection
+    raise exceptions[0]
+  File "./AppData\Local\Programs\Python\Python312\Lib\socket.py", line 850, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\scripts\browser_r06.py", line 77, in <module>
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "./AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 1382, in _send_request
+    run(parser.parse_args().shots)
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\scripts\browser_r06.py", line 26, in run
+    payload = get(f"/{key}/handoff")
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\scripts\browser_m1.py", line 17, in get
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "./AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 1331, in endheaders
+    with urlopen(URL + "api/cases" + route, timeout=8) as result:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 515, in open
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "./AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 1091, in _send_output
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "./AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 532, in _open
+    self.send(msg)
+    result = self._call_chain(self.handle_open, protocol, protocol +
+    File "./AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 1035, in send
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "./AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 1373, in http_open
+    self.connect()
+  File "./AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 1001, in connect
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 1347, in do_open
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./AppData\Local\Programs\Python\Python312\Lib\socket.py", line 865, in create_connection
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>
+    raise exceptions[0]
+  File "./AppData\Local\Programs\Python\Python312\Lib\socket.py", line 850, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\scripts\browser_r09.py", line 111, in <module>
+    run(parser.parse_args().shots)
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\scripts\browser_r09.py", line 41, in run
+    view = get("/"+key+"/handoff")
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\scripts\browser_m1.py", line 17, in get
+    with urlopen(URL + "api/cases" + route, timeout=8) as result:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "./AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "./AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 1373, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 1347, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>
+RUN ['./传智杯数智创新与AI应用挑战赛1\\artifacts\\workbench-m1-r19-f5d9545\\.venv\\Scripts\\python.exe', '-X', 'utf8', 'scripts/browser_r10.py']
+RUN ['./传智杯数智创新与AI应用挑战赛1\\artifacts\\workbench-m1-r19-f5d9545\\.venv\\Scripts\\python.exe', '-X', 'utf8', 'scripts/browser_r11.py']
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\scripts\browser_r10.py", line 94, in <module>
+    run(parser.parse_args().shots)
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\scripts\browser_r10.py", line 19, in run
+    page.goto(URL,wait_until="networkidle")
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 9006, in goto
+    self._sync(
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_page.py", line 551, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 145, in goto
+    await self._channel.send("goto", locals_to_params(locals()))
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3000/
+Call log:
+  - navigating to "http://127.0.0.1:3000/", waiting until "networkidle"
+
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\scripts\browser_r11.py", line 112, in <module>
+    run(parser.parse_args().shots)
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\scripts\browser_r11.py", line 18, in run
+    page.goto(URL,wait_until="networkidle")
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 9006, in goto
+    self._sync(
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_page.py", line 551, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 145, in goto
+    await self._channel.send("goto", locals_to_params(locals()))
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3000/
+Call log:
+  - navigating to "http://127.0.0.1:3000/", waiting until "networkidle"
+
+RUN ['./传智杯数智创新与AI应用挑战赛1\\artifacts\\workbench-m1-r19-f5d9545\\.venv\\Scripts\\python.exe', '-X', 'utf8', 'scripts/browser_r12.py']
+RUN ['./传智杯数智创新与AI应用挑战赛1\\artifacts\\workbench-m1-r19-f5d9545\\.venv\\Scripts\\python.exe', '-X', 'utf8', 'scripts/browser_r13.py']
+Chromium 131.0.6778.33
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\scripts\browser_r12.py", line 63, in <module>
+    run(parser.parse_args().shots)
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\scripts\browser_r12.py", line 10, in run
+    regress(shots)
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\scripts\browser_r11.py", line 18, in run
+    page.goto(URL,wait_until="networkidle")
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 9006, in goto
+    self._sync(
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_page.py", line 551, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 145, in goto
+    await self._channel.send("goto", locals_to_params(locals()))
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3000/
+Call log:
+  - navigating to "http://127.0.0.1:3000/", waiting until "networkidle"
+
+RUN ['./传智杯数智创新与AI应用挑战赛1\\artifacts\\workbench-m1-r19-f5d9545\\.venv\\Scripts\\python.exe', '-X', 'utf8', 'scripts/browser_r14.py']
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\scripts\browser_r13.py", line 124, in <module>
+    run(parser.parse_args().shots)
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\scripts\browser_r13.py", line 24, in run
+    page.goto(URL,wait_until="networkidle")
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 9006, in goto
+    self._sync(
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_page.py", line 551, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 145, in goto
+    await self._channel.send("goto", locals_to_params(locals()))
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3000/
+Call log:
+  - navigating to "http://127.0.0.1:3000/", waiting until "networkidle"
+
+RUN ['./传智杯数智创新与AI应用挑战赛1\\artifacts\\workbench-m1-r19-f5d9545\\.venv\\Scripts\\python.exe', '-X', 'utf8', 'scripts/browser_r15.py']
+Chromium 131.0.6778.33
+Chromium 131.0.6778.33
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\scripts\browser_r14.py", line 136, in <module>
+    run(parser.parse_args().shots)
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\scripts\browser_r14.py", line 48, in run
+    start()
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\scripts\browser_r14.py", line 29, in start
+    p.goto(URL,wait_until="networkidle")
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 9006, in goto
+    self._sync(
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_page.py", line 551, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 145, in goto
+    await self._channel.send("goto", locals_to_params(locals()))
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3000/
+Call log:
+  - navigating to "http://127.0.0.1:3000/", waiting until "networkidle"
+
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\scripts\browser_r15.py", line 147, in <module>
+    run(parser.parse_args().shots)
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\scripts\browser_r15.py", line 32, in run
+    p.goto(URL,wait_until="networkidle")
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 9006, in goto
+    self._sync(
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_page.py", line 551, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 145, in goto
+    await self._channel.send("goto", locals_to_params(locals()))
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3000/
+Call log:
+  - navigating to "http://127.0.0.1:3000/", waiting until "networkidle"
+
+RUN ['./传智杯数智创新与AI应用挑战赛1\\artifacts\\workbench-m1-r19-f5d9545\\.venv\\Scripts\\python.exe', '-X', 'utf8', 'scripts/browser_r16.py']
+Chromium 131.0.6778.33
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\scripts\browser_r16.py", line 141, in <module>
+    run(ap.parse_args().shots)
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\scripts\browser_r16.py", line 22, in run
+    p.goto(URL,wait_until="networkidle")
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 9006, in goto
+    self._sync(
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_page.py", line 551, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 145, in goto
+    await self._channel.send("goto", locals_to_params(locals()))
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3000/
+Call log:
+  - navigating to "http://127.0.0.1:3000/", waiting until "networkidle"
+
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\scripts\browser_r05.py", line 36, in run
+    a, b = select(n)
+           ^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\scripts\browser_r05.py", line 31, in select
+    page.expect_response(f"**/api/cases/{note}/handoff") as dr:
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 85, in __exit__
+    self._event.value
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 59, in value
+    raise exception
+playwright._impl._errors.TimeoutError: Timeout 30000ms exceeded while waiting for event "response"
+=========================== logs ===========================
+waiting for response **/api/cases/CN-01/handoff
+============================================================
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\scripts\browser_r05.py", line 90, in <module>
+    run(parser.parse_args().shots)
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\scripts\browser_r05.py", line 13, in run
+    with sync_playwright() as pw:
+         ^^^^^^^^^^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\sync_api\_context_manager.py", line 90, in __exit__
+    self._connection.stop_sync()
+  File "./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r19-f5d9545\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 286, in stop_sync
+    self._loop.run_until_complete(self._transport.wait_until_stopped())
+  File "./AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 663, in run_until_complete
+    self._check_running()
+  File "./AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 622, in _check_running
+    raise RuntimeError('This event loop is already running')
+RuntimeError: This event loop is already running
+sys:1: RuntimeWarning: coroutine 'PipeTransport.wait_until_stopped' was never awaited
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+  File "./AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "./AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "./AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "./AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<stdin>", line 9, in run
+  File "./AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['./传智杯数智创新与AI应用挑战赛1\\artifacts\\workbench-m1-r19-f5d9545\\.venv\\Scripts\\python.exe', '-X', 'utf8', 'scripts/browser_r05.py']' returned non-zero exit status 1.

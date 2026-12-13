@@ -1,0 +1,15 @@
+while (Get-NetTCPConnection -State Listen -LocalPort 3000 -ErrorAction SilentlyContinue) {Start-Sleep -Seconds 2};.venv/Scripts/python.exe -X utf8 scripts/verify_r19.py --ui-only --reuse-build --out artifacts/r19-ui1
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 247ms
+✓ Running next.config.mjs took 33ms
+PASS local-1440 MODEL_INVALID_OUTPUT_EXHAUSTED keyboard, bilingual projection or offline draft, restored ASK
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\verify_r19.py", line 149, in <module>
+    run(args.out.resolve(),args.ui_only,args.reuse_build)
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\verify_r19.py", line 117, in run
+    exercise(browser,out,mode,width)
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\verify_r19.py", line 87, in exercise
+    video.path().replace(out/f"{name}.webm")
+TypeError: replace expected at least 2 arguments, got 1

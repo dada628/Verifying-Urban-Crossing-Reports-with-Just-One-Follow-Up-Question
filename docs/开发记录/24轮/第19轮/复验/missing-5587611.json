@@ -1,0 +1,541 @@
+{
+  "events": [
+    {
+      "actions": [],
+      "adapter": "missing_key",
+      "attempts": [],
+      "case_id": "5587611",
+      "cutoff_utc": null,
+      "draft_fingerprint": null,
+      "elapsed_ms": 0.0,
+      "evidence_refs": [],
+      "fallback": null,
+      "fixture_calls": 0,
+      "input_fingerprint": null,
+      "network_calls": 0,
+      "ranking": null,
+      "reason": "START",
+      "run_id": "53f0226b922a4b4aa0d6a11253ba7f53",
+      "seq": 1,
+      "source": null,
+      "stage": "snapshot",
+      "status": "started",
+      "terminal": false
+    },
+    {
+      "actions": [],
+      "adapter": "missing_key",
+      "attempts": [],
+      "case_id": "5587611",
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "draft_fingerprint": null,
+      "elapsed_ms": 4.123,
+      "evidence_refs": [],
+      "fallback": "MODEL_KEY_MISSING",
+      "fixture_calls": 0,
+      "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "network_calls": 0,
+      "ranking": null,
+      "reason": "FROZEN",
+      "run_id": "53f0226b922a4b4aa0d6a11253ba7f53",
+      "seq": 2,
+      "source": "OSM_BENCHMARK",
+      "stage": "snapshot",
+      "status": "completed",
+      "terminal": false
+    },
+    {
+      "actions": [],
+      "adapter": "missing_key",
+      "attempts": [],
+      "case_id": "5587611",
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "draft_fingerprint": null,
+      "elapsed_ms": 0.0,
+      "evidence_refs": [],
+      "fallback": null,
+      "fixture_calls": 0,
+      "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "network_calls": 0,
+      "ranking": null,
+      "reason": "START",
+      "run_id": "53f0226b922a4b4aa0d6a11253ba7f53",
+      "seq": 3,
+      "source": "OSM_BENCHMARK",
+      "stage": "T01",
+      "status": "started",
+      "terminal": false
+    },
+    {
+      "actions": [],
+      "adapter": "missing_key",
+      "attempts": [],
+      "case_id": "5587611",
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "draft_fingerprint": null,
+      "elapsed_ms": 7.159,
+      "evidence_refs": [
+        "n1",
+        "n2a",
+        "n2b"
+      ],
+      "fallback": null,
+      "fixture_calls": 1,
+      "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "network_calls": 0,
+      "ranking": null,
+      "reason": "VERBATIM",
+      "run_id": "53f0226b922a4b4aa0d6a11253ba7f53",
+      "seq": 4,
+      "source": "OSM_BENCHMARK",
+      "stage": "T01",
+      "status": "completed",
+      "terminal": false
+    },
+    {
+      "actions": [],
+      "adapter": "missing_key",
+      "attempts": [],
+      "case_id": "5587611",
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "draft_fingerprint": null,
+      "elapsed_ms": 0.0,
+      "evidence_refs": [],
+      "fallback": null,
+      "fixture_calls": 0,
+      "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "network_calls": 0,
+      "ranking": null,
+      "reason": "START",
+      "run_id": "53f0226b922a4b4aa0d6a11253ba7f53",
+      "seq": 5,
+      "source": "OSM_BENCHMARK",
+      "stage": "T05",
+      "status": "started",
+      "terminal": false
+    },
+    {
+      "actions": [],
+      "adapter": "missing_key",
+      "attempts": [],
+      "case_id": "5587611",
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "draft_fingerprint": null,
+      "elapsed_ms": 7.871,
+      "evidence_refs": [],
+      "fallback": "VISUAL_DEGRADED_TEXT_ONLY",
+      "fixture_calls": 0,
+      "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "network_calls": 0,
+      "ranking": null,
+      "reason": "NO_CACHED_IMAGE",
+      "run_id": "53f0226b922a4b4aa0d6a11253ba7f53",
+      "seq": 6,
+      "source": "OSM_BENCHMARK",
+      "stage": "T05",
+      "status": "blocked",
+      "terminal": false
+    },
+    {
+      "actions": [],
+      "adapter": "missing_key",
+      "attempts": [],
+      "case_id": "5587611",
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "draft_fingerprint": null,
+      "elapsed_ms": 0.0,
+      "evidence_refs": [],
+      "fallback": null,
+      "fixture_calls": 0,
+      "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "network_calls": 0,
+      "ranking": null,
+      "reason": "START",
+      "run_id": "53f0226b922a4b4aa0d6a11253ba7f53",
+      "seq": 7,
+      "source": "OSM_BENCHMARK",
+      "stage": "gate",
+      "status": "started",
+      "terminal": false
+    },
+    {
+      "actions": [],
+      "adapter": "missing_key",
+      "attempts": [],
+      "case_id": "5587611",
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "draft_fingerprint": null,
+      "elapsed_ms": 1.056,
+      "evidence_refs": [
+        "n1",
+        "n2a",
+        "n2b"
+      ],
+      "fallback": null,
+      "fixture_calls": 0,
+      "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "network_calls": 0,
+      "ranking": null,
+      "reason": "HIGH_OBSTRUCTION_RISK",
+      "run_id": "53f0226b922a4b4aa0d6a11253ba7f53",
+      "seq": 8,
+      "source": "OSM_BENCHMARK",
+      "stage": "gate",
+      "status": "blocked",
+      "terminal": false
+    },
+    {
+      "actions": [],
+      "adapter": "missing_key",
+      "attempts": [],
+      "case_id": "5587611",
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "draft_fingerprint": null,
+      "elapsed_ms": 0.0,
+      "evidence_refs": [],
+      "fallback": null,
+      "fixture_calls": 0,
+      "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "network_calls": 0,
+      "ranking": null,
+      "reason": "START",
+      "run_id": "53f0226b922a4b4aa0d6a11253ba7f53",
+      "seq": 9,
+      "source": "OSM_BENCHMARK",
+      "stage": "rank",
+      "status": "started",
+      "terminal": false
+    },
+    {
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "adapter": "missing_key",
+      "attempts": [],
+      "case_id": "5587611",
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "draft_fingerprint": null,
+      "elapsed_ms": 4.326,
+      "evidence_refs": [],
+      "fallback": null,
+      "fixture_calls": 0,
+      "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "network_calls": 0,
+      "ranking": null,
+      "reason": "HIGH_OBSTRUCTION_RISK",
+      "run_id": "53f0226b922a4b4aa0d6a11253ba7f53",
+      "seq": 10,
+      "source": "OSM_BENCHMARK",
+      "stage": "rank",
+      "status": "skipped",
+      "terminal": false
+    },
+    {
+      "actions": [],
+      "adapter": "missing_key",
+      "attempts": [],
+      "case_id": "5587611",
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "draft_fingerprint": null,
+      "elapsed_ms": 0.0,
+      "evidence_refs": [],
+      "fallback": null,
+      "fixture_calls": 0,
+      "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "network_calls": 0,
+      "ranking": null,
+      "reason": "START",
+      "run_id": "53f0226b922a4b4aa0d6a11253ba7f53",
+      "seq": 11,
+      "source": "OSM_BENCHMARK",
+      "stage": "T04",
+      "status": "started",
+      "terminal": false
+    },
+    {
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "adapter": "missing_key",
+      "attempts": [],
+      "case_id": "5587611",
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "draft_fingerprint": "sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8",
+      "elapsed_ms": 10.363,
+      "evidence_refs": [
+        "n1",
+        "n2a",
+        "n2b"
+      ],
+      "fallback": null,
+      "fixture_calls": 0,
+      "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "network_calls": 0,
+      "ranking": null,
+      "reason": "WAIT",
+      "run_id": "53f0226b922a4b4aa0d6a11253ba7f53",
+      "seq": 12,
+      "source": "OSM_BENCHMARK",
+      "stage": "T04",
+      "status": "completed",
+      "terminal": true
+    }
+  ],
+  "view": {
+    "cache_key": "sha256:6ed58ed4aa8e73dfae4035b5994937a7491cd4f20e3302f0b41218066ffc3da9",
+    "draft_fingerprint": "sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8",
+    "extraction": {
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "note_id": 5587611,
+      "observations": [
+        {
+          "id": "o1",
+          "kind": "REPORTED_ABSENCE",
+          "refs": [
+            {
+              "quote": "Crossing does not exist",
+              "segment_id": "n1"
+            }
+          ],
+          "source_level": "REPORTER_CLAIM",
+          "summary": "报告者称原标注点位未见到过街点"
+        },
+        {
+          "id": "o2",
+          "kind": "WORKS_CLUE",
+          "refs": [
+            {
+              "quote": "scaffolding over the pavement on the south side",
+              "segment_id": "n2a"
+            }
+          ],
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提及施工或可见性线索"
+        },
+        {
+          "id": "o3",
+          "kind": "WORKS_CLUE",
+          "refs": [
+            {
+              "quote": "I can't see any markings",
+              "segment_id": "n2b"
+            }
+          ],
+          "source_level": "REPORTER_CLAIM",
+          "summary": "原文提及施工或可见性线索"
+        }
+      ],
+      "obstruction_hint": true,
+      "scope": "CROSSING",
+      "unknowns": [
+        "nearby_identity",
+        "site_visibility",
+        "duration",
+        "construction_status",
+        "attachment_content",
+        "existence"
+      ]
+    },
+    "handoff": {
+      "assignee_role": "可到场的 OSM 编辑者",
+      "completion_checks": [
+        "逐处留可回查位置、观察日期、设施状态和施工可见性"
+      ],
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "evidence": [
+        "n1",
+        "n2a",
+        "n2b"
+      ],
+      "next_actions": [
+        "核对原标注点 5 米以内的设施位置与可见状态",
+        "沿相邻可达路段查找同一设施及临时过街位置，记录查找范围（大于 5 米且不超过 30 米）",
+        "从安全位置核对脚手架、施工围挡，记录视线覆盖与盲区，约定复核条件",
+        "对照历史记录，复核原图是否误录、变化是否持续，施工未结束时保留复查安排"
+      ],
+      "note_id": 5587611,
+      "question": null,
+      "reason_codes": [
+        "HIGH_OBSTRUCTION_RISK"
+      ],
+      "reopen_when": "收到可核验的地点、对象及观察时间后复核",
+      "state": "WAIT",
+      "target": "原标注位置与南侧人行道",
+      "unknowns": [
+        "施工期限",
+        "过街设施是否仍在使用"
+      ],
+      "visual_evidence": []
+    },
+    "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+    "mode": "offline_replay",
+    "plan": {
+      "config_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "direct_refs": [],
+      "gate": "OBSTRUCTION",
+      "high_obstruction_risk": true,
+      "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "lines": [
+        {
+          "action": "L0",
+          "cost": 1
+        },
+        {
+          "action": "LN",
+          "cost": 1
+        },
+        {
+          "action": "T",
+          "cost": 1
+        },
+        {
+          "action": "R",
+          "cost": 1
+        }
+      ],
+      "note_id": 5587611,
+      "ranking": {
+        "action_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+        "asked_count": 0,
+        "candidate_hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "catalog_sha256": "sha256:09cee1247c00ce0d9ad729f0d44e6da8a0354394e0b5cf566f918afd3fc0e040",
+        "config_sha256": "sha256:5bdef2ec0c0840cb664bb8d317f0ffd1938b346378dc415c42a52d68e1923180",
+        "cutoff_utc": "2026-10-19T10:30:37Z",
+        "diagnostic": [],
+        "full_actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "gate": "HIGH_OBSTRUCTION_RISK",
+        "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+        "matrix_version": "matrix-1.0",
+        "note_id": 5587611,
+        "order": [],
+        "reason": "HIGH_OBSTRUCTION_RISK",
+        "rule_version": "single-question-1.0",
+        "scores": [],
+        "source_tag": "OSM_BENCHMARK",
+        "state": "WAIT",
+        "total_cost": 4,
+        "winner": null
+      },
+      "reason": "HIGH_OBSTRUCTION_RISK",
+      "risks": [
+        {
+          "cue_id": null,
+          "observation_id": "o2",
+          "reason": "SCAFFOLD",
+          "segment_id": "n2a"
+        },
+        {
+          "cue_id": null,
+          "observation_id": "o3",
+          "reason": "SIGHT_BLOCKED",
+          "segment_id": "n2b"
+        }
+      ],
+      "rule_version": "crossing-rule-1.1",
+      "state": "WAIT",
+      "support_refs": [
+        "o1",
+        "o2",
+        "o3"
+      ],
+      "total_cost": 4
+    },
+    "proof": {
+      "attempts": 1,
+      "distance_m": 0.011,
+      "error": null,
+      "field": null,
+      "links": [
+        {
+          "observation_id": "o1",
+          "quote": "Crossing does not exist",
+          "segment_id": "n1",
+          "visible_at_utc": "2026-10-18T15:25:20Z"
+        },
+        {
+          "observation_id": "o2",
+          "quote": "scaffolding over the pavement on the south side",
+          "segment_id": "n2a",
+          "visible_at_utc": "2026-10-19T10:30:37Z"
+        },
+        {
+          "observation_id": "o3",
+          "quote": "I can't see any markings",
+          "segment_id": "n2b",
+          "visible_at_utc": "2026-10-19T10:30:37Z"
+        }
+      ],
+      "manual": false,
+      "pending_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "support_refs": [
+        "o1",
+        "o2",
+        "o3"
+      ],
+      "visual_support_refs": []
+    },
+    "sheets": null,
+    "source_tag": "OSM_BENCHMARK",
+    "t02": {
+      "candidates": [],
+      "catalog_hash": "sha256:09cee1247c00ce0d9ad729f0d44e6da8a0354394e0b5cf566f918afd3fc0e040",
+      "checks": [],
+      "fixture_calls": 0,
+      "gate": {
+        "asked_count": 0,
+        "cutoff_utc": "2026-10-19T10:30:37Z",
+        "declared": {
+          "observation_capability": "unknown"
+        },
+        "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+        "note_id": 5587611,
+        "proof": null,
+        "radius_m": 30,
+        "reason": "HIGH_OBSTRUCTION_RISK",
+        "remaining": 1,
+        "sector": "around",
+        "source_tag": "OSM_BENCHMARK",
+        "verified": false,
+        "window_start": "2026-10-18T15:25:20Z"
+      },
+      "mode": "offline_replay",
+      "network_calls": 0,
+      "output_hash": null,
+      "prompt_hash": null,
+      "prompt_version": "t02-1.0",
+      "replies": 0,
+      "sent": 0
+    },
+    "vision": {
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "image_sha256": null,
+      "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "mode": "offline_replay",
+      "note_id": 5587611,
+      "origin": "PUBLIC_LINK",
+      "output": null,
+      "reason": "NO_CACHED_IMAGE",
+      "source_tag": "OSM_BENCHMARK",
+      "status": "unavailable",
+      "visible_at_utc": "2026-10-18T15:25:20Z",
+      "visual_obstruction_signal": false
+    }
+  }
+}

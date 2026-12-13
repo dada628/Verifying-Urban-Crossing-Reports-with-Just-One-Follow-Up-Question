@@ -1,0 +1,56 @@
+@"
+from pathlib import Path
+import json,re,ast
+from collections import Counter
+root=Path("docs/开发记录/24轮/第19轮")
+def collect(f):
+    lines=(root/f).read_text("utf-8-sig").splitlines()
+    rows=[json.loads(l.lstrip(".")) for l in lines if l.lstrip(".").startswith('{"case":')]
+    extra=[ast.literal_eval(l[l.index("["):l.rindex("] [")+1]) for l in lines if l.lstrip(".").startswith(("CANCEL ","COMMIT_RACE "))]
+    totals=Counter(a["task"] for r in rows for a in r["received"])
+    normal=Counter(a["task"] for r in rows[:8] for a in r["received"])
+    totals.update(a["task"] for group in extra for a in group)
+    repairs=Counter(a["task"] for r in rows for a in r["attempts"] if a["repair"])
+    assert len(rows)==25 and len(extra)==2
+    print(f,len(rows),totals,normal,repairs)
+    for r in rows:
+        if r["wall_ms"]>2000 or r["faults"]==["bad","bad"]:
+            print(r["case"], r["wall_ms"],[(a["start_ms"],a["end_ms"],a["remaining_ms"],a["outcome"]) for a in r["attempts"]])
+    return rows,extra
+rows,extra=collect("ex-final-run3.txt")
+print("browser",Counter(r["task"] for r in json.loads((root/"复验/local-receiver.json").read_text())))
+evidence=root/"复验"
+for md in evidence.glob("*confirmed.md"):
+    text=md.read_text("utf8")
+    assert all(x in text for x in ["#5587611","WAIT","成本 4","n1","n2a","n2b","脚手架","南侧","2026-10-19T10:30:37Z"])
+    assert "唯一补问" not in text
+for mode in ("local","missing"):
+    doc=json.loads((evidence/(mode+"-5587611.json")).read_text("utf8"))
+    es,v=doc["events"],doc["view"]
+    assert [e["seq"] for e in es]==list(range(1,13))
+    assert len(set(e["run_id"] for e in es))==1
+    assert v["handoff"]["evidence"]==["n1","n2a","n2b"] and not v["handoff"]["question"]
+    assert [l["action"] for l in v["plan"]["lines"]]==["L0","LN","T","R"]
+    assert sum(e["network_calls"] for e in es)==(2 if mode=="local" else 0)
+    print(mode,v["handoff"]["state"],v["plan"]["total_cost"],es[0]["run_id"])
+(root/"调用对账.json").write_text(json.dumps(dict(receipts=rows,cancel_and_commit_race=extra),ensure_ascii=False,indent=2),"utf8")
+patterns=[b"Authorization:",b"Bearer ",b"Set-Cookie:",b"Cookie:",b"sk-"+b"proj-",b"data:image/png;base64,",b'"role":"system"',b'"reasoning_content":']
+files=list(evidence.iterdir())+list(root.glob("*.txt"))+[root/"调用对账.json"]
+for f in files:
+    if f.name=="checks.txt":continue
+    data=f.read_bytes()
+    assert not any(p.lower() in data.lower() for p in patterns),f
+print("PASS literal payload markers and header scan",len(files)-1)
+print("PASS source, action set, budget, bilingual handoff, Markdown, SSE, physical request totals")
+"@ | .venv/Scripts/python.exe -X utf8 -
+ex-final-run3.txt 25 Counter({'T01': 30, 'T02': 7, 'T05': 4}) Counter({'T01': 8, 'T02': 2, 'T05': 1}) Counter({'T01': 4, 'T02': 1, 'T05': 1})
+5587611 47 [(4, 6, 7984, 'FORMAT_ERROR'), (6, 8, 7984, 'MODEL_INVALID_OUTPUT_EXHAUSTED')]
+5587611 8047 [(5, 8002, 7984, 'MODEL_TIMEOUT')]
+5587611 8047 [(5, 6008, 7984, 'FORMAT_ERROR'), (6008, 8002, 1984, 'MODEL_TIMEOUT')]
+CN-01 8062 [(3, 5006, 7985, 'RECEIVED'), (5014, 8018, 2985, 'MODEL_TIMEOUT')]
+CN-02 3062 [(3, 7, 8000, 'RECEIVED'), (14, 3014, 2984, 'MODEL_TIMEOUT')]
+browser Counter({'T01': 15, 'T02': 3})
+local WAIT 4 cd8b1dbdd8bb46ce853429e2cda3c43b
+missing WAIT 4 53f0226b922a4b4aa0d6a11253ba7f53
+PASS literal payload markers and header scan 56
+PASS source, action set, budget, bilingual handoff, Markdown, SSE, physical request totals

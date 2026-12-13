@@ -1,0 +1,24 @@
+@"
+from backend import main
+from backend.app.model_adapter import ModelAdapter
+from backend.tests.compatible_server import mock
+from backend.app.offline import replay_steps
+import os
+with mock() as s:
+    os.environ.update(s.config)
+    s.faults=['bad','bad']
+    r,v=main.load('5587611')
+    m=ModelAdapter()
+    a={}
+    it=replay_steps(r,audit=a,run_id='manualtest',data_snapshot=v,live_text=True, live_vision=True, live_t02=True)
+    for stage in main.streaming.STAGES[1:]:
+        print(stage)
+        m.begin(stage)
+        p=m.advance(it)
+    main.render(p,p.handoff)
+"@|backend/.venv/Scripts/python.exe -X utf8 -
+T01
+T05
+gate
+rank
+T04

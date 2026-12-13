@@ -1,0 +1,6 @@
+backend/.venv/Scripts/python.exe -m scripts.sync_contracts --check && npm.cmd --prefix frontend run typecheck
+PASS TypeScript matches Pydantic JSON Schema
+
+> typecheck
+> tsc --noEmit
+

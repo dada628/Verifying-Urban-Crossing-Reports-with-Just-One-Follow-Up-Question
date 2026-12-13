@@ -1,0 +1,39 @@
+.venv/Scripts/python.exe -X utf8 scripts/verify_r19.py --ui-only --out artifacts/r19-ui3
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.mjs took 55ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 704ms
+  Running TypeScript ...
+  Finished TypeScript in 3.4s ...
+  Collecting page data using 4 workers ...
+  Generating static pages using 4 workers (0/2) ...
+✓ Generating static pages using 4 workers (2/2) in 151ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+└ ○ /_not-found
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 270ms
+✓ Running next.config.mjs took 33ms
+PASS local-1440 MODEL_INVALID_OUTPUT_EXHAUSTED keyboard, bilingual projection or offline draft, restored ASK
+PASS local-1280 MODEL_INVALID_OUTPUT_EXHAUSTED keyboard, bilingual projection or offline draft, restored ASK
+PASS local-390 MODEL_INVALID_OUTPUT_EXHAUSTED keyboard, bilingual projection or offline draft, restored ASK
+PASS local 18 HTTP requests 11 commits, cancelled drafts 0
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 287ms
+✓ Running next.config.mjs took 39ms
+PASS missing-1440 MODEL_KEY_MISSING keyboard, bilingual projection or offline draft, restored ASK
+PASS missing-1280 MODEL_KEY_MISSING keyboard, bilingual projection or offline draft, restored ASK
+PASS missing-390 MODEL_KEY_MISSING keyboard, bilingual projection or offline draft, restored ASK
+PASS missing 0 HTTP requests 10 commits, cancelled drafts 0

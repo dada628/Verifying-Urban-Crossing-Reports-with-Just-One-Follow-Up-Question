@@ -1,0 +1,9 @@
+backend/.venv/Scripts/python.exe -m scripts.sync_contracts --check && npm.cmd --prefix frontend run typecheck
+PASS TypeScript matches Pydantic JSON Schema
+
+> typecheck
+> tsc --noEmit
+
+app/read.ts(35,7): error TS18048: 'r.fixture_calls' is possibly 'undefined'.
+app/read.ts(35,34): error TS2345: Argument of type 'number | undefined' is not assignable to parameter of type 'number'.
+  Type 'undefined' is not assignable to type 'number'.

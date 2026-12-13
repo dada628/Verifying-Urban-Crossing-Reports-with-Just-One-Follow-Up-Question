@@ -1,0 +1,129 @@
+backend/.venv/Scripts/python.exe -X utf8 -m pytest -q -s backend/tests/test_adapter.py --tb=short
+{"case": "4927158", "faults": [], "run": "97bea1e780f84e1e9c3bee02b0670b0b", "wall_ms": 63, "received": [{"task": "T01", "note": 4927158, "start_ms": 31, "payload_hash": "897f2305b1ae95bfcd008de4ded9d18281a0f364d3f3646cfe93a2f2331eefb4", "end_ms": 31}], "attempts": [{"task": "T01", "start_ms": 16, "end_ms": 16, "remaining_ms": 7984, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.{"case": "5598799", "faults": [], "run": "79c7cab8a07645efb65aa87a0b78fd84", "wall_ms": 63, "received": [{"task": "T01", "note": 5598799, "start_ms": 16, "payload_hash": "d6070f189b87c2bbf82bdcce5b05293aa6b9851474c1caf3ec4f6f59e6d5b45c", "end_ms": 16}], "attempts": [{"task": "T01", "start_ms": 0, "end_ms": 0, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.{"case": "5598799-drill", "faults": [], "run": "daa797e92315419cb4d9653819436fa6", "wall_ms": 78, "received": [{"task": "T01", "note": 5598799, "start_ms": 15, "payload_hash": "d6070f189b87c2bbf82bdcce5b05293aa6b9851474c1caf3ec4f6f59e6d5b45c", "end_ms": 15}, {"task": "T02", "note": 5598799, "start_ms": 31, "payload_hash": "78decb1960a9a2feddbd7a70201cc56ef45a340115771b7ce5a7fa920016879a", "end_ms": 31}], "attempts": [{"task": "T01", "start_ms": 0, "end_ms": 0, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}, {"task": "T02", "start_ms": 16, "end_ms": 16, "remaining_ms": 7984, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "ASK", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.{"case": "CN-01", "faults": [], "run": "9a9afe57fa85462990abb38b980413f9", "wall_ms": 78, "received": [{"task": "T01", "note": "CN-01", "start_ms": 15, "payload_hash": "f3642320b16f284f8a889a953d48d9d7c8aba13b3ba9772e5efd9fac0e59f80f", "end_ms": 15}, {"task": "T02", "note": "CN-01", "start_ms": 31, "payload_hash": "370b00e52f0f71bf313dbff964355a775b3ad317aaa7b5adda3d1dba2c1bb55c", "end_ms": 31}], "attempts": [{"task": "T01", "start_ms": 0, "end_ms": 0, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}, {"task": "T02", "start_ms": 0, "end_ms": 16, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "ASK", "fallback": []}
+.{"case": "CN-02", "faults": [], "run": "73b76f5f4dfe4eed9fccd7f1129abb9c", "wall_ms": 110, "received": [{"task": "T01", "note": "CN-02", "start_ms": 47, "payload_hash": "af6ff3a78b6fe3b5ebbf37fc72a5370563726a50897e9f920942733040e3be11", "end_ms": 47}, {"task": "T05", "note": "CN-02", "start_ms": 78, "payload_hash": "48ad64ca0fd6c1fc89806e87c0359e642eaa78092706accdda62bbbfe784b0a8", "end_ms": 78}], "attempts": [{"task": "T01", "start_ms": 0, "end_ms": 32, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}, {"task": "T05", "start_ms": 32, "end_ms": 63, "remaining_ms": 3000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "DIRECT", "fallback": []}
+.{"case": "5522687", "faults": [], "run": "06835e8a66314a7a834c3d1ed3cf2f76", "wall_ms": 62, "received": [{"task": "T01", "note": 5522687, "start_ms": 15, "payload_hash": "a64f821816c0cfc1557e647cb39d344f3fd24ff195111ffcc9e742598b74fe47", "end_ms": 15}], "attempts": [{"task": "T01", "start_ms": 0, "end_ms": 0, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "DIRECT", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.{"case": "5625401", "faults": [], "run": "823cc86f2fa74e768616d114ce07d44e", "wall_ms": 47, "received": [{"task": "T01", "note": 5625401, "start_ms": 16, "payload_hash": "ed102923ac75951f3fddeba9410d1fae44194bb08f5983956c46556a9a607b78", "end_ms": 16}], "attempts": [{"task": "T01", "start_ms": 0, "end_ms": 0, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "DIRECT", "fallback": []}
+.{"case": "5587611", "faults": [], "run": "ba2fef9434524dd8864f2f5fed1534fc", "wall_ms": 63, "received": [{"task": "T01", "note": 5587611, "start_ms": 16, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 16}], "attempts": [{"task": "T01", "start_ms": 0, "end_ms": 0, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.{"case": "5587611", "faults": ["bad", "bad"], "run": "a5e9783e73c24d34a4384b92e3b5954c", "wall_ms": 47, "received": [{"task": "T01", "note": 5587611, "start_ms": 16, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 16}, {"task": "T01", "note": 5587611, "start_ms": 16, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 16}], "attempts": [{"task": "T01", "start_ms": 16, "end_ms": 16, "remaining_ms": 7984, "repair": false, "outcome": "FORMAT_ERROR"}, {"task": "T01", "start_ms": 16, "end_ms": 16, "remaining_ms": 7984, "repair": true, "outcome": "MODEL_INVALID_OUTPUT_EXHAUSTED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]], "terminal": "ASSESSMENT_FAILED", "fallback": ["MODEL_INVALID_OUTPUT_EXHAUSTED"]}
+F{"case": "5587611", "faults": ["close", "close"], "run": "7e2957ee03934cc29e9ab99bd498ffaa", "wall_ms": 31, "received": [{"task": "T01", "note": 5587611, "start_ms": 15, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627"}], "attempts": [{"task": "T01", "start_ms": 15, "end_ms": 15, "remaining_ms": 7985, "repair": false, "outcome": "MODEL_FAILURE"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]], "terminal": "ASSESSMENT_FAILED", "fallback": ["MODEL_FAILURE"]}
+F{"case": "5587611", "faults": ["foreign", "foreign"], "run": "8a0663777fc94b1a85406c1f0af59ec9", "wall_ms": 31, "received": [{"task": "T01", "note": 5587611, "start_ms": 15, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 15}], "attempts": [{"task": "T01", "start_ms": 0, "end_ms": 15, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]], "terminal": "ASSESSMENT_FAILED", "fallback": ["CROSS_NOTE_REF"]}
+F{"case": "5587611", "faults": ["future", "future"], "run": "44d5dafdea4a43c8a1c4dadcd81f8e65", "wall_ms": 47, "received": [{"task": "T01", "note": 5587611, "start_ms": 16, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 16}], "attempts": [{"task": "T01", "start_ms": 0, "end_ms": 0, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]], "terminal": "ASSESSMENT_FAILED", "fallback": ["SEGMENT_NOT_VISIBLE_AT_CUTOFF"]}
+F{"case": "5587611", "faults": ["gain", "gain"], "run": "879d70a74e2c48d0b292d5020dfe570d", "wall_ms": 31, "received": [{"task": "T01", "note": 5587611, "start_ms": 16, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 16}], "attempts": [{"task": "T01", "start_ms": 0, "end_ms": 0, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]], "terminal": "ASSESSMENT_FAILED", "fallback": ["MODEL_INVALID_OUTPUT_EXHAUSTED"]}
+F{"case": "5587611", "faults": ["level", "level"], "run": "b30c963671764dbb809fda91fce4343a", "wall_ms": 31, "received": [{"task": "T01", "note": 5587611, "start_ms": 31, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 31}], "attempts": [{"task": "T01", "start_ms": 0, "end_ms": 15, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]], "terminal": "ASSESSMENT_FAILED", "fallback": ["MODEL_INVALID_OUTPUT_EXHAUSTED"]}
+F{"case": "5587611", "faults": ["state", "state"], "run": "673c2696f4e04fa5bd4464ee331bd392", "wall_ms": 32, "received": [{"task": "T01", "note": 5587611, "start_ms": 16, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 16}], "attempts": [{"task": "T01", "start_ms": 0, "end_ms": 0, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]], "terminal": "ASSESSMENT_FAILED", "fallback": ["DECISION_FIELD_FORBIDDEN"]}
+F{"case": "CN-01", "faults": ["bad", "ok"], "run": "56ce8248499e40acab0f47f4f50f3c3a", "wall_ms": 78, "received": [{"task": "T01", "note": "CN-01", "start_ms": 31, "payload_hash": "f3642320b16f284f8a889a953d48d9d7c8aba13b3ba9772e5efd9fac0e59f80f", "end_ms": 31}, {"task": "T01", "note": "CN-01", "start_ms": 31, "payload_hash": "f3642320b16f284f8a889a953d48d9d7c8aba13b3ba9772e5efd9fac0e59f80f", "end_ms": 31}, {"task": "T02", "note": "CN-01", "start_ms": 47, "payload_hash": "370b00e52f0f71bf313dbff964355a775b3ad317aaa7b5adda3d1dba2c1bb55c", "end_ms": 47}], "attempts": [{"task": "T01", "start_ms": 0, "end_ms": 15, "remaining_ms": 8000, "repair": false, "outcome": "FORMAT_ERROR"}, {"task": "T01", "start_ms": 15, "end_ms": 15, "remaining_ms": 7985, "repair": true, "outcome": "RECEIVED"}, {"task": "T02", "start_ms": 15, "end_ms": 31, "remaining_ms": 7985, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "ASK", "fallback": []}
+.{"case": "CN-01", "faults": ["ok", "bad", "ok"], "run": "bec090921236456292670b2138e9f20a", "wall_ms": 94, "received": [{"task": "T01", "note": "CN-01", "start_ms": 15, "payload_hash": "f3642320b16f284f8a889a953d48d9d7c8aba13b3ba9772e5efd9fac0e59f80f", "end_ms": 15}, {"task": "T02", "note": "CN-01", "start_ms": 62, "payload_hash": "370b00e52f0f71bf313dbff964355a775b3ad317aaa7b5adda3d1dba2c1bb55c", "end_ms": 62}, {"task": "T02", "note": "CN-01", "start_ms": 62, "payload_hash": "370b00e52f0f71bf313dbff964355a775b3ad317aaa7b5adda3d1dba2c1bb55c", "end_ms": 62}], "attempts": [{"task": "T01", "start_ms": 0, "end_ms": 0, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}, {"task": "T02", "start_ms": 16, "end_ms": 47, "remaining_ms": 7984, "repair": false, "outcome": "FORMAT_ERROR"}, {"task": "T02", "start_ms": 47, "end_ms": 47, "remaining_ms": 7953, "repair": true, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "ASK", "fallback": []}
+.{"case": "CN-01", "faults": [], "run": "da291591e357423cb8df88add8554040", "wall_ms": 63, "received": [], "attempts": [], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "ASK", "fallback": ["MODEL_KEY_MISSING", "MODEL_KEY_MISSING", "MODEL_KEY_MISSING", "MODEL_KEY_MISSING", "MODEL_KEY_MISSING", "MODEL_KEY_MISSING", "MODEL_KEY_MISSING", "MODEL_KEY_MISSING", "MODEL_KEY_MISSING", "MODEL_KEY_MISSING", "MODEL_KEY_MISSING", "MODEL_KEY_MISSING"]}
+.{"case": "5587611", "faults": [[8.5, "ok"]], "run": "3037044c5d2c46ef8505951a624e88e1", "wall_ms": 8047, "received": [{"task": "T01", "note": 5587611, "start_ms": 15, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627"}], "attempts": [{"task": "T01", "start_ms": 0, "end_ms": 8016, "remaining_ms": 8000, "repair": false, "outcome": "MODEL_TIMEOUT"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]], "terminal": "ASSESSMENT_FAILED", "fallback": ["MODEL_TIMEOUT"]}
+F{"case": "5587611", "faults": [[6, "bad"], [3, "ok"]], "run": "79d59cca4aff4100a0f5e4cb18615f2a", "wall_ms": 8047, "received": [{"task": "T01", "note": 5587611, "start_ms": 15, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 6015}, {"task": "T01", "note": 5587611, "start_ms": 6031, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627"}], "attempts": [{"task": "T01", "start_ms": 0, "end_ms": 6000, "remaining_ms": 8000, "repair": false, "outcome": "FORMAT_ERROR"}, {"task": "T01", "start_ms": 6000, "end_ms": 8016, "remaining_ms": 2000, "repair": true, "outcome": "MODEL_TIMEOUT"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]], "terminal": "ASSESSMENT_FAILED", "fallback": ["MODEL_TIMEOUT"]}
+F{"case": "CN-01", "faults": [[5, "ok"], [4, "ok"]], "run": "f8774dde10aa4474ae53c0105ceabfe2", "wall_ms": 8062, "received": [{"task": "T01", "note": "CN-01", "start_ms": 16, "payload_hash": "f3642320b16f284f8a889a953d48d9d7c8aba13b3ba9772e5efd9fac0e59f80f", "end_ms": 5016}, {"task": "T02", "note": "CN-01", "start_ms": 5032, "payload_hash": "370b00e52f0f71bf313dbff964355a775b3ad317aaa7b5adda3d1dba2c1bb55c"}], "attempts": [{"task": "T01", "start_ms": 0, "end_ms": 5000, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}, {"task": "T02", "start_ms": 5016, "end_ms": 8016, "remaining_ms": 2984, "repair": false, "outcome": "MODEL_TIMEOUT"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_TIMEOUT"]}
+.{"case": "CN-02", "faults": ["ok", [3.6, "ok"]], "run": "e47a12472ccc491fb964ef2035e74f3f", "wall_ms": 3063, "received": [{"task": "T01", "note": "CN-02", "start_ms": 15, "payload_hash": "af6ff3a78b6fe3b5ebbf37fc72a5370563726a50897e9f920942733040e3be11", "end_ms": 15}, {"task": "T05", "note": "CN-02", "start_ms": 31, "payload_hash": "48ad64ca0fd6c1fc89806e87c0359e642eaa78092706accdda62bbbfe784b0a8"}], "attempts": [{"task": "T01", "start_ms": 0, "end_ms": 0, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}, {"task": "T05", "start_ms": 16, "end_ms": 3016, "remaining_ms": 3000, "repair": false, "outcome": "MODEL_TIMEOUT"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "DIRECT", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.CANCEL [{'task': 'T01', 'note': 5587611, 'start_ms': 0, 'payload_hash': '5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627', 'end_ms': 500}, {'task': 'T01', 'note': 5522687, 'start_ms': 31, 'payload_hash': 'a64f821816c0cfc1557e647cb39d344f3fd24ff195111ffcc9e742598b74fe47', 'end_ms': 31}] [1, 1, 1, 1, 1, 1, 1, 1]
+..
+================================== FAILURES ===================================
+______________________________ test_manual[bad] _______________________________
+backend\tests\test_adapter.py:77: in test_manual
+    rows,v,_=exercise(local_db,server,"5587611",[fault]*2,2 if bad else 1,"WAIT",
+backend\tests\test_adapter.py:35: in exercise
+    assert rows[-1].reason == state, [(e.stage,e.reason) for e in rows]
+E   AssertionError: [('snapshot', 'START'), ('snapshot', 'FROZEN'), ('T01', 'START'), ('T01', 'MANUAL_TEXT'), ('T05', 'START'), ('T05', 'TEXT_REJECTED'), ...]
+E   assert 'ASSESSMENT_FAILED' == 'WAIT'
+E     
+E     - WAIT
+E     + ASSESSMENT_FAILED
+_____________________________ test_manual[close] ______________________________
+backend\tests\test_adapter.py:77: in test_manual
+    rows,v,_=exercise(local_db,server,"5587611",[fault]*2,2 if bad else 1,"WAIT",
+backend\tests\test_adapter.py:35: in exercise
+    assert rows[-1].reason == state, [(e.stage,e.reason) for e in rows]
+E   AssertionError: [('snapshot', 'START'), ('snapshot', 'FROZEN'), ('T01', 'START'), ('T01', 'MANUAL_TEXT'), ('T05', 'START'), ('T05', 'TEXT_REJECTED'), ...]
+E   assert 'ASSESSMENT_FAILED' == 'WAIT'
+E     
+E     - WAIT
+E     + ASSESSMENT_FAILED
+____________________________ test_manual[foreign] _____________________________
+backend\tests\test_adapter.py:77: in test_manual
+    rows,v,_=exercise(local_db,server,"5587611",[fault]*2,2 if bad else 1,"WAIT",
+backend\tests\test_adapter.py:35: in exercise
+    assert rows[-1].reason == state, [(e.stage,e.reason) for e in rows]
+E   AssertionError: [('snapshot', 'START'), ('snapshot', 'FROZEN'), ('T01', 'START'), ('T01', 'MANUAL_TEXT'), ('T05', 'START'), ('T05', 'TEXT_REJECTED'), ...]
+E   assert 'ASSESSMENT_FAILED' == 'WAIT'
+E     
+E     - WAIT
+E     + ASSESSMENT_FAILED
+_____________________________ test_manual[future] _____________________________
+backend\tests\test_adapter.py:77: in test_manual
+    rows,v,_=exercise(local_db,server,"5587611",[fault]*2,2 if bad else 1,"WAIT",
+backend\tests\test_adapter.py:35: in exercise
+    assert rows[-1].reason == state, [(e.stage,e.reason) for e in rows]
+E   AssertionError: [('snapshot', 'START'), ('snapshot', 'FROZEN'), ('T01', 'START'), ('T01', 'MANUAL_TEXT'), ('T05', 'START'), ('T05', 'TEXT_REJECTED'), ...]
+E   assert 'ASSESSMENT_FAILED' == 'WAIT'
+E     
+E     - WAIT
+E     + ASSESSMENT_FAILED
+______________________________ test_manual[gain] ______________________________
+backend\tests\test_adapter.py:77: in test_manual
+    rows,v,_=exercise(local_db,server,"5587611",[fault]*2,2 if bad else 1,"WAIT",
+backend\tests\test_adapter.py:35: in exercise
+    assert rows[-1].reason == state, [(e.stage,e.reason) for e in rows]
+E   AssertionError: [('snapshot', 'START'), ('snapshot', 'FROZEN'), ('T01', 'START'), ('T01', 'MANUAL_TEXT'), ('T05', 'START'), ('T05', 'TEXT_REJECTED'), ...]
+E   assert 'ASSESSMENT_FAILED' == 'WAIT'
+E     
+E     - WAIT
+E     + ASSESSMENT_FAILED
+_____________________________ test_manual[level] ______________________________
+backend\tests\test_adapter.py:77: in test_manual
+    rows,v,_=exercise(local_db,server,"5587611",[fault]*2,2 if bad else 1,"WAIT",
+backend\tests\test_adapter.py:35: in exercise
+    assert rows[-1].reason == state, [(e.stage,e.reason) for e in rows]
+E   AssertionError: [('snapshot', 'START'), ('snapshot', 'FROZEN'), ('T01', 'START'), ('T01', 'MANUAL_TEXT'), ('T05', 'START'), ('T05', 'TEXT_REJECTED'), ...]
+E   assert 'ASSESSMENT_FAILED' == 'WAIT'
+E     
+E     - WAIT
+E     + ASSESSMENT_FAILED
+_____________________________ test_manual[state] ______________________________
+backend\tests\test_adapter.py:77: in test_manual
+    rows,v,_=exercise(local_db,server,"5587611",[fault]*2,2 if bad else 1,"WAIT",
+backend\tests\test_adapter.py:35: in exercise
+    assert rows[-1].reason == state, [(e.stage,e.reason) for e in rows]
+E   AssertionError: [('snapshot', 'START'), ('snapshot', 'FROZEN'), ('T01', 'START'), ('T01', 'MANUAL_TEXT'), ('T05', 'START'), ('T05', 'TEXT_REJECTED'), ...]
+E   assert 'ASSESSMENT_FAILED' == 'WAIT'
+E     
+E     - WAIT
+E     + ASSESSMENT_FAILED
+______________ test_wall[5587611-faults0-1-WAIT-MODEL_TIMEOUT-8] ______________
+backend\tests\test_adapter.py:105: in test_wall
+    rows,v,ms=exercise(local_db,server,case,faults,n,state,code)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\tests\test_adapter.py:35: in exercise
+    assert rows[-1].reason == state, [(e.stage,e.reason) for e in rows]
+E   AssertionError: [('snapshot', 'START'), ('snapshot', 'FROZEN'), ('T01', 'START'), ('T01', 'MANUAL_TEXT'), ('T05', 'START'), ('T05', 'TEXT_REJECTED'), ...]
+E   assert 'ASSESSMENT_FAILED' == 'WAIT'
+E     
+E     - WAIT
+E     + ASSESSMENT_FAILED
+______________ test_wall[5587611-faults1-2-WAIT-MODEL_TIMEOUT-8] ______________
+backend\tests\test_adapter.py:105: in test_wall
+    rows,v,ms=exercise(local_db,server,case,faults,n,state,code)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\tests\test_adapter.py:35: in exercise
+    assert rows[-1].reason == state, [(e.stage,e.reason) for e in rows]
+E   AssertionError: [('snapshot', 'START'), ('snapshot', 'FROZEN'), ('T01', 'START'), ('T01', 'MANUAL_TEXT'), ('T05', 'START'), ('T05', 'TEXT_REJECTED'), ...]
+E   assert 'ASSESSMENT_FAILED' == 'WAIT'
+E     
+E     - WAIT
+E     + ASSESSMENT_FAILED
+=========================== short test summary info ===========================
+FAILED backend/tests/test_adapter.py::test_manual[bad] - AssertionError: [('s...
+FAILED backend/tests/test_adapter.py::test_manual[close] - AssertionError: [(...
+FAILED backend/tests/test_adapter.py::test_manual[foreign] - AssertionError: ...
+FAILED backend/tests/test_adapter.py::test_manual[future] - AssertionError: [...
+FAILED backend/tests/test_adapter.py::test_manual[gain] - AssertionError: [('...
+FAILED backend/tests/test_adapter.py::test_manual[level] - AssertionError: [(...
+FAILED backend/tests/test_adapter.py::test_manual[state] - AssertionError: [(...
+FAILED backend/tests/test_adapter.py::test_wall[5587611-faults0-1-WAIT-MODEL_TIMEOUT-8]
+FAILED backend/tests/test_adapter.py::test_wall[5587611-faults1-2-WAIT-MODEL_TIMEOUT-8]
+9 failed, 15 passed in 37.63s

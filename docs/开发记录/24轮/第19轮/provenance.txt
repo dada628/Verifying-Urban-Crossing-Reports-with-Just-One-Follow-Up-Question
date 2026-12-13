@@ -1,0 +1,44 @@
+@"
+from pathlib import Path
+from hashlib import sha256
+import subprocess
+def run(*args):
+    return subprocess.check_output(["git",*args]).decode().strip()
+print("branch",run("branch","--show-current"))
+print(run("log","--oneline","-13","f5d9545"))
+for f in ["docs/必读/只补问一句-提示词.docx","docs/里程碑/M3.md","docs/里程碑/M4.md","backend/requirements.lock","frontend/package-lock.json"]:
+    print(f,sha256(Path(f).read_bytes()).hexdigest())
+assert not run("diff","--name-only","cbca33a","f5d9545","--","docs/必读","rules","fixtures","backend/requirements.lock","frontend/package-lock.json")
+for i in [16,17,18]:
+    path=Path("docs/开发记录/24轮")/f"第{i}轮/文件指纹.txt"
+    rows=path.read_text("utf-8-sig").splitlines()
+    errors=[]
+    for row in rows:
+        f,h=row.rsplit(" ",1)
+        if sha256(Path(f).read_bytes()).hexdigest()!=h:
+            errors.append(f)
+    print(i,len(rows),"differences",errors[:4],len(errors))
+    assert not errors
+"@ | .venv/Scripts/python.exe -X utf8 -
+branch main
+f5d9545 fix(r19): bind bilingual confirmation and Markdown export to the certified SSE run
+4586545 test(r19): replay isolated local and keyless Chromium sessions and inspect eight receipts
+d79cb64 fix(r19): handle empty configuration, shared repair exhaustion and cancellation at commit
+83f3f77 fix(r19): render degraded field sheets from the committed packet and validate model receipts
+3e8d6f5 feat(r19): fence SSE commits and measure compatible HTTP attempts against independent receiver
+a7ad724 feat(r19): share deadline and JSON repair ticket across compatible chat transports
+cbca33a docs(r18): 对齐手册、归档指令与失败链并交接第十九轮
+9d5a200 docs(r18): 归档原始 SSE、三视口录屏、故障回归与独立 Git 副本复跑
+27001e2 test(r18): 复跑直连与代理、字节分块、真实断开、三视口录屏和演练账本
+5eca877 fix(r18): 复核逐帧摘要、取消时释放订阅并限制演练样例与东侧定位
+40ee36e fix(r18): 隔离流水线迁移与旧库回放，区分任务清单和门控进度
+ed7518f feat(r18): 接入六阶段门控、同步问句语言与按流程开放的回复演练沙箱
+f56d1b9 feat(r18): 逐阶段推进同一核验引擎，原子归档 SSE 与七表审计并按游标续读
+docs/必读/只补问一句-提示词.docx 6bc2d59e105fc63d49658c8aa393b3752670dcd9e233087919d676f4258e25d7
+docs/里程碑/M3.md 239471da44417aedc0f131a4320777e4396d49a2737be9ce5d3ccf336f4514f6
+docs/里程碑/M4.md e8753abf573680f677db9d0e477ceb396591198d130d2470f306dd208d424a40
+backend/requirements.lock 04984e73c923ef7d8fcd4fa0cab4f51909dc7914b6e76dc0176f8ae35f0aa0e9
+frontend/package-lock.json 238cad2efaf75e6edbb06e276a5afa83d50fa9fc04e831a356f682eb6b97cbb3
+16 167 differences [] 0
+17 62 differences [] 0
+18 107 differences [] 0
