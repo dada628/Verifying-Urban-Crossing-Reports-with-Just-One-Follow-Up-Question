@@ -1,0 +1,316 @@
+diff --git a/backend/app/matrix.py b/backend/app/matrix.py
+new file mode 100644
+index 0000000..676c27c
+--- /dev/null
++++ b/backend/app/matrix.py
+@@ -0,0 +1,17 @@
++"""Frozen, server-owned descriptions of hypothetical answer branches."""
++from hashlib import sha256
++import json
++from pathlib import Path
++
++FILE = Path(__file__).resolve().parents[2] / "rules/branch_matrix.json"
++DIGEST = "8b7328b70165637477fffbc27cd49f974ad66a77e6f0bd095c2a54c7730aeee0"
++
++
++def read_matrix():
++    raw = FILE.read_bytes()
++    if sha256(raw).hexdigest() != DIGEST:
++        raise ValueError("MATRIX_POLICY_MISMATCH")
++    return json.loads(raw)
++
++
++MATRIX = read_matrix()
+diff --git a/backend/app/offline.py b/backend/app/offline.py
+index 1ffadfa..d1fb9c6 100644
+--- a/backend/app/offline.py
++++ b/backend/app/offline.py
+@@ -7,8 +7,7 @@ from .t01 import extract
+ from .t01.validation import locate, merge
+ from .validator import (Rejected, approved_scope, certify, check_run, manual_text, normalize)
+ from .t05 import assess, combine, VisualReport
+-from .schemas import (Decision, Handoff, ReviewInput, ReviewPacket,
+-                      BranchEvaluation)
++from .schemas import Decision, Handoff, ReviewInput, ReviewPacket
+ from .policy import EXAMPLES, location_question, handoff_policy
+ from .routing import route
+ from .t02 import generate
+@@ -124,8 +123,7 @@ def replay(review: ReviewInput, *, audit=None, data_snapshot="r03.1", live_visio
+                   reason_codes=[reason, audit["error"]] if manual else [reason])
+     question = Question.model_validate(q.model_dump(include=set(Question.model_fields))) if q and state == "ASK" else None
+     selected = next((s for s in plan.ranking.scores if s.question_id == plan.ranking.winner), None)
+-    matrix = [BranchEvaluation.model_validate(row.model_dump(include=set(BranchEvaluation.model_fields)))
+-              for row in selected.branch_matrix] if selected else []
++    matrix = selected.branch_matrix if selected else []
+     decision = Decision(**shared, input_fingerprint=review.input_fingerprint,
+                         pending_actions=[item.action for item in plan.lines],
+                         withdrawn_action_ids=[], question_id=question.question_id if question else None,
+diff --git a/backend/app/ranker.py b/backend/app/ranker.py
+index 43996f4..54e093b 100644
+--- a/backend/app/ranker.py
++++ b/backend/app/ranker.py
+@@ -2,12 +2,12 @@
+ from hashlib import sha256
+ import json
+ from pathlib import Path
+-from typing import Literal
++from .matrix import MATRIX, read_matrix
+ 
+ from .action_costs import DIGEST, FULL_ACTIONS, cost, load_rules
+-from .schemas import BranchEvaluation, QuestionCandidate, sha256_json
++from .schemas import QuestionCandidate, sha256_json
+ from .schemas.common import Contract, Fingerprint, Id, Ids, SnapshotKey, State
+-from .schemas.decision import Actions, CATALOGS
++from .schemas.decision import Actions, CATALOGS, MatrixRow
+ from .t02 import recheck
+ from .t02.validation import catalogs, CATALOG_SHA
+ 
+@@ -24,6 +24,9 @@ def load_policy():
+     if policy["action_sha256"] != DIGEST or policy["catalog_sha256"] != CATALOG_SHA:
+         raise ValueError("RANK_DEPENDENCY_MISMATCH")
+     registry = catalogs()
++    if read_matrix() != MATRIX or policy["version"] != MATRIX["rule_version"] or set(MATRIX["branches"]) != (
++            set(policy["discharge"]) | set(policy["handlers"])):
++        raise ValueError("MATRIX_POLICY_MISMATCH")
+     for key, spec in registry.items():
+         if not spec["INFORMATIVE"] or not spec["DEGRADED_FALLBACK"]:
+             raise ValueError("MISSING_REQUIRED_BRANCH")
+@@ -34,11 +37,6 @@ def load_policy():
+     return registry, policy
+ 
+ 
+-class MatrixRow(BranchEvaluation):
+-    remaining_cost: int
+-    handler: Literal["project", "retain_all"]
+-
+-
+ class Score(Contract):
+     question_id: Id
+     catalog_id: Id
+@@ -53,6 +51,7 @@ class Score(Contract):
+ 
+ 
+ class Ranking(SnapshotKey):
++    matrix_version: Id
+     source_tag: Id
+     input_fingerprint: Fingerprint
+     rule_version: Id
+@@ -116,7 +115,10 @@ def score(q, registry, policy, full, blocker=None):
+                 if left != list(full) or cost(left) != total:
+                     raise ValueError("UNSAFE_FALLBACK")
+             remaining = cost(left)
+-            rows.append(MatrixRow(branch_id=branch, tier=tier, remaining_actions=left,
++            rows.append(MatrixRow(**MATRIX["branches"][branch], matrix_version=MATRIX["version"],
++                                  rule_version=policy["version"], question_id=q.question_id,
++                                  full_actions=full, total_cost=total, catalog_id=q.catalog_id,
++                                  evidence_refs=q.evidence_refs, branch_id=branch, tier=tier, remaining_actions=left,
+                                   remaining_cost=remaining, gain=total-remaining, handler=handler))
+     minimum = min(gains)
+     features = policy["requirements"][q.missing_fact]
+@@ -140,9 +142,13 @@ def compare(candidates, full, allowed_refs, blocker=None):
+         if not set(q.evidence_refs) <= set(allowed_refs):
+             raise ValueError("INVALID_EVIDENCE_REFS")
+         rows.append(score(q, registry, policy, full, blocker))
++    return rows, order_scores(rows)
++
++
++def order_scores(rows):
+     ordered = sorted((s for s in rows if s.reason == "QUALIFIED"),
+                      key=lambda s: (-s.min_informative_gain, s.difficulty, s.question_id))
+-    return rows, [s.question_id for s in ordered]
++    return [s.question_id for s in ordered]
+ 
+ 
+ def date_control(refs):
+@@ -184,7 +190,7 @@ class SingleQuestionRanker:
+         reason = gate.reason
+         if eligible:
+             reason = "SELECTED" if winner else "NO_INFORMATIVE_GAIN" if scores else "NO_VALID_CANDIDATE"
+-        rank = Ranking(note_id=review.note_id, cutoff_utc=review.cutoff_utc,
++        rank = Ranking(matrix_version=MATRIX["version"], note_id=review.note_id, cutoff_utc=review.cutoff_utc,
+                        source_tag=review.source_tag.value, input_fingerprint=review.input_fingerprint,
+                        rule_version=policy["version"], config_sha256="sha256:"+RANK_SHA,
+                        catalog_sha256="sha256:"+CATALOG_SHA, action_sha256="sha256:"+DIGEST,
+diff --git a/backend/app/routing.py b/backend/app/routing.py
+index 49d73e6..d67af9b 100644
+--- a/backend/app/routing.py
++++ b/backend/app/routing.py
+@@ -147,7 +147,9 @@ def check_plan(packet, audit, proof):
+     signals, candidate, expected = route(packet.review, packet.extraction, degraded=proof.manual,
+                                          t02=audit["t02"], run_id=audit["run_id"])
+     plan = ActionPlan.model_validate(audit["plan"])
+-    if (plan != expected or audit["rule_version"] != VERSION or signals != packet.signals
++    matrix = next((s.branch_matrix for s in expected.ranking.scores
++                   if s.question_id == expected.ranking.winner), [])
++    if (packet.decision.branch_matrix != matrix or plan != expected or audit["rule_version"] != VERSION or signals != packet.signals
+             or candidate != packet.candidate or plan.support_refs != proof.support_refs
+             or proof.manual != (audit["result"] == "REJECTED")
+             or plan.state != packet.decision.state or plan.reason != packet.decision.reason_codes[0]
+diff --git a/backend/app/schemas/decision.py b/backend/app/schemas/decision.py
+index ec430b5..9610276 100644
+--- a/backend/app/schemas/decision.py
++++ b/backend/app/schemas/decision.py
+@@ -8,6 +8,7 @@ from pydantic import AfterValidator, Field, model_validator
+ 
+ from .common import Contract, Fingerprint, Id, Ids, NoteId, SnapshotKey, State, Text, require, unique
+ from .evidence import Extraction, ReviewInput
++from ..matrix import MATRIX
+ from ..action_costs import Action, FULL_ACTIONS, cost
+ 
+ 
+@@ -94,6 +95,36 @@ class BranchEvaluation(Contract):
+         return self
+ 
+ 
++class MatrixRow(BranchEvaluation):
++    name: Text
++    condition: Text
++    strategy: Text
++    question_id: Id
++    evidence_refs: Ids = Field(min_length=1)
++    catalog_id: Id
++    rule_version: Id
++    matrix_version: Id
++    full_actions: Actions
++    total_cost: int
++    remaining_cost: int
++    handler: Literal["project", "retain_all"]
++
++    @model_validator(mode="after")
++    def check_row(self) -> Self:
++        require(self.catalog_id in CATALOGS, "UNKNOWN_CATALOG", self.catalog_id)
++        _, info, fallback = CATALOGS[self.catalog_id]
++        branch = self.branch_id
++        require(branch in info or branch in fallback, "MISSING_REQUIRED_BRANCH", branch)
++        require(self.matrix_version == MATRIX["version"] and self.rule_version == MATRIX["rule_version"]
++                and all(getattr(self, k) == v for k, v in MATRIX["branches"][branch].items()),
++                "MATRIX_POLICY_MISMATCH", branch)
++        require(self.full_actions == list(FULL_ACTIONS) and self.total_cost == cost(self.full_actions)
++                and self.remaining_cost == cost(self.remaining_actions)
++                and self.remaining_actions == [a for a in self.full_actions if a != info.get(branch)]
++                and self.handler == ("project" if branch in info else "retain_all"), "MATRIX_MISMATCH", branch)
++        return self
++
++
+ def evaluate(candidate: QuestionCandidate) -> list[BranchEvaluation]:
+     _, informative, fallback = CATALOGS[candidate.catalog_id]
+     rows = []
+@@ -158,7 +189,7 @@ class Decision(SnapshotKey):
+     pending_actions: Actions = Field(min_length=1)
+     withdrawn_action_ids: Ids
+     question_id: Id | None
+-    branch_matrix: list[BranchEvaluation]
++    branch_matrix: list[MatrixRow] | list[BranchEvaluation]
+     support_refs: Ids
+     visual_support_refs: Ids
+ 
+diff --git a/backend/app/schemas/review.py b/backend/app/schemas/review.py
+index fff1813..9884380 100644
+--- a/backend/app/schemas/review.py
++++ b/backend/app/schemas/review.py
+@@ -5,7 +5,7 @@ from typing import Literal, Self
+ from pydantic import Field, model_validator
+ 
+ from .common import Contract, Event, Fingerprint, Id, Ids, NoteId, SnapshotKey, State, Text, Utc, require, sha256_json
+-from .decision import FULL_ACTIONS, Decision, Question, QuestionCandidate, RuleSignals, evaluate, resolve_state
++from .decision import BranchEvaluation, MatrixRow, FULL_ACTIONS, Decision, Question, QuestionCandidate, RuleSignals, evaluate, resolve_state
+ from .evidence import VERDICT, Extraction, ReviewInput
+ 
+ 
+@@ -60,7 +60,14 @@ class ReviewPacket(Contract):
+         else:
+             require(set(decision.pending_actions) == set(FULL_ACTIONS), "UNSAFE_FALLBACK", "缺少待核动作")
+         expected_matrix = evaluate(self.candidate) if self.candidate else []
+-        require(decision.branch_matrix == expected_matrix, "MATRIX_MISMATCH", "分支收益或覆盖不符")
++        for row in decision.branch_matrix:
++            if isinstance(row, MatrixRow):
++                q = self.candidate
++                require(q and row.question_id == q.question_id and row.catalog_id == q.catalog_id
++                        and row.evidence_refs == q.evidence_refs, "MATRIX_MISMATCH", row.branch_id)
++        compact = [BranchEvaluation.model_validate(row.model_dump(include=set(BranchEvaluation.model_fields)))
++                   for row in decision.branch_matrix]
++        require(compact == expected_matrix, "MATRIX_MISMATCH", "分支收益或覆盖不符")
+         expected_question = None
+         if self.candidate:
+             require(set(self.candidate.evidence_refs) <= set(decision.support_refs),
+diff --git a/scripts/reprice_r11.py b/scripts/reprice_r11.py
+index 7d99c12..c1e117b 100644
+--- a/scripts/reprice_r11.py
++++ b/scripts/reprice_r11.py
+@@ -22,7 +22,12 @@ def read_rules():
+     return prices,json.loads(raw["branch_catalogs"]),cfg
+ 
+ 
+-def compute(candidates, full, evidence, blocked=None):
++def compute(candidates, full, evidence, blocked=None, matrix_version=None):
++    if matrix_version is not None:
++        raw = (ROOT/"rules/branch_matrix.json").read_bytes()
++        require(sha256(raw).hexdigest()=="8b7328b70165637477fffbc27cd49f974ad66a77e6f0bd095c2a54c7730aeee0", "MATRIX_DIGEST")
++        labels = json.loads(raw)
++        require(labels["version"]==matrix_version, "MATRIX_VERSION")
+     prices, catalogs, cfg = read_rules()
+     require(set(full)<=prices.keys(),"UNKNOWN_ACTION")
+     work = list(dict.fromkeys(full))
+@@ -54,6 +59,11 @@ def compute(candidates, full, evidence, blocked=None):
+             amount = sum(prices[k] for k in remaining)
+             matrix.append(dict(branch_id=name, tier="INFORMATIVE" if name in info else "DEGRADED_FALLBACK",
+                                handler=handler,remaining_actions=remaining,remaining_cost=amount,gain=total-amount))
++            if matrix_version is not None:
++                matrix[-1].update(**labels["branches"][name], matrix_version=matrix_version,
++                                  rule_version=cfg["version"], catalog_id=q["catalog_id"],
++                                  question_id=q["question_id"], evidence_refs=q["evidence_refs"],
++                                  full_actions=work, total_cost=total)
+         minimum = total-max(x["remaining_cost"] for x in matrix if x["branch_id"] in info)
+         features = cfg["requirements"][fact]
+         results.append(dict(question_id=q["question_id"],missing_fact=fact,catalog_id=q["catalog_id"],
+diff --git a/scripts/sync_contracts.py b/scripts/sync_contracts.py
+index 8c83c91..4218300 100644
+--- a/scripts/sync_contracts.py
++++ b/scripts/sync_contracts.py
+@@ -10,6 +10,7 @@ from backend.app.t02 import T02View
+ from backend.app.t02.validation import PAIRS, ZH, EN, catalogs, CATALOG_SHA
+ from backend.app.validator import Proof
+ from backend.app.routing import ActionPlan
++from backend.app.matrix import MATRIX
+ from backend.app.ranker import RANK_SHA, load_policy
+ from backend.app.action_costs import FILE, DIGEST
+ 
+@@ -59,6 +60,7 @@ def render() -> str:
+     policy = dict(forms=forms, zh=ZH, en=EN, digest="sha256:" + CATALOG_SHA)
+     lines.append("export const t02Rules = " + json.dumps(policy, ensure_ascii=False, indent=2) + " as const;")
+     registry, rules = load_policy()
++    lines.append("export const matrixRules = " + json.dumps(MATRIX, ensure_ascii=False, indent=2) + " as const;")
+     ranking = dict(catalogs=registry, rules=rules, digest="sha256:"+RANK_SHA)
+     lines.append("export const rankRules = " + json.dumps(ranking, indent=2) + " as const;")
+     return "\n".join(lines) + "\n"
+diff --git a/scripts/verify_r11.py b/scripts/verify_r11.py
+index bdb4f63..807d58d 100644
+--- a/scripts/verify_r11.py
++++ b/scripts/verify_r11.py
+@@ -32,7 +32,7 @@ def date_experiment(record):
+     audit = record["audit"]
+     q1, = audit["t02"]["candidates"]
+     q2 = ranker.date_control(q1["evidence_refs"])
+-    inputs = dict(candidates=[q1,q2.model_dump()],full=audit["proof"]["pending_actions"],
++    inputs = dict(matrix_version="matrix-1.0", candidates=[q1,q2.model_dump()],full=audit["proof"]["pending_actions"],
+                   evidence=audit["proof"]["support_refs"])
+     rows, order = ranker.compare([QuestionCandidate.model_validate(q1),q2],inputs["full"],inputs["evidence"])
+     result = reconcile(inputs,rows,order)
+@@ -77,7 +77,7 @@ def works_experiment():
+         fallback_branches=["PARTIAL_SITE_OBSERVATION","NO_REPLY","WRONG_OR_UNRELATED","UNVERIFIABLE","CONFLICT"])
+     bad = deepcopy(q)
+     bad.fallback_branches.remove("PARTIAL_SITE_OBSERVATION")
+-    inputs = dict(candidates=[q.model_dump()],full=plan.ranking.full_actions,evidence=plan.support_refs,
++    inputs = dict(matrix_version="matrix-1.0", candidates=[q.model_dump()],full=plan.ranking.full_actions,evidence=plan.support_refs,
+                   blocked=plan.reason)
+     try:
+         ranker.compare([bad],inputs["full"],inputs["evidence"],inputs["blocked"])
+@@ -122,7 +122,7 @@ def main(out):
+         a,p = record["audit"],record["packet"]
+         rank = a["plan"]["ranking"]
+         receipt = a["t02"]
+-        inputs = dict(candidates=receipt["candidates"],full=a["proof"]["pending_actions"],
++        inputs = dict(matrix_version="matrix-1.0", candidates=receipt["candidates"],full=a["proof"]["pending_actions"],
+                       evidence=a["proof"]["support_refs"])
+         result = compute(**inputs)
+         assert all(rank[k]==v for k,v in result.items())

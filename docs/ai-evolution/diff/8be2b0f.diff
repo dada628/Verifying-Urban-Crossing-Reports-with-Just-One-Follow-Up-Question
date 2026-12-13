@@ -1,0 +1,366 @@
+diff --git a/frontend/app/coordinate-map.tsx b/frontend/app/coordinate-map.tsx
+index bbaba13..6548e34 100644
+--- a/frontend/app/coordinate-map.tsx
++++ b/frontend/app/coordinate-map.tsx
+@@ -15,9 +15,9 @@ const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function Diagram({area:g,data:p,zoom}:{area:Area;data:Props;zoom:number}){
+   const path=(points:Point[])=>"M"+points.map(pt=>local(g,pt).join(",")).join("L")+"Z";
+   const near=p.pending.includes("L0"),far=p.pending.includes("LN");
+-  const span=g.far*1.4/zoom;
++  const span=g.far*(p.expanded?1.64:1.4)/zoom;
+   const unit=span/44;
+-  const [dx,dy]=p.expanded?local(g,g.aim):[0,0];
++  const [dx,dy]=p.expanded&&zoom>1?local(g,g.aim):[0,0];
+   return <svg className="schematic" role="img" aria-label="离线相对方位示意图，北朝上"
+     viewBox={[dx-span,dy-span,span*2,span*2].join(" ")}>
+     <g fill="none" stroke="#b1c5dc" strokeWidth=".12" strokeDasharray=".8 1">
+@@ -26,7 +26,7 @@ function Diagram({area:g,data:p,zoom}:{area:Area;data:Props;zoom:number}){
+     </g>
+     <path d={p.east?path(g.eastRing):path(g.outer)+path(g.inner)} fillRule="evenodd"
+       stroke={far?blue:muted} strokeWidth=".4" strokeDasharray="1.2 .9" fill={far?blue:"none"} fillOpacity=".12"/>
+-    <path d={path(g.inner)} stroke={near?teal:muted} strokeWidth=".4" fill={near?teal:"none"} fillOpacity=".24"/>
++    <path d={path(p.east?g.eastPin:g.inner)} stroke={near?teal:muted} strokeWidth=".4" fill={near?teal:"none"} fillOpacity=".24"/>
+     {p.expanded&&<path d={path(g.focus)} stroke={amber} strokeWidth=".45" fill="#ffbf52" fillOpacity=".43"/>}
+     {p.priority&&<circle cx={local(g,p.priority)[0]} cy={local(g,p.priority)[1]} r={1.9} stroke="white" strokeWidth=".55" fill={amber}/>}
+     <g transform={'scale('+unit+')'}>
+@@ -44,9 +44,10 @@ export default function CoordinateMap(p:Props){
+   const {lat,lon}=p.pin;
+   const g=useMemo(()=>geometry({lat,lon},actionRules),[lat,lon]);
+   const root=useRef<HTMLDivElement>(null);
+-  const instance=useRef<MapInstance|null>(null);
++
+   const [source,setSource]=useState<"local"|"osm">("local");
+   const [status,setStatus]=useState("loading");
++  const [failure,report]=useState("");
+   const [retry,attempt]=useState(0);
+   const [zoom,setZoom]=useState(1);
+   const reset=useRef(()=>{});
+@@ -61,57 +62,70 @@ export default function CoordinateMap(p:Props){
+     setStatus("loading");setZoom(1);
+     const close=()=>{
+       dead=true;clearTimeout(timer);observer?.disconnect();
+-      map?.remove();instance.current=null;reset.current=()=>{};
++      map?.remove();reset.current=()=>{};
+     };
+-    const failed=()=>{if(!dead){setStatus("failed");close();}};
+-    let timer=setTimeout(failed,4500);
++    const failed=(why:string)=>{if(!dead){report(why);setStatus("failed");close();}};
++    let timer=setTimeout(()=>failed("加载超时"),4500);
+     void import("leaflet").then(L=>{
+       if(dead)return;
+       if(!L.Browser.svg)throw Error("NO_VECTOR_LAYER");
+       const m=map=L.map(el,{center:g.center,zoom:18,maxZoom:22,minZoom:15,zoomSnap:.1,
+         zoomAnimation:false,markerZoomAnimation:false,fadeAnimation:false,
+         scrollWheelZoom:false,attributionControl:false,keyboard:true});
+-      instance.current=m;
++
+       const fit=()=>{
+         m.invalidateSize({animate:false});
+         m.fitBounds(g.outer,{padding:[28,28],animate:false});
+       };
+       reset.current=fit;
+       fit();
+-      observer=new ResizeObserver(()=>{if(!dead)m.invalidateSize({animate:false});});
++      let width=el.clientWidth;
++      observer=new ResizeObserver(()=>{
++        if(!dead&&width!==el.clientWidth){width=el.clientWidth;fit();}
++      });
+       observer.observe(el);
+       const tile=L.tileLayer(street?"https://tile.openstreetmap.org/{z}/{x}/{y}.png":"/survey-grid.svg",
+         {maxNativeZoom:street?19:22,maxZoom:22,crossOrigin:"anonymous",referrerPolicy:"origin",noWrap:true,keepBuffer:0});
+-      tile.on("tileerror",()=>queueMicrotask(failed));
+-      tile.on("loading",()=>{clearTimeout(timer);timer=setTimeout(failed,4500);});
++      tile.on("tileerror",()=>queueMicrotask(()=>failed("瓦片未加载")));
++      tile.on("loading",()=>{clearTimeout(timer);timer=setTimeout(()=>failed("加载超时"),4500);});
+       tile.on("load",()=>{if(!dead){clearTimeout(timer);setStatus("ready");}});
+       tile.addTo(m);
+       const layer=(points:Point[]|Point[][],color:string,fillOpacity:number,css:string,dashArray?:string)=>
+         L.polygon(points,{color,weight:2,fillOpacity,dashArray,interactive:false,className:css,smoothFactor:0}).addTo(m);
+       if(east)layer(g.outer,muted,0,"reference-ring","2 6");
+       layer(east?g.eastRing:[g.outer,g.inner],far?blue:muted,far?.12:0,"nearby-ring","7 5");
+-      layer(g.inner,near?teal:muted,near?.25:0,"pin-ring");
+-      if(expanded)layer(g.focus,amber,.27,"extension-ring");
++      const tag=(where:Point,caption:string)=>{
++        L.marker(where,{interactive:false,keyboard:false,icon:L.divIcon({
++          className:"ruler-label",html:caption,iconSize:[46,20],iconAnchor:[23,10]
++        })}).addTo(m);
++      };
++      tag(g.outer[30],g.far+" m");
++      tag(g.inner[60],g.near+" m");
++      layer(east?g.eastPin:g.inner,near?teal:muted,near?.25:0,"pin-ring");
++      if(expanded){
++        layer(g.focus,amber,.27,"extension-ring");
++        tag(g.aim,"方位参考");
++      }
+       L.marker(g.center,{keyboard:false,interactive:false,icon:L.divIcon({className:"origin-pin",
+-        iconSize:[24,32],iconAnchor:[12,32],html:'<span></span>'})}).addTo(m);
++        iconSize:[24,32],iconAnchor:[12,29],html:'<span></span>'})}).addTo(m);
+       if(north!==undefined&&west!==undefined){
+         L.circleMarker([north,west],{radius:6,weight:2,color:"white",fillColor:amber,fillOpacity:1,
+           className:"priority-pin"}).addTo(m).bindTooltip("优先核验 · 演练",{permanent:true,direction:"right"});
+       }
+       L.control.scale({imperial:false}).addTo(m);
+       if(expanded){
+-        const z=m.getZoom()+.35;
++        const z=m.getZoom()-.34;
+         if(reduce())m.setView(g.aim,z,{animate:false});
+         else m.flyTo(g.aim,z,{duration:.6});
+       }
+-    }).catch(failed);
++    }).catch(()=>failed("地图初始化失败"));
+     return ()=>{if(!dead)close();};
+   },[g,street,retry,expanded,east,near,far,north,west]);
+ 
+   return <div className="survey" data-scope={p.scope} data-source={fallback?"svg":street?"osm":"grid"}
+     data-map={status} data-sector={expanded?"expanded":east?"east":"around"} data-pending={p.pending.join(",")}>
+     <div className="map-frame">
+-      <div ref={root} className="coordinate-map" aria-label="地理核验范围，方向键平移，加减键缩放" hidden={fallback}/>
++      <div key={source+retry} ref={root} className="coordinate-map" aria-label="地理核验范围，方向键平移，加减键缩放" aria-hidden={fallback} inert={fallback}/>
+       {fallback&&<>
+         <Diagram area={g} data={p} zoom={zoom}/>
+         <div className="svg-zoom">{[1,-1].map(k=><button key={k} aria-label={k>0?"放大":"缩小"}
+@@ -128,9 +142,9 @@ export default function CoordinateMap(p:Props){
+       <span data-on={far}>LN · {g.near}–{g.far} m{east&&" 东侧"}{!far&&" 非待核"}</span>
+       {p.risk&&<b>施工遮挡待核</b>}{p.image&&<b>图像待核</b>}
+       {fallback&&<button onClick={()=>attempt(v=>v+1)}>重试底图</button>}
+-      {p.streets&&<button onClick={()=>setSource(street?"local":"osm")}>{street?"本地网格":"在线街道图 ↗"}</button>}
++      {p.streets&&<button title="联网后仅加载当前区域的 OpenStreetMap 瓦片，位置仅供参考" onClick={()=>setSource(street?"local":"osm")}>{street?"本地网格":"在线街道图 ↗"}</button>}
+     </div>
+-    {fallback&&<p role="status">底图不可用，已切换方位示意。网格不表示道路。</p>}
++    {fallback&&<p role="status">{failure}，已切换方位示意。网格不表示道路。</p>}
+     {expanded&&<p className="extension">东北方位示意 · 黄色区域用于聚焦，非实测边界。请分开核对两处设施。</p>}
+     {p.priority&&<p>演练优先点　{p.priority.join(", ")} · 暂核销 LN</p>}
+     {p.withdrawn&&<p>已撤回优先位置 · 恢复邻近查找 LN</p>}
+diff --git a/frontend/app/desk.css b/frontend/app/desk.css
+index 2418d85..754336f 100644
+--- a/frontend/app/desk.css
++++ b/frontend/app/desk.css
+@@ -38,7 +38,10 @@ article h1{font-size:23px;margin-top:3px}
+ .location .extension{color:#874107;background:#fff3dc;padding:7px 10px}
+ .map-frame{border:1px solid #c1d2e6;border-radius:6px;margin:7px 0 10px}
+ .coordinate-map,.schematic{height:clamp(304px,35vh,456px);width:100%;background-color:#edf3fa;background-image:linear-gradient(#dce6f4 1px,transparent 1px),linear-gradient(90deg,#dce6f4 1px,transparent 1px);background-size:32px 32px}
+-.coordinate-map[hidden],[role=tabpanel][hidden]{display:none}
++[role=tabpanel][hidden]{display:none}
++.coordinate-map[aria-hidden=true]{position:absolute;inset:0;visibility:hidden}
++.ruler-label{pointer-events:none}
++.survey .map-frame .ruler-label{font-size:10px}
+ .origin-pin span{display:block;width:24px;height:24px;background:#1558bf;border:3px solid white;border-radius:100% 100% 100% 0;transform:rotate(-45deg);box-shadow:-2px 2px 8px #1c3e7950}
+ .origin-pin span:after{content:"";position:absolute;inset:6px;background:white;border-radius:50%}
+ .map-frame .leaflet-bar,.svg-zoom,.recenter,.north,.map-label{border:1px solid #c2d1e3;border-radius:5px;background:#fff;color:var(--ink);font-size:12px;box-shadow:0 1px 3px #27487715}
+@@ -125,3 +128,17 @@ footer{margin-block:16px}
+   .group h3{display:none}
+ }
+ @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
++
++.ruler-label{font:600 11px/19px "Segoe UI","Microsoft YaHei",sans-serif;white-space:nowrap;text-align:center;border:1px solid #b9d2ec;border-radius:10px;background:#ffffffef;color:#174e97}
++aside .ledger .unit strong{font:600 13px/1.5 Consolas,monospace;color:#495d79}
++aside .ledger .unit{padding:8px 0}
++aside .ledger .route-evidence{margin-top:10px}
++aside .ledger details{margin-top:8px}
++.skip{position:fixed;top:6px;left:6px;background:white;color:#124789;padding:10px;z-index:3000;transform:translateY(-160%)}
++.skip:focus{transform:none}
++.revealed-target{padding:7px 10px;margin-bottom:8px;background:#fff2cd;color:#683a0b;border-left:3px solid #c77815}
++
++.assist{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;cursor:pointer;width:fit-content;margin-left:auto}
++.assist input{accent-color:var(--blue)}
++.gloss{font-size:13px;color:#3c536e;background:#f2f6fc;padding:5px 9px}
++article .timeline section{scroll-margin-top:10vh}
+diff --git a/frontend/app/disclosure.tsx b/frontend/app/disclosure.tsx
+index 7097b28..f16271e 100644
+--- a/frontend/app/disclosure.tsx
++++ b/frontend/app/disclosure.tsx
+@@ -78,6 +78,14 @@ export default function Disclosure({view,update}:{view:View;update:(s:{later:Ass
+   const [error,setError]=useState("");
+   const [busy,setBusy]=useState(false);
+   const pending=useRef<AbortController|null>(null);
++  const button=useRef<HTMLButtonElement>(null);
++  const restore=useRef(false);
++  useEffect(()=>{
++    if(!busy&&restore.current){
++      if(!result&&document.activeElement===document.body)button.current?.focus({preventScroll:true});
++      restore.current=false;
++    }
++  },[busy,result]);
+   const a=session?.current,r=session?.receipt,dirty=!!a && note!==a.draft.reviewer_note;
+   useEffect(()=>{
+     update({later:only?null:result?.later??null,
+@@ -88,6 +96,7 @@ export default function Disclosure({view,update}:{view:View;update:(s:{later:Ass
+   async function send(action:"read"|"assess"|"lock"|"reveal"){
+     if(pending.current)return;
+     const ctl=new AbortController();pending.current=ctl;
++    restore.current=!!document.activeElement?.closest(".seal-actions");
+     setBusy(true);setError("");setResult(null);
+     const timer=setTimeout(()=>ctl.abort(),12000);
+     try {
+@@ -134,8 +143,8 @@ export default function Disclosure({view,update}:{view:View;update:(s:{later:Ass
+         <code>{r.lock_id}</code><code>输入　{r.input_fingerprint}</code><code>完整草稿　{r.draft_fingerprint}</code></div>}</>}
+     {error&&<p role="alert">{error}</p>}
+     <div className="seal-actions">
+-      {!a&&<button onClick={()=>send("read")} disabled={busy}>{error?"重新读取首判":"审阅首判"}</button>}
+-      {a&&<><button disabled={busy} onClick={()=>send(dirty?"assess":r?"reveal":"lock")}>
++      {!a&&<button ref={button} onClick={()=>send("read")} disabled={busy}>{error?"重新读取首判":"审阅首判"}</button>}
++      {a&&<><button ref={button} disabled={busy} onClick={()=>send(dirty?"assess":r?"reveal":"lock")}>
+         {dirty?"保存新版本":r?"揭晓历史":"锁定首判"}</button>
+         <button disabled={busy} className="subtle" onClick={()=>send("read")}>读取已保存版本</button></>}
+       {busy&&<span role="status">正在复核指纹与版本…</span>}
+diff --git a/frontend/app/evidence-desk.tsx b/frontend/app/evidence-desk.tsx
+index 1d80f5b..c524119 100644
+--- a/frontend/app/evidence-desk.tsx
++++ b/frontend/app/evidence-desk.tsx
+@@ -11,6 +11,7 @@ type Jump={anchor:HTMLAnchorElement;key:string;segment:string;visual:boolean;lat
+ export function useDesk(view:View){
+   const [seal,setSeal]=useState<Seal>({later:null,stage:"首判未锁定"});
+   const [flow,setFlow]=useState<WorkflowView|null>(null);
++  const [assist,setAssist]=useState(false);
+   const [photo,showPhoto]=useState(!!view.vision.output);
+   const [jump,setJump]=useState<Jump|null>(null);
+   const last=flow?.steps.at(-1);
+@@ -27,6 +28,7 @@ export function useDesk(view:View){
+   const validJump=jump&&(!jump.later||b)&&jump.key===scope(jump.later)?jump:null;
+   const previous=!!b&&!!validJump&&!validJump.later;
+   const showing=previous?view.snapshot:snapshot;
++  const observations=!previous&&b?b.packet.extraction.observations:view.extraction.observations;
+   const links=previous?view.proof.links:b?.proof.links??view.proof.links;
+   const prefix=showing===view.snapshot?"ref-":"later-";
+   const selected=validJump?.segment??"";
+@@ -52,6 +54,11 @@ export function useDesk(view:View){
+   useEffect(()=>{
+     const clear=()=>{if(location.hash)history.replaceState(history.state,"",location.pathname+location.search);};
+     clear();setJump(null);
++    if(b){
++      const region=document.querySelector<HTMLElement>(".context");
++      region?.focus({preventScroll:true});
++      region?.scrollIntoView({block:"start",behavior:"instant"});
++    }
+     return clear;
+   },[b]);
+ 
+@@ -67,7 +74,8 @@ export function useDesk(view:View){
+     const visual=approved.visual_evidence.includes(segment);
+     const allowed=(later?b!.packet.review:view.snapshot).allowed_segments.some(s=>s.segment_id===segment);
+     if(!(visual||allowed)||channel==="cue"&&!visual)return;
+-    history.replaceState(history.state,"",a.hash);
++    if(channel==="ref"||channel==="cue")location.replace(a.hash);
++    else history.replaceState(history.state,"",a.hash);
+     showPhoto(visual);
+     setJump({anchor:a,key:scope(later),segment,visual,later});
+   }
+@@ -90,8 +98,10 @@ export function useDesk(view:View){
+       {["原文时间线","图像证据"].map((title,i)=><button key={i} id={"tab-"+i} role="tab"
+         tabIndex={i===Number(photo)?0:-1} aria-controls={"panel-"+i} aria-selected={i===Number(photo)}
+         onClick={()=>choose(!!i)}>{title} <small>{i?view.vision.output?.visual_cues.length??0:showing.allowed_segments.length}</small></button>)}
+-      {validJump&&<button className="go-back" onClick={back}>↩ 返回出处</button>}
++      {validJump&&<button className="go-back" onClick={back}>↩ 返回草稿</button>}
+     </div>
++    {!photo&&snapshot.source_tag==="OSM_BENCHMARK"&&<label className="assist">
++      <input type="checkbox" checked={assist} onChange={e=>setAssist(e.target.checked)}/>显示中文观察摘要</label>}
+     {b&&<p className="view-caption">{previous?"正在回查 A · 原始截点":"B · 揭晓后可见"}　{showing.cutoff_utc}</p>}
+   </>;
+   const timeline=<div id="panel-0" role="tabpanel" aria-labelledby="tab-0" hidden={photo}>
+@@ -104,6 +114,8 @@ export function useDesk(view:View){
+           <time dateTime={seg.visible_at_utc}>{seg.visible_at_utc.replace("T"," ").replace("Z"," UTC")}</time>
+           <code>{id}</code>{fresh&&<small>新增</small>}</div>
+         <blockquote lang={snapshot.source_tag==="DOMAIN_EXTENSION_DEMO"?"zh-CN":"en"}>{seg.text}</blockquote>
++        {assist&&seg.text&&observations.filter(o=>o.refs.some(r=>r.segment_id===id)).map(o=>
++          <p className="gloss" key={o.id}>辅助摘要 · {o.summary}</p>)}
+         {!seg.text&&<small>无正文 · 仅时间线事件</small>}
+         {rows.length>0&&<div className="observation">{rows.map((r,i)=>
+           <span key={i}>{r.observation_id}{selected===id&&<q>{r.quote}</q>}</span>)}</div>}
+diff --git a/frontend/app/geography.ts b/frontend/app/geography.ts
+index 5480713..f73b013 100644
+--- a/frontend/app/geography.ts
++++ b/frontend/app/geography.ts
+@@ -29,7 +29,7 @@ export function geometry(pin:Coordinates,rules:Rules){
+     });
+   }
+   const inner=arc(near),outer=arc(far);
+-  return {center,near,far,inner,outer,east:arc(far,180),quadrant:arc(far,90),
++  return {center,near,far,inner,outer,east:arc(far,180),eastPin:arc(near,180),quadrant:arc(far,90),
+     eastRing:arc(far,180).concat(arc(near,180).reverse()),
+     focus:arc(far,90).concat(arc(near,90).reverse()),aim:arc(far*.55,45).at(-1)!};
+ }
+diff --git a/frontend/app/workbench.tsx b/frontend/app/workbench.tsx
+index b1c8626..f90b36b 100644
+--- a/frontend/app/workbench.tsx
++++ b/frontend/app/workbench.tsx
+@@ -125,7 +125,7 @@ function ActionLedger({view}:{view:View}) {
+   return <div className="ledger" data-gate={a.gate}>
+     <h2><Icon name="queue"/>核验动作<small>合计 <b>{a.total_cost}</b> 个工作单元</small></h2>
+     {a.lines.map(l=><div className="unit" key={l.action} data-action={l.action}>
+-      <code>{l.action}</code><span>{task(l)}</span><strong>× {l.cost}</strong>
++      <code>{l.action}</code><span>{view.t02.gate.sector==="east"&&l.action==="LN"?"限标注点以东 · ":""}{task(l)}</span><strong>× {l.cost}</strong>
+     </div>)}
+     <div className="route-evidence">
+       <strong>{gates[a.gate]}</strong>
+@@ -171,7 +171,7 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
+   const {lat,lon}=s.coordinates;
+   const phase=status?.phase??h.state;
+   const dual=entry.checkpoint==="A";
+-  const expanded=!!b&&h.target.includes("东北侧");
++  const expanded=!!b&&/东北(方|侧)/.test(h.target)&&b.proof.links.some(l=>/\bNE\b|north.?east/i.test(l.quote));
+   const price=status?.total_cost??plan.total_cost;
+   const title=status?({LOCKED:"问句已锁定",AWAITING_REPLY:"等待答复",PRIORITIZED:"优先核验",WAIT:"待人工取证",SELECTED:"问句已选"})[status.phase]:stateLabels[h.state];
+   const [copied,setCopied]=useState("");
+@@ -193,14 +193,14 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
+     } catch {setCopied("请手动选择草稿复制");}
+   }
+   return <div className="scene" onClick={desk.visit}>
+-    <div className="context">
++    <div className="context" tabIndex={-1}>
+       <strong>#{entry.case_id}</strong><span>{s.source_tag==="OSM_BENCHMARK"?"国际公开基准":s.source_tag==="SYNTHETIC_DRILL"?"独立合成演练":"中文迁移演示"}</span>
+       <span><Icon name="clock"/> {b?"B":entry.checkpoint} · {s.cutoff_utc}</span>
+       <b>{title}</b><span>{dual?desk.seal.stage:"本地回放"}</span>
+     </div>
+     <article data-note-id={entry.case_id}>
+       <div className="case-meta"><b>#{entry.case_id}</b><span>{entry.source_tag}</span></div>
+-      <h1>{entry.title}</h1>
++      <h1>{entry.title}</h1>{b&&<div className="revealed-target">{h.target}</div>}
+       <div className="cut"><Icon name="clock"/>截点 {b?"B":entry.checkpoint}<Time utc={s.cutoff_utc}/></div>
+       <div className="location">
+         <h2><Icon name="pin"/>{s.source_tag==="DOMAIN_EXTENSION_DEMO"?"模拟坐标":"报错坐标"}<small>{lat}, {lon}</small></h2>
+@@ -217,7 +217,7 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
+       {!b&&!status&&<Qualification view={view} toggle={toggle}/>}
+       {opened&&!b&&!status&&<RankPanel view={view}/>}
+     </article>
+-    <aside data-state={phase}>
++    <aside id="task-desk" tabIndex={-1} data-state={phase}>
+       <div className="state"><div><b>{phase}</b><strong>{title}</strong><small>{price} 项待核</small></div>
+         <p>{status?last?.withdrawal?"已撤回旧依据，恢复完整核验。":status.reason:causes[h.reason_codes[0]]}</p></div>
+       {dual&&<a className="review-entry" href="#review-lock">{b?"查看首判与历史对照":desk.seal.stage+" · 进入审阅"} <Icon name="arrow"/></a>}
+@@ -225,7 +225,7 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
+       {(b||status)&&<div className="current-plan">
+         <b>当前待核 · 成本 {price}</b>
+         {actions.map(id=><p key={id}>{id}　{actionRules.actions.find(x=>x.id===id)?.task}</p>)}
+-        {last?.draft.map((d,i)=><p key={i}>{d}</p>)}
++        {last?.draft.filter(d=>!actionRules.actions.some(a=>d===a.task)).map((d,i)=><p key={i}>{d}</p>)}
+       </div>}
+       {view.proof.error && <div className="guard-notice" role="status">
+         <strong>{view.proof.error==="MODEL_INVALID_OUTPUT_EXHAUSTED"?"AI 输出格式无效，修复次数已用尽":
+@@ -278,7 +278,7 @@ export default function Workbench({entries,initial,issue}:{entries:Entry[];initi
+     } catch(e) {if(!current.signal.aborted) setError(message(e));}
+   }
+   return <>
+-    <header><div className="brand"><span className="crosswalk"/><strong>只补问一句</strong>
++    <a className="skip" href="#task-desk">跳至核验操作</a><header><div className="brand"><span className="crosswalk"/><strong>只补问一句</strong>
+       <span className="subtitle">过街设施核验工作台</span>
+       <span className="offline">离线回放 <small>免 Key</small></span></div></header>
+     <main>
+diff --git a/scripts/check_r17.py b/scripts/check_r17.py
+index 4ba2fc0..8cc3b07 100644
+--- a/scripts/check_r17.py
++++ b/scripts/check_r17.py
+@@ -35,12 +35,12 @@ def verify():
+     assert data["distances"]==["L0","L0","LN","LN","LN",None]
+     for p,g in zip(pins,data["sets"],strict=True):
+         assert g["center"]==[p["lat"],p["lon"]]
+-        for name,r in [("inner",5),("outer",30),("east",30),("quadrant",30)]:
++        for name,r in [("inner",5),("outer",30),("east",30),("eastPin",5),("quadrant",30)]:
+             vertices=g[name]
+             assert len(vertices)>=17
+             error=max(abs(distance(p,q)-r) for q in vertices)
+             assert error<0.001
+-            if name in ("east","quadrant"):
++            if name in ("east","eastPin","quadrant"):
+                 assert all(q[1]>=p["lon"]-1e-9 for q in vertices)
+             if name=="quadrant":
+                 assert all(q[0]>=p["lat"]-1e-8 for q in vertices)

@@ -1,0 +1,47 @@
+diff --git a/backend/app/ranker.py b/backend/app/ranker.py
+index b13578f..43996f4 100644
+--- a/backend/app/ranker.py
++++ b/backend/app/ranker.py
+@@ -98,6 +98,7 @@ def score(q, registry, policy, full, blocker=None):
+     """Lower-level arithmetic shared by authorized selection and isolated diagnostics."""
+     spec = check_coverage(q, registry)
+     q = QuestionCandidate.model_validate(q)
++    full = list(dict.fromkeys(full))
+     total = cost(full)
+     rows, gains = [], []
+     for tier in ("INFORMATIVE", "DEGRADED_FALLBACK"):
+@@ -129,6 +130,8 @@ def score(q, registry, policy, full, blocker=None):
+ def compare(candidates, full, allowed_refs, blocker=None):
+     """Pure computation. The return value has no authority to change a workflow."""
+     registry, policy = load_policy()
++    if len(candidates) > 3:
++        raise ValueError("TOO_MANY_CANDIDATES")
+     ids = [q.question_id for q in candidates]
+     if len(set(ids)) != len(ids):
+         raise ValueError("DUPLICATE_ID")
+diff --git a/backend/app/t02/validation.py b/backend/app/t02/validation.py
+index 811ac8c..3b89648 100644
+--- a/backend/app/t02/validation.py
++++ b/backend/app/t02/validation.py
+@@ -77,6 +77,8 @@ def check_one(q, payload):
+     if not spec or not spec["INFORMATIVE"] or not all(
+             b in payload["actions"] for b in CATALOGS[q.catalog_id][1].values()):
+         return "NO_ACTION_CHANGE"
++    if q.question_id == "q_date":
++        return "RESERVED_DIAGNOSTIC_ID"
+     rule = options(payload).get(q.catalog_id)
+     if not rule:
+         return "KNOWN_OR_UNSUPPORTED_FACT"
+diff --git a/frontend/app/ranking.ts b/frontend/app/ranking.ts
+index 0bde932..4b206f7 100644
+--- a/frontend/app/ranking.ts
++++ b/frontend/app/ranking.ts
+@@ -37,7 +37,7 @@ export function matchesRanking(a:ActionPlan,t:T02View) {
+       rank.asked_count!==t.gate.asked_count || !same(rank.full_actions,a.lines.map(x=>x.action)) ||
+       rank.scores.length!==t.candidates.length || !/^sha256:[a-f0-9]{64}$/.test(rank.candidate_hash)) return false;
+   const ids=rank.scores.map(s=>s.question_id);
+-  if (new Set(ids).size!==ids.length || !rank.scores.every(s=>validScore(s,a) &&
++  if (ids.includes("q_date") || new Set(ids).size!==ids.length || !rank.scores.every(s=>validScore(s,a) &&
+       t.candidates.some(q=>q.question_id===s.question_id && q.catalog_id===s.catalog_id &&
+         q.missing_fact===s.missing_fact && same(q.evidence_refs,s.evidence_refs)))) return false;
+   const order=rank.scores.filter(s=>s.reason==="QUALIFIED").sort((x,y)=>

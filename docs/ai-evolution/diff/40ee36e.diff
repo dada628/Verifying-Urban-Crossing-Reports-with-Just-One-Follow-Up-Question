@@ -1,0 +1,70 @@
+diff --git a/backend/main.py b/backend/main.py
+index 1359906..eb6a874 100644
+--- a/backend/main.py
++++ b/backend/main.py
+@@ -47,7 +47,7 @@ async def lifespan(app: FastAPI):
+         connection.executescript((SQL.parent / "009_workflow.sql").read_text(encoding="utf-8"))
+         connection.executescript((SQL.parent / "disclosure/010_assessment.sql").read_text(encoding="utf-8"))
+         connection.executescript((SQL.parent / "disclosure/011_transfer.sql").read_text(encoding="utf-8"))
+-        connection.executescript((SQL.parent / "012_stream.sql").read_text(encoding="utf-8"))
++        connection.executescript((SQL.parent / "streaming/012_stream.sql").read_text(encoding="utf-8"))
+         connection.execute("INSERT INTO audit_events (event) VALUES (?)", ("service_started",))
+     yield
+ 
+diff --git a/frontend/app/coordinate-map.tsx b/frontend/app/coordinate-map.tsx
+index 6548e34..4d607cc 100644
+--- a/frontend/app/coordinate-map.tsx
++++ b/frontend/app/coordinate-map.tsx
+@@ -125,7 +125,7 @@ export default function CoordinateMap(p:Props){
+   return <div className="survey" data-scope={p.scope} data-source={fallback?"svg":street?"osm":"grid"}
+     data-map={status} data-sector={expanded?"expanded":east?"east":"around"} data-pending={p.pending.join(",")}>
+     <div className="map-frame">
+-      <div key={source+retry} ref={root} className="coordinate-map" aria-label="地理核验范围，方向键平移，加减键缩放" aria-hidden={fallback} inert={fallback}/>
++      <div key={source+retry} ref={root} className="coordinate-map" aria-label="地理核验范围，上下左右键平移，加减键缩放" aria-hidden={fallback} inert={fallback}/>
+       {fallback&&<>
+         <Diagram area={g} data={p} zoom={zoom}/>
+         <div className="svg-zoom">{[1,-1].map(k=><button key={k} aria-label={k>0?"放大":"缩小"}
+diff --git a/frontend/app/pipeline.css b/frontend/app/pipeline.css
+index 9cd2935..03b91ed 100644
+--- a/frontend/app/pipeline.css
++++ b/frontend/app/pipeline.css
+@@ -2,7 +2,7 @@
+ .pipeline summary{padding:12px 14px;font-size:14px;font-weight:650;cursor:pointer;color:#183960;border-radius:9px;background:#f0f6fe}
+ .pipeline summary small{float:right;font-weight:500;color:#385679}
+ .pipeline-body{padding:10px 14px}
+-.pipeline ol{list-style:none;margin:0;padding:0}
++.pipeline ul{list-style:none;margin:0;padding:0}
+ .pipeline li{display:grid;grid-template-columns:21px minmax(0,1fr) auto;gap:8px;position:relative;padding:6px 0;font-size:13px;line-height:1.55}
+ .pipeline li:not(:last-child):before{position:absolute;content:"";left:10px;top:25px;bottom:-8px;border-left:1px solid #c8d8ea}
+ .pipeline li time{color:#4e6280;font:12px/21px Consolas,monospace}
+diff --git a/frontend/app/pipeline.tsx b/frontend/app/pipeline.tsx
+index df2a401..3823a5c 100644
+--- a/frontend/app/pipeline.tsx
++++ b/frontend/app/pipeline.tsx
+@@ -15,7 +15,7 @@ function Gate({view:v}:{view:View}){
+     "候选未通过校验","可解收益不足","唯一问句已选，尚未发送"];
+   return <div className="gates" data-gate-stop={stop}>
+     <strong>{reasons[stop]}</strong>
+-    <div>{["证据","无直核","无遮挡风险","观察资格","预算","目录覆盖","收益"].map((name,i)=>
++    <div>{["证据","无直核","无高遮挡","观察资格","预算","目录覆盖","收益"].map((name,i)=>
+       <span key={i} data-outcome={i<stop?"completed":i===stop?"blocked":"skipped"}>
+         {i<stop?"✓ ":i===stop?"! ":"– "}{name}</span>)}</div>
+     <small>{gate.reason} · T02 夹具 {v.t02.fixture_calls} 次 · 在线 {v.t02.network_calls} 次</small>
+@@ -32,7 +32,7 @@ export function Pipeline({rows,view}:{rows:StageEvent[];view?:View}){
+   return <details className="pipeline" open data-run={rows[0]?.run_id}>
+     <summary>AI 透明流水线 <small>{view?"已核对":"正在接收"} · {done}/6</small></summary>
+     <div className="pipeline-body">
+-      <ol aria-live="polite">{stages.map((k,i)=>{
++      <ul aria-live="polite">{stages.map((k,i)=>{
+         const e=rows[i*2+1]??rows[i*2],status=e?.status??"pending";
+         return <li key={k} data-outcome={status} data-step={k}>
+           <span className="signal" aria-hidden>{icon[status]}</span>
+@@ -46,7 +46,7 @@ export function Pipeline({rows,view}:{rows:StageEvent[];view?:View}){
+             </div>}
+           </div><time>{e&&status!=="started"?e.elapsed_ms.toFixed(2)+" ms":"—"}</time>
+         </li>;
+-      })}</ol>
++      })}</ul>
+       {view&&<Gate view={view}/>}
+     </div>
+   </details>;

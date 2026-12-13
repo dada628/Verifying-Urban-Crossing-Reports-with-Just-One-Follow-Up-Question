@@ -1,0 +1,29 @@
+diff --git a/backend/app/model_adapter.py b/backend/app/model_adapter.py
+index 92322aa..cba1587 100644
+--- a/backend/app/model_adapter.py
++++ b/backend/app/model_adapter.py
+@@ -192,11 +192,20 @@ class ModelAdapter:
+                     record.end_ms = round((self.timer()-self.epoch)*1000)
+ 
+     def receipts(self):
++        """Publish only when the owning stage has ended, including a timed-out join."""
+         with self.lock:
+-            rows = [a.model_copy() for a in self.calls if a.task == self.task]
+-            for row in rows:
+-                if row.outcome == "MODEL_FAILURE" and not row.end_ms and self.clock() >= self.until:
++            rows = []
++            for attempt in self.calls:
++                if attempt.task != self.task:
++                    continue
++                row = attempt.model_copy()
++                # A worker can still hold its socket when the stage has already
++                # stopped waiting. The transport's finally block also holds lock.
++                pending = self.connection is not None and attempt is self.calls[-1]
++                expired = row.outcome == "MODEL_FAILURE" and self.clock() >= self.until
++                if not row.end_ms and (pending or expired):
+                     self.interrupt()
+                     row.end_ms = round((self.timer()-self.epoch)*1000)
+-                    row.outcome = "MODEL_TIMEOUT"
++                    row.outcome = "CASE_SWITCH_CANCELLED" if self.cancelled.is_set() else "MODEL_TIMEOUT"
++                rows.append(row)
+             return rows

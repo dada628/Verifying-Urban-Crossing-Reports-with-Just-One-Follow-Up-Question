@@ -1,0 +1,160 @@
+diff --git a/scripts/check_r14.py b/scripts/check_r14.py
+new file mode 100644
+index 0000000..720ae48
+--- /dev/null
++++ b/scripts/check_r14.py
+@@ -0,0 +1,103 @@
++"""Independent accounting from exported validated T03 grades. Standard library only."""
++from hashlib import sha256
++import json
++from pathlib import Path
++import sys
++
++RULES=Path(__file__).resolve().parents[1]/"rules"
++rank=json.loads((RULES/"ranking.json").read_bytes())
++for key,file in (("action","action_costs"),("catalog","branch_catalogs")):
++    assert sha256((RULES/(file+".json")).read_bytes()).hexdigest()==rank[key+"_sha256"]
++catalog=json.loads((RULES/"branch_catalogs.json").read_bytes())["cat_nearby_location_1.0"]
++units={u["id"]:u for u in json.loads((RULES/"action_costs.json").read_bytes())["actions"]}
++
++
++def digest(obj):
++    return "sha256:"+sha256(json.dumps(obj,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()).hexdigest()
++
++
++def verify(view):
++    steps=view["steps"]
++    prev=view["initial"]
++    assert digest(steps)==view["digest"] and 1<=len(steps)<=4
++    assert prev["phase"]=="SELECTED" and prev["version"]==prev["asked_count"]==0
++    assert prev["pending_actions"]==list(units) and prev["total_cost"]==sum(u["cost"] for u in units.values())
++    assert [b["branch_id"] for b in prev["matrix"]]==catalog["INFORMATIVE"]+catalog["DEGRADED_FALLBACK"]
++    for n,t in enumerate(steps,1):
++        e,s=t["event"],t["state"]
++        c=e["command"]
++        l=c["lock"]
++        assert digest(l)==prev["lock_hash"]==s["lock_hash"] and not l["sent"] and not l["asked_count"]
++        assert digest(l["question"])==l["question_hash"] and l["lock_id"]==s["workflow_id"]==c["workflow_id"]
++        for k in ("input_fingerprint","source_tag","note_id","cutoff_utc"):
++            assert prev[k]==l[k]==s[k],k
++        assert e["version"]==s["version"]==n and c["expected_version"]==prev["version"]==n-1
++        assert c["action"] in (("LOCK",),("SIMULATE_SEND",),("ANSWER","TIMEOUT"),("SUPPLEMENT",))[n-1]
++        assert prev["visible_at_utc"]<c["occurred_at_utc"]==c["visible_at_utc"]==s["visible_at_utc"]
++        assert c["event_id"] not in prev["history"] and prev["history"]+[c["event_id"]]==s["history"]
++        assert s["asked_count"]==int(n>1) and s["question_id"]==(None if n>1 else l["question"]["question_id"])
++        assert digest(prev)==t["before_hash"] and digest(s)==t["state_hash"] and digest(t["draft"])==t["draft_hash"]
++        assert prev["matrix"]==s["matrix"] and s["evidence_refs"]==prev["evidence_refs"]
++        assert s["object_refs"]==c["object_refs"]==prev["object_refs"]
++        assert bool(e["reply"])==(n>=3)
++        kind=c["action"]
++        ids=prev["reply_ids"].copy()
++        if e["reply"]:
++            a,r=e["reply"]["envelope"],e["reply"]["result"]
++            assert digest(a)==r["input_hash"] and digest(r)==e["reply"]["digest"]
++            assert a["lock"]==l and a["source"]==l["source"]=="INTERACTIVE_DRILL_REPLY"
++            assert not r["in_denominator"] and not r["network_calls"] and a["as_of"]==s["visible_at_utc"]
++            kind=r["kind"]
++            assert (kind=="NO_REPLY")==bool(c["action"]=="TIMEOUT")==bool(not a["segments"])
++            if a["segments"]:
++                seg,=a["segments"]
++                assert seg["segment_id"]==c["event_id"] and c["text"]==seg["text"]
++                assert t["draft"][-1]=="本次原文 · "+seg["text"]
++                for span in r["spans"]:
++                    assert span["segment_id"]==c["event_id"] and span["quote"]==c["text"][span["start"]:span["end"]]
++            ids.append(r["reply_id"])
++        assert s["reply_ids"]==ids and s["reason"]==kind
++        strong=kind in catalog["INFORMATIVE"]
++        if strong:
++            assert n==3 and r["semantic_matches_question"] and r["candidate"]["kind"]==kind
++        if kind in catalog["DEGRADED_FALLBACK"]:
++            assert rank["handlers"][kind]=="retain_all"
++        paid=[rank["discharge"][kind]] if strong else []
++        left=[a for a in units if a not in paid]
++        cost=sum(units[a]["cost"] for a in set(left))
++        assert s["full_actions"]==list(units) and s["pending_actions"]==left and s["total_cost"]==cost
++        assert s["discharged_actions"]==t["discharged_action_ids"]==paid
++        assert t["before_cost"]==prev["total_cost"] and t["gain"]==prev["total_cost"]-cost
++        assert [units[a]["task"] for a in left]==t["draft"][1:1+len(left)]
++        assert s["phase"]==("LOCKED" if n==1 else "AWAITING_REPLY" if n==2 else "PRIORITIZED" if strong else "WAIT")
++        assert s["priority_id"]==("priority-"+ids[-1] if strong else None)
++        assert s["withdrawn_action_ids"]==([prev["priority_id"]] if n==4 else [])
++        assert t["restored_action_ids"]==[a for a in left if a not in prev["pending_actions"]]
++        assert t["withdrawal"]==(dict(priority_id=prev["priority_id"],reason=kind,old_reply_id=ids[0],
++                                      new_reply_id=ids[1]) if n==4 else None)
++        print("PASS",n,s["phase"],kind,left,cost,"gain",t["gain"],"budget",s["asked_count"],
++              s["evidence_refs"],ids,"withdraw",s["withdrawn_action_ids"],"restore",t["restored_action_ids"])
++        prev=s
++
++
++if __name__=="__main__":
++    if not __debug__:
++        raise ValueError("Assertions required")
++    out=Path(sys.argv[1]) if len(sys.argv)>1 else Path("artifacts/r14")
++    rows=json.loads((out/"summary.json").read_bytes())
++    assert all(not row["differences"] and row["actual"]==row["expected"] for row in rows)
++    traces={}
++    for row in rows:
++        if "workflow" in row:
++            print(row["id"])
++            view=json.loads((out/row["trace"]).read_bytes())
++            try:
++                verify(view)
++            except AssertionError:
++                print("FAIL",row["id"])
++                raise
++            assert row["workflow"]==view["initial"]["workflow_id"]
++            traces[row["id"]]=view
++    assert traces["2-withdrawn"]["steps"][:3]==traces["1-progress"]["steps"]
++    assert {v["initial"]["workflow_id"]:v["digest"] for v in traces.values()}==rows[-1]["reconstructed"]
++    print("PASS",len(traces),"traces. T03 grades supplied, accounting recomputed without application imports.")
+diff --git a/scripts/verify_r14.py b/scripts/verify_r14.py
+index a63d151..7a35f58 100644
+--- a/scripts/verify_r14.py
++++ b/scripts/verify_r14.py
+@@ -145,13 +145,16 @@ def run(out):
+     record("4-committed",read(KEY,pair.lock_id),KINDS[replies.index("ACCEPTED")])
+     attempt=command(start(),"ANSWER",H[0])
+     before=tables()
++    assert set(before)==set(("audit_events review_runs lock_receipts t01_runs t05_runs evidence_runs "
++        "action_runs t02_runs ranking_runs reply_locks reply_inputs t03_runs workflow_states "
++        "workflow_events workflow_drafts").split())
+     interrupt(True)
+     try:
+         error=rejected(attempt)
+     finally:
+         interrupt(False)
+     check("4-rollback",dict(error=error,same=tables()==before,count=len(before)),
+-          dict(error="AUDIT_UNAVAILABLE",same=True,count=13),before=before,after=tables(),trace="4-retry.json")
++          dict(error="AUDIT_UNAVAILABLE",same=True,count=15),before=before,after=tables(),trace="4-retry.json")
+     record("4-retry",apply(attempt),"LOCATED")
+     bad=command(start(),"ANSWER",H[0])
+     l=bad.lock
+@@ -161,8 +164,8 @@ def run(out):
+         ("version",dict(expected_version=1),"VERSION_CONFLICT"),
+         ("order",dict(occurred_at_utc=l.cutoff_utc),"EVENT_ORDER"),
+         ("future",dict(visible_at_utc=l.timeout_at),"EVENT_NOT_VISIBLE"),
+-        ("cutoff",dict(lock=l.model_copy(update=dict(cutoff_utc=l.locked_at))),"LOCK_MISMATCH"),
+-        ("question",dict(lock=l.model_copy(update=dict(question=l.question.model_copy(update=dict(zh="换问句？"))))),"LOCK_MISMATCH"),
++        ("cutoff",dict(lock=l.model_copy(update=dict(cutoff_utc=l.locked_at))),"CUTOFF_MISMATCH"),
++        ("question",dict(lock=l.model_copy(update=dict(question=l.question.model_copy(update=dict(zh="换问句？"))))),"QUESTION_MISMATCH"),
+         ("note",dict(lock=l.model_copy(update=dict(note_id=5587611))),"WORKFLOW_MISMATCH"),
+         ("hash",dict(lock=l.model_copy(update=dict(input_fingerprint="sha256:"+"0"*64))),"WORKFLOW_MISMATCH"),
+     ]:
+@@ -179,8 +182,9 @@ def run(out):
+             if case==CN and text:
+                 text=text.replace("2026 年 10 月 24 日","2026年12月10日").replace("南侧","东侧")
+             answer(f"6-{case}-{kind}",case,text,kind)
+-    with patch.object(t03,"fixture",side_effect=TimeoutError):
++    with patch.object(t03,"fixture",side_effect=TimeoutError) as failed:
+         answer("6-fault",KEY,H[0],"UNKNOWN")
++        failed.assert_called_once()
+     before=tables()
+     store=Snapshots()
+     def inspect(review):
+@@ -232,5 +236,5 @@ if __name__=="__main__":
+              patch.object(t03,"fixture",wraps=t03.fixture) as stub,patch.object(t03,"request_completion") as net:
+             run(args.out)
+             net.assert_not_called()
+-            print("PASS fixture",stub.call_count,"+ one simulated timeout, online=sent=included=0")
++            print("PASS fixture attempts",stub.call_count+1,"including one simulated timeout, online=sent=included=0",flush=True)
+         subprocess.run([sys.executable,"-X","utf8",str(ROOT/"scripts/check_r14.py"),str(args.out)],check=True)
