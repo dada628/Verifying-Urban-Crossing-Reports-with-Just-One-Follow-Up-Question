@@ -51,7 +51,12 @@ def main():
     step("HEAD", ["git", "rev-parse", "HEAD"], repo)
     if args.installed:
         for dep in (".venv", "backend/.venv", "frontend/node_modules"):
-            if os.name == "nt":
+            if dep == "frontend/node_modules":
+                # Turbopack deliberately ignores modules linked outside the cloned root.
+                step("copy frontend", [sys.executable, "-c",
+                     "import shutil,sys; shutil.copytree(sys.argv[1],sys.argv[2],symlinks=True,ignore=shutil.ignore_patterns('.cache'))",
+                     ROOT/dep, repo/dep])
+            elif os.name == "nt":
                 os.environ.update(REHEARSAL_SRC=str(ROOT/dep), REHEARSAL_DEST=str(repo/dep))
                 step(dep, ["powershell.exe", "-NoProfile", "-Command",
                      "$ErrorActionPreference='Stop';New-Item -ItemType Junction -Path $env:REHEARSAL_DEST -Target $env:REHEARSAL_SRC|Out-Null"])
