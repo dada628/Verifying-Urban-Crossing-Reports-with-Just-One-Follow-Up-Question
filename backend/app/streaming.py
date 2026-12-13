@@ -41,6 +41,7 @@ class StageEvent(Contract):
     adapter: Literal["offline", "online", "local", "missing_key"] = "offline"
     attempts: list[Attempt] = Field(default_factory=list)
     fallback: Id | None = None
+    total_cost: int | None = Field(default=None, ge=0)
     ranking: Ranking | None
     draft_fingerprint: Fingerprint | None
 
@@ -50,6 +51,15 @@ class StageEvent(Contract):
                 (self.status == "started") != bool(self.seq % 2) or
                 self.terminal != (self.status == "error" or self.seq == 12)):
             raise ValueError("BAD_SEQUENCE")
+        if self.actions:
+            from .action_costs import cost
+            expected=cost(self.actions)
+            if "total_cost" not in self.model_fields_set:
+                self.total_cost=expected  # R18 / R19 stored event
+            if self.total_cost!=expected:
+                raise ValueError("BAD_COST")
+        elif self.total_cost is not None:
+            raise ValueError("BAD_COST")
         task = {4:"T01", 6:"T05", 10:"T02"}.get(self.seq)
         if (self.network_calls != len(self.attempts) or
                 self.network_calls and (self.fixture_calls or self.adapter not in ("online", "local")) or
@@ -172,6 +182,7 @@ async def respond(request, case_id, path, load, finish):
                            elapsed_ms=0.0 if status == "started" else round((perf_counter()-start)*1000, 3),
                            evidence_refs=list(dict.fromkeys(refs)), actions=list(actions),
                            fixture_calls=0 if adapter.live else calls, network_calls=len(attempts),
+                           total_cost=audit["plan"]["total_cost"] if actions else None,
                            adapter=adapter.mode, attempts=attempts, fallback=fail, ranking=rank, draft_fingerprint=draft, **scope)
             events.append(e)
             return wire(e)

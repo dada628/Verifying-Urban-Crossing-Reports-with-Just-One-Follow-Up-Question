@@ -28,7 +28,8 @@ export default function Transfer({run,route,context,fingerprint,language}:Props)
         signal:ctrl.signal,headers:{"Content-Type":"application/json",...(run?{"X-Review-Run":run}:{})},body:JSON.stringify(body)});
       if(!res.ok)throw Error();
       const next:TransferView=await res.json(),{digest:hash,...doc}=next;
-      if(hash!==await digest(doc)||next.zh.input_fingerprint!==fingerprint||next.en.input_fingerprint!==fingerprint||
+      if(![next.markdown_zh,next.markdown_en].every(md=>md.includes("    input_fingerprint = "+fingerprint+"\n"))||
+        hash!==await digest(doc)||next.zh.input_fingerprint!==fingerprint||next.en.input_fingerprint!==fingerprint||
         (v&&next.origin_hash!==v.origin_hash)||next.zh.revision!==next.en.revision||
         next.zh.confirmed!==next.en.confirmed||next.zh.handoff.state!==next.en.handoff.state||
         (operation==="export"&&(!next.zh.confirmed||hash!==v?.digest)))throw Error();

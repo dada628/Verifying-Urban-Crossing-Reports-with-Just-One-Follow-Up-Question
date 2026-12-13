@@ -15,7 +15,18 @@ def block(s):
     return "\n".join("    "+line for line in s.split("\n"))
 
 
-def markdown(sheet):
+def markdown(sheet, draft_fingerprint=None):
+    h=sheet.handoff
+    fields=dict(note_id=h.note_id,cutoff_utc=h.cutoff_utc,source_tag=sheet.source,
+                input_fingerprint=sheet.input_fingerprint,draft_fingerprint=draft_fingerprint or digest(h),
+                state=h.state,pending_actions=",".join(sheet.pending_actions),total_cost=sheet.total_cost,
+                evidence_refs=",".join(h.evidence+h.visual_evidence))
+    title="Traceability" if sheet.language=="en" else "核验指纹与依据"
+    return legacy_markdown(sheet)+"\n## "+title+"\n\n"+ "".join(
+        f"    {name} = {value}\n" for name,value in fields.items())
+
+
+def legacy_markdown(sheet):
     en=sheet.language=="en"
     def label(zh,eng):
         return eng if en else zh
@@ -91,10 +102,13 @@ def parent(db,sid,review,cmd,stream=None):
     return a,flow,digest([cmd.scope,*binding])
 
 
-def assemble(a,flow,origin,revision,wording,confirmed):
+def assemble(a,flow,origin,revision,wording,confirmed,*,legacy=False):
     zh,en,audit=render(a.packet,a.packet.handoff if isinstance(a,Certified) else a.draft.handoff,flow,revision=revision,confirmed=confirmed,brief=wording=="brief")
+    source=a.packet.handoff if isinstance(a,Certified) else a.draft.handoff
+    def document(sheet):
+        return legacy_markdown(sheet) if legacy else markdown(sheet,source.draft_fingerprint)
     content=dict(zh=zh.model_dump(mode="json"),en=en.model_dump(mode="json"),
-                 markdown_zh=markdown(zh),markdown_en=markdown(en),wording=wording,origin_hash=origin,
+                 markdown_zh=document(zh),markdown_en=document(en),wording=wording,origin_hash=origin,
                  audit_hash=digest(audit))
     return TransferView(**content,digest=digest(content))
 
@@ -113,8 +127,16 @@ def execute(db,sid,review,cmd,stream=None):
                ORDER BY revision DESC,confirmed DESC LIMIT 1""",(sid,origin)).fetchone()
     rev,style,confirmed=row[:3] if row else (1,"standard",0)
     v=assemble(a,flow,origin,rev,style,bool(confirmed))
-    if row:
-        check(row[3:]==(a.draft_fingerprint,digest(v.zh.handoff),v.digest,encode(v)),"TRANSFER_CORRUPT")
+    def matches(doc):
+        return row[3:]==(a.draft_fingerprint,digest(doc.zh.handoff),doc.digest,encode(doc))
+    if row and not matches(v):
+        old=assemble(a,flow,origin,rev,style,bool(confirmed),legacy=True)
+        check(matches(old),"TRANSFER_CORRUPT")
+        # A previous confirmation never authorizes changed document bytes.
+        check(cmd.operation=="read","PREVIEW_REQUIRED")
+        v=assemble(a,flow,origin,rev+1,style,False)
+        write(db,sid,v,a.draft_fingerprint)
+        return v
     if cmd.operation=="read":
         if not row:
             write(db,sid,v,a.draft_fingerprint)

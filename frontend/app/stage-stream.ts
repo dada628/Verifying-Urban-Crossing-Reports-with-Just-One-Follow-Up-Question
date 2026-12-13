@@ -3,7 +3,7 @@ import type {View} from "./read";
 import {canonical,digest} from "./digest";
 
 export const stages=["snapshot","T01","T05","gate","rank","T04"] as const;
-const keys="actions adapter attempts case_id cutoff_utc draft_fingerprint elapsed_ms evidence_refs fallback fixture_calls input_fingerprint network_calls ranking reason run_id seq source stage status terminal";
+const keys="actions adapter attempts case_id cutoff_utc draft_fingerprint elapsed_ms evidence_refs fallback fixture_calls input_fingerprint network_calls ranking reason run_id seq source stage status terminal total_cost";
 const ids=(v:unknown)=>Array.isArray(v)&&v.length<=64&&new Set(v).size===v.length&&
   v.every(x=>typeof x==="string" && /^[A-Za-z0-9_.-]{1,80}$/.test(x));
 const invalid=():never=>{throw Error("MISMATCH");};
@@ -20,7 +20,7 @@ function parse(frame:string,run:string,route:string,s:ReviewInput,n:number):Stag
     x.input_fingerprint!==(pending?null:s.input_fingerprint)||x.source!==(pending?null:s.source_tag)||
     x.cutoff_utc!==(pending?null:s.cutoff_utc)||!Number.isFinite(x.elapsed_ms)||x.elapsed_ms<0||
     !Number.isInteger(x.fixture_calls)||x.fixture_calls<0||x.fixture_calls>(n===4?2:[6,10].includes(n)?1:0)||
-    !ids(x.actions)||!ids(x.evidence_refs)||!["online","local","offline","missing_key"].includes(x.adapter??"")||
+    !ids(x.actions)||(x.actions.length? !Number.isInteger(x.total_cost):x.total_cost!==null)||!ids(x.evidence_refs)||!["online","local","offline","missing_key"].includes(x.adapter??"")||
     !Array.isArray(x.attempts)||x.attempts.length!==x.network_calls||x.network_calls>2||
     (x.network_calls>0&&(x.fixture_calls>0||!["local","online"].includes(x.adapter!)))||
     (x.fallback!==null&&!/^[A-Za-z0-9_.-]{1,80}$/.test(x.fallback??""))||
@@ -97,7 +97,7 @@ export function verifyTrace(rows:StageEvent[],v:View){
     r.reason!==v.plan.ranking?.reason||r.status!==(allowed?"completed":"skipped")||
     !same(r.ranking,allowed?v.plan.ranking:null)||!same(r.actions,actions)||r.evidence_refs.length||
     r.fixture_calls!==v.t02.fixture_calls||r.network_calls!==v.t02.network_calls||(!allowed&&(r.fixture_calls+r.network_calls)!==0)||
-    !same(h.actions,actions)||h.reason!==v.handoff.state||h.status!=="completed"||
+    h.total_cost!==v.plan.total_cost||r.total_cost!==v.plan.total_cost||!same(h.actions,actions)||h.reason!==v.handoff.state||h.status!=="completed"||
     !same(h.evidence_refs,[...v.handoff.evidence,...v.handoff.visual_evidence])||
     h.draft_fingerprint!==v.draft_fingerprint)invalid();
 }

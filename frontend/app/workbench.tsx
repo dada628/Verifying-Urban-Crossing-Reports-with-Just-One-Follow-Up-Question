@@ -255,7 +255,10 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
           {h.visual_evidence.map(id=><a href={"#cue-"+id} key={id}>{id}</a>)}<small>示意图 · 仅供复核</small></div>}
         {!b&&<EvidencePath view={view}/>}
         {!b&&<details className="trace"><summary>查看指纹与判定依据</summary>
-          <p>{view.trace[0].adapter} · {h.reason_codes[0]}</p><p>输入指纹</p><code>{s.input_fingerprint}</code><p>草稿指纹</p><code>{view.draft_fingerprint}</code>
+          <p>{view.trace[0].adapter} · {h.reason_codes[0]}</p><p>输入指纹</p><code data-audit="input">{s.input_fingerprint}</code><p>草稿指纹</p><code data-audit="draft">{view.draft_fingerprint}</code>
+          <p>运行编号</p><code data-audit="run">{view.trace[0].run_id}</code>
+          <p>业务截点</p><code data-audit="cutoff">{s.cutoff_utc}</code>
+          <p>资料来源</p><code data-audit="source">{s.source_tag}</code>
           <p>截点缓存键</p><code>{view.cache_key}</code>
           <p>T05 · {view.vision.reason} · {view.vision.origin}</p>
           {view.vision.image_sha256 && <code>{view.vision.image_sha256}</code>}

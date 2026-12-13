@@ -169,7 +169,7 @@ export default function Workflow({view,route,onFlow,language}:{language:Language
         <button className="quiet" disabled={busy} onClick={()=>submit("RETRY")}>重送末次事件</button>
       </details>
     </>}
-    {!busy&&!error&&!saved&&!s&&<Transfer language={language} route={route} context={{scope:"base"}} fingerprint={view.snapshot.input_fingerprint}/>}
+    {!busy&&!error&&!saved&&!s&&<Transfer run={view.sheets?view.trace[0].run_id:undefined} language={language} route={route} context={{scope:"base"}} fingerprint={view.snapshot.input_fingerprint}/>}
     {!busy && latest&&s&&(s.phase==="WAIT"||s.phase==="PRIORITIZED")&&<Transfer key={latest.state_hash} route={route}
       context={{scope:"flow",workflow_id:s.workflow_id,state_hash:latest.state_hash}} fingerprint={s.input_fingerprint}/>}
     {busy && <p role="status">正在核对版本和原文…</p>}

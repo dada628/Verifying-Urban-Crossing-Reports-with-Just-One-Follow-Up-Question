@@ -589,6 +589,7 @@ export interface StageEvent {
   adapter?: "offline" | "online" | "local" | "missing_key";
   attempts?: Array<Attempt>;
   fallback?: string | null;
+  total_cost?: number | null;
   ranking: Ranking | null;
   draft_fingerprint: string | null;
 }
