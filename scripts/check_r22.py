@@ -24,14 +24,22 @@ def validate(out):
     if not __debug__:
         raise RuntimeError("Assertions required")
     gate = read(out/"preflight.json")
+    assert gate["version"]=="r22.dev.2"
+    assert gate["t01_checkout_hashes"]==[
+        "63d4f8ccfcf59596cd3b4ba9ccfc3e1ab9d518a5340c9609fb603086159713e1",
+        "f0677e877e25b6866ae7d461b1b11d4aaeef0afedc1651707d423218e59aff9f"]
     assert gate["status"]=="BLOCKED" and gate["formal_scores"] is None
     assert gate["requests"]==gate["sample_count"]==0 and "NO_UNSEEN_EVENTS" in gate["blockers"]
     assert gate["seed"]==20261213 and gate["timeout_ms"]==8000 and gate["vision_ms"]==3000
-    assert {"rules/action_costs.json","rules/branch_catalogs.json","backend/evaluation/b2.txt"}<=set(gate["pins"])
+    assert {"rules/action_costs.json","rules/branch_catalogs.json","backend/evaluation/b2.txt",
+            "backend/app/t01/template.txt"}<=set(gate["pins"])
     for name,pin in gate["pins"].items():
         path=(ROOT/name).resolve()
         assert path.is_relative_to(ROOT)
         data=path.read_bytes()
+        if name=="backend/app/t01/template.txt":
+            assert sha256(data).hexdigest() in gate["t01_checkout_hashes"]
+            data=data.replace(b"\r\n",b"\n")
         if name.endswith((".py",".lock","package-lock.json")):
             data=data.replace(b"\r\n",b"\n")
         assert sha256(data).hexdigest()==pin,name

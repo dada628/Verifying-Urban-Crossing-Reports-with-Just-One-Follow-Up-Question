@@ -77,12 +77,19 @@ def preflight():
                 "NO_SEALED_REFERENCE_SPECS","REAL_PAIR_VALIDATION_PENDING"]
     if not all(configured.values()):
         blockers.append("MODEL_CONFIG_MISSING")
-    return dict(version="r22.dev.1",status="BLOCKED",blockers=blockers,configured=configured,
+    # The Windows working file predates the LF checkout rule. Pin both exact historical
+    # representations, not arbitrary whitespace changes or mixed endings.
+    t01 = (ROOT/"backend/app/t01/template.txt").read_bytes()
+    lf = t01.replace(b"\r\n",b"\n")
+    if t01 not in (lf,lf.replace(b"\n",b"\r\n")):
+        raise ValueError("T01_MIXED_EOL")
+    return dict(version="r22.dev.2",status="BLOCKED",blockers=blockers,configured=configured,
                 requests=0,fee=None,formal_scores=None,temperature=0,timeout_ms=8000,vision_ms=3000,
                 actual_provider=None, seed=SEED, objective_pp=10, sample_count=len(archive["selected"]),
-                pin_policy="LF for .py, .lock and package-lock.json, exact bytes otherwise",
+                pin_policy="LF for .py, .lock, package-lock.json and T01 text, exact bytes otherwise",
+                t01_checkout_hashes=[digest(lf),digest(lf.replace(b"\n",b"\r\n"))],
                 pins={n:digest((ROOT/n).read_bytes().replace(b"\r\n",b"\n")
-                              if n.endswith((".py",".lock","package-lock.json")) else (ROOT/n).read_bytes())
+                              if n.endswith((".py",".lock","package-lock.json","t01/template.txt")) else (ROOT/n).read_bytes())
                       for n in PATHS})
 
 
