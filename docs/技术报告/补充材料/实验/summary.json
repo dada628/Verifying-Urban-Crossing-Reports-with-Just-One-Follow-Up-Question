@@ -1,0 +1,46 @@
+[
+  {
+    "input_fingerprint": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+    "candidate_sha256": "6812f294911d7adeb5dbdb0ba9274ac61472c5284b645fac44975a5cf901c70b",
+    "counts": {
+      "len4_valid": 48,
+      "len5_MatrixRow": 480,
+      "omissions_rejected": 127
+    },
+    "alias_state": "ASK",
+    "alias_winner": "q_date",
+    "alias_check": "ACCEPTED",
+    "rev": "f8b1f28",
+    "evidence_sha256": "a934cd27903c1623fca2efdb6defab7fde54cd48cf2f774eb86f0d3932ecd60f"
+  },
+  {
+    "input_fingerprint": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+    "candidate_sha256": "6812f294911d7adeb5dbdb0ba9274ac61472c5284b645fac44975a5cf901c70b",
+    "counts": {
+      "len4_valid": 48,
+      "len5_valid": 480,
+      "omissions_rejected": 127
+    },
+    "alias_state": "WAIT",
+    "alias_winner": null,
+    "alias_check": "RESERVED_DIAGNOSTIC_ID",
+    "rev": "d555b6c",
+    "evidence_sha256": "50ff458925b8e35dd0de1aeb9746703b3ff10b70803e69cac7ab2584836eaf50"
+  },
+  {
+    "input_fingerprint": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+    "candidate_sha256": "6812f294911d7adeb5dbdb0ba9274ac61472c5284b645fac44975a5cf901c70b",
+    "counts": {
+      "len4_valid": 2,
+      "len4_MatrixRow": 46,
+      "len5_valid": 20,
+      "len5_MatrixRow": 460,
+      "omissions_rejected": 127
+    },
+    "alias_state": "WAIT",
+    "alias_winner": null,
+    "alias_check": "RESERVED_DIAGNOSTIC_ID",
+    "rev": "21a623d",
+    "evidence_sha256": "f4177e356247f0b977e38f25b307894d9139091cf358e06f474f368faf97be63"
+  }
+]

@@ -1,0 +1,3 @@
+f8b1f28 {'len4_valid': 48, 'len5_MatrixRow': 480, 'omissions_rejected': 127} ASK ACCEPTED
+d555b6c {'len4_valid': 48, 'len5_valid': 480, 'omissions_rejected': 127} WAIT RESERVED_DIAGNOSTIC_ID
+21a623d {'len4_valid': 2, 'len4_MatrixRow': 46, 'len5_valid': 20, 'len5_MatrixRow': 460, 'omissions_rejected': 127} WAIT RESERVED_DIAGNOSTIC_ID
