@@ -58,10 +58,12 @@ def compare(main, other):
 
 
 def reply_scope(item, run, event):
-    if item.pool!="international" or run.strategy=="B2" and run.excluded:
+    if item.pool!="international":
         return "NOT_PUBLIC_FIRST"
     if event is None:
         return "NO_LOCKED_MATCH"
+    if run.excluded:
+        return run.excluded
     q = run.raw.question if run.raw else None
     lock = event.lock
     if (not q or run.violations or lock.input_fingerprint!=item.review.input_fingerprint or
