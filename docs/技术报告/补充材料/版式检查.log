@@ -1,0 +1,19 @@
+
+=== DOCX OMML AUDIT ===
+  File: docs\技术报告\只补问一句-国赛技术报告.docx
+  eqArr count: 0
+  math_amp count: 0
+  unsanitized sup star: 0
+  table math <w:rPr> after <m:t>: 0
+  equation tables missing cell-level nil bottom border: 0
+
+=== WORD PDF AUDIT (只补问一句-国赛技术报告-单段摘要版.pdf, 18 pages) ===
+  inverted_q (¿) pages: []
+  tofu (□/U+FFFD) pages: []
+  raw_tex pages: []
+  sparse_pages: []
+  table_eq_breaks: []
+  split_comment_hits: []
+
+=== AUDIT SUMMARY ===
+  [PASS] Zero defects detected across all audited artifacts!
