@@ -4,6 +4,10 @@ import json
 import sys
 from pathlib import Path
 
+if __name__=="__main__" and "--m5" in sys.argv:
+    from r20 import main as run_m5
+    raise SystemExit(run_m5())
+
 if __name__ == "__main__" and not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
