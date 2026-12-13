@@ -1,0 +1,2024 @@
+.venv/Scripts/python.exe -X utf8 scripts/verify_replay.py --m5 --mode offline --git-export --faults --history --out artifacts/r21-base
+EXPORT b1b2b154bf3b104edbe9a6d0f6bbec86a38fd1cb ./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r20-7c5c3b9866
+RUN ./npm.cmd --prefix frontend ci --offline --no-audit --no-fund
+
+added 54 packages in 27s
+RUN ./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r20-7c5c3b9866\backend\.venv\Scripts\python.exe -m scripts.sync_contracts --check
+PASS TypeScript matches Pydantic JSON Schema
+RUN ./npm.cmd --prefix frontend run typecheck
+
+> typecheck
+> tsc --noEmit
+
+RUN ./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r20-7c5c3b9866\backend\.venv\Scripts\python.exe -m pytest -q backend/tests --tb=short
+........................................................................ [  9%]
+........................................................................ [ 18%]
+........................................................................ [ 27%]
+........................................................................ [ 36%]
+........................................................................ [ 45%]
+........................................................................ [ 54%]
+........................................................................ [ 63%]
+........................................................................ [ 73%]
+........................................................................ [ 82%]
+........................................................................ [ 91%]
+.....................................................................    [100%]
+789 passed in 168.31s (0:02:48)
+2026 年 10 月 24 日，我在标注点北侧找到同一路口的同一处过街点，定位是 51.5197896, -0.0890307。 2026 年 10 月 23 日，前述有误，原点仍有同一处过街点。 3 CONFLICT WAIT 4 ['LN']
+PASS duplicate idempotent, 4-3-4, different observation dates, offline
+PASS TypeScript matches Pydantic JSON Schema
+{"case": "4927158", "faults": [], "run": "5a45835679be420595e84254516ddeaf", "wall_ms": 78, "received": [{"task": "T01", "note": 4927158, "start_ms": 31, "payload_hash": "897f2305b1ae95bfcd008de4ded9d18281a0f364d3f3646cfe93a2f2331eefb4", "end_ms": 31}], "attempts": [{"task": "T01", "start_ms": 5, "end_ms": 23, "remaining_ms": 7984, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.{"case": "5598799", "faults": [], "run": "0631cd5c80f346dbba3d206a62d10614", "wall_ms": 46, "received": [{"task": "T01", "note": 5598799, "start_ms": 31, "payload_hash": "d6070f189b87c2bbf82bdcce5b05293aa6b9851474c1caf3ec4f6f59e6d5b45c", "end_ms": 31}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 8, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.{"case": "5598799-drill", "faults": [], "run": "0f3fd448575e4e79a954e7df99630de2", "wall_ms": 78, "received": [{"task": "T01", "note": 5598799, "start_ms": 16, "payload_hash": "d6070f189b87c2bbf82bdcce5b05293aa6b9851474c1caf3ec4f6f59e6d5b45c", "end_ms": 32}, {"task": "T02", "note": 5598799, "start_ms": 32, "payload_hash": "78decb1960a9a2feddbd7a70201cc56ef45a340115771b7ce5a7fa920016879a", "end_ms": 32}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 7, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}, {"task": "T02", "start_ms": 18, "end_ms": 20, "remaining_ms": 7984, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "ASK", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.{"case": "CN-01", "faults": [], "run": "9a9208f73d98475882dbe8fbc4fbd39d", "wall_ms": 94, "received": [{"task": "T01", "note": "CN-01", "start_ms": 31, "payload_hash": "f3642320b16f284f8a889a953d48d9d7c8aba13b3ba9772e5efd9fac0e59f80f", "end_ms": 31}, {"task": "T02", "note": "CN-01", "start_ms": 31, "payload_hash": "370b00e52f0f71bf313dbff964355a775b3ad317aaa7b5adda3d1dba2c1bb55c", "end_ms": 31}], "attempts": [{"task": "T01", "start_ms": 3, "end_ms": 17, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}, {"task": "T02", "start_ms": 25, "end_ms": 27, "remaining_ms": 7985, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "ASK", "fallback": []}
+.{"case": "CN-02", "faults": [], "run": "605766384e514bc587a69e0a6236c50c", "wall_ms": 109, "received": [{"task": "T01", "note": "CN-02", "start_ms": 46, "payload_hash": "af6ff3a78b6fe3b5ebbf37fc72a5370563726a50897e9f920942733040e3be11", "end_ms": 46}, {"task": "T05", "note": "CN-02", "start_ms": 78, "payload_hash": "48ad64ca0fd6c1fc89806e87c0359e642eaa78092706accdda62bbbfe784b0a8", "end_ms": 78}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 25, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}, {"task": "T05", "start_ms": 33, "end_ms": 58, "remaining_ms": 3000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "DIRECT", "fallback": []}
+.{"case": "5522687", "faults": [], "run": "59daf409aa334e59acc58349d6ef1057", "wall_ms": 47, "received": [{"task": "T01", "note": 5522687, "start_ms": 16, "payload_hash": "a64f821816c0cfc1557e647cb39d344f3fd24ff195111ffcc9e742598b74fe47", "end_ms": 16}], "attempts": [{"task": "T01", "start_ms": 3, "end_ms": 5, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "DIRECT", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.{"case": "5625401", "faults": [], "run": "01a942bcbdd0478eba06cdf6ef5458cb", "wall_ms": 47, "received": [{"task": "T01", "note": 5625401, "start_ms": 16, "payload_hash": "ed102923ac75951f3fddeba9410d1fae44194bb08f5983956c46556a9a607b78", "end_ms": 16}], "attempts": [{"task": "T01", "start_ms": 2, "end_ms": 5, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "DIRECT", "fallback": []}
+.{"case": "5587611", "faults": [], "run": "7a138d80c6ff4875b57d8c782c3dee27", "wall_ms": 47, "received": [{"task": "T01", "note": 5587611, "start_ms": 16, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 16}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 6, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.{"case": "5587611", "faults": ["bad", "bad"], "run": "aa197ada36824a989684e24cd9e7fda9", "wall_ms": 47, "received": [{"task": "T01", "note": 5587611, "start_ms": 31, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 31}, {"task": "T01", "note": 5587611, "start_ms": 31, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 31}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 6, "remaining_ms": 7985, "repair": false, "outcome": "FORMAT_ERROR"}, {"task": "T01", "start_ms": 7, "end_ms": 8, "remaining_ms": 7985, "repair": true, "outcome": "MODEL_INVALID_OUTPUT_EXHAUSTED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_INVALID_OUTPUT_EXHAUSTED"]}
+.{"case": "5587611", "faults": ["close", "close"], "run": "427abfbdc4d849cfa403078b540fddfd", "wall_ms": 47, "received": [{"task": "T01", "note": 5587611, "start_ms": 16, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627"}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 8, "remaining_ms": 7984, "repair": false, "outcome": "MODEL_FAILURE"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_FAILURE"]}
+.{"case": "5587611", "faults": ["foreign", "foreign"], "run": "a79bf7977feb4bac8fa7a20d42de1a6e", "wall_ms": 63, "received": [{"task": "T01", "note": 5587611, "start_ms": 16, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 16}], "attempts": [{"task": "T01", "start_ms": 5, "end_ms": 7, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["CROSS_NOTE_REF"]}
+.{"case": "5587611", "faults": ["future", "future"], "run": "cddb98db2a744ea3a679f2ef1ae02d0f", "wall_ms": 63, "received": [{"task": "T01", "note": 5587611, "start_ms": 16, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 16}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 7, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["SEGMENT_NOT_VISIBLE_AT_CUTOFF"]}
+.{"case": "5587611", "faults": ["gain", "gain"], "run": "2630178b1e384bb289ac54f285fa460b", "wall_ms": 47, "received": [{"task": "T01", "note": 5587611, "start_ms": 16, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 16}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 7, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_INVALID_OUTPUT_EXHAUSTED"]}
+.{"case": "5587611", "faults": ["level", "level"], "run": "387e2fc2819b496ca154d0421138ae58", "wall_ms": 47, "received": [{"task": "T01", "note": 5587611, "start_ms": 16, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 16}], "attempts": [{"task": "T01", "start_ms": 3, "end_ms": 6, "remaining_ms": 7984, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_INVALID_OUTPUT_EXHAUSTED"]}
+.{"case": "5587611", "faults": ["state", "state"], "run": "a3acba15fef044bcb82c2df6d23645ba", "wall_ms": 63, "received": [{"task": "T01", "note": 5587611, "start_ms": 16, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 16}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 6, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["DECISION_FIELD_FORBIDDEN"]}
+.{"case": "CN-01", "faults": ["bad", "ok"], "run": "f7ab5c675c0749149605e4cf9ad4a6ae", "wall_ms": 78, "received": [{"task": "T01", "note": "CN-01", "start_ms": 16, "payload_hash": "f3642320b16f284f8a889a953d48d9d7c8aba13b3ba9772e5efd9fac0e59f80f", "end_ms": 16}, {"task": "T01", "note": "CN-01", "start_ms": 16, "payload_hash": "f3642320b16f284f8a889a953d48d9d7c8aba13b3ba9772e5efd9fac0e59f80f", "end_ms": 16}, {"task": "T02", "note": "CN-01", "start_ms": 16, "payload_hash": "370b00e52f0f71bf313dbff964355a775b3ad317aaa7b5adda3d1dba2c1bb55c", "end_ms": 16}], "attempts": [{"task": "T01", "start_ms": 3, "end_ms": 5, "remaining_ms": 7984, "repair": false, "outcome": "FORMAT_ERROR"}, {"task": "T01", "start_ms": 5, "end_ms": 8, "remaining_ms": 7984, "repair": true, "outcome": "RECEIVED"}, {"task": "T02", "start_ms": 15, "end_ms": 17, "remaining_ms": 7984, "repair": false, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "ASK", "fallback": []}
+.{"case": "CN-01", "faults": ["ok", "bad", "ok"], "run": "d7b8eedffeca4646866d4149ad8f73f2", "wall_ms": 78, "received": [{"task": "T01", "note": "CN-01", "start_ms": 0, "payload_hash": "f3642320b16f284f8a889a953d48d9d7c8aba13b3ba9772e5efd9fac0e59f80f", "end_ms": 0}, {"task": "T02", "note": "CN-01", "start_ms": 15, "payload_hash": "370b00e52f0f71bf313dbff964355a775b3ad317aaa7b5adda3d1dba2c1bb55c", "end_ms": 15}, {"task": "T02", "note": "CN-01", "start_ms": 15, "payload_hash": "370b00e52f0f71bf313dbff964355a775b3ad317aaa7b5adda3d1dba2c1bb55c", "end_ms": 15}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 6, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}, {"task": "T02", "start_ms": 13, "end_ms": 14, "remaining_ms": 7985, "repair": false, "outcome": "FORMAT_ERROR"}, {"task": "T02", "start_ms": 14, "end_ms": 16, "remaining_ms": 7985, "repair": true, "outcome": "RECEIVED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "ASK", "fallback": []}
+.{"case": "CN-01", "faults": [], "run": "e17bf6edd3e748dea7c5aa4a1fb28582", "wall_ms": 63, "received": [], "attempts": [], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "ASK", "fallback": ["MODEL_KEY_MISSING"]}
+.{"case": "5587611", "faults": [[8.5, "ok"]], "run": "4e82f91ff8b04e97a77fadf319dfd250", "wall_ms": 8047, "received": [{"task": "T01", "note": 5587611, "start_ms": 16, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627"}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 8015, "remaining_ms": 8000, "repair": false, "outcome": "MODEL_TIMEOUT"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_TIMEOUT"]}
+.{"case": "5587611", "faults": [[6, "bad"], [3, "ok"]], "run": "77855752e67c4d659358ee9f62c0388a", "wall_ms": 8078, "received": [{"task": "T01", "note": 5587611, "start_ms": 15, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627", "end_ms": 6015}, {"task": "T01", "note": 5587611, "start_ms": 6015, "payload_hash": "5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627"}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 6007, "remaining_ms": 8000, "repair": false, "outcome": "FORMAT_ERROR"}, {"task": "T01", "start_ms": 6007, "end_ms": 8019, "remaining_ms": 2000, "repair": true, "outcome": "MODEL_TIMEOUT"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_TIMEOUT"]}
+.{"case": "CN-01", "faults": [[5, "ok"], [4, "ok"]], "run": "ea1326da06024a689103cd4f6af5b406", "wall_ms": 8063, "received": [{"task": "T01", "note": "CN-01", "start_ms": 16, "payload_hash": "f3642320b16f284f8a889a953d48d9d7c8aba13b3ba9772e5efd9fac0e59f80f", "end_ms": 5016}, {"task": "T02", "note": "CN-01", "start_ms": 5016, "payload_hash": "370b00e52f0f71bf313dbff964355a775b3ad317aaa7b5adda3d1dba2c1bb55c"}], "attempts": [{"task": "T01", "start_ms": 3, "end_ms": 5007, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}, {"task": "T02", "start_ms": 5015, "end_ms": 8003, "remaining_ms": 2984, "repair": false, "outcome": "MODEL_TIMEOUT"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_TIMEOUT"]}
+.{"case": "CN-02", "faults": ["ok", [3.6, "ok"]], "run": "86a9291a409145f488d9cc2f06122da0", "wall_ms": 3062, "received": [{"task": "T01", "note": "CN-02", "start_ms": 15, "payload_hash": "af6ff3a78b6fe3b5ebbf37fc72a5370563726a50897e9f920942733040e3be11", "end_ms": 15}, {"task": "T05", "note": "CN-02", "start_ms": 31, "payload_hash": "48ad64ca0fd6c1fc89806e87c0359e642eaa78092706accdda62bbbfe784b0a8"}], "attempts": [{"task": "T01", "start_ms": 3, "end_ms": 7, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}, {"task": "T05", "start_ms": 13, "end_ms": 3011, "remaining_ms": 2984, "repair": false, "outcome": "MODEL_TIMEOUT"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "DIRECT", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.CANCEL [{'task': 'T01', 'note': 5587611, 'start_ms': 15, 'payload_hash': '5260f17b3b1de4bc6332af40fedc7f2b31a9aae504241a037a224296d9f59627', 'end_ms': 515}, {'task': 'T01', 'note': 5522687, 'start_ms': 47, 'payload_hash': 'a64f821816c0cfc1557e647cb39d344f3fd24ff195111ffcc9e742598b74fe47', 'end_ms': 47}] [1, 1, 1, 1, 1, 1, 1, 1]
+..PHOTO_404 ['/p/378778.jpg'] VLM 0
+.COMMIT_RACE [{'task': 'T01', 'note': 5522687, 'start_ms': 16, 'payload_hash': 'a64f821816c0cfc1557e647cb39d344f3fd24ff195111ffcc9e742598b74fe47', 'end_ms': 16}] [0, 0, 0, 0, 0, 0, 0, 0]
+.{"case": "CN-01", "faults": ["bad", "ok", "bad"], "run": "08e325cdfb1a42279bf84ca74e077ad0", "wall_ms": 78, "received": [{"task": "T01", "note": "CN-01", "start_ms": 15, "payload_hash": "f3642320b16f284f8a889a953d48d9d7c8aba13b3ba9772e5efd9fac0e59f80f", "end_ms": 15}, {"task": "T01", "note": "CN-01", "start_ms": 15, "payload_hash": "f3642320b16f284f8a889a953d48d9d7c8aba13b3ba9772e5efd9fac0e59f80f", "end_ms": 15}, {"task": "T02", "note": "CN-01", "start_ms": 31, "payload_hash": "370b00e52f0f71bf313dbff964355a775b3ad317aaa7b5adda3d1dba2c1bb55c", "end_ms": 31}], "attempts": [{"task": "T01", "start_ms": 3, "end_ms": 6, "remaining_ms": 8000, "repair": false, "outcome": "FORMAT_ERROR"}, {"task": "T01", "start_ms": 6, "end_ms": 8, "remaining_ms": 8000, "repair": true, "outcome": "RECEIVED"}, {"task": "T02", "start_ms": 17, "end_ms": 19, "remaining_ms": 7984, "repair": false, "outcome": "MODEL_INVALID_OUTPUT_EXHAUSTED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_INVALID_OUTPUT_EXHAUSTED"]}
+.{"case": "CN-02", "faults": ["ok", "bad", "bad"], "run": "b5bfe5347d744e278c67f134d9fe78e0", "wall_ms": 109, "received": [{"task": "T01", "note": "CN-02", "start_ms": 47, "payload_hash": "af6ff3a78b6fe3b5ebbf37fc72a5370563726a50897e9f920942733040e3be11", "end_ms": 47}, {"task": "T05", "note": "CN-02", "start_ms": 78, "payload_hash": "48ad64ca0fd6c1fc89806e87c0359e642eaa78092706accdda62bbbfe784b0a8", "end_ms": 78}, {"task": "T05", "note": "CN-02", "start_ms": 94, "payload_hash": "48ad64ca0fd6c1fc89806e87c0359e642eaa78092706accdda62bbbfe784b0a8", "end_ms": 94}], "attempts": [{"task": "T01", "start_ms": 4, "end_ms": 29, "remaining_ms": 8000, "repair": false, "outcome": "RECEIVED"}, {"task": "T05", "start_ms": 36, "end_ms": 61, "remaining_ms": 3000, "repair": false, "outcome": "FORMAT_ERROR"}, {"task": "T05", "start_ms": 62, "end_ms": 76, "remaining_ms": 2969, "repair": true, "outcome": "MODEL_INVALID_OUTPUT_EXHAUSTED"}], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "DIRECT", "fallback": ["VISUAL_DEGRADED_TEXT_ONLY"]}
+.{"case": "5587611", "faults": [], "run": "c2e386be9c5a4dbdbaf9f44988e335ef", "wall_ms": 47, "received": [], "attempts": [], "db": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1]], "terminal": "WAIT", "fallback": ["MODEL_NOT_CONFIGURED"]}
+..................
+46 passed in 44.00s
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.mjs took 40ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 8.4s
+  Running TypeScript ...
+  Finished TypeScript in 3.8s ...
+  Collecting page data using 4 workers ...
+  Generating static pages using 4 workers (0/2) ...
+✓ Generating static pages using 4 workers (2/2) in 126ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+└ ○ /_not-found
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 258ms
+✓ Running next.config.mjs took 32ms
+PASS F2 zh/en Markdown + JSON local-1440 08dafff2f731464f9099bf02ffaaaecc {'note_id': '5587611', 'cutoff_utc': '2026-10-19T10:30:37Z', 'source_tag': 'OSM_BENCHMARK', 'input_fingerprint': 'sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9', 'draft_fingerprint': 'sha256:e6e92e96ddd96bd2426e7f8a0a348f98e6bcd739a2b61ba74b00115673dfd1f5', 'state': 'WAIT', 'pending_actions': 'L0,LN,T,R', 'total_cost': '4', 'evidence_refs': 'n1,n2a,n2b'}
+PASS local-1440 MODEL_INVALID_OUTPUT_EXHAUSTED keyboard, bilingual projection or offline draft, restored ASK
+PASS F2 zh/en Markdown + JSON local-1280 0c055036cf724654a9376cc40f32afd4 {'note_id': '5587611', 'cutoff_utc': '2026-10-19T10:30:37Z', 'source_tag': 'OSM_BENCHMARK', 'input_fingerprint': 'sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9', 'draft_fingerprint': 'sha256:e6e92e96ddd96bd2426e7f8a0a348f98e6bcd739a2b61ba74b00115673dfd1f5', 'state': 'WAIT', 'pending_actions': 'L0,LN,T,R', 'total_cost': '4', 'evidence_refs': 'n1,n2a,n2b'}
+PASS local-1280 MODEL_INVALID_OUTPUT_EXHAUSTED keyboard, bilingual projection or offline draft, restored ASK
+PASS F2 zh/en Markdown + JSON local-390 3be86369b7494c31af0525c9ebe292e2 {'note_id': '5587611', 'cutoff_utc': '2026-10-19T10:30:37Z', 'source_tag': 'OSM_BENCHMARK', 'input_fingerprint': 'sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9', 'draft_fingerprint': 'sha256:e6e92e96ddd96bd2426e7f8a0a348f98e6bcd739a2b61ba74b00115673dfd1f5', 'state': 'WAIT', 'pending_actions': 'L0,LN,T,R', 'total_cost': '4', 'evidence_refs': 'n1,n2a,n2b'}
+PASS local-390 MODEL_INVALID_OUTPUT_EXHAUSTED keyboard, bilingual projection or offline draft, restored ASK
+PASS local 18 HTTP requests 11 commits, cancelled drafts 0
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 249ms
+✓ Running next.config.mjs took 43ms
+PASS missing-1440 MODEL_KEY_MISSING keyboard, bilingual projection or offline draft, restored ASK
+PASS missing-1280 MODEL_KEY_MISSING keyboard, bilingual projection or offline draft, restored ASK
+PASS missing-390 MODEL_KEY_MISSING keyboard, bilingual projection or offline draft, restored ASK
+PASS missing 0 HTTP requests 10 commits, cancelled drafts 0
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.mjs took 40ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 595ms
+  Running TypeScript ...
+  Finished TypeScript in 1849ms ...
+  Collecting page data using 4 workers ...
+  Generating static pages using 4 workers (0/2) ...
+✓ Generating static pages using 4 workers (2/2) in 138ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+└ ○ /_not-found
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 251ms
+✓ Running next.config.mjs took 34ms
+PASS 4927158 1440 441bb95d7914405692c18e929a06a33e WAIT 4
+PASS CN-01 1440 75b31ecbda3e418e9f5131ea82f4c1c7 ASK 4
+PASS 5522687 1440 0463fe8b61c04aea86a64636f40b4774 DIRECT 1
+PASS 5587611 1440 b65bbbf4ad734ae4a845838e5cada9db WAIT 4
+PASS 5598799 1440 e3d503cabe2f41bebaf5ad72ea1da12b WAIT 4
+PASS 5625401 1440 82c534365ee24e44a46fa6c72a283cce DIRECT 1
+PASS CN-02 1440 dc01c1f513814fcc8a1e3bc83896f6ae DIRECT 1
+PASS 5598799-drill 1440 3008716dc51c440a864143cec5eec08d ASK 4
+PASS 4927158 1280 211a4f79f8fd48239fc36fcd445dc59e WAIT 4
+PASS CN-01 1280 5bc883d65003404bbd20008e35e2076e ASK 4
+PASS 5522687 1280 e24fbb0af59845c2be99edfd35c98c8c DIRECT 1
+PASS 5587611 1280 d3a7ed86be074a508a3e5144a56a126f WAIT 4
+PASS 5598799 1280 89a46bdf3e644a4caf5e50f6440211fc WAIT 4
+PASS 5625401 1280 0570c43c5a5d4457bf13aaffafa77ef1 DIRECT 1
+PASS CN-02 1280 a44c02003710468b9d1230fb09ff000b DIRECT 1
+PASS 5598799-drill 1280 06d0901bb7fc4a3c8405e56ea22b4708 ASK 4
+PASS 4927158 390 c806749d59f1492cab896afafccdb95c WAIT 4
+PASS CN-01 390 9d22f175139842eab5d68369d02f44d7 ASK 4
+PASS 5522687 390 c2cf7ef8213743b581bcd3fd70b18b7d DIRECT 1
+PASS 5587611 390 568155fed0894b1792ad9277f43cbc8c WAIT 4
+PASS 5598799 390 a2d0765b35c24ec8a6ce9f97abeaffa1 WAIT 4
+PASS 5625401 390 d343ca4a6c35462d8930079453764982 DIRECT 1
+PASS CN-02 390 82964f58d17a442ea786db39d83ad3dd DIRECT 1
+PASS 5598799-drill 390 0322583f05b441a4a3b01341e283e1f5 ASK 4
+{'offline': {'planned': 7, 'executed': 7, 'passed': 7, 'failed': 0, 'degraded': 0, 'blocked': 0, 'pass_rate': 1.0}}
+RUN ./传智杯数智创新与AI应用挑战赛1\.venv\Scripts\python.exe -X utf8 scripts/r20_export.py
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.mjs took 35ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 610ms
+  Running TypeScript ...
+  Finished TypeScript in 1804ms ...
+  Collecting page data using 4 workers ...
+  Generating static pages using 4 workers (0/2) ...
+✓ Generating static pages using 4 workers (2/2) in 131ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+└ ○ /_not-found
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+INFO:     Started server process [41128]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60602 - "GET /api/health HTTP/1.1" 200 OK
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 267ms
+✓ Running next.config.mjs took 33ms
+INFO:     127.0.0.1:60606 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60607 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60606 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60606 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+RUN r05
+Chromium 131.0.6778.33
+INFO:     127.0.0.1:60606 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60607 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60606 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60606 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+PASS shell 12 responses; no later evidence markers or case prefetch
+INFO:     127.0.0.1:54673 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54673 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54673 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS CN-01 2026-12-10T01:05:00Z DOMAIN_EXTENSION_DEMO ASK sha256:914e1087a014c0e2fe680263b49125680de4b7c4d4376728eeb8c97e9fbe37ef
+INFO:     127.0.0.1:54673 - "GET /api/cases/CN-02/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54673 - "GET /api/cases/CN-02/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54673 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54673 - "GET /api/cases/CN-02/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 200 OK
+PASS CN-02 2026-12-10T02:20:00Z DOMAIN_EXTENSION_DEMO DIRECT sha256:5e226c2c6300fbe978f221ba3945a72d34f72a96c46ceca3326a070969780cc2
+INFO:     127.0.0.1:54673 - "GET /api/cases/5587611/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54673 - "GET /api/cases/5587611/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54673 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+PASS 5587611 2026-10-19T10:30:37Z OSM_BENCHMARK WAIT sha256:6ed58ed4aa8e73dfae4035b5994937a7491cd4f20e3302f0b41218066ffc3da9
+INFO:     127.0.0.1:54673 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54673 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54673 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+PASS 5598799 2026-10-24T21:28:09Z OSM_BENCHMARK WAIT sha256:bbb951b794fe5c4e1b5dae75f22346d29f88b3eb18923b255e77f11629cfe7a4
+INFO:     127.0.0.1:54673 - "GET /api/cases/5625401/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54673 - "GET /api/cases/5625401/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54673 - "GET /api/cases/5625401/handoff HTTP/1.1" 200 OK
+PASS 5625401 2026-11-10T10:26:51Z OSM_BENCHMARK DIRECT sha256:5d668980ee4f901193b12fba6599ffe0becca99d7c0fb0c4f0e71c803f871e01
+INFO:     127.0.0.1:54673 - "GET /api/cases/5522687/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54673 - "GET /api/cases/5522687/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54673 - "GET /api/cases/5522687/handoff HTTP/1.1" 200 OK
+PASS 5522687 2026-09-16T16:14:29Z OSM_BENCHMARK DIRECT sha256:0df9f52c63c014b4a89fd7571d21a79617950446e72d76febfdb9be77e2fe189
+INFO:     127.0.0.1:54673 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54673 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54673 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+snapshot {'Cringle Street': 0, 'Moat Street': 0, 'NE': 0, 'road work': 0, 'temporary pedestrian paths': 0, 'reopened': 0}
+handoff {'Cringle Street': 0, 'Moat Street': 0, 'NE': 0, 'road work': 0, 'temporary pedestrian paths': 0, 'reopened': 0}
+PASS 4927158 2026-09-23T09:34:44Z OSM_BENCHMARK WAIT sha256:6778ab92e75b4dc57652c3e8e8703fef9dd79001b2ae418ec3f1989fd7ffce01
+INFO:     127.0.0.1:54673 - "GET /api/cases/4927158-B/snapshot HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54673 - "GET /api/cases/CN-01-reply/snapshot HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54673 - "GET /api/cases/4694596/snapshot HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54673 - "GET /api/cases/4927158-B/handoff HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54673 - "GET /api/cases/CN-01-reply/handoff HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54673 - "GET /api/cases/4694596/handoff HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54673 - "GET /api/cases/4927158/snapshot?cutoff_utc=2026-09-23T17%3A57%3A24Z&view=history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54673 - "GET /api/cases/4927158/handoff?cutoff_utc=2026-09-23T17%3A57%3A24Z&view=history HTTP/1.1" 200 OK
+PASS 6 hidden path requests rejected; later cutoff and history query cannot advance A
+INFO:     127.0.0.1:54673 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54673 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54673 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54673 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54673 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+PASS mismatched key blocked, old view removed, retry restored A, external=0 page_errors=0
+RUN r06
+Chromium 131.0.6778.33
+INFO:     127.0.0.1:53437 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53438 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53437 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53437 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54673 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+PASS 4927158 3 observations, exact links and UTC WAIT
+INFO:     127.0.0.1:57422 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57422 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57422 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57422 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS CN-01 3 observations, exact links and UTC ASK
+INFO:     127.0.0.1:57424 - "GET /api/cases/5522687/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57424 - "GET /api/cases/5522687/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57424 - "GET /api/cases/5522687/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57424 - "GET /api/cases/5522687/handoff HTTP/1.1" 200 OK
+PASS 5522687 1 observations, exact links and UTC DIRECT
+INFO:     127.0.0.1:57426 - "GET /api/cases/5587611/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57426 - "GET /api/cases/5587611/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57426 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57426 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+PASS 5587611 3 observations, exact links and UTC WAIT
+INFO:     127.0.0.1:57428 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57428 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57428 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57428 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+PASS 5598799 1 observations, exact links and UTC WAIT
+INFO:     127.0.0.1:57430 - "GET /api/cases/5625401/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57430 - "GET /api/cases/5625401/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57430 - "GET /api/cases/5625401/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57430 - "GET /api/cases/5625401/handoff HTTP/1.1" 200 OK
+PASS 5625401 1 observations, exact links and UTC DIRECT
+INFO:     127.0.0.1:57432 - "GET /api/cases/CN-02/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57432 - "GET /api/cases/CN-02/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57432 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57432 - "GET /api/cases/CN-02/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57432 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+PASS CN-02 2 observations, exact links and UTC DIRECT
+INFO:     127.0.0.1:57435 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57436 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57436 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57436 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57436 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57436 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+PASS same-key forged quote rejected, stale draft removed, retry restored A, mobile, external=0 page_errors=0
+RUN r09
+INFO:     127.0.0.1:55246 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55247 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55246 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55246 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+Chromium 131.0.6778.33
+INFO:     127.0.0.1:57436 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+PASS 4927158 CONTINUE WAIT ['L0', 'LN', 'T', 'R'] 4 risk False links, rules and copy
+INFO:     127.0.0.1:55264 - "GET /api/cases/5522687/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55264 - "GET /api/cases/5522687/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55264 - "GET /api/cases/5522687/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55264 - "GET /api/cases/5522687/handoff HTTP/1.1" 200 OK
+PASS 5522687 DIRECT DIRECT ['LN'] 1 risk False links, rules and copy
+INFO:     127.0.0.1:55266 - "GET /api/cases/5625401/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55266 - "GET /api/cases/5625401/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55266 - "GET /api/cases/5625401/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55266 - "GET /api/cases/5625401/handoff HTTP/1.1" 200 OK
+PASS 5625401 DIRECT DIRECT ['L0'] 1 risk False links, rules and copy
+INFO:     127.0.0.1:55268 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55268 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55268 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55268 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+PASS 5598799 CONTINUE WAIT ['L0', 'LN', 'T', 'R'] 4 risk False links, rules and copy
+INFO:     127.0.0.1:55270 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55270 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55270 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55270 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS CN-01 CONTINUE ASK ['L0', 'LN', 'T', 'R'] 4 risk False links, rules and copy
+INFO:     127.0.0.1:55272 - "GET /api/cases/CN-02/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55272 - "GET /api/cases/CN-02/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55272 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55272 - "GET /api/cases/CN-02/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55272 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+PASS CN-02 DIRECT DIRECT ['L0'] 1 risk False links, rules and copy
+INFO:     127.0.0.1:55274 - "GET /api/cases/5587611/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55274 - "GET /api/cases/5587611/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55274 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55274 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+PASS 5587611 OBSTRUCTION WAIT ['L0', 'LN', 'T', 'R'] 4 risk True links, rules and copy
+INFO:     127.0.0.1:55286 - "GET /api/cases/5587611-drill/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55286 - "GET /api/cases/5587611-drill/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55286 - "GET /api/cases/5587611-drill/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55286 - "GET /api/cases/5587611-drill/visual-preview/33bd3675e06cab7e6ef70b1c1f4df327c052ae249adbee7d1b78e85001f61c94 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55286 - "GET /api/cases/5587611-drill/handoff HTTP/1.1" 200 OK
+PASS 5587611-drill OBSTRUCTION WAIT ['L0', 'LN', 'T', 'R'] 4 risk True links, rules and copy
+INFO:     127.0.0.1:59691 - "GET /api/cases/4927158-B/handoff HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59691 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59693 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59693 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59693 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59693 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59693 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+PASS cost rejected and recovered
+INFO:     127.0.0.1:59693 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59695 - "GET /api/cases/5587611/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59695 - "GET /api/cases/5587611/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59695 - "GET /api/cases/5587611/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59695 - "GET /api/cases/5587611/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59695 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+PASS missing rejected and recovered
+INFO:     127.0.0.1:59695 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59697 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59697 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59697 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59697 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59697 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+PASS version rejected and recovered
+INFO:     127.0.0.1:59697 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59699 - "GET /api/cases/5587611/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59699 - "GET /api/cases/5587611/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59699 - "GET /api/cases/5587611/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59699 - "GET /api/cases/5587611/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59699 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+PASS risk rejected and recovered
+INFO:     127.0.0.1:59699 - "GET /api/cases/5522687/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59701 - "GET /api/cases/5522687/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59701 - "GET /api/cases/5522687/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59701 - "GET /api/cases/5522687/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59701 - "GET /api/cases/5522687/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59701 - "GET /api/cases/5522687/handoff HTTP/1.1" 200 OK
+PASS swap rejected and recovered
+PASS mobile 390px, B denied, external=0 page_errors=0
+RUN r10
+INFO:     127.0.0.1:59709 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59710 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59709 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59709 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+Chromium 131.0.6778.33
+INFO:     127.0.0.1:59701 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+PASS 4927158 RESPONDER_CAPABILITY_UNKNOWN fixture 0 sent 0
+INFO:     127.0.0.1:59717 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59717 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59719 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59717 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+PASS 5598799 RESPONDER_CAPABILITY_UNKNOWN fixture 0 sent 0
+INFO:     127.0.0.1:59717 - "GET /api/cases/5598799-drill/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59721 - "GET /api/cases/5598799-drill/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59717 - "GET /api/cases/5598799-drill/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59721 - "GET /api/cases/5598799-drill/handoff HTTP/1.1" 200 OK
+PASS 5598799-drill ELIGIBLE fixture 1 sent 0
+INFO:     127.0.0.1:59721 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59721 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59723 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59721 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+PASS 5598799 RESPONDER_CAPABILITY_UNKNOWN fixture 0 sent 0
+INFO:     127.0.0.1:59721 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59721 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59725 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59721 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS CN-01 ELIGIBLE fixture 1 sent 0
+INFO:     127.0.0.1:59721 - "GET /api/cases/5587611/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60479 - "GET /api/cases/5587611/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59721 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60479 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+PASS 5587611 HIGH_OBSTRUCTION_RISK fixture 0 sent 0
+INFO:     127.0.0.1:60479 - "GET /api/cases/5522687/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60479 - "GET /api/cases/5522687/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60481 - "GET /api/cases/5522687/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60479 - "GET /api/cases/5522687/handoff HTTP/1.1" 200 OK
+PASS 5522687 DIRECT_ACTION_IDENTIFIED fixture 0 sent 0
+INFO:     127.0.0.1:60479 - "GET /api/cases/5625401/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60479 - "GET /api/cases/5625401/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60483 - "GET /api/cases/5625401/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60479 - "GET /api/cases/5625401/handoff HTTP/1.1" 200 OK
+PASS 5625401 DIRECT_ACTION_IDENTIFIED fixture 0 sent 0
+INFO:     127.0.0.1:60479 - "GET /api/cases/CN-02/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60485 - "GET /api/cases/CN-02/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60479 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60485 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60485 - "GET /api/cases/CN-02/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 200 OK
+PASS CN-02 DIRECT_ACTION_IDENTIFIED fixture 0 sent 0
+INFO:     127.0.0.1:60485 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60488 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60489 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60489 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60489 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60489 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60489 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS rejected gate and recovered
+INFO:     127.0.0.1:60489 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60491 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60491 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60491 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60491 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60491 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS rejected hints and recovered
+INFO:     127.0.0.1:60491 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60493 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60493 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60493 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60493 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60493 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS rejected budget and recovered
+INFO:     127.0.0.1:60493 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60495 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60495 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60495 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60495 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60495 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS rejected refs and recovered
+INFO:     127.0.0.1:60495 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60501 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60501 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60501 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60501 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60501 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS rejected branch and recovered
+PASS mobile, zero page errors, zero external requests
+RUN r11
+INFO:     127.0.0.1:60505 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60506 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60505 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60505 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+Chromium 131.0.6778.33
+INFO:     127.0.0.1:60501 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+PASS 4927158 WAIT RESPONDER_CAPABILITY_UNKNOWN [] rows 0
+INFO:     127.0.0.1:60513 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60513 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60515 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60513 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+PASS 5598799 WAIT RESPONDER_CAPABILITY_UNKNOWN [] rows 0
+INFO:     127.0.0.1:60513 - "GET /api/cases/5598799-drill/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60513 - "GET /api/cases/5598799-drill/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60517 - "GET /api/cases/5598799-drill/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60513 - "GET /api/cases/5598799-drill/handoff HTTP/1.1" 200 OK
+PASS 5598799-drill ASK SELECTED ['q_location'] rows 13
+INFO:     127.0.0.1:60513 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60513 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60519 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60513 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS CN-01 ASK SELECTED ['q_location'] rows 7
+INFO:     127.0.0.1:60513 - "GET /api/cases/5587611/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53125 - "GET /api/cases/5587611/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60513 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53125 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+PASS 5587611 WAIT HIGH_OBSTRUCTION_RISK [] rows 0
+INFO:     127.0.0.1:53125 - "GET /api/cases/5522687/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53125 - "GET /api/cases/5522687/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53127 - "GET /api/cases/5522687/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53125 - "GET /api/cases/5522687/handoff HTTP/1.1" 200 OK
+PASS 5522687 DIRECT DIRECT_ACTION_IDENTIFIED [] rows 0
+INFO:     127.0.0.1:53125 - "GET /api/cases/5625401/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53129 - "GET /api/cases/5625401/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53125 - "GET /api/cases/5625401/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53129 - "GET /api/cases/5625401/handoff HTTP/1.1" 200 OK
+PASS 5625401 DIRECT DIRECT_ACTION_IDENTIFIED [] rows 0
+INFO:     127.0.0.1:53129 - "GET /api/cases/CN-02/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53129 - "GET /api/cases/CN-02/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53131 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53129 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53129 - "GET /api/cases/CN-02/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 200 OK
+PASS CN-02 DIRECT DIRECT_ACTION_IDENTIFIED [] rows 0
+INFO:     127.0.0.1:53129 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53133 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53133 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53133 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53133 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53133 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS forged gain blocked and recovered
+INFO:     127.0.0.1:53133 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53135 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53135 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53135 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53135 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53135 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS forged winner blocked and recovered
+INFO:     127.0.0.1:53135 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53137 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53137 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53137 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53137 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53137 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS forged tier blocked and recovered
+INFO:     127.0.0.1:53137 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53139 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53139 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53139 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53139 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53139 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS forged order blocked and recovered
+INFO:     127.0.0.1:53139 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53144 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53144 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53144 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53144 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53144 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS forged difficulty blocked and recovered
+INFO:     127.0.0.1:53144 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53146 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53146 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53146 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53146 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53146 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS forged fallback blocked and recovered
+INFO:     127.0.0.1:53146 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53148 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53148 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53148 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53148 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53148 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS forged config blocked and recovered
+INFO:     127.0.0.1:53148 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53150 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53150 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53150 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53150 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53150 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS forged scope blocked and recovered
+INFO:     127.0.0.1:53150 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53152 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53152 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53152 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53152 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53152 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS forged diagnostic blocked and recovered
+PASS desktop, mobile 390px, no external calls or page errors
+RUN r12
+INFO:     127.0.0.1:53160 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53161 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53160 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53160 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+Chromium 131.0.6778.33
+INFO:     127.0.0.1:53152 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+PASS 4927158 WAIT RESPONDER_CAPABILITY_UNKNOWN [] rows 0
+INFO:     127.0.0.1:53170 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53170 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53170 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53172 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+PASS 5598799 WAIT RESPONDER_CAPABILITY_UNKNOWN [] rows 0
+INFO:     127.0.0.1:53170 - "GET /api/cases/5598799-drill/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53174 - "GET /api/cases/5598799-drill/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53170 - "GET /api/cases/5598799-drill/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53174 - "GET /api/cases/5598799-drill/handoff HTTP/1.1" 200 OK
+PASS 5598799-drill ASK SELECTED ['q_location'] rows 13
+INFO:     127.0.0.1:53174 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53174 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53174 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53176 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS CN-01 ASK SELECTED ['q_location'] rows 7
+INFO:     127.0.0.1:53174 - "GET /api/cases/5587611/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53174 - "GET /api/cases/5587611/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53178 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53174 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+PASS 5587611 WAIT HIGH_OBSTRUCTION_RISK [] rows 0
+INFO:     127.0.0.1:53174 - "GET /api/cases/5522687/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53174 - "GET /api/cases/5522687/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53180 - "GET /api/cases/5522687/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53174 - "GET /api/cases/5522687/handoff HTTP/1.1" 200 OK
+PASS 5522687 DIRECT DIRECT_ACTION_IDENTIFIED [] rows 0
+INFO:     127.0.0.1:53174 - "GET /api/cases/5625401/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53182 - "GET /api/cases/5625401/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53174 - "GET /api/cases/5625401/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53182 - "GET /api/cases/5625401/handoff HTTP/1.1" 200 OK
+PASS 5625401 DIRECT DIRECT_ACTION_IDENTIFIED [] rows 0
+INFO:     127.0.0.1:53182 - "GET /api/cases/CN-02/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58529 - "GET /api/cases/CN-02/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53182 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58529 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58529 - "GET /api/cases/CN-02/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 200 OK
+PASS CN-02 DIRECT DIRECT_ACTION_IDENTIFIED [] rows 0
+INFO:     127.0.0.1:58529 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58538 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58538 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58538 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58538 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58538 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS forged gain blocked and recovered
+INFO:     127.0.0.1:58538 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58540 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58540 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58540 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58540 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58540 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS forged winner blocked and recovered
+INFO:     127.0.0.1:58540 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58544 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58544 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58544 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58544 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58544 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS forged tier blocked and recovered
+INFO:     127.0.0.1:58544 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58546 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58546 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58546 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58546 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58546 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS forged order blocked and recovered
+INFO:     127.0.0.1:58546 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58548 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58548 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58548 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58548 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58548 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS forged difficulty blocked and recovered
+INFO:     127.0.0.1:58548 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58550 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58550 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58550 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58550 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58550 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS forged fallback blocked and recovered
+INFO:     127.0.0.1:58550 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58552 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58552 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58552 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58552 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58552 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS forged config blocked and recovered
+INFO:     127.0.0.1:58552 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58554 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58554 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58554 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58554 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58554 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS forged scope blocked and recovered
+INFO:     127.0.0.1:58554 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58556 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58556 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58556 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58556 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58556 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS forged diagnostic blocked and recovered
+PASS desktop, mobile 390px, no external calls or page errors
+INFO:     127.0.0.1:58560 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58561 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58560 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58560 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58556 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58556 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58556 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58556 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS 7 branch conditions, formulas, evidence target, desktop and mobile
+INFO:     127.0.0.1:58568 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58568 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58568 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58568 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58570 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58570 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58570 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58570 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58570 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS rejected name cleared and recovered
+INFO:     127.0.0.1:58570 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58570 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58570 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58570 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58574 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58574 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58574 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58574 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58574 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS rejected condition cleared and recovered
+INFO:     127.0.0.1:58574 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58574 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58574 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58574 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58576 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58576 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58576 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58576 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58576 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS rejected strategy cleared and recovered
+INFO:     127.0.0.1:58576 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58576 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58576 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58576 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58578 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58578 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58578 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58578 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58578 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS rejected handler cleared and recovered
+INFO:     127.0.0.1:58578 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58578 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58578 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58578 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58580 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58580 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58580 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58580 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58580 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS rejected question_id cleared and recovered
+INFO:     127.0.0.1:58580 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58580 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58580 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58580 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58582 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58582 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58582 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58582 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58582 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS rejected catalog_id cleared and recovered
+INFO:     127.0.0.1:58582 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58582 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58582 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58582 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58584 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58584 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58584 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58584 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58584 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS rejected evidence_refs cleared and recovered
+INFO:     127.0.0.1:58584 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58584 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58584 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58584 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58586 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58586 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58586 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58586 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58586 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS rejected full_actions cleared and recovered
+INFO:     127.0.0.1:58586 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58586 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58586 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58586 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58588 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58588 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58588 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58588 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58588 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS rejected total_cost cleared and recovered
+INFO:     127.0.0.1:58588 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58588 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58588 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58588 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58590 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58590 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58590 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58590 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58590 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS rejected matrix_version cleared and recovered
+INFO:     127.0.0.1:58590 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58590 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58590 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58590 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS rejected remaining_cost cleared and recovered
+RUN r13
+Chromium 131.0.6778.33
+INFO:     127.0.0.1:58603 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58604 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58603 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58603 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799-drill/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799-drill/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799-drill/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+PASS 1480 LOCATED same lock, excluded
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+PASS 1480 BOUNDED_NEGATIVE same lock, excluded
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+PASS 1480 PARTIAL same lock, excluded
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+PASS 1480 WEAK_NEGATIVE same lock, excluded
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+PASS 1480 WRONG_OBJECT same lock, excluded
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+PASS 1480 DATE_ONLY same lock, excluded
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+PASS 1480 NO_REPLY same lock, excluded
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+PASS 1480 quote rejected and recovered
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+PASS 1480 scope rejected and recovered
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+PASS 1480 kind rejected and recovered
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+PASS 1480 denominator rejected and recovered
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+PASS 1480 source rejected and recovered
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/CN-01/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/CN-01/reply HTTP/1.1" 200 OK
+PASS 1480 switch and CN east, no external requests or JS errors
+INFO:     127.0.0.1:58640 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58641 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58640 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58640 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799-drill/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799-drill/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799-drill/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+PASS 390 LOCATED same lock, excluded
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+PASS 390 BOUNDED_NEGATIVE same lock, excluded
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+PASS 390 PARTIAL same lock, excluded
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+PASS 390 WEAK_NEGATIVE same lock, excluded
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+PASS 390 WRONG_OBJECT same lock, excluded
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+PASS 390 DATE_ONLY same lock, excluded
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+PASS 390 NO_REPLY same lock, excluded
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+PASS 390 quote rejected and recovered
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+PASS 390 scope rejected and recovered
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+PASS 390 kind rejected and recovered
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+PASS 390 denominator rejected and recovered
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply HTTP/1.1" 200 OK
+PASS 390 source rejected and recovered
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/CN-01/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/CN-01/reply HTTP/1.1" 200 OK
+PASS 390 switch and CN east, no external requests or JS errors
+RUN r14
+Chromium 131.0.6778.33
+INFO:     127.0.0.1:58663 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58664 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58663 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58663 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799-drill/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799-drill/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799-drill/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799-drill/workflow/db4f8b305ac94abb8094482425cd1209/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+PASS 1480 v1-v4 db4f8b305ac94abb8094482425cd1209 4→3→4, citations, send + restore retry
+INFO:     127.0.0.1:58663 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58664 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58663 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58663 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799-drill/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799-drill/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799-drill/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799-drill/workflow/db4f8b305ac94abb8094482425cd1209 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799-drill/workflow/db4f8b305ac94abb8094482425cd1209 HTTP/1.1" 200 OK
+PASS 1480 phase rejected and recovered
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799-drill/workflow/db4f8b305ac94abb8094482425cd1209 HTTP/1.1" 200 OK
+PASS 1480 total_cost rejected and recovered
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799-drill/workflow/db4f8b305ac94abb8094482425cd1209 HTTP/1.1" 200 OK
+PASS 1480 withdrawal rejected and recovered
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799-drill/workflow/db4f8b305ac94abb8094482425cd1209 HTTP/1.1" 200 OK
+PASS 1480 asked_count rejected and recovered
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799-drill/workflow/db4f8b305ac94abb8094482425cd1209 HTTP/1.1" 200 OK
+PASS 1480 pending_actions rejected and recovered
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799-drill/workflow/db4f8b305ac94abb8094482425cd1209 HTTP/1.1" 200 OK
+PASS 1480 note_id rejected and recovered
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58592 - "GET /api/cases/5598799-drill/workflow/a7915fbcf2e243c08e0a00f5c85e650a/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58672 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:58673 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:58673 - "GET /api/cases/5598799-drill/workflow/a7915fbcf2e243c08e0a00f5c85e650a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "GET /api/cases/5598799-drill/workflow/a7915fbcf2e243c08e0a00f5c85e650a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "POST /api/cases/CN-01/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "GET /api/cases/CN-01/workflow/c1e15f84317e43b38bdc57d21f33e63d/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+PASS 1480 [[200, 'OK'], [409, 'VERSION_CONFLICT']] stale, delayed switch, CN independent timeout, no external traffic or JS errors
+INFO:     127.0.0.1:58675 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58676 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58675 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58675 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "GET /api/cases/5598799-drill/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "GET /api/cases/5598799-drill/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "GET /api/cases/5598799-drill/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "GET /api/cases/5598799-drill/workflow/07a4ac81017f41bb8ff54787a54992dc/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+PASS 390 v1-v4 07a4ac81017f41bb8ff54787a54992dc 4→3→4, citations, send + restore retry
+INFO:     127.0.0.1:58675 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58676 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58675 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58675 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "GET /api/cases/5598799-drill/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "GET /api/cases/5598799-drill/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "GET /api/cases/5598799-drill/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "GET /api/cases/5598799-drill/workflow/07a4ac81017f41bb8ff54787a54992dc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "GET /api/cases/5598799-drill/workflow/07a4ac81017f41bb8ff54787a54992dc HTTP/1.1" 200 OK
+PASS 390 phase rejected and recovered
+INFO:     127.0.0.1:58673 - "GET /api/cases/5598799-drill/workflow/07a4ac81017f41bb8ff54787a54992dc HTTP/1.1" 200 OK
+PASS 390 total_cost rejected and recovered
+INFO:     127.0.0.1:58673 - "GET /api/cases/5598799-drill/workflow/07a4ac81017f41bb8ff54787a54992dc HTTP/1.1" 200 OK
+PASS 390 withdrawal rejected and recovered
+INFO:     127.0.0.1:58673 - "GET /api/cases/5598799-drill/workflow/07a4ac81017f41bb8ff54787a54992dc HTTP/1.1" 200 OK
+PASS 390 asked_count rejected and recovered
+INFO:     127.0.0.1:58673 - "GET /api/cases/5598799-drill/workflow/07a4ac81017f41bb8ff54787a54992dc HTTP/1.1" 200 OK
+PASS 390 pending_actions rejected and recovered
+INFO:     127.0.0.1:58673 - "GET /api/cases/5598799-drill/workflow/07a4ac81017f41bb8ff54787a54992dc HTTP/1.1" 200 OK
+PASS 390 note_id rejected and recovered
+INFO:     127.0.0.1:58673 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58673 - "GET /api/cases/5598799-drill/workflow/a14783dd8934487d88ca121e971e3651/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57510 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57509 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:57509 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:57509 - "GET /api/cases/5598799-drill/workflow/a14783dd8934487d88ca121e971e3651 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57509 - "GET /api/cases/5598799-drill/workflow/a14783dd8934487d88ca121e971e3651 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57509 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57509 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57509 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57509 - "POST /api/cases/CN-01/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57509 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57509 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57509 - "GET /api/cases/CN-01/workflow/ede8c8b7f39841acb0db16dcd7d7f579/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57509 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+PASS 390 [[409, 'VERSION_CONFLICT'], [200, 'OK']] stale, delayed switch, CN independent timeout, no external traffic or JS errors
+RUN r15
+Chromium 131.0.6778.33
+INFO:     127.0.0.1:57520 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57521 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57520 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57520 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57509 - "POST /api/cases/4927158/reveal HTTP/1.1" 403 Forbidden
+PASS 1480 clean 403 SESSION_OR_CASE_REQUIRED
+INFO:     127.0.0.1:57509 - "POST /api/cases/4927158/assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57509 - "POST /api/cases/4927158/lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57509 - "POST /api/cases/4927158/assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57509 - "POST /api/cases/4927158/reveal HTTP/1.1" 403 Forbidden
+PASS 1480 d021c25a31ec407580bc4d9cd118128b 403 LOCK_REQUIRED
+INFO:     127.0.0.1:57509 - "POST /api/cases/4927158/lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57509 - "POST /api/cases/5522687/assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57509 - "POST /api/cases/5522687/lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57509 - "POST /api/cases/4927158/reveal HTTP/1.1" 403 Forbidden
+PASS 1480 82f0e13cdb2b4ab9b60465f0b631b571 403 RECEIPT_MISMATCH
+INFO:     127.0.0.1:57509 - "POST /api/cases/4927158/reveal HTTP/1.1" 403 Forbidden
+PASS 1480 1e563c34a675469787d457eeff5427b2 403 VERSION_DRIFT
+INFO:     127.0.0.1:57509 - "POST /api/cases/4927158/reveal HTTP/1.1" 403 Forbidden
+PASS 1480 52f32a714f3d4368bac6d507ec649225 403 VERSION_DRIFT
+PASS 1480 before reveal 23 responses, no future strings in HTML/scripts/API
+INFO:     127.0.0.1:57520 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57521 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57520 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57520 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57509 - "POST /api/cases/4927158/assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57509 - "POST /api/cases/4927158/reveal HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57539 - "POST /api/cases/4927158/assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57539 - "POST /api/cases/4927158/assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57539 - "POST /api/cases/4927158/reveal HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:57539 - "POST /api/cases/4927158/assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57539 - "POST /api/cases/4927158/lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57539 - "POST /api/cases/4927158/reveal HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57539 - "GET /api/cases/5522687/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57539 - "GET /api/cases/5522687/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57539 - "GET /api/cases/5522687/handoff HTTP/1.1" 200 OK
+PASS 1480 assessment-eee7f9dd9733487a8788cc56585dcf44 reload, double click, diff, scoped jumps, stale and delayed, recovery
+INFO:     127.0.0.1:57541 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57542 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57541 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57541 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57539 - "POST /api/cases/4927158/reveal HTTP/1.1" 403 Forbidden
+PASS 390 clean 403 SESSION_OR_CASE_REQUIRED
+INFO:     127.0.0.1:57539 - "POST /api/cases/4927158/assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57539 - "POST /api/cases/4927158/lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57539 - "POST /api/cases/4927158/assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57539 - "POST /api/cases/4927158/reveal HTTP/1.1" 403 Forbidden
+PASS 390 4d7ad78dacfc48ad99153498da870575 403 LOCK_REQUIRED
+INFO:     127.0.0.1:57539 - "POST /api/cases/4927158/lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57539 - "POST /api/cases/5522687/assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57539 - "POST /api/cases/5522687/lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57539 - "POST /api/cases/4927158/reveal HTTP/1.1" 403 Forbidden
+PASS 390 a504a413a1154f5db928a07791a35192 403 RECEIPT_MISMATCH
+INFO:     127.0.0.1:57539 - "POST /api/cases/4927158/reveal HTTP/1.1" 403 Forbidden
+PASS 390 29acd4b8a4eb49ec81bebe0fbab758c3 403 VERSION_DRIFT
+INFO:     127.0.0.1:57539 - "POST /api/cases/4927158/reveal HTTP/1.1" 403 Forbidden
+PASS 390 bd3ceb54ac2045af9fe688569931c8cf 403 VERSION_DRIFT
+PASS 390 before reveal 23 responses, no future strings in HTML/scripts/API
+INFO:     127.0.0.1:57541 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57542 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57541 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57541 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57539 - "POST /api/cases/4927158/assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57539 - "POST /api/cases/4927158/reveal HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/reveal HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/reveal HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/cases/5522687/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/cases/5522687/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/cases/5522687/handoff HTTP/1.1" 200 OK
+PASS 390 assessment-6ffb2de40b2f4b5bbc19d63aed8abb00 reload, double click, diff, scoped jumps, stale and delayed, recovery
+RUN r16
+Chromium 131.0.6778.33
+INFO:     127.0.0.1:60049 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60050 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60049 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60049 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+PASS 1440 A WAIT n1 zh/en copy/jump 4 downloads
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/reveal HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+PASS 1440 B WAIT b2 zh/en copy/jump 8 downloads
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60076 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60077 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60076 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60076 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/cases/5598799-drill/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/cases/5598799-drill/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/cases/5598799-drill/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+PASS 1440 ask ASK n1 zh/en copy/jump 12 downloads
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/cases/5598799-drill/workflow/bb4fc2660d45486aab38f90fb5916fc7/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+PASS 1440 located PRIORITIZED n1 zh/en copy/jump 16 downloads
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+PASS 1440 withdrawn WAIT n1 zh/en copy/jump 20 downloads
+INFO:     127.0.0.1:60045 - "GET /api/cases/CN-02/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/cases/CN-02/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/cases/CN-02/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/CN-02/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/CN-02/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/CN-02/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/CN-02/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/CN-02/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/CN-02/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/CN-02/transfer HTTP/1.1" 200 OK
+PASS 1440 visual DIRECT v1 zh/en copy/jump 24 downloads
+INFO:     127.0.0.1:60045 - "POST /api/cases/CN-02/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/cases/5587611/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/cases/5587611/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+PASS 1440 stale response, refresh, corrupt export recovery. External=0 page errors=0
+INFO:     127.0.0.1:58594 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58595 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58594 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58594 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+PASS 390 A WAIT n1 zh/en copy/jump 4 downloads
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/reveal HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+PASS 390 B WAIT b2 zh/en copy/jump 8 downloads
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60254 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60255 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60254 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60254 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/cases/5598799-drill/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/cases/5598799-drill/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/cases/5598799-drill/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+PASS 390 ask ASK n1 zh/en copy/jump 8 downloads
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/cases/5598799-drill/workflow/ce22abbf7cfb48e39c2eb0f76435cf24/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+PASS 390 located PRIORITIZED n1 zh/en copy/jump 8 downloads
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+PASS 390 withdrawn WAIT n1 zh/en copy/jump 8 downloads
+INFO:     127.0.0.1:60045 - "GET /api/cases/CN-02/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/cases/CN-02/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "GET /api/cases/CN-02/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/CN-02/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/CN-02/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /api/cases/CN-02/transfer HTTP/1.1" 200 OK
+PASS 390 visual DIRECT v1 zh/en copy/jump 8 downloads
+INFO:     127.0.0.1:60295 - "GET /api/cases/5587611/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60295 - "GET /api/cases/5587611/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60295 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+PASS 390 stale response, refresh, corrupt export recovery. External=0 page errors=0
+RUN m1
+Chromium 131.0.6778.33
+INFO:     127.0.0.1:60299 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60300 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60299 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60299 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60295 - "GET /api/cases HTTP/1.1" 200 OK
+PASS initial 12 responses, no later or reply markers, no browser prefetch
+INFO:     127.0.0.1:60308 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60310 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60312 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+PASS 4927158 2026-09-23T09:34:44Z OSM_BENCHMARK WAIT sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e
+INFO:     127.0.0.1:60313 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60315 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60313 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60317 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60315 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60319 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS CN-01 2026-12-10T01:05:00Z DOMAIN_EXTENSION_DEMO ASK sha256:a63db3df66fe0e63e2fad1f47ff621a3c46751b3b654087c05d980da9ebd3301
+INFO:     127.0.0.1:60315 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60315 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60323 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60315 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60325 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60315 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+PASS 4927158 2026-09-23T09:34:44Z OSM_BENCHMARK WAIT sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e
+INFO:     127.0.0.1:60327 - "GET /api/cases/5522687/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60329 - "GET /api/cases/5522687/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60327 - "GET /api/cases/5522687/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60331 - "GET /api/cases/5522687/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60329 - "GET /api/cases/5522687/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60329 - "GET /api/cases/5522687/handoff HTTP/1.1" 200 OK
+PASS 5522687 2026-09-16T16:14:29Z OSM_BENCHMARK DIRECT sha256:3033e7bc1defbab4f47a84f142bd4b3825ee5d2785d773c872ab31cd3e77bd93
+INFO:     127.0.0.1:60333 - "GET /api/cases/5587611/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60335 - "GET /api/cases/5587611/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60333 - "GET /api/cases/5587611/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60337 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60335 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60339 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+PASS 5587611 2026-10-19T10:30:37Z OSM_BENCHMARK WAIT sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8
+INFO:     127.0.0.1:60335 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60341 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60335 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60343 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60341 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60345 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+PASS 5598799 2026-10-24T21:28:09Z OSM_BENCHMARK WAIT sha256:4aedeb04b93ce19f4461d2a11fd1a185f4e8415f244afc263980a02cd278f90b
+INFO:     127.0.0.1:60341 - "GET /api/cases/5625401/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60347 - "GET /api/cases/5625401/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60341 - "GET /api/cases/5625401/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60349 - "GET /api/cases/5625401/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60347 - "GET /api/cases/5625401/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60351 - "GET /api/cases/5625401/handoff HTTP/1.1" 200 OK
+PASS 5625401 2026-11-10T10:26:51Z OSM_BENCHMARK DIRECT sha256:dcfee2bd20c66428cbdda6080daa31030ccaac70b69e03f28bcd09b1e1460633
+INFO:     127.0.0.1:60347 - "GET /api/cases/CN-02/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60355 - "GET /api/cases/CN-02/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60347 - "GET /api/cases/CN-02/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60357 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60359 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60355 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60355 - "GET /api/cases/CN-02/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 200 OK
+PASS CN-02 2026-12-10T02:20:00Z DOMAIN_EXTENSION_DEMO DIRECT sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a
+INFO:     127.0.0.1:60355 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:60355 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60355 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60361 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60363 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60355 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60365 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS CN-01 2026-12-10T01:05:00Z DOMAIN_EXTENSION_DEMO ASK sha256:a63db3df66fe0e63e2fad1f47ff621a3c46751b3b654087c05d980da9ebd3301
+PASS missing snapshot, no stale draft, real file restored, retry succeeded
+INFO:     127.0.0.1:60355 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60367 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60355 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60369 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60355 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60371 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+PASS 4927158 2026-09-23T09:34:44Z OSM_BENCHMARK WAIT sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e
+INFO:     127.0.0.1:60355 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60355 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60373 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60375 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60355 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60377 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS CN-01 2026-12-10T01:05:00Z DOMAIN_EXTENSION_DEMO ASK sha256:a63db3df66fe0e63e2fad1f47ff621a3c46751b3b654087c05d980da9ebd3301
+INFO:     127.0.0.1:60355 - "GET /api/cases/CN-02/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60355 - "GET /api/cases/CN-02/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60355 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60355 - "GET /api/cases/CN-02/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60355 - "GET /api/cases/CN-02/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60380 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60382 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+PASS CN-02 2026-12-10T02:20:00Z DOMAIN_EXTENSION_DEMO DIRECT sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a
+INFO:     127.0.0.1:60384 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60385 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60385 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60387 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60389 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60385 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60385 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS CN-01 2026-12-10T01:05:00Z DOMAIN_EXTENSION_DEMO ASK sha256:a63db3df66fe0e63e2fad1f47ff621a3c46751b3b654087c05d980da9ebd3301
+PASS delayed response, switch cancellation, empty data rejected, retry
+PASS clipboard, references, zoom, recenter, mobile, external=0 page_errors=0
+RUN r07
+INFO:     127.0.0.1:50688 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50689 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50688 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50688 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+Chromium 131.0.6778.33 A no prefetch or later evidence
+INFO:     127.0.0.1:60220 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+PASS 4927158 OSM_BENCHMARK unavailable WAIT NO_CACHED_IMAGE False
+INFO:     127.0.0.1:60221 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60221 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60221 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60221 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS CN-01 DOMAIN_EXTENSION_DEMO absent ASK NO_ATTACHMENT False
+INFO:     127.0.0.1:60225 - "GET /api/cases/5587611/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60225 - "GET /api/cases/5587611/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60225 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60225 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+PASS 5587611 OSM_BENCHMARK unavailable WAIT NO_CACHED_IMAGE False
+INFO:     127.0.0.1:60227 - "GET /api/cases/5587611-drill/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60227 - "GET /api/cases/5587611-drill/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60229 - "GET /api/cases/5587611-drill/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60227 - "GET /api/cases/5587611-drill/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60227 - "GET /api/cases/5587611-drill/visual-preview/33bd3675e06cab7e6ef70b1c1f4df327c052ae249adbee7d1b78e85001f61c94 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60227 - "GET /api/cases/5587611-drill/visual-preview/33bd3675e06cab7e6ef70b1c1f4df327c052ae249adbee7d1b78e85001f61c94 HTTP/1.1" 200 OK
+PASS 5587611-drill SYNTHETIC_DRILL verified WAIT OK True
+INFO:     127.0.0.1:60227 - "GET /api/cases/5587611/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60227 - "GET /api/cases/5587611/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60227 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60227 - "GET /api/cases/CN-02/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60227 - "GET /api/cases/CN-02/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60227 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60227 - "GET /api/cases/CN-02/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60227 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60232 - "GET /api/cases/CN-02/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 200 OK
+PASS CN-02 DOMAIN_EXTENSION_DEMO verified DIRECT OK False
+INFO:     127.0.0.1:60232 - "GET /api/cases/5587611/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60232 - "GET /api/cases/5587611-drill/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60232 - "GET /api/cases/CN-01/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60232 - "GET /api/cases/4927158-B/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 404 Not Found
+PASS 4 wrong preview paths denied
+INFO:     127.0.0.1:60232 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60232 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60232 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60232 - "GET /api/cases/CN-02/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60232 - "GET /api/cases/CN-02/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60232 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60232 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+PASS CN-02 DOMAIN_EXTENSION_DEMO unavailable DIRECT MEDIA_OR_NETWORK_ERROR False
+PASS removed real PNG in isolated export, kept text, restored PNG
+INFO:     127.0.0.1:52582 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52582 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52582 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52582 - "GET /api/cases/CN-02/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52582 - "GET /api/cases/CN-02/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52582 - "GET /api/cases/CN-02/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52582 - "GET /api/cases/CN-02/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52582 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52582 - "GET /api/cases/CN-02/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 200 OK
+PASS swapped image blocked, retry, mobile, external=0 page_errors=0
+RUN r08
+INFO:     127.0.0.1:52588 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52591 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52588 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52588 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52582 - "GET /api/cases/4927158-B/handoff HTTP/1.1" 404 Not Found
+Chromium 131.0.6778.33 A only, independent B route denied
+INFO:     127.0.0.1:52582 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+PASS 4927158 WAIT ['o1', 'o2'] ['n1', 'n2'] None None
+INFO:     127.0.0.1:52603 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52603 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52603 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52603 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+PASS 5598799 WAIT ['o1'] ['n1'] 0.007 None
+INFO:     127.0.0.1:52605 - "GET /api/cases/5587611/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52605 - "GET /api/cases/5587611/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52605 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52605 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+PASS 5587611 WAIT ['o1', 'o2', 'o3'] ['n1', 'n2a', 'n2b'] 0.011 None
+INFO:     127.0.0.1:53674 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53674 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53674 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53674 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS CN-01 ASK ['o1', 'o2', 'o3'] ['n1'] None None
+INFO:     127.0.0.1:53678 - "GET /api/cases/CN-02/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53678 - "GET /api/cases/CN-02/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53678 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53678 - "GET /api/cases/CN-02/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53678 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+PASS CN-02 DIRECT ['o1', 'o2'] ['n1'] None None
+INFO:     127.0.0.1:53682 - "GET /api/cases/5587611/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53682 - "GET /api/cases/5587611/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53682 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53682 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+PASS 5587611 WAIT ['o1', 'o2', 'o3'] ['n1', 'n2a', 'n2b'] 0.011 MODEL_INVALID_OUTPUT_EXHAUSTED
+INFO:     127.0.0.1:53694 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+PASS F2 actual broken JSON, copy, original restored
+INFO:     127.0.0.1:53695 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53695 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53695 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53695 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53695 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+PASS broken support rejected, retry, 390px, external=0 page_errors=0
+RUN r17
+(node:41216) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of ./artifacts/workbench-m1-r20-7c5c3b9866/frontend/app/geography.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to ./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r20-7c5c3b9866\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS 51.4809798 inner 121 vertices max radial error (m) 7.2e-10
+PASS 51.4809798 outer 121 vertices max radial error (m) 1.7e-09
+PASS 51.4809798 east 61 vertices max radial error (m) 1.7e-09
+PASS 51.4809798 eastPin 61 vertices max radial error (m) 7.2e-10
+PASS 51.4809798 quadrant 31 vertices max radial error (m) 1.7e-09
+PASS 31.23456 inner 121 vertices max radial error (m) 6.96e-10
+PASS 31.23456 outer 121 vertices max radial error (m) 8.55e-10
+PASS 31.23456 east 61 vertices max radial error (m) 8.55e-10
+PASS 31.23456 eastPin 61 vertices max radial error (m) 6.96e-10
+PASS 31.23456 quadrant 31 vertices max radial error (m) 8.55e-10
+PASS -67 inner 121 vertices max radial error (m) 2.63e-09
+PASS -67 outer 121 vertices max radial error (m) 1.34e-09
+PASS -67 east 61 vertices max radial error (m) 1.34e-09
+PASS -67 eastPin 61 vertices max radial error (m) 2.63e-09
+PASS -67 quadrant 31 vertices max radial error (m) 1.34e-09
+PASS substitutions rejected 5 boundary classes ['L0', 'L0', 'LN', 'LN', 'LN', None]
+INFO:     127.0.0.1:53699 - "GET /api/health HTTP/1.1" 200 OK
+Using existing workbench
+INFO:     127.0.0.1:53703 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53704 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53703 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53703 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+PASS 1440 A scoped DOM/AX/storage/cache keys and 12 responses clean
+INFO:     127.0.0.1:53703 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53704 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53703 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53703 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+KEY .review-entry 首判未锁定 · 进入审阅  Enter
+KEY .seal-actions button:first-child 审阅首判 Space
+INFO:     127.0.0.1:53695 - "POST /api/cases/4927158/assess HTTP/1.1" 200 OK
+KEY .seal-actions button:first-child 锁定首判 Enter
+INFO:     127.0.0.1:53695 - "POST /api/cases/4927158/lock HTTP/1.1" 200 OK
+KEY .disclosure textarea  End
+KEY .seal-actions button:first-child 保存新版本 Space
+INFO:     127.0.0.1:53695 - "POST /api/cases/4927158/assess HTTP/1.1" 200 OK
+KEY .seal-actions button:first-child 锁定首判 Enter
+INFO:     127.0.0.1:53695 - "POST /api/cases/4927158/lock HTTP/1.1" 200 OK
+PASS 1440 relocked scoped DOM/AX/storage/cache keys and 28 responses clean
+KEY .seal-actions button:first-child 揭晓历史 Enter
+INFO:     127.0.0.1:53695 - "POST /api/cases/4927158/reveal HTTP/1.1" 200 OK
+KEY .draft .refs a[href="#B-b2"] b2 Enter
+KEY .go-back ↩ 返回草稿 Space
+PASS 1440 Tab Enter Space Shift+Tab edit relock reveal + authorized NE sector and diff + return
+INFO:     127.0.0.1:56508 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+PASS 1440 five scope-bound jumps, B transfer, return focus, edit and bilingual downloads
+PASS 1440 8 anonymous tile attempts blocked before network, SVG then grid
+INFO:     127.0.0.1:56508 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "GET /api/cases/5598799-drill/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "GET /api/cases/5598799-drill/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "GET /api/cases/5598799-drill/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "GET /api/cases/5598799-drill/workflow/abd8af9297c54fdfb21995f99be9f8fa/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+PASS 1440 4 -> 3 -> 4, priority removed; no second question
+INFO:     127.0.0.1:56508 - "GET /api/cases/5587611/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "GET /api/cases/5587611/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "GET /api/cases/CN-02/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "GET /api/cases/CN-02/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "GET /api/cases/CN-02/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 200 OK
+PASS 1440 works, eastern range, three observation refs, visual candidate + keyboard tab switch
+INFO:     127.0.0.1:56508 - "GET /api/cases/5522687/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "GET /api/cases/5522687/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "GET /api/cases/5522687/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "GET /api/cases/5625401/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "GET /api/cases/5625401/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "GET /api/cases/5625401/handoff HTTP/1.1" 200 OK
+PASS 1440 aborted and stalled local tiles, retry
+INFO:     127.0.0.1:56508 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56519 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56519 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56519 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+PASS 1440 swap rejected and recovered
+INFO:     127.0.0.1:56519 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56521 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56521 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56521 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+PASS 1440 invalid rejected and recovered
+INFO:     127.0.0.1:56521 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56523 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56523 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56523 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+PASS 1440 future rejected and recovered
+INFO:     127.0.0.1:56523 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56525 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56525 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56525 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+PASS 1440 foreign rejected and recovered
+INFO:     127.0.0.1:56525 - "GET /api/cases/CN-02/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56525 - "GET /api/cases/CN-02/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56525 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56525 - "GET /api/cases/CN-02/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56530 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56531 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56530 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56530 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+PASS 1440 image unavailable retry and missing SVG renderer API fallback
+INFO:     127.0.0.1:56530 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56531 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56530 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56530 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+PASS 1280 A scoped DOM/AX/storage/cache keys and 12 responses clean
+INFO:     127.0.0.1:56530 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56531 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56530 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56530 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+KEY .review-entry 首判未锁定 · 进入审阅  Enter
+KEY .seal-actions button:first-child 审阅首判 Space
+INFO:     127.0.0.1:56525 - "POST /api/cases/4927158/assess HTTP/1.1" 200 OK
+KEY .seal-actions button:first-child 锁定首判 Enter
+INFO:     127.0.0.1:56525 - "POST /api/cases/4927158/lock HTTP/1.1" 200 OK
+KEY .disclosure textarea  End
+KEY .seal-actions button:first-child 保存新版本 Space
+INFO:     127.0.0.1:56525 - "POST /api/cases/4927158/assess HTTP/1.1" 200 OK
+KEY .seal-actions button:first-child 锁定首判 Enter
+INFO:     127.0.0.1:56525 - "POST /api/cases/4927158/lock HTTP/1.1" 200 OK
+PASS 1280 relocked scoped DOM/AX/storage/cache keys and 28 responses clean
+KEY .seal-actions button:first-child 揭晓历史 Enter
+INFO:     127.0.0.1:56525 - "POST /api/cases/4927158/reveal HTTP/1.1" 200 OK
+KEY .draft .refs a[href="#B-b2"] b2 Enter
+KEY .go-back ↩ 返回草稿 Space
+PASS 1280 Tab Enter Space Shift+Tab edit relock reveal + authorized NE sector and diff + return
+INFO:     127.0.0.1:56551 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+PASS 1280 five scope-bound jumps, B transfer, return focus, edit and bilingual downloads
+PASS 1280 6 anonymous tile attempts blocked before network, SVG then grid
+INFO:     127.0.0.1:56551 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/5598799-drill/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/5598799-drill/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/5598799-drill/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/5598799-drill/workflow/b489fc056d1647fd9d68d8b98df56a07/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+PASS 1280 4 -> 3 -> 4, priority removed; no second question
+INFO:     127.0.0.1:56551 - "GET /api/cases/5587611/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/5587611/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/CN-02/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/CN-02/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/CN-02/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 200 OK
+PASS 1280 works, eastern range, three observation refs, visual candidate + keyboard tab switch
+INFO:     127.0.0.1:56579 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56580 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56579 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56579 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+PASS 390 A scoped DOM/AX/storage/cache keys and 12 responses clean
+INFO:     127.0.0.1:56579 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56580 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56579 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56579 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+KEY .review-entry 首判未锁定 · 进入审阅  Enter
+KEY .seal-actions button:first-child 审阅首判 Space
+INFO:     127.0.0.1:56551 - "POST /api/cases/4927158/assess HTTP/1.1" 200 OK
+KEY .seal-actions button:first-child 锁定首判 Enter
+INFO:     127.0.0.1:56551 - "POST /api/cases/4927158/lock HTTP/1.1" 200 OK
+KEY .disclosure textarea  End
+KEY .seal-actions button:first-child 保存新版本 Space
+INFO:     127.0.0.1:56551 - "POST /api/cases/4927158/assess HTTP/1.1" 200 OK
+KEY .seal-actions button:first-child 锁定首判 Enter
+INFO:     127.0.0.1:56551 - "POST /api/cases/4927158/lock HTTP/1.1" 200 OK
+PASS 390 relocked scoped DOM/AX/storage/cache keys and 28 responses clean
+KEY .seal-actions button:first-child 揭晓历史 Enter
+INFO:     127.0.0.1:56551 - "POST /api/cases/4927158/reveal HTTP/1.1" 200 OK
+KEY .draft .refs a[href="#B-b2"] b2 Enter
+KEY .go-back ↩ 返回草稿 Space
+PASS 390 Tab Enter Space Shift+Tab edit relock reveal + authorized NE sector and diff + return
+INFO:     127.0.0.1:56551 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "POST /api/cases/4927158/transfer HTTP/1.1" 200 OK
+PASS 390 five scope-bound jumps, B transfer, return focus, edit and bilingual downloads
+PASS 390 4 anonymous tile attempts blocked before network, SVG then grid
+INFO:     127.0.0.1:56551 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/5598799-drill/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/5598799-drill/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/5598799-drill/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/5598799-drill/workflow/92aa1c6c4a884b5cbc4752465be5f1a2/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+PASS 390 4 -> 3 -> 4, priority removed; no second question
+INFO:     127.0.0.1:56551 - "GET /api/cases/5587611/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/5587611/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/CN-02/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/CN-02/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/CN-02/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 200 OK
+PASS 390 works, eastern range, three observation refs, visual candidate + keyboard tab switch
+PASS R17 interaction and geometry suite
+RUN r18
+INFO:     127.0.0.1:49911 - "GET /api/health HTTP/1.1" 200 OK
+Using existing workbench
+INFO:     127.0.0.1:49912 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56551 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49915 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49917 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+PASS 4927158-proxy WAIT RESPONDER_CAPABILITY_UNKNOWN first/last ms 29.916 78.487 calls [0, 1, 0, 0, 0, 0]
+INFO:     127.0.0.1:49919 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49921 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49923 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS CN-01-proxy ASK ELIGIBLE first/last ms 9.067 71.381 calls [0, 1, 0, 0, 1, 0]
+INFO:     127.0.0.1:49925 - "GET /api/cases/5522687/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49927 - "GET /api/cases/5522687/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49929 - "GET /api/cases/5522687/handoff HTTP/1.1" 200 OK
+PASS 5522687-proxy DIRECT DIRECT_ACTION_IDENTIFIED first/last ms 7.502 50.018 calls [0, 1, 0, 0, 0, 0]
+INFO:     127.0.0.1:49931 - "GET /api/cases/5587611/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49933 - "GET /api/cases/5587611/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49935 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+PASS 5587611-proxy WAIT HIGH_OBSTRUCTION_RISK first/last ms 6.478 53.359 calls [0, 1, 0, 0, 0, 0]
+INFO:     127.0.0.1:49937 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49939 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49941 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+PASS 5598799-proxy WAIT RESPONDER_CAPABILITY_UNKNOWN first/last ms 4.772 49.157 calls [0, 1, 0, 0, 0, 0]
+INFO:     127.0.0.1:49943 - "GET /api/cases/5625401/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50575 - "GET /api/cases/5625401/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50577 - "GET /api/cases/5625401/handoff HTTP/1.1" 200 OK
+PASS 5625401-proxy DIRECT DIRECT_ACTION_IDENTIFIED first/last ms 30.353 67.416 calls [0, 1, 0, 0, 0, 0]
+INFO:     127.0.0.1:50580 - "GET /api/cases/CN-02/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50582 - "GET /api/cases/CN-02/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50585 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+PASS CN-02-proxy DIRECT DIRECT_ACTION_IDENTIFIED first/last ms 4.753 54.94 calls [0, 1, 1, 0, 0, 0]
+INFO:     127.0.0.1:50587 - "GET /api/cases/5598799-drill/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50589 - "GET /api/cases/5598799-drill/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50591 - "GET /api/cases/5598799-drill/handoff HTTP/1.1" 200 OK
+PASS 5598799-drill-proxy ASK ELIGIBLE first/last ms 17.553 83.116 calls [0, 1, 0, 0, 1, 0]
+INFO:     127.0.0.1:50593 - "GET /api/cases/5587611-drill/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50595 - "GET /api/cases/5587611-drill/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50597 - "GET /api/cases/5587611-drill/handoff HTTP/1.1" 200 OK
+PASS 5587611-drill-proxy WAIT HIGH_OBSTRUCTION_RISK first/last ms 7.245 62.016 calls [0, 1, 1, 0, 0, 0]
+INFO:     127.0.0.1:50598 - "GET /api/cases/5598799-drill/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50599 - "GET /api/cases/5598799-drill/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50600 - "GET /api/cases/5598799-drill/handoff HTTP/1.1" 200 OK
+PASS 5598799-drill-direct ASK ELIGIBLE first/last ms 26.399 96.739 calls [0, 1, 0, 0, 1, 0]
+INFO:     127.0.0.1:50602 - "GET /api/cases/4927158-B/stream-assess HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50604 - "GET /api/cases/4927158/stream-assess?cutoff=B HTTP/1.1" 400 Bad Request
+PASS TCP reader closed after first id; no audit for 986355f4048842e1b79df0ad81f299ff
+PASS SQLite 7+1, idempotent reconnect, scope boundaries
+INFO:     127.0.0.1:50608 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50609 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50608 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50608 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/5598799-drill/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/5598799-drill/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/5598799-drill/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/5598799-drill/workflow/92a98f16e8ae41c7b53fedaa380df038/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+PASS 1440 5598799 LOCATED 3 []
+INFO:     127.0.0.1:50615 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+PASS 1440 5598799 WRONG_OBJECT 4 ['priority-3bfd50274b6e4405b10280c21ba68f37']
+INFO:     127.0.0.1:50615 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/5598799-drill/workflow/e474b8de4d3944d190f19eecf7470f7d/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+PASS 1440 5598799 BOUNDED_NEGATIVE 3 []
+INFO:     127.0.0.1:50615 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+PASS 1440 5598799 CONFLICT 4 ['priority-09eb2e07633345618425afd6d90e44de']
+INFO:     127.0.0.1:50615 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/5598799-drill/workflow/b0e4aa8f4fc2468a936eafa34bca7b54/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+PASS 1440 5598799 PARTIAL 4 []
+INFO:     127.0.0.1:50615 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/5598799-drill/workflow/fa18007ab9c34e859cf51a45d134a032/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+PASS 1440 5598799 WEAK_NEGATIVE 4 []
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/CN-01/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/CN-01/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-01/workflow/cbd0b56a23664f31b1374b9602812b54/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+PASS 1440 CN-01 LOCATED 3 []
+INFO:     127.0.0.1:50615 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+PASS 1440 CN-01 WRONG_OBJECT 4 ['priority-ac40eb97c68146ef92978465e328bb79']
+INFO:     127.0.0.1:50615 - "POST /api/cases/CN-01/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/CN-01/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-01/workflow/1278879d0eff4987ab83ee5f8ddb67f9/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+PASS 1440 CN-01 BOUNDED_NEGATIVE 3 []
+INFO:     127.0.0.1:50615 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+PASS 1440 CN-01 CONFLICT 4 ['priority-e45714058e1646e9acdfee7c6771de3e']
+INFO:     127.0.0.1:50615 - "POST /api/cases/CN-01/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-01/workflow/c77fb58c4afc440c848be9d327cfc4e7/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+PASS 1440 CN-01 PARTIAL 4 []
+INFO:     127.0.0.1:50615 - "POST /api/cases/CN-01/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-01/workflow/8c86b5a2c69a413a8bfafe62a882dd79/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+PASS 1440 CN-01 WEAK_NEGATIVE 4 []
+INFO:     127.0.0.1:50615 - "GET /api/cases/5587611/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/5587611/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-02/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-02/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-02/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS actual SSE parsed at one-byte UTF-8 boundaries
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS rejected elapsed_ms
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+PASS rejected seq
+INFO:     127.0.0.1:50615 - "POST /api/cases/CN-01/stream-cancel HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+PASS rejected run_id
+INFO:     127.0.0.1:50615 - "POST /api/cases/CN-01/stream-cancel HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+PASS rejected input_fingerprint
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/stream-cancel HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS rejected gain
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+PASS rejected missing
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+PASS rejected extra
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/stream-cancel HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+PASS rejected invalid
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/stream-cancel HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/CN-01/stream-cancel HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:50615 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "POST /api/cases/CN-01/stream-cancel HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-02/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-02/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-02/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 200 OK
+PASS reconnect, cancel and switch
+PASS 12 T03 excluded + workflow final hashes
+INFO:     127.0.0.1:61281 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61282 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61281 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61281 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/5598799-drill/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/5598799-drill/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/5598799-drill/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/5598799-drill/workflow/e94cab5aa2254ee3b3005fb7107bc4a4/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+PASS 1280 5598799 LOCATED 3 []
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+PASS 1280 5598799 WRONG_OBJECT 4 ['priority-399598268c1c441283d7dcadb1d5c930']
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/5598799-drill/workflow/c67f726ac9fa490a9db158daeff1549e/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+PASS 1280 5598799 BOUNDED_NEGATIVE 3 []
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+PASS 1280 5598799 CONFLICT 4 ['priority-63857c670b6449ab863082728ace4a8e']
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/5598799-drill/workflow/fa415341588b42958d1e779137c1115e/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+PASS 1280 5598799 PARTIAL 4 []
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/5598799-drill/workflow/297270901ffb414696bf844606f32a95/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+PASS 1280 5598799 WEAK_NEGATIVE 4 []
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-01/workflow/9d7676f6da354a0f8ae462e95bc992cc/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+PASS 1280 CN-01 LOCATED 3 []
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+PASS 1280 CN-01 WRONG_OBJECT 4 ['priority-56d9d4ee44a54859ae2a1a87e217f199']
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-01/workflow/0621f1aaeeb742a3a291d1d0805a656c/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+PASS 1280 CN-01 BOUNDED_NEGATIVE 3 []
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+PASS 1280 CN-01 CONFLICT 4 ['priority-3e82a60788714bd9920a78d4b4452a7a']
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-01/workflow/6137759df48b442aa62c681f73d05ad9/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+PASS 1280 CN-01 PARTIAL 4 []
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-01/workflow/666162b655684ab782cf4b2b71fd020c/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+PASS 1280 CN-01 WEAK_NEGATIVE 4 []
+INFO:     127.0.0.1:52880 - "GET /api/cases/5587611/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/5587611/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-02/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-02/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-02/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 200 OK
+PASS 12 T03 excluded + workflow final hashes
+INFO:     127.0.0.1:60093 - "GET /api/cases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60094 - "GET /api/cases/4927158/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60093 - "GET /api/cases/4927158/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60093 - "GET /api/cases/4927158/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/5598799/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/5598799/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/5598799/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/5598799-drill/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/5598799-drill/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/5598799-drill/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/5598799-drill/workflow/2790bf89519b47f7aa77b9de6c8993bb/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+PASS 390 5598799 LOCATED 3 []
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+PASS 390 5598799 WRONG_OBJECT 4 ['priority-157caf90ef654e9dbfbaacb4bb169d29']
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/5598799-drill/workflow/1a877172c94147b299e0b06f3fef2b86/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+PASS 390 5598799 BOUNDED_NEGATIVE 3 []
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+PASS 390 5598799 CONFLICT 4 ['priority-a4b57e2003544dad9561daaded56b190']
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/5598799-drill/workflow/05ac2971df3140c0b234689ddd63249b/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+PASS 390 5598799 PARTIAL 4 []
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/5598799-drill/workflow/77447341b39741caa8b066dde4397641/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/5598799-drill/workflow HTTP/1.1" 200 OK
+PASS 390 5598799 WEAK_NEGATIVE 4 []
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-01/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-01/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-01/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-01/workflow/012ad913ecc44cf3b928a3d98c57d658/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+PASS 390 CN-01 LOCATED 3 []
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+PASS 390 CN-01 WRONG_OBJECT 4 ['priority-3661552a85d6401589dba9bf71f67c85']
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/transfer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-01/workflow/52e3878fe2574494bafb0d5312652bef/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+PASS 390 CN-01 BOUNDED_NEGATIVE 3 []
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+PASS 390 CN-01 CONFLICT 4 ['priority-7ff28c9c867b4296b7c8029265bb903a']
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-01/workflow/e10ac3c46ca347be80a281dc0e870098/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+PASS 390 CN-01 PARTIAL 4 []
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/reply-lock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-01/workflow/f08bcb7ad456429d98759d25a3371cde/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "POST /api/cases/CN-01/workflow HTTP/1.1" 200 OK
+PASS 390 CN-01 WEAK_NEGATIVE 4 []
+INFO:     127.0.0.1:52880 - "GET /api/cases/5587611/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/5587611/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/5587611/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-02/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-02/stream-assess HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-02/handoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52880 - "GET /api/cases/CN-02/visual-preview/7aa7bd975e1dd8214b9947cba704a10ea51134745b8fc8fe1cf697620f3f9d74 HTTP/1.1" 200 OK
+PASS 12 T03 excluded + workflow final hashes
+PASS R18
+PASS serial R04-R18

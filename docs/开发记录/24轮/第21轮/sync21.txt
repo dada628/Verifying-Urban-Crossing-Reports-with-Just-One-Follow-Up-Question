@@ -1,0 +1,11 @@
+backend/.venv/Scripts/python.exe -m scripts.sync_contracts
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\sync_contracts.py", line 85, in <module>
+    TARGET.write_text(render(), encoding="utf-8", newline="\n")
+                      ^^^^^^^^
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\sync_contracts.py", line 57, in render
+    suffix = "" if key in schema["required"] else "?"
+                          ~~~~~~^^^^^^^^^^^^
+KeyError: 'required'

@@ -1,0 +1,24 @@
+@"
+import json,csv
+from pathlib import Path
+root=Path("docs/开发记录/24轮/第21轮")
+report=json.loads((root/"最终复验/report.json").read_bytes())
+def write(name,header,rows):
+    with (root/name).open("x",encoding="utf-8-sig",newline="") as f:
+        writer=csv.writer(f,lineterminator="\n")
+        writer.writerow(header)
+        writer.writerows(rows)
+    with (root/name).open(encoding="utf-8-sig",newline="") as f:
+        saved=list(csv.reader(f))
+        assert all(len(x)==len(header) for x in saved)
+        print(name,len(saved)-1)
+write("逐案输出.csv","分组 案例 策略 原始状态 守卫状态 待核动作 当前成本 原始问句 原始证据 判分 缺失动作 失败差异 策略排除原因 实答排除原因 运行号 输入指纹".split(),
+    [(c["denominator"],r["case_id"],r["strategy"],r["raw"]["state"],r["guarded"]["state"]," ".join(r["guarded"]["pending_actions"]),r["total_cost"],
+    (r["raw"]["question"] or {}).get("zh","")," ".join(r["raw"]["support_refs"]),c["status"]," ".join(c["missing"])," ".join(c["failures"]),
+    r["excluded"],c["reply_exclusion"],r["run_id"],r["input_fingerprint"]) for r,c in zip(report["runs"],report["cards"],strict=True)])
+write("指标分母.csv","分组 策略 指标 分子或计数 分母 比例 排除与缺失".split(),
+    [(m["pool"],m["strategy"],m["name"],m["numerator"],m["denominator"],
+     format(m["ratio"],".2%") if m["ratio"] is not None else "N/A" if not m["denominator"] else "仅计数"," | ".join(m["excluded"])) for m in report["metrics"]])
+"@ | backend/.venv/Scripts/python.exe -X utf8 -
+逐案输出.csv 45
+指标分母.csv 280

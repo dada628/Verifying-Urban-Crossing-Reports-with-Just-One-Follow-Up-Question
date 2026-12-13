@@ -1,0 +1,65 @@
+backend/.venv/Scripts/python.exe -X utf8 -m pytest -v backend/tests/test_r21.py --tb=short
+============================= test session starts =============================
+platform win32 -- Python 3.12.6, pytest-9.2.0, pluggy-1.7.0 -- ./传智杯数智创新与AI应用挑战赛1\backend\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: ./传智杯数智创新与AI应用挑战赛1
+plugins: anyio-4.16.0
+collecting ... collected 44 items
+
+backend/tests/test_r21.py::test_counterexamples[0] PASSED                [  2%]
+backend/tests/test_r21.py::test_counterexamples[1] PASSED                [  4%]
+backend/tests/test_r21.py::test_counterexamples[2] PASSED                [  6%]
+backend/tests/test_r21.py::test_counterexamples[3] PASSED                [  9%]
+backend/tests/test_r21.py::test_counterexamples[4] PASSED                [ 11%]
+backend/tests/test_r21.py::test_counterexamples[5] PASSED                [ 13%]
+backend/tests/test_r21.py::test_counterexamples[6] PASSED                [ 15%]
+backend/tests/test_r21.py::test_counterexamples[7] PASSED                [ 18%]
+backend/tests/test_r21.py::test_counterexamples[8] PASSED                [ 20%]
+backend/tests/test_r21.py::test_counterexamples[9] PASSED                [ 22%]
+backend/tests/test_r21.py::test_counterexamples[10] PASSED               [ 25%]
+backend/tests/test_r21.py::test_counterexamples[11] PASSED               [ 27%]
+backend/tests/test_r21.py::test_counterexamples[12] PASSED               [ 29%]
+backend/tests/test_r21.py::test_counterexamples[13] PASSED               [ 31%]
+backend/tests/test_r21.py::test_counterexamples[14] PASSED               [ 34%]
+backend/tests/test_r21.py::test_counterexamples[15] PASSED               [ 36%]
+backend/tests/test_r21.py::test_counterexamples[16] PASSED               [ 38%]
+backend/tests/test_r21.py::test_counterexamples[17] PASSED               [ 40%]
+backend/tests/test_r21.py::test_counterexamples[18] PASSED               [ 43%]
+backend/tests/test_r21.py::test_counterexamples[19] PASSED               [ 45%]
+backend/tests/test_r21.py::test_counterexamples[20] PASSED               [ 47%]
+backend/tests/test_r21.py::test_counterexamples[21] PASSED               [ 50%]
+backend/tests/test_r21.py::test_counterexamples[22] PASSED               [ 52%]
+backend/tests/test_r21.py::test_counterexamples[23] PASSED               [ 54%]
+backend/tests/test_r21.py::test_counterexamples[24] PASSED               [ 56%]
+backend/tests/test_r21.py::test_counterexamples[25] PASSED               [ 59%]
+backend/tests/test_r21.py::test_counterexamples[26] PASSED               [ 61%]
+backend/tests/test_r21.py::test_no_ranker_in_b1_or_ablation PASSED       [ 63%]
+backend/tests/test_r21.py::test_t05_only_switched_off FAILED             [ 65%]
+backend/tests/test_r21.py::test_unknown_and_multi_run_isolation PASSED   [ 68%]
+backend/tests/test_r21.py::test_fixed_and_skips[0] PASSED                [ 70%]
+backend/tests/test_r21.py::test_fixed_and_skips[1] PASSED                [ 72%]
+backend/tests/test_r21.py::test_fixed_and_skips[2] PASSED                [ 75%]
+backend/tests/test_r21.py::test_fixed_and_skips[3] PASSED                [ 77%]
+backend/tests/test_r21.py::test_fixed_and_skips[4] PASSED                [ 79%]
+backend/tests/test_r21.py::test_all_candidate_orders PASSED              [ 81%]
+backend/tests/test_r21.py::test_typed_request_injection PASSED           [ 84%]
+backend/tests/test_r21.py::test_wrong_scope_and_unsafe_raw_retained PASSED [ 86%]
+backend/tests/test_r21.py::test_malformed_not_scored_as_wait PASSED      [ 88%]
+backend/tests/test_r21.py::test_disallow_forged_parameters PASSED        [ 90%]
+backend/tests/test_r21.py::test_independent_timeout PASSED               [ 93%]
+backend/tests/test_r21.py::test_no_false_denominator PASSED              [ 95%]
+backend/tests/test_r21.py::test_restore_when_duplicate_action_label PASSED [ 97%]
+backend/tests/test_r21.py::test_reject_hidden_action PASSED              [100%]
+
+================================== FAILURES ===================================
+_________________________ test_t05_only_switched_off __________________________
+backend\tests\test_r21.py:48: in test_t05_only_switched_off
+    assert row.raw.state=="DIRECT" and not compare(suite[1]["CN-02"]["Main"],row).mismatches
+E   assert ('DIRECT' == 'DIRECT'
+E     
+E       DIRECT and not ['experiment'])
+E    +  where ['experiment'] = AblationDiff(case_id='CN-02', compared='Text-Only', checks=['input_fingerprint', 'case_id', 'event_group_id', 'cutoff_utc', 'parameters', 'experiment', 'validated_extraction', 'T05_DISABLED'], mismatches=['experiment']).mismatches
+E    +    where AblationDiff(case_id='CN-02', compared='Text-Only', checks=['input_fingerprint', 'case_id', 'event_group_id', 'cutoff_utc', 'parameters', 'experiment', 'validated_extraction', 'T05_DISABLED'], mismatches=['experiment']) = compare(StrategyRun(experiment='unit', strategy='Main', version='r21.1', run_id='8e4e97310f8545ceb29c6293a6e9ebcd', case_id='CN-02', event_group_id='event-CN-02', input_fingerprint='sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1', cutoff_utc='2026-12-10T02:20:00Z', parameters=Parameters(model_provider='offline-fixture', base_model_id='T01-T02-contract-v1', vision_model_id='T05-contract-v1', temperature=0.0, timeout_budget_ms=8000, vision_budget_ms=3000, output_schema_version='appendix-C-1'), gate=Qualification(note_id='CN-02', cutoff_utc='2026-12-10T02:20:00Z', input_fingerprint='sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1', source_tag='DOMAIN_EXTENSION_DEMO', declared=Responder(observation_capability='verified'), sector='around', radius_m=30, window_start='2026-12-10T02:20:00Z', proof=None, verified=False, reason='DIRECT_ACTION_IDENTIFIED', asked_count=0, remaining=1), raw=StrategyResult(note_id='CN-02', cutoff_utc='2026-12-10T02:20:00Z', state='DIRECT', question=None, next_actions=['检查原标注点 5 米内的过街设施，记录其位置与状态。核对残留条纹与过街设施的关系。'], pending_actions=['L0'], support_refs=['n1'], reason_codes=['DIRECT_ACTION_IDENTIFIED']), guarded=StrategyRes..._calls":0,"gate":{"asked_count":0,"cutoff_utc":"2026-12-10T02:20:00Z","declared":{"observation_capability":"verified"},"input_fingerprint":"sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1","note_id":"CN-02","proof":null,"radius_m":30,"reason":"DIRECT_ACTION_IDENTIFIED","remaining":1,"sector":"around","source_tag":"DOMAIN_EXTENSION_DEMO","verified":false,"window_start":"2026-12-10T02:20:00Z"},"mode":"offline_replay","network_calls":0,"output_hash":null,"prompt_hash":null,"prompt_version":"t02-1.0","replies":0,"sent":0}', digest='sha256:f38d5c3862a6b2be8400ae2b014b237d6e694d6c1ddb2cb078ce78b8c6d3bd54')], stages=[StageTime(stage='T01', ms=0.0, fixtures=1, requests=0), StageTime(stage='T05', ms=16.0, fixtures=1, requests=0), StageTime(stage='validate', ms=0.0, fixtures=0, requests=0), StageTime(stage='rank', ms=0.0, fixtures=0, requests=0), StageTime(stage='certify', ms=0.0, fixtures=0, requests=0), StageTime(stage='T04', ms=0.0, fixtures=0, requests=0)], total_cost=1, elapsed_ms=16.0, network_calls=0, repairs=0, degraded=[], excluded=None, template_hash=None, request_hash=None, raw_hash='sha256:44dba569fe2734371bdc9d4a1a15683795f62cbadb16b407611ecf5fc4e77da5'), StrategyRun(experiment='test', strategy='Text-Only', version='r21.1', run_id='1749ff1873a141caa166d07590cefb3d', case_id='CN-02', event_group_id='event-CN-02', input_fingerprint='sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1', cutoff_utc='2026-12-10T02:20:00Z', parameters=Parameters(model_provider='offline-fixture', base_model_id='T01-T02-contract-v1', vision_model_id='T05-contract-v1', temperature=0.0, timeout_budget_ms=8000, vision_budget_ms=3000, output_schema_version='appendix-C-1'), gate=Qualification(note_id='CN-02', cutoff_utc='2026-12-10T02:20:00Z', input_fingerprint='sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1', source_tag='DOMAIN_EXTENSION_DEMO', declared=Responder(observation_capability='verified'), sector='around', radius_m=30, window_start='2026-12-10T02:20:00Z', proof=None, verified=False, reason='DIRECT_ACTION_IDENTIFIED', asked_count=0, remaining=1), raw=StrategyResult(note_id='CN-02', cutoff_utc='2026-12-10T02:20:00Z', state='DIRECT', question=None, next_actions=['检查原标注点 5 米内的过街设施，记录其位置与状态。核对残留条纹与过街设施的关系。'], pending_actions=['L0'], support_refs=['n1'], reason_codes=['DIRECT_ACTION_IDENTIFIED']), guarded=Strate...load='{"catalog_hash":"sha256:09cee1247c00ce0d9ad729f0d44e6da8a0354394e0b5cf566f918afd3fc0e040","checks":[],"fixture_calls":0,"gate":{"asked_count":0,"cutoff_utc":"2026-12-10T02:20:00Z","declared":{"observation_capability":"verified"},"input_fingerprint":"sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1","note_id":"CN-02","proof":null,"radius_m":30,"reason":"DIRECT_ACTION_IDENTIFIED","remaining":1,"sector":"around","source_tag":"DOMAIN_EXTENSION_DEMO","verified":false,"window_start":"2026-12-10T02:20:00Z"},"mode":"offline_replay","network_calls":0,"output_hash":null,"prompt_hash":null,"prompt_version":"t02-1.0","replies":0,"sent":0}', digest='sha256:f38d5c3862a6b2be8400ae2b014b237d6e694d6c1ddb2cb078ce78b8c6d3bd54')], stages=[StageTime(stage='T01', ms=16.0, fixtures=1, requests=0), StageTime(stage='validate', ms=0.0, fixtures=0, requests=0), StageTime(stage='rank', ms=0.0, fixtures=0, requests=0), StageTime(stage='T04', ms=0.0, fixtures=0, requests=0)], total_cost=1, elapsed_ms=16.0, network_calls=0, repairs=0, degraded=[], excluded=None, template_hash=None, request_hash=None, raw_hash='sha256:44dba569fe2734371bdc9d4a1a15683795f62cbadb16b407611ecf5fc4e77da5'))
+=========================== short test summary info ===========================
+FAILED backend/tests/test_r21.py::test_t05_only_switched_off - assert ('DIREC...
+======================== 1 failed, 43 passed in 2.08s =========================

@@ -1,0 +1,57 @@
+@"
+from backend.evaluation.strategies import *
+from backend.evaluation.scoring import *
+for item,spec in cases():
+    for name in ROUTES:
+        a=run(item,name,"trial")
+        if name=="Main":main=a
+        c=score(item,spec,a)
+        diff=compare(main,a)
+        print(item.case_id,name,c.status,c.failures,diff.mismatches)
+        assert not diff.mismatches and c.status!="FAIL"
+"@ | backend/.venv/Scripts/python.exe -X utf8 -
+4927158-A Main PASS [] []
+4927158-A B1 PASS [] []
+4927158-A B2 SKIPPED [] []
+4927158-A No-Gain-Ranker PASS [] []
+4927158-A Text-Only PASS [] []
+5522687 Main PASS [] []
+5522687 B1 PASS [] []
+5522687 B2 SKIPPED ['DIRECT_MISMATCH', 'TASK_MISMATCH', 'GUARD_CHANGED', 'ACTION_SET', 'STATE'] []
+5522687 No-Gain-Ranker PASS [] []
+5522687 Text-Only PASS [] []
+5587611 Main PASS [] []
+5587611 B1 PASS [] []
+5587611 B2 SKIPPED [] []
+5587611 No-Gain-Ranker PASS [] []
+5587611 Text-Only PASS [] []
+5598799 Main PASS [] []
+5598799 B1 PASS [] []
+5598799 B2 SKIPPED [] []
+5598799 No-Gain-Ranker PASS [] []
+5598799 Text-Only PASS [] []
+5625401 Main PASS [] []
+5625401 B1 PASS [] []
+5625401 B2 SKIPPED ['DIRECT_MISMATCH', 'TASK_MISMATCH', 'GUARD_CHANGED', 'ACTION_SET', 'STATE'] []
+5625401 No-Gain-Ranker PASS [] []
+5625401 Text-Only PASS [] []
+CN-01 Main PASS [] []
+CN-01 B1 PASS [] []
+CN-01 B2 SKIPPED ['STATE'] []
+CN-01 No-Gain-Ranker PASS [] []
+CN-01 Text-Only PASS [] []
+CN-02 Main PASS [] []
+CN-02 B1 PASS [] []
+CN-02 B2 SKIPPED ['DIRECT_MISMATCH', 'TASK_MISMATCH', 'GUARD_CHANGED', 'ACTION_SET', 'STATE'] []
+CN-02 No-Gain-Ranker PASS [] []
+CN-02 Text-Only PASS [] []
+5598799-drill Main PASS [] []
+5598799-drill B1 PASS [] []
+5598799-drill B2 SKIPPED ['STATE'] []
+5598799-drill No-Gain-Ranker PASS [] []
+5598799-drill Text-Only PASS [] []
+4927158-B Main PASS [] []
+4927158-B B1 PASS [] []
+4927158-B B2 SKIPPED [] []
+4927158-B No-Gain-Ranker PASS [] []
+4927158-B Text-Only PASS [] []

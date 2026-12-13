@@ -1,0 +1,62 @@
+@"
+from backend.evaluation.scoring import cases,score
+from backend.evaluation.strategies import run,b2_prompt,b2_input
+from backend.app.schemas import sha256_json
+from backend.app.t03.binding import CERTIFIED_PAIRS
+from backend.evaluation.contracts import EvaluationReport
+from backend.evaluation.development import HOME
+from pathlib import Path
+from hashlib import sha256
+import json,sqlite3
+from contextlib import closing
+from xml.etree import ElementTree as E
+from zipfile import ZipFile
+from copy import deepcopy
+with ZipFile("docs/必读/只补问一句-提示词.docx") as f:
+    xml=E.fromstring(f.read("word/document.xml"))
+    p=[ "".join(x.itertext()) for x in xml.iter() if x.tag.endswith("}p")]
+    assert (HOME/"b2.txt").read_text("utf8").strip() in p
+print("PASS literal appendix C matches final Word")
+group={x.case_id:(x,y) for x,y in cases()}
+a,ref=group["4927158-A"]
+b,later=group["4927158-B"]
+x=run(a,"Main","scope")
+try:
+    score(a,later,x)
+except ValueError as e:
+    assert str(e)=="REFERENCE_SCOPE"
+    print("PASS same note future reference rejected",a.review.input_fingerprint,later.input_fingerprint)
+else:raise AssertionError
+body=b2_input(a.review)
+body["snapshot"]["allowed_segments"]+=b.review.model_dump(mode="json")["allowed_segments"][2:]
+try:
+    b2_prompt(a.review,body)
+except ValueError as e:
+    assert str(e)=="B2_INPUT_CONTAMINATION"
+    print("PASS same note B into A rejected")
+else:raise AssertionError
+assert not CERTIFIED_PAIRS
+print("PASS existing real lock-comment certification count",len(CERTIFIED_PAIRS))
+out=Path("artifacts/r21-current")
+rep=EvaluationReport.model_validate_json((out/"report.json").read_bytes())
+with closing(sqlite3.connect((out/"development.sqlite").resolve().as_uri()+"?mode=ro",uri=True)) as db:
+    assert {r[0] for r in db.execute("select name from sqlite_master where type='table'")}=={"runs","scores","reports"}
+    for r,s in zip(rep.runs,rep.cards,strict=True):
+        raw,card=db.execute("select runs.payload,scores.payload from runs join scores using(id) where id=?",(r.run_id,)).fetchone()
+        assert json.loads(raw)==r.model_dump(mode="json") and json.loads(card)==s.model_dump(mode="json")
+        if r.strategy=="B2":
+            item,_=group[r.case_id]
+            assert r.request_hash==sha256_json(b2_prompt(item.review,b2_input(item.review)))
+        assert r.network_calls==0 and r.repairs==0
+print("PASS SQLite, prompt hashes and contract results",len(rep.runs))
+neg=json.loads((out/"negative.json").read_bytes())
+assert len(neg)==len({r["test_id"] for r in neg})==27
+assert all(r["expected"] in r["actual"] and r["status"]=="PASS" for r in neg)
+print("PASS negative cases",len(neg))
+"@ | backend/.venv/Scripts/python.exe -X utf8 -
+PASS literal appendix C matches final Word
+PASS same note future reference rejected sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5 sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b
+PASS same note B into A rejected
+PASS existing real lock-comment certification count 0
+PASS SQLite, prompt hashes and contract results 45
+PASS negative cases 27

@@ -1,0 +1,8 @@
+py -3 -X utf8 scripts/check_r21.py artifacts/r21-trial2
+Traceback (most recent call last):
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\check_r21.py", line 139, in <module>
+    check(Path(sys.argv[1]))
+  File "./传智杯数智创新与AI应用挑战赛1\scripts\check_r21.py", line 53, in check
+    assert card["denominator"]==item["pool"] and card["reply_exclusion"]==ref["reply_exclusion"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

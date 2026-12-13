@@ -1,0 +1,569 @@
+[
+  {
+    "case_id": "4927158-A",
+    "compared": "B1",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "4927158-A",
+    "compared": "B2",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "4927158-A",
+    "compared": "No-Gain-Ranker",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment",
+      "validated_extraction",
+      "visual_candidates",
+      "validator_result",
+      "action_plan",
+      "obstruction_result",
+      "answerability_result",
+      "candidate_set",
+      "candidate_validation",
+      "pre_rank_payload"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "4927158-A",
+    "compared": "Text-Only",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment",
+      "validated_extraction",
+      "T05_DISABLED"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "5522687",
+    "compared": "B1",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "5522687",
+    "compared": "B2",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "5522687",
+    "compared": "No-Gain-Ranker",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment",
+      "validated_extraction",
+      "visual_candidates",
+      "validator_result",
+      "action_plan",
+      "obstruction_result",
+      "answerability_result",
+      "candidate_set",
+      "candidate_validation",
+      "pre_rank_payload"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "5522687",
+    "compared": "Text-Only",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment",
+      "validated_extraction",
+      "T05_DISABLED"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "5587611",
+    "compared": "B1",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "5587611",
+    "compared": "B2",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "5587611",
+    "compared": "No-Gain-Ranker",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment",
+      "validated_extraction",
+      "visual_candidates",
+      "validator_result",
+      "action_plan",
+      "obstruction_result",
+      "answerability_result",
+      "candidate_set",
+      "candidate_validation",
+      "pre_rank_payload"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "5587611",
+    "compared": "Text-Only",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment",
+      "validated_extraction",
+      "T05_DISABLED"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "5598799",
+    "compared": "B1",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "5598799",
+    "compared": "B2",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "5598799",
+    "compared": "No-Gain-Ranker",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment",
+      "validated_extraction",
+      "visual_candidates",
+      "validator_result",
+      "action_plan",
+      "obstruction_result",
+      "answerability_result",
+      "candidate_set",
+      "candidate_validation",
+      "pre_rank_payload"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "5598799",
+    "compared": "Text-Only",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment",
+      "validated_extraction",
+      "T05_DISABLED"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "5625401",
+    "compared": "B1",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "5625401",
+    "compared": "B2",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "5625401",
+    "compared": "No-Gain-Ranker",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment",
+      "validated_extraction",
+      "visual_candidates",
+      "validator_result",
+      "action_plan",
+      "obstruction_result",
+      "answerability_result",
+      "candidate_set",
+      "candidate_validation",
+      "pre_rank_payload"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "5625401",
+    "compared": "Text-Only",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment",
+      "validated_extraction",
+      "T05_DISABLED"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "CN-01",
+    "compared": "B1",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "CN-01",
+    "compared": "B2",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "CN-01",
+    "compared": "No-Gain-Ranker",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment",
+      "validated_extraction",
+      "visual_candidates",
+      "validator_result",
+      "action_plan",
+      "obstruction_result",
+      "answerability_result",
+      "candidate_set",
+      "candidate_validation",
+      "pre_rank_payload"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "CN-01",
+    "compared": "Text-Only",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment",
+      "validated_extraction",
+      "T05_DISABLED"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "CN-02",
+    "compared": "B1",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "CN-02",
+    "compared": "B2",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "CN-02",
+    "compared": "No-Gain-Ranker",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment",
+      "validated_extraction",
+      "visual_candidates",
+      "validator_result",
+      "action_plan",
+      "obstruction_result",
+      "answerability_result",
+      "candidate_set",
+      "candidate_validation",
+      "pre_rank_payload"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "CN-02",
+    "compared": "Text-Only",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment",
+      "validated_extraction",
+      "T05_DISABLED"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "5598799-drill",
+    "compared": "B1",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "5598799-drill",
+    "compared": "B2",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "5598799-drill",
+    "compared": "No-Gain-Ranker",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment",
+      "validated_extraction",
+      "visual_candidates",
+      "validator_result",
+      "action_plan",
+      "obstruction_result",
+      "answerability_result",
+      "candidate_set",
+      "candidate_validation",
+      "pre_rank_payload"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "5598799-drill",
+    "compared": "Text-Only",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment",
+      "validated_extraction",
+      "T05_DISABLED"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "4927158-B",
+    "compared": "B1",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "4927158-B",
+    "compared": "B2",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "4927158-B",
+    "compared": "No-Gain-Ranker",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment",
+      "validated_extraction",
+      "visual_candidates",
+      "validator_result",
+      "action_plan",
+      "obstruction_result",
+      "answerability_result",
+      "candidate_set",
+      "candidate_validation",
+      "pre_rank_payload"
+    ],
+    "mismatches": []
+  },
+  {
+    "case_id": "4927158-B",
+    "compared": "Text-Only",
+    "checks": [
+      "input_fingerprint",
+      "case_id",
+      "event_group_id",
+      "cutoff_utc",
+      "parameters",
+      "experiment",
+      "validated_extraction",
+      "T05_DISABLED"
+    ],
+    "mismatches": []
+  }
+]

@@ -1,0 +1,54 @@
+@"
+from backend.evaluation.strategies import run,ROUTES
+from backend.evaluation.development import development
+for x in development():
+    for k in ROUTES:
+        a=run(x,k,"pilot")
+        print(x.case_id,k,a.guarded.state,a.violations,a.excluded)
+        assert not a.violations or k=="B2"
+"@ | backend/.venv/Scripts/python.exe -X utf8 -
+4927158-A Main WAIT [] None
+4927158-A B1 WAIT [] None
+4927158-A B2 WAIT [] B2_CONTRACT_FIXTURE
+4927158-A No-Gain-Ranker WAIT [] None
+4927158-A Text-Only WAIT [] None
+5522687 Main DIRECT [] None
+5522687 B1 DIRECT [] None
+5522687 B2 WAIT ['DIRECT_MISMATCH', 'TASK_MISMATCH'] B2_CONTRACT_FIXTURE
+5522687 No-Gain-Ranker DIRECT [] None
+5522687 Text-Only DIRECT [] None
+5587611 Main WAIT [] None
+5587611 B1 WAIT [] None
+5587611 B2 WAIT [] B2_CONTRACT_FIXTURE
+5587611 No-Gain-Ranker WAIT [] None
+5587611 Text-Only WAIT [] None
+5598799 Main WAIT [] None
+5598799 B1 WAIT [] None
+5598799 B2 WAIT [] B2_CONTRACT_FIXTURE
+5598799 No-Gain-Ranker WAIT [] None
+5598799 Text-Only WAIT [] None
+5625401 Main DIRECT [] None
+5625401 B1 DIRECT [] None
+5625401 B2 WAIT ['DIRECT_MISMATCH', 'TASK_MISMATCH'] B2_CONTRACT_FIXTURE
+5625401 No-Gain-Ranker DIRECT [] None
+5625401 Text-Only DIRECT [] None
+CN-01 Main ASK [] None
+CN-01 B1 ASK [] None
+CN-01 B2 WAIT [] B2_CONTRACT_FIXTURE
+CN-01 No-Gain-Ranker ASK [] None
+CN-01 Text-Only ASK [] None
+CN-02 Main DIRECT [] None
+CN-02 B1 DIRECT [] None
+CN-02 B2 WAIT ['DIRECT_MISMATCH', 'TASK_MISMATCH'] B2_CONTRACT_FIXTURE
+CN-02 No-Gain-Ranker DIRECT [] None
+CN-02 Text-Only DIRECT [] None
+5598799-drill Main ASK [] None
+5598799-drill B1 ASK [] None
+5598799-drill B2 WAIT [] B2_CONTRACT_FIXTURE
+5598799-drill No-Gain-Ranker ASK [] None
+5598799-drill Text-Only ASK [] None
+4927158-B Main WAIT [] None
+4927158-B B1 WAIT [] None
+4927158-B B2 WAIT [] B2_CONTRACT_FIXTURE
+4927158-B No-Gain-Ranker WAIT [] None
+4927158-B Text-Only WAIT [] None

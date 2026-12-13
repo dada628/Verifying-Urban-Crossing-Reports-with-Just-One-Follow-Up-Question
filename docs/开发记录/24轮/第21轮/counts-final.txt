@@ -1,0 +1,31 @@
+@"
+import json,collections
+from pathlib import Path
+d=Path("artifacts/r21-final2")
+r=json.loads((d/"report.json").read_bytes())
+for name in ["Main","B1","B2","No-Gain-Ranker","Text-Only"]:
+    rows=[x for x in r["runs"] if x["strategy"]==name]
+    print(name,collections.Counter(s['stage'] for x in rows for s in x['stages'] for _ in range(s['fixtures'])),sum(x['network_calls'] for x in rows),sum(x['repairs'] for x in rows))
+    print("degraded",sum(bool(x["degraded"]) for x in rows), "ms",round(sum(x["elapsed_ms"] for x in rows),2))
+print("order fixture calls",sum(x["fixture_calls"] for x in json.loads((d/"order.json").read_bytes())["rows"]))
+for c in r["runs"]:
+    if c["strategy"]=="B1" and c["raw"]["question"]:
+        print(c["case_id"],[i["payload"] for i in c["pre_rank"] if i["field"]=="b1_fields"])
+print({k:v for k,v in json.loads((d/"diagnostics.json").read_bytes())["COVERAGE-WORKS-01"]["computed"].items() if k in ("order","winner")})
+print("drill",[(x["kind"],x["costs"]) for x in json.loads((d/"withdrawals.json").read_bytes())])
+"@ | backend/.venv/Scripts/python.exe -X utf8 -
+Main Counter({'T01': 9, 'rank': 2, 'T05': 1}) 0 0
+degraded 6 ms 195.18
+B1 Counter({'T01': 9, 'T05': 1}) 0 0
+degraded 6 ms 74.62
+B2 Counter({'B2': 9, 'T01': 9, 'T05': 1}) 0 0
+degraded 6 ms 70.57
+No-Gain-Ranker Counter({'T01': 9, 'rank': 2, 'T05': 1}) 0 0
+degraded 6 ms 83.08
+Text-Only Counter({'T01': 9, 'rank': 2}) 0 0
+degraded 0 ms 85.86
+order fixture calls 64
+CN-01 ['{"known":["date","origin"],"order":["date","origin","nearby","works","duration"],"possible":["date","nearby","origin","works"]}']
+5598799-drill ['{"known":["date","origin"],"order":["date","origin","nearby","works","duration"],"possible":["date","nearby","origin","works"]}']
+{'order': [], 'winner': None}
+drill [('PARTIAL', [4, 3, 4]), ('WEAK_NEGATIVE', [4, 3, 4]), ('WRONG_OBJECT', [4, 3, 4]), ('CONFLICT', [4, 3, 4])]

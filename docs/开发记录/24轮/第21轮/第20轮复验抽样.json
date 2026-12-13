@@ -1,0 +1,131 @@
+{
+  "draw": {
+    "seed": 20261213,
+    "pools": [
+      [
+        "4927158",
+        "5522687",
+        "5587611",
+        "5598799",
+        "5625401"
+      ],
+      [
+        "CN-01",
+        "CN-02"
+      ]
+    ],
+    "algorithm": "Python random.Random(seed), choice in listed order per stratum",
+    "selected": [
+      "5587611",
+      "CN-02"
+    ]
+  },
+  "records": [
+    {
+      "case_id": "5587611",
+      "mode_requested": "offline",
+      "run_id": "b65bbbf4ad734ae4a845838e5cada9db",
+      "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "status": "PASS",
+      "ports": {
+        "ui": {
+          "note_id": "5587611",
+          "cutoff_utc": "2026-10-19T10:30:37Z",
+          "source_tag": "OSM_BENCHMARK",
+          "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+          "draft_fingerprint": "sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8",
+          "state": "WAIT",
+          "pending_actions": "L0,LN,T,R",
+          "total_cost": "4",
+          "evidence_refs": "n1,n2a,n2b"
+        },
+        "sqlite": {
+          "note_id": "5587611",
+          "cutoff_utc": "2026-10-19T10:30:37Z",
+          "source_tag": "OSM_BENCHMARK",
+          "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+          "draft_fingerprint": "sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8",
+          "state": "WAIT",
+          "total_cost": "4",
+          "pending_actions": "L0,LN,T,R",
+          "evidence_refs": "n1,n2a,n2b"
+        },
+        "sse": {
+          "note_id": "5587611",
+          "cutoff_utc": "2026-10-19T10:30:37Z",
+          "source_tag": "OSM_BENCHMARK",
+          "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+          "draft_fingerprint": "sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8",
+          "state": "WAIT",
+          "pending_actions": "L0,LN,T,R",
+          "total_cost": "4",
+          "evidence_refs": "n1,n2a,n2b"
+        },
+        "markdown": {
+          "note_id": "5587611",
+          "cutoff_utc": "2026-10-19T10:30:37Z",
+          "source_tag": "OSM_BENCHMARK",
+          "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+          "draft_fingerprint": "sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8",
+          "state": "WAIT",
+          "pending_actions": "L0,LN,T,R",
+          "total_cost": "4",
+          "evidence_refs": "n1,n2a,n2b"
+        }
+      }
+    },
+    {
+      "case_id": "CN-02",
+      "mode_requested": "offline",
+      "run_id": "dc01c1f513814fcc8a1e3bc83896f6ae",
+      "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+      "status": "PASS",
+      "ports": {
+        "ui": {
+          "note_id": "CN-02",
+          "cutoff_utc": "2026-12-10T02:20:00Z",
+          "source_tag": "DOMAIN_EXTENSION_DEMO",
+          "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+          "draft_fingerprint": "sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a",
+          "state": "DIRECT",
+          "pending_actions": "L0",
+          "total_cost": "1",
+          "evidence_refs": "n1,v1"
+        },
+        "sqlite": {
+          "note_id": "CN-02",
+          "cutoff_utc": "2026-12-10T02:20:00Z",
+          "source_tag": "DOMAIN_EXTENSION_DEMO",
+          "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+          "draft_fingerprint": "sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a",
+          "state": "DIRECT",
+          "total_cost": "1",
+          "pending_actions": "L0",
+          "evidence_refs": "n1,v1"
+        },
+        "sse": {
+          "note_id": "CN-02",
+          "cutoff_utc": "2026-12-10T02:20:00Z",
+          "source_tag": "DOMAIN_EXTENSION_DEMO",
+          "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+          "draft_fingerprint": "sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a",
+          "state": "DIRECT",
+          "pending_actions": "L0",
+          "total_cost": "1",
+          "evidence_refs": "n1,v1"
+        },
+        "markdown": {
+          "note_id": "CN-02",
+          "cutoff_utc": "2026-12-10T02:20:00Z",
+          "source_tag": "DOMAIN_EXTENSION_DEMO",
+          "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+          "draft_fingerprint": "sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a",
+          "state": "DIRECT",
+          "pending_actions": "L0",
+          "total_cost": "1",
+          "evidence_refs": "n1,v1"
+        }
+      }
+    }
+  ]
+}

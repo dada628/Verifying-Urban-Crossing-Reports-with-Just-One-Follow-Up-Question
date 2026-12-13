@@ -1,0 +1,54 @@
+backend/.venv/Scripts/python.exe -X utf8 -m pytest -v backend/tests/test_r21.py --tb=short
+============================= test session starts =============================
+platform win32 -- Python 3.12.6, pytest-9.2.0, pluggy-1.7.0 -- ./传智杯数智创新与AI应用挑战赛1\backend\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: ./传智杯数智创新与AI应用挑战赛1
+plugins: anyio-4.16.0
+collecting ... collected 44 items
+
+backend/tests/test_r21.py::test_counterexamples[0] PASSED                [  2%]
+backend/tests/test_r21.py::test_counterexamples[1] PASSED                [  4%]
+backend/tests/test_r21.py::test_counterexamples[2] PASSED                [  6%]
+backend/tests/test_r21.py::test_counterexamples[3] PASSED                [  9%]
+backend/tests/test_r21.py::test_counterexamples[4] PASSED                [ 11%]
+backend/tests/test_r21.py::test_counterexamples[5] PASSED                [ 13%]
+backend/tests/test_r21.py::test_counterexamples[6] PASSED                [ 15%]
+backend/tests/test_r21.py::test_counterexamples[7] PASSED                [ 18%]
+backend/tests/test_r21.py::test_counterexamples[8] PASSED                [ 20%]
+backend/tests/test_r21.py::test_counterexamples[9] PASSED                [ 22%]
+backend/tests/test_r21.py::test_counterexamples[10] PASSED               [ 25%]
+backend/tests/test_r21.py::test_counterexamples[11] PASSED               [ 27%]
+backend/tests/test_r21.py::test_counterexamples[12] PASSED               [ 29%]
+backend/tests/test_r21.py::test_counterexamples[13] PASSED               [ 31%]
+backend/tests/test_r21.py::test_counterexamples[14] PASSED               [ 34%]
+backend/tests/test_r21.py::test_counterexamples[15] PASSED               [ 36%]
+backend/tests/test_r21.py::test_counterexamples[16] PASSED               [ 38%]
+backend/tests/test_r21.py::test_counterexamples[17] PASSED               [ 40%]
+backend/tests/test_r21.py::test_counterexamples[18] PASSED               [ 43%]
+backend/tests/test_r21.py::test_counterexamples[19] PASSED               [ 45%]
+backend/tests/test_r21.py::test_counterexamples[20] PASSED               [ 47%]
+backend/tests/test_r21.py::test_counterexamples[21] PASSED               [ 50%]
+backend/tests/test_r21.py::test_counterexamples[22] PASSED               [ 52%]
+backend/tests/test_r21.py::test_counterexamples[23] PASSED               [ 54%]
+backend/tests/test_r21.py::test_counterexamples[24] PASSED               [ 56%]
+backend/tests/test_r21.py::test_counterexamples[25] PASSED               [ 59%]
+backend/tests/test_r21.py::test_counterexamples[26] PASSED               [ 61%]
+backend/tests/test_r21.py::test_no_ranker_in_b1_or_ablation PASSED       [ 63%]
+backend/tests/test_r21.py::test_t05_only_switched_off PASSED             [ 65%]
+backend/tests/test_r21.py::test_unknown_and_multi_run_isolation PASSED   [ 68%]
+backend/tests/test_r21.py::test_fixed_and_skips[0] PASSED                [ 70%]
+backend/tests/test_r21.py::test_fixed_and_skips[1] PASSED                [ 72%]
+backend/tests/test_r21.py::test_fixed_and_skips[2] PASSED                [ 75%]
+backend/tests/test_r21.py::test_fixed_and_skips[3] PASSED                [ 77%]
+backend/tests/test_r21.py::test_fixed_and_skips[4] PASSED                [ 79%]
+backend/tests/test_r21.py::test_all_candidate_orders PASSED              [ 81%]
+backend/tests/test_r21.py::test_typed_request_injection PASSED           [ 84%]
+backend/tests/test_r21.py::test_wrong_scope_and_unsafe_raw_retained PASSED [ 86%]
+backend/tests/test_r21.py::test_malformed_not_scored_as_wait PASSED      [ 88%]
+backend/tests/test_r21.py::test_disallow_forged_parameters PASSED        [ 90%]
+backend/tests/test_r21.py::test_independent_timeout PASSED               [ 93%]
+backend/tests/test_r21.py::test_no_false_denominator PASSED              [ 95%]
+backend/tests/test_r21.py::test_restore_when_duplicate_action_label PASSED [ 97%]
+backend/tests/test_r21.py::test_reject_hidden_action PASSED              [100%]
+
+============================= 44 passed in 1.75s ==============================

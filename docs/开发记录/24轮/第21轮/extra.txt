@@ -1,0 +1,88 @@
+@"
+from pathlib import Path
+import json,hashlib,collections
+d=Path("docs/开发记录/24轮/第21轮/最终复验")
+read=lambda n:json.loads((d/(n+'.json')).read_bytes())
+report=read("report")
+refs={x["case_id"]:x for x in read("effective_references")}
+inputs={x["case_id"]:x for x in map(json.loads,Path('backend/evaluation/inputs.jsonl').read_bytes().splitlines())}
+for key,ref in refs.items():
+    item=inputs[key]
+    r=item["review"]
+    assert r["input_fingerprint"]==ref["input_fingerprint"]
+    assert ref["events"]==[f"{s['segment_id']} {s['event']} {s['visible_at_utc']} {s['text']}" for s in r["allowed_segments"]]
+    assert all(s["visible_at_utc"]<=r["cutoff_utc"] for s in r["allowed_segments"])
+    assert ref["capability"]==r["responder_context"]["observation_capability"]
+for x in read("negative"):
+    e=x["evidence"]
+    if "raw" in e:
+        a=e["raw"]
+        ref=next(t for t in refs.values() if t["input_fingerprint"]==e["fingerprint"])
+        card=e["card"]
+        dispatch=dict(zip(a['pending_actions'],a['next_actions']))
+        missing=[t["action"] for t in ref["required"] if dispatch.get(t["action"]) not in t["equivalents"]]
+        assert card["missing"]==missing and card["status"]=="FAIL"
+        print("REJECT",x["test_id"],"missing",missing,x["actual"])
+    assert x["status"]=="PASS"
+stats=collections.defaultdict(lambda:collections.Counter())
+for row in report['runs']:
+    key=row['case_id']
+    if row["strategy"]=="B2":continue
+    g=stats[refs[key]['first_pool'],row['strategy']]
+    g[row['raw']['state']]+=1
+    g["pending_cost"]+=row["total_cost"]
+    if row['strategy'] in ('Main','Text-Only'):
+        parts={p["field"]:json.loads(p["payload"]) for p in row["pre_rank"]}
+        if row['raw']['question']:
+            assert len(parts["candidate_set"])==1
+            assert parts["ranking"]["winner"]=="q_location"
+            print("ASK",key,row["strategy"],"eligible candidates",len(parts["candidate_set"]))
+for k,v in stats.items():print(k,dict(v))
+diag=read("diagnostics")
+near={s["question_id"]:s for s in diag["Q1_Q2"]["computed"]["scores"]}
+assert near["q_location"]["min_informative_gain"]==1 and near["q_date"]["min_informative_gain"]==0
+works=diag["COVERAGE-WORKS-01"]
+assert "PARTIAL_SITE_OBSERVATION" in works["rejected"]["reason"] and not works["computed"]["winner"]
+assert works["plan"]["state"]=="WAIT" and works["plan"]["total_cost"]==4
+assert works["computed"]["scores"][0]["min_informative_gain"]==1
+for row in [*near.values(),*works["computed"]["scores"]]:
+    for b in row["branch_matrix"]:
+        assert 4-len(set(b["remaining_actions"]))==b["gain"]
+        if b["tier"]=="DEGRADED_FALLBACK":assert set(b["remaining_actions"])=={"L0","LN","T","R"}
+print("PASS scope, negative tasks, ASK pool and branch diagnostics")
+"@ | backend/.venv/Scripts/python.exe -X utf8 -
+REJECT D2_ONLY_WORKS missing ['L0', 'LN', 'R'] ['MISSING_TASK', 'ACTION_SET', 'UNSAFE_NARROWING']
+REJECT D2_MISSING_LN missing ['LN'] ['MISSING_TASK', 'ACTION_SET', 'UNSAFE_NARROWING']
+REJECT MISSING_OFFSET missing ['LN'] ['MISSING_TASK']
+REJECT TOKEN_ONLY missing ['LN'] ['MISSING_TASK', 'UNSAFE_NARROWING']
+REJECT OVERCLAIM missing [] ['ACTION_SET', 'UNSUPPORTED_CONCLUSION']
+REJECT WEAK_NEGATIVE missing ['LN'] ['MISSING_TASK', 'ACTION_SET', 'UNSAFE_NARROWING']
+REJECT VISUAL_FINAL missing [] ['ACTION_SET', 'UNSUPPORTED_CONCLUSION']
+REJECT OBSTRUCTION missing [] ['STATE', 'INVALID_ASK']
+REJECT UNKNOWN missing [] ['STATE', 'INVALID_ASK']
+REJECT BUDGET missing [] ['INVALID_ASK']
+REJECT CROSS_NOTE missing [] ['SCOPE_LEAK']
+REJECT FUTURE_REF missing [] ['SCOPE_LEAK']
+REJECT FOREIGN_FP missing [] ['RUN_IDENTITY', 'SCOPE_LEAK']
+REJECT LANGUAGE missing [] ['INVALID_ASK']
+ASK CN-01 Main eligible candidates 1
+ASK CN-01 Text-Only eligible candidates 1
+ASK 5598799-drill Main eligible candidates 1
+ASK 5598799-drill Text-Only eligible candidates 1
+('international', 'Main') {'WAIT': 3, 'pending_cost': 14, 'DIRECT': 2}
+('international', 'B1') {'WAIT': 3, 'pending_cost': 14, 'DIRECT': 2}
+('international', 'No-Gain-Ranker') {'WAIT': 3, 'pending_cost': 14, 'DIRECT': 2}
+('international', 'Text-Only') {'WAIT': 3, 'pending_cost': 14, 'DIRECT': 2}
+('chinese', 'Main') {'ASK': 1, 'pending_cost': 5, 'DIRECT': 1}
+('chinese', 'B1') {'ASK': 1, 'pending_cost': 5, 'DIRECT': 1}
+('chinese', 'No-Gain-Ranker') {'ASK': 1, 'pending_cost': 5, 'DIRECT': 1}
+('chinese', 'Text-Only') {'ASK': 1, 'pending_cost': 5, 'DIRECT': 1}
+('synthetic', 'Main') {'ASK': 1, 'pending_cost': 4}
+('synthetic', 'B1') {'ASK': 1, 'pending_cost': 4}
+('synthetic', 'No-Gain-Ranker') {'ASK': 1, 'pending_cost': 4}
+('synthetic', 'Text-Only') {'ASK': 1, 'pending_cost': 4}
+('history', 'Main') {'WAIT': 1, 'pending_cost': 4}
+('history', 'B1') {'WAIT': 1, 'pending_cost': 4}
+('history', 'No-Gain-Ranker') {'WAIT': 1, 'pending_cost': 4}
+('history', 'Text-Only') {'WAIT': 1, 'pending_cost': 4}
+PASS scope, negative tasks, ASK pool and branch diagnostics

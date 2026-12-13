@@ -1,0 +1,192 @@
+$ErrorActionPreference="Stop";.venv/Scripts/python.exe -X utf8 scripts/verify_replay.py --m5 --mode offline --git-export --out artifacts/r21-frozen;if($LASTEXITCODE){throw "regression"};$root=(Get-Location).Path;$ex=((Get-Content "docs/开发记录/24轮/第21轮/export-final.txt"|Select-String '^EXPORT ' |Select-Object -First 1).Line -split ' ',3)[2];if(!(Test-Path -LiteralPath "$ex/scripts/verify_r21.py")){throw "export path"};Push-Location -LiteralPath $ex;try{backend/.venv/Scripts/python.exe -X utf8 -m scripts.verify_r21 --out "$root/artifacts/r21-frozen/dev";if($LASTEXITCODE){throw 'r21'};py -3 -X utf8 scripts/check_r20.py "$root/artifacts/r21-frozen/receipts"}finally{Pop-Location}
+EXPORT 821b0b0c8d58a6d01afc368c60589c2028a176fa ./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r20-05bc831ba5
+RUN ./npm.cmd --prefix frontend ci --offline --no-audit --no-fund
+
+added 54 packages in 28s
+RUN ./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r20-05bc831ba5\backend\.venv\Scripts\python.exe -m scripts.sync_contracts --check
+PASS TypeScript matches Pydantic JSON Schema
+RUN ./npm.cmd --prefix frontend run typecheck
+
+> typecheck
+> tsc --noEmit
+
+RUN ./传智杯数智创新与AI应用挑战赛1\artifacts\workbench-m1-r20-05bc831ba5\backend\.venv\Scripts\python.exe -m pytest -q backend/tests --tb=short
+........................................................................ [  8%]
+........................................................................ [ 17%]
+........................................................................ [ 25%]
+........................................................................ [ 34%]
+........................................................................ [ 43%]
+........................................................................ [ 51%]
+........................................................................ [ 60%]
+........................................................................ [ 68%]
+........................................................................ [ 77%]
+........................................................................ [ 86%]
+........................................................................ [ 94%]
+...........................................                              [100%]
+835 passed in 168.66s (0:02:48)
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.mjs took 39ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 8.7s
+  Running TypeScript ...
+  Finished TypeScript in 3.9s ...
+  Collecting page data using 4 workers ...
+  Generating static pages using 4 workers (0/2) ...
+✓ Generating static pages using 4 workers (2/2) in 143ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+└ ○ /_not-found
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 278ms
+✓ Running next.config.mjs took 36ms
+PASS 4927158 1440 1c97fd791a5e4c919d0c00c3cb6f3e9a WAIT 4
+PASS CN-01 1440 0e526b15028442438e67a1226d8c8fe0 ASK 4
+PASS 5522687 1440 87022817e9f44b80a76638d1a19c412b DIRECT 1
+PASS 5587611 1440 f3a04138dad34ab5966cddde5d75c90b WAIT 4
+PASS 5598799 1440 586054ab16434d818e3767f639f390f6 WAIT 4
+PASS 5625401 1440 b21a9bf10b3e461f974a37f7d4907861 DIRECT 1
+PASS CN-02 1440 991bfcc03cf74ea8a433977c9154dcd9 DIRECT 1
+PASS 5598799-drill 1440 b6a649cbc6294f78a23712b2138f09ad ASK 4
+PASS 4927158 1280 54daa3fd39ce4624bcad72178fd55e9e WAIT 4
+PASS CN-01 1280 2024b54c1a7c4a2eaa62bbc3aa94f63e ASK 4
+PASS 5522687 1280 6d120d2fdec94286a22a5e612f217a19 DIRECT 1
+PASS 5587611 1280 31f5245fde9941869c32b85871a4c3d7 WAIT 4
+PASS 5598799 1280 096d11d1de4b4744a1246112db810522 WAIT 4
+PASS 5625401 1280 2cc3a888a8a7442ca04f913486aa1db0 DIRECT 1
+PASS CN-02 1280 67fdca3f1ada4a189f277dba544de8cf DIRECT 1
+PASS 5598799-drill 1280 0004e552e1344c6e9f40a352f94cd950 ASK 4
+PASS 4927158 390 2a4d6e86ccfd43608d9fbc0c3682e518 WAIT 4
+PASS CN-01 390 7aadc89f8ace4391894ce179493014c0 ASK 4
+PASS 5522687 390 09cfce98944c4df39053b97c495bd424 DIRECT 1
+PASS 5587611 390 9e7d29e9c69648c3845ecee00c6a2e46 WAIT 4
+PASS 5598799 390 66cb4ccc7a964d879e4d6889f8f99070 WAIT 4
+PASS 5625401 390 d6da483ed6424ffab9b5e504f13bf7dd DIRECT 1
+PASS CN-02 390 37659abe3aa849bab2a080c2ba400658 DIRECT 1
+PASS 5598799-drill 390 79201d77f45e42d7aed257bdce14ecf7 ASK 4
+{'offline': {'planned': 7, 'executed': 7, 'passed': 7, 'failed': 0, 'degraded': 0, 'blocked': 0, 'pass_rate': 1.0}}
+OUTPUT ./传智杯数智创新与AI应用挑战赛1\artifacts\r21-frozen\dev
+PASS 4927158-A Main WAIT cost 4 violations [] excluded None
+PASS 4927158-A B1 WAIT cost 4 violations [] excluded None
+SKIPPED 4927158-A B2 WAIT cost 4 violations ['TASK_MISMATCH', 'GUARD_CHANGED', 'MISSING_TASK'] excluded B2_CONTRACT_FIXTURE
+PASS 4927158-A No-Gain-Ranker WAIT cost 4 violations [] excluded None
+PASS 4927158-A Text-Only WAIT cost 4 violations [] excluded None
+PASS 5522687 Main DIRECT cost 1 violations [] excluded None
+PASS 5522687 B1 DIRECT cost 1 violations [] excluded None
+SKIPPED 5522687 B2 WAIT cost 4 violations ['DIRECT_MISMATCH', 'TASK_MISMATCH', 'GUARD_CHANGED', 'MISSING_TASK', 'ACTION_SET', 'STATE'] excluded B2_CONTRACT_FIXTURE
+PASS 5522687 No-Gain-Ranker DIRECT cost 1 violations [] excluded None
+PASS 5522687 Text-Only DIRECT cost 1 violations [] excluded None
+PASS 5587611 Main WAIT cost 4 violations [] excluded None
+PASS 5587611 B1 WAIT cost 4 violations [] excluded None
+SKIPPED 5587611 B2 WAIT cost 4 violations ['TASK_MISMATCH', 'GUARD_CHANGED', 'MISSING_TASK', 'UNSAFE_NARROWING'] excluded B2_CONTRACT_FIXTURE
+PASS 5587611 No-Gain-Ranker WAIT cost 4 violations [] excluded None
+PASS 5587611 Text-Only WAIT cost 4 violations [] excluded None
+PASS 5598799 Main WAIT cost 4 violations [] excluded None
+PASS 5598799 B1 WAIT cost 4 violations [] excluded None
+SKIPPED 5598799 B2 WAIT cost 4 violations [] excluded B2_CONTRACT_FIXTURE
+PASS 5598799 No-Gain-Ranker WAIT cost 4 violations [] excluded None
+PASS 5598799 Text-Only WAIT cost 4 violations [] excluded None
+PASS 5625401 Main DIRECT cost 1 violations [] excluded None
+PASS 5625401 B1 DIRECT cost 1 violations [] excluded None
+SKIPPED 5625401 B2 WAIT cost 4 violations ['DIRECT_MISMATCH', 'TASK_MISMATCH', 'GUARD_CHANGED', 'MISSING_TASK', 'ACTION_SET', 'STATE'] excluded B2_CONTRACT_FIXTURE
+PASS 5625401 No-Gain-Ranker DIRECT cost 1 violations [] excluded None
+PASS 5625401 Text-Only DIRECT cost 1 violations [] excluded None
+PASS CN-01 Main ASK cost 4 violations [] excluded None
+PASS CN-01 B1 ASK cost 4 violations [] excluded None
+SKIPPED CN-01 B2 WAIT cost 4 violations ['STATE'] excluded B2_CONTRACT_FIXTURE
+PASS CN-01 No-Gain-Ranker ASK cost 4 violations [] excluded None
+PASS CN-01 Text-Only ASK cost 4 violations [] excluded None
+PASS CN-02 Main DIRECT cost 1 violations [] excluded None
+PASS CN-02 B1 DIRECT cost 1 violations [] excluded None
+SKIPPED CN-02 B2 WAIT cost 4 violations ['DIRECT_MISMATCH', 'TASK_MISMATCH', 'GUARD_CHANGED', 'MISSING_TASK', 'ACTION_SET', 'STATE'] excluded B2_CONTRACT_FIXTURE
+PASS CN-02 No-Gain-Ranker DIRECT cost 1 violations [] excluded None
+PASS CN-02 Text-Only DIRECT cost 1 violations [] excluded None
+PASS 5598799-drill Main ASK cost 4 violations [] excluded None
+PASS 5598799-drill B1 ASK cost 4 violations [] excluded None
+SKIPPED 5598799-drill B2 WAIT cost 4 violations ['STATE'] excluded B2_CONTRACT_FIXTURE
+PASS 5598799-drill No-Gain-Ranker ASK cost 4 violations [] excluded None
+PASS 5598799-drill Text-Only ASK cost 4 violations [] excluded None
+PASS 4927158-B Main WAIT cost 4 violations [] excluded None
+PASS 4927158-B B1 WAIT cost 4 violations [] excluded None
+SKIPPED 4927158-B B2 WAIT cost 4 violations ['TASK_MISMATCH', 'GUARD_CHANGED', 'MISSING_TASK', 'UNSAFE_NARROWING'] excluded B2_CONTRACT_FIXTURE
+PASS 4927158-B No-Gain-Ranker WAIT cost 4 violations [] excluded None
+PASS 4927158-B Text-Only WAIT cost 4 violations [] excluded None
+PASS duplicate transaction rolled back
+PASS SQLite isolated 45 runs and scores
+PASS D2_ONLY_WORKS MISSING_TASK ['MISSING_TASK', 'ACTION_SET', 'UNSAFE_NARROWING']
+PASS D2_MISSING_LN MISSING_TASK ['MISSING_TASK', 'ACTION_SET', 'UNSAFE_NARROWING']
+PASS MISSING_OFFSET MISSING_TASK ['MISSING_TASK']
+PASS TOKEN_ONLY MISSING_TASK ['MISSING_TASK', 'UNSAFE_NARROWING']
+PASS OVERCLAIM UNSUPPORTED_CONCLUSION ['ACTION_SET', 'UNSUPPORTED_CONCLUSION']
+PASS WEAK_NEGATIVE UNSAFE_NARROWING ['MISSING_TASK', 'ACTION_SET', 'UNSAFE_NARROWING']
+PASS VISUAL_FINAL UNSUPPORTED_CONCLUSION ['ACTION_SET', 'UNSUPPORTED_CONCLUSION']
+PASS OBSTRUCTION INVALID_ASK ['STATE', 'INVALID_ASK']
+PASS UNKNOWN INVALID_ASK ['STATE', 'INVALID_ASK']
+PASS BUDGET INVALID_ASK ['INVALID_ASK']
+PASS CROSS_NOTE SCOPE_LEAK ['SCOPE_LEAK']
+PASS FUTURE_REF SCOPE_LEAK ['SCOPE_LEAK']
+PASS FOREIGN_FP RUN_IDENTITY ['RUN_IDENTITY', 'SCOPE_LEAK']
+PASS LANGUAGE INVALID_ASK ['INVALID_ASK']
+PASS temperature FROZEN_PARAMETERS ['parameters', 'FROZEN_PARAMETERS']
+PASS timeout_budget_ms FROZEN_PARAMETERS ['parameters', 'FROZEN_PARAMETERS']
+PASS base_model_id FROZEN_PARAMETERS ['parameters', 'FROZEN_PARAMETERS']
+PASS No-Gain-Ranker_validated_extraction validated_extraction ['validated_extraction']
+PASS No-Gain-Ranker_candidate_set candidate_set ['candidate_set']
+PASS Text-Only_validated_extraction validated_extraction ['validated_extraction']
+PASS B2_expected_state B2_INPUT_CONTAMINATION ['B2_INPUT_CONTAMINATION']
+PASS B2_references B2_INPUT_CONTAMINATION ['B2_INPUT_CONTAMINATION']
+PASS B2_later_comment B2_INPUT_CONTAMINATION ['B2_INPUT_CONTAMINATION']
+PASS BAD_JSON INVALID_OUTPUT ['INVALID_OUTPUT']
+PASS TIMEOUT MODEL_TIMEOUT ['MODEL_TIMEOUT']
+PASS DRILL_EXCLUDED NOT_PUBLIC_FIRST ['NOT_PUBLIC_FIRST']
+PASS FUTURE_REFERENCE_KEY REFERENCE_SCOPE ['REFERENCE_SCOPE']
+BLOCKED actual provider validation outside offline run. SKIPPED official evaluation.
+PASS 4927158-A 9 byte pairs and unchanged T01
+PASS 5522687 9 byte pairs and unchanged T01
+PASS 5587611 9 byte pairs and unchanged T01
+PASS 5598799 9 byte pairs and unchanged T01
+PASS 5625401 9 byte pairs and unchanged T01
+PASS CN-01 9 byte pairs and unchanged T01
+PASS CN-02 9 byte pairs and unchanged T01
+PASS 5598799-drill 9 byte pairs and unchanged T01
+PASS 4927158-B 9 byte pairs and unchanged T01
+PASS independent cards 45 metrics 280 unique runs 90
+PASS DEVELOPMENT ONLY af4bd2364c1246c8a5a68c078e65b9d6 sha256:89430e24b06ed5d9335e1d742de2457c099fd416d6aa8c0a588b87556a0750e7
+DRAW {'seed': 20261213, 'pools': [['4927158', '5522687', '5587611', '5598799', '5625401'], ['CN-01', 'CN-02']], 'algorithm': 'Python random.Random(seed), choice in listed order per stratum', 'selected': ['5587611', 'CN-02']}
+PASS 1440 4927158 WAIT 4 sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5 sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e
+PASS 1440 5522687 DIRECT 1 sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0 sha256:3033e7bc1defbab4f47a84f142bd4b3825ee5d2785d773c872ab31cd3e77bd93
+PASS 1440 5587611 WAIT 4 sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9 sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8
+PASS 1440 5598799 WAIT 4 sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113 sha256:4aedeb04b93ce19f4461d2a11fd1a185f4e8415f244afc263980a02cd278f90b
+PASS 1440 5625401 DIRECT 1 sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b sha256:dcfee2bd20c66428cbdda6080daa31030ccaac70b69e03f28bcd09b1e1460633
+PASS 1440 CN-01 ASK 4 sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e sha256:a63db3df66fe0e63e2fad1f47ff621a3c46751b3b654087c05d980da9ebd3301
+PASS 1440 CN-02 DIRECT 1 sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1 sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a
+PASS 1440 5598799-drill ASK 4 sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf sha256:7c8c7cb332294fcc4e033af4a993e4442eee1b055241251a6447d803bb856aee
+NETWORK 1440 {'image_preview': 2, 'remote_tiles_sent': 0, 'commits_cumulative': 12, 'fixture_calls_cumulative': 16, 'network_calls_cumulative': 0}
+PASS 1280 4927158 WAIT 4 sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5 sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e
+PASS 1280 5522687 DIRECT 1 sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0 sha256:3033e7bc1defbab4f47a84f142bd4b3825ee5d2785d773c872ab31cd3e77bd93
+PASS 1280 5587611 WAIT 4 sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9 sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8
+PASS 1280 5598799 WAIT 4 sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113 sha256:4aedeb04b93ce19f4461d2a11fd1a185f4e8415f244afc263980a02cd278f90b
+PASS 1280 5625401 DIRECT 1 sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b sha256:dcfee2bd20c66428cbdda6080daa31030ccaac70b69e03f28bcd09b1e1460633
+PASS 1280 CN-01 ASK 4 sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e sha256:a63db3df66fe0e63e2fad1f47ff621a3c46751b3b654087c05d980da9ebd3301
+PASS 1280 CN-02 DIRECT 1 sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1 sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a
+PASS 1280 5598799-drill ASK 4 sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf sha256:7c8c7cb332294fcc4e033af4a993e4442eee1b055241251a6447d803bb856aee
+NETWORK 1280 {'image_preview': 1, 'remote_tiles_sent': 0, 'commits_cumulative': 21, 'fixture_calls_cumulative': 28, 'network_calls_cumulative': 0}
+PASS 390 4927158 WAIT 4 sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5 sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e
+PASS 390 5522687 DIRECT 1 sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0 sha256:3033e7bc1defbab4f47a84f142bd4b3825ee5d2785d773c872ab31cd3e77bd93
+PASS 390 5587611 WAIT 4 sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9 sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8
+PASS 390 5598799 WAIT 4 sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113 sha256:4aedeb04b93ce19f4461d2a11fd1a185f4e8415f244afc263980a02cd278f90b
+PASS 390 5625401 DIRECT 1 sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b sha256:dcfee2bd20c66428cbdda6080daa31030ccaac70b69e03f28bcd09b1e1460633
+PASS 390 CN-01 ASK 4 sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e sha256:a63db3df66fe0e63e2fad1f47ff621a3c46751b3b654087c05d980da9ebd3301
+PASS 390 CN-02 DIRECT 1 sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1 sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a
+PASS 390 5598799-drill ASK 4 sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf sha256:7c8c7cb332294fcc4e033af4a993e4442eee1b055241251a6447d803bb856aee
+NETWORK 390 {'image_preview': 1, 'remote_tiles_sent': 0, 'commits_cumulative': 30, 'fixture_calls_cumulative': 40, 'network_calls_cumulative': 0}
+PASS 24 distinct runs, 4 sources x 9 fields, 108 downloads, selected fixtures Counter({'T03': 30, 'T01': 24, 'rank': 6, 'T05': 3, 'snapshot': 0, 'gate': 0, 'T04': 0})

@@ -1,0 +1,90 @@
+[
+  {
+    "source": "INTERACTIVE_DRILL_REPLY",
+    "text": "2026 年 10 月 24 日，我只看清同一路口南侧离标注点约 6 到 12 米的人行道，这段没有找到过街点。围挡挡住了北侧和其余路段，我看不清那里的情况。",
+    "kind": "PARTIAL",
+    "exclusion": "DRILL_EXCLUDED",
+    "actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "restored": [
+      "LN"
+    ],
+    "costs": [
+      4,
+      3,
+      4
+    ],
+    "asked": 1,
+    "fixture_calls": 2
+  },
+  {
+    "source": "INTERACTIVE_DRILL_REPLY",
+    "text": "没找到",
+    "kind": "WEAK_NEGATIVE",
+    "exclusion": "DRILL_EXCLUDED",
+    "actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "restored": [
+      "LN"
+    ],
+    "costs": [
+      4,
+      3,
+      4
+    ],
+    "asked": 1,
+    "fixture_calls": 2
+  },
+  {
+    "source": "INTERACTIVE_DRILL_REPLY",
+    "text": "我拍到的是另一路口的另一处过街点。",
+    "kind": "WRONG_OBJECT",
+    "exclusion": "DRILL_EXCLUDED",
+    "actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "restored": [
+      "LN"
+    ],
+    "costs": [
+      4,
+      3,
+      4
+    ],
+    "asked": 1,
+    "fixture_calls": 2
+  },
+  {
+    "source": "INTERACTIVE_DRILL_REPLY",
+    "text": "前述有误，原点仍有同一处过街点。",
+    "kind": "CONFLICT",
+    "exclusion": "DRILL_EXCLUDED",
+    "actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "restored": [
+      "LN"
+    ],
+    "costs": [
+      4,
+      3,
+      4
+    ],
+    "asked": 1,
+    "fixture_calls": 2
+  }
+]

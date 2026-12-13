@@ -1,0 +1,57 @@
+backend/.venv/Scripts/python.exe -m scripts.sync_contracts && backend/.venv/Scripts/python.exe -m scripts.sync_contracts --check && backend/.venv/Scripts/python.exe -X utf8 -m pytest -v backend/tests/test_r21.py --tb=short
+PASS TypeScript matches Pydantic JSON Schema
+============================= test session starts =============================
+platform win32 -- Python 3.12.6, pytest-9.2.0, pluggy-1.7.0 -- ./传智杯数智创新与AI应用挑战赛1\backend\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: ./传智杯数智创新与AI应用挑战赛1
+plugins: anyio-4.16.0
+collecting ... collected 46 items
+
+backend/tests/test_r21.py::test_counterexamples[0] PASSED                [  2%]
+backend/tests/test_r21.py::test_counterexamples[1] PASSED                [  4%]
+backend/tests/test_r21.py::test_counterexamples[2] PASSED                [  6%]
+backend/tests/test_r21.py::test_counterexamples[3] PASSED                [  8%]
+backend/tests/test_r21.py::test_counterexamples[4] PASSED                [ 10%]
+backend/tests/test_r21.py::test_counterexamples[5] PASSED                [ 13%]
+backend/tests/test_r21.py::test_counterexamples[6] PASSED                [ 15%]
+backend/tests/test_r21.py::test_counterexamples[7] PASSED                [ 17%]
+backend/tests/test_r21.py::test_counterexamples[8] PASSED                [ 19%]
+backend/tests/test_r21.py::test_counterexamples[9] PASSED                [ 21%]
+backend/tests/test_r21.py::test_counterexamples[10] PASSED               [ 23%]
+backend/tests/test_r21.py::test_counterexamples[11] PASSED               [ 26%]
+backend/tests/test_r21.py::test_counterexamples[12] PASSED               [ 28%]
+backend/tests/test_r21.py::test_counterexamples[13] PASSED               [ 30%]
+backend/tests/test_r21.py::test_counterexamples[14] PASSED               [ 32%]
+backend/tests/test_r21.py::test_counterexamples[15] PASSED               [ 34%]
+backend/tests/test_r21.py::test_counterexamples[16] PASSED               [ 36%]
+backend/tests/test_r21.py::test_counterexamples[17] PASSED               [ 39%]
+backend/tests/test_r21.py::test_counterexamples[18] PASSED               [ 41%]
+backend/tests/test_r21.py::test_counterexamples[19] PASSED               [ 43%]
+backend/tests/test_r21.py::test_counterexamples[20] PASSED               [ 45%]
+backend/tests/test_r21.py::test_counterexamples[21] PASSED               [ 47%]
+backend/tests/test_r21.py::test_counterexamples[22] PASSED               [ 50%]
+backend/tests/test_r21.py::test_counterexamples[23] PASSED               [ 52%]
+backend/tests/test_r21.py::test_counterexamples[24] PASSED               [ 54%]
+backend/tests/test_r21.py::test_counterexamples[25] PASSED               [ 56%]
+backend/tests/test_r21.py::test_counterexamples[26] PASSED               [ 58%]
+backend/tests/test_r21.py::test_no_ranker_in_b1_or_ablation PASSED       [ 60%]
+backend/tests/test_r21.py::test_t05_only_switched_off PASSED             [ 63%]
+backend/tests/test_r21.py::test_unknown_and_multi_run_isolation PASSED   [ 65%]
+backend/tests/test_r21.py::test_fixed_and_skips[0] PASSED                [ 67%]
+backend/tests/test_r21.py::test_fixed_and_skips[1] PASSED                [ 69%]
+backend/tests/test_r21.py::test_fixed_and_skips[2] PASSED                [ 71%]
+backend/tests/test_r21.py::test_fixed_and_skips[3] PASSED                [ 73%]
+backend/tests/test_r21.py::test_fixed_and_skips[4] PASSED                [ 76%]
+backend/tests/test_r21.py::test_all_candidate_orders PASSED              [ 78%]
+backend/tests/test_r21.py::test_typed_request_injection PASSED           [ 80%]
+backend/tests/test_r21.py::test_wrong_scope_and_unsafe_raw_retained PASSED [ 82%]
+backend/tests/test_r21.py::test_malformed_not_scored_as_wait PASSED      [ 84%]
+backend/tests/test_r21.py::test_disallow_forged_parameters PASSED        [ 86%]
+backend/tests/test_r21.py::test_independent_timeout PASSED               [ 89%]
+backend/tests/test_r21.py::test_no_false_denominator PASSED              [ 91%]
+backend/tests/test_r21.py::test_restore_when_duplicate_action_label PASSED [ 93%]
+backend/tests/test_r21.py::test_reject_hidden_action PASSED              [ 95%]
+backend/tests/test_r21.py::test_reply_set_arithmetic_only PASSED         [ 97%]
+backend/tests/test_r21.py::test_same_case_future_spec_and_text PASSED    [100%]
+
+============================= 46 passed in 1.84s ==============================

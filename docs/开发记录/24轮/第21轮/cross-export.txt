@@ -1,0 +1,44 @@
+@"
+from pathlib import Path
+import hashlib,json,re
+root=Path("docs/开发记录/24轮/第21轮")
+source=root/"最终复验"
+replica=Path("artifacts/r21-frozen/dev")
+for file in source.glob("*.json"):
+    assert (Path("artifacts/r21-final2")/file.name).read_bytes()==file.read_bytes()
+    if file.name not in ("report.json","order.json"):
+        assert file.read_bytes()==(replica/file.name).read_bytes(),file
+        print("PASS exact artifact",file.name)
+def read(d):
+    return json.loads((d/"report.json").read_bytes())
+a,b=read(source),read(replica)
+assert a["experiment"]!=b["experiment"]
+for x,y in zip(a["runs"],b["runs"],strict=True):
+    assert x["run_id"]!=y["run_id"]
+    for z in (x,y):
+        for k in ("run_id","experiment","elapsed_ms"):
+            del z[k]
+        for t in z["stages"]:
+            del t["ms"]
+    assert x==y,(x["case_id"],x["strategy"])
+for k in ["metrics","cards","ablations","inputs_hash","references_hash"]:
+    assert a[k]==b[k]
+print("PASS",len(a["runs"]),"independently replayed results and charges")
+for path in [root/"验收与开发记录.md",root/"开发提示词.md",root/"人工复核表.md",Path("docs/ai-evolution/R21.md")]:
+    for link in re.findall(r'\]\(([^)]+)\)',path.read_text("utf8")):
+        assert (path.parent/link).exists(),link
+print("PASS local links")
+for p in source.glob("*.json"):
+    assert not re.search(r"(?i)(cookie\s*:|authorization\s*:|bearer\s+\S+|sk-[a-z0-9_-]{15,}|system_prompt|wire_output|api_key|session_id|reasoning_content)",p.read_text("utf8")),p
+print("PASS textual artifact pattern scan")
+"@ | backend/.venv/Scripts/python.exe -X utf8 -
+PASS exact artifact ablation.json
+PASS exact artifact cards.json
+PASS exact artifact diagnostics.json
+PASS exact artifact effective_references.json
+PASS exact artifact metrics.json
+PASS exact artifact negative.json
+PASS exact artifact withdrawals.json
+PASS 45 independently replayed results and charges
+PASS local links
+PASS textual artifact pattern scan

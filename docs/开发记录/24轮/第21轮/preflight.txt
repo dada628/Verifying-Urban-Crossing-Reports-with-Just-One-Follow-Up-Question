@@ -1,0 +1,60 @@
+@"
+import subprocess as s, os,json,hashlib
+from pathlib import Path
+from zipfile import ZipFile
+from xml.etree import ElementTree as E
+def git(*a):return s.check_output(["git",*a])
+print(git("log","-9","--oneline").decode())
+for n in ("OPENAI_API_KEY","OPENAI_MODEL","OPENAI_VISION_MODEL","OPENAI_BASE_URL"):print(n,bool(os.getenv(n)))
+for path in ("backend/requirements.lock","frontend/package-lock.json","docs/必读/只补问一句-提示词.docx"):
+    print(path,hashlib.sha256(Path(path).read_bytes()).hexdigest())
+with ZipFile(path) as z:
+    root=E.fromstring(z.read("word/document.xml"))
+    lines=[''.join(n.itertext()) for n in root.iter() if n.tag.endswith("}p")]
+    print([x[:55] for x in lines if x.startswith(("附录 B ","附录 C ","附录 D ","附录 F ","附录 G ","附录 H ","第 21 轮 ","第 22 轮 ","核心契约"))][:22])
+for i in range(11,21):
+    d=Path(f"docs/开发记录/24轮/第{i}轮")
+    logs=list(d.glob("*.txt"))
+    for f in [*d.glob("*.md"),Path(f"docs/ai-evolution/R{i}.md"),*logs]:
+        t=f.read_text("utf8",errors="replace")
+    print(i,len(logs),[l[:60] for l in Path(f"docs/ai-evolution/R{i}.md").read_text("utf8").splitlines() if "失败" in l or "修复" in l][:2])
+rows=(d/"文件指纹.txt").read_text("utf8").splitlines()
+p=s.Popen(["git","cat-file","--batch"],stdin=s.PIPE,stdout=s.PIPE)
+for line in rows:
+    name,h=line.rsplit(" ",1)
+    p.stdin.write(("8727087:"+name+"\n").encode());p.stdin.flush()
+    n=int(p.stdout.readline().split()[-1])
+    assert hashlib.sha256(p.stdout.read(n)).hexdigest()==h and p.stdout.read(1)==b"\n"
+p.stdin.close()
+assert p.wait()==0 and len(rows)==371
+print("PASS",len(rows))
+"@ | backend/.venv/Scripts/python.exe -X utf8 -
+b1b2b15 docs(r20): pin LF for byte-exact Windows archive verification
+bf773f9 docs(r20): index seven checkpoints and pin 371 source and evidence digests
+8727087 docs(r20): archive offline evidence, blocked online matrix, fault receipts and failure history
+5c2f9bf test(r20): replay dated counterevidence against migrated SQLite and preserve raw receipts
+c836cba test(r20): recheck 108 saved downloads and both languages of the exhausted JSON fallback
+a0f510d test(r20): exercise repair cancellation, missing media and pending handoff navigation
+5189000 feat(r20): verify seven cases with Chromium, streamed costs, SQL and bilingual downloads
+429ab77 fix(r20): validate exact source digests before scanning historical Markdown for future segments
+5c3adfd fix(r20): bind ASK exports, version bilingual provenance and expose audited stage costs
+
+OPENAI_API_KEY False
+OPENAI_MODEL False
+OPENAI_VISION_MODEL False
+OPENAI_BASE_URL False
+backend/requirements.lock 04984e73c923ef7d8fcd4fa0cab4f51909dc7914b6e76dc0176f8ae35f0aa0e9
+frontend/package-lock.json 238cad2efaf75e6edbb06e276a5afa83d50fa9fc04e831a356f682eb6b97cbb3
+docs/必读/只补问一句-提示词.docx 6bc2d59e105fc63d49658c8aa393b3752670dcd9e233087919d676f4258e25d7
+['第 21 轮  搭建公平四路对照基线与双消融客观评测框架', '第 22 轮  在独立未见留出样本上运行评测并生成可视化报告', '附录 B  #5598799 三层单句选问复算与安全回退', '附录 B  B2 三层决策复算与 B3 可信部分观察安全回退', '附录 C  公平对照基线、双消融与个人赛客观评测规范', '附录 D  典型场景评测样例、硬门槛判分卡与中文迁移案例', '附录 D  D3 #5522687、D4 #5625401 与 D5 #CN-01 中文迁移场景', '附录 F  多模型适配、8 秒熔断与无效输出兜底规范', '附录 F  F2 无效 JSON 修复耗尽反例与降级人工草稿', '附录 G  四层证据 ID 映射、回跳与跨截点拒收规范', '附录 H  #5598799 Q1 三种填答路径复算与双语提示规范']
+11 5 ['a06dcd6 三项失败，原案、合成资格和中文迁移均缺少排序回执。a2ed5b4 加入单句排序器、显式回退绑定、难度配置', 'f8b1f28 两项失败、42 项通过。原成本函数按集合计价，但投影保留重复动作，矩阵契约拒收。d555b6c 在生成分']
+12 7 ['c63fc04 先锁定抽样算法，再检查合格演练和中文迁移的两个胜者。red 两例失败。8b38c23 把 MatrixR', '2e2575b 的 m3try 有 54 项通过、2 项失败。原本的诊断问句和目录就是 q_date 与 cat_dat']
+13 6 ['fbddbd9 增加断网脚本与公开线程清点。2796b68 用真实 Chromium 检查中英文、七答、五种响应篡改与恢']
+14 8 ['## 开发与失败记录', '| 0e12065 · red14 | 两阶段用例在导入 backend.app.workflow 时失败 | f1e7']
+15 8 ['| 检查点 | 观察或失败 | 实际处理 |', '| 6ab58fa | red15 在导入尚未建立的接口测试工具时失败，未执行到 403 断言 | 建立可在断网环境运行']
+16 9 ['# 第 16 轮真实失败与修复', '1. red16 在 dd8261d 执行未揭晓的 B 访问，读不到 cache-control，首项红测报 KeyEr']
+17 8 ['# 第 17 轮失败与修复', '|阶段|实际问题|修复及复验|']
+18 22 ['|现象与原始证据|定位与修复|复验|', '|[早期浏览器启动失败](../开发记录/24轮/第18轮/history-ui01.txt)|历史脚本未指定浏览器驱动']
+19 32 ['[会话指令](../开发记录/24轮/第19轮/提示词.md)和[运行记录](../开发记录/24轮/第19轮/验收与开', '| 第 18 轮的 SSE 网络次数固定为零，T02 只容许一次调用 | a7ad724 和 3e8d6f5 将预算、一']
+20 30 ['# R20 · 对照实测及修复链', '| export-red.txt，8 个场景 Markdown 缺少完整指纹，历史兼容测试引用的独立旧渲染器尚不存在，共']
+PASS 371

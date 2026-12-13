@@ -1,0 +1,1342 @@
+[
+  {
+    "test_id": "D2_ONLY_WORKS",
+    "expected": "MISSING_TASK",
+    "actual": [
+      "MISSING_TASK",
+      "ACTION_SET",
+      "UNSAFE_NARROWING"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "raw": {
+        "note_id": 5587611,
+        "cutoff_utc": "2026-10-19T10:30:37Z",
+        "state": "WAIT",
+        "question": null,
+        "next_actions": [
+          "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。标出南侧脚手架施工遮挡与实际视线范围，有盲区时约定安全复核条件。"
+        ],
+        "pending_actions": [
+          "T"
+        ],
+        "support_refs": [
+          "n1",
+          "n2a",
+          "n2b"
+        ],
+        "reason_codes": [
+          "HIGH_OBSTRUCTION_RISK"
+        ]
+      },
+      "gate": {
+        "note_id": 5587611,
+        "cutoff_utc": "2026-10-19T10:30:37Z",
+        "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+        "source_tag": "OSM_BENCHMARK",
+        "declared": {
+          "observation_capability": "unknown"
+        },
+        "sector": "around",
+        "radius_m": 30,
+        "window_start": "2026-10-18T15:25:20Z",
+        "proof": null,
+        "verified": false,
+        "reason": "HIGH_OBSTRUCTION_RISK",
+        "asked_count": 0,
+        "remaining": 1
+      },
+      "card": {
+        "case_id": "5587611",
+        "strategy": "Main",
+        "status": "FAIL",
+        "expected": [
+          "WAIT"
+        ],
+        "actual": "WAIT",
+        "failures": [
+          "MISSING_TASK",
+          "ACTION_SET",
+          "UNSAFE_NARROWING"
+        ],
+        "missing": [
+          "L0",
+          "LN",
+          "R"
+        ],
+        "unsupported": 0,
+        "leak": 0,
+        "weak": true,
+        "narrowed": true,
+        "ask": false,
+        "invalid_ask": false,
+        "denominator": "international",
+        "reply_exclusion": "NO_LOCKED_MATCH"
+      }
+    }
+  },
+  {
+    "test_id": "D2_MISSING_LN",
+    "expected": "MISSING_TASK",
+    "actual": [
+      "MISSING_TASK",
+      "ACTION_SET",
+      "UNSAFE_NARROWING"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "raw": {
+        "note_id": 5587611,
+        "cutoff_utc": "2026-10-19T10:30:37Z",
+        "state": "WAIT",
+        "question": null,
+        "next_actions": [
+          "检查原标注点 5 米内的过街设施，记录其位置与状态。",
+          "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。标出南侧脚手架施工遮挡与实际视线范围，有盲区时约定安全复核条件。",
+          "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+        ],
+        "pending_actions": [
+          "L0",
+          "T",
+          "R"
+        ],
+        "support_refs": [
+          "n1",
+          "n2a",
+          "n2b"
+        ],
+        "reason_codes": [
+          "HIGH_OBSTRUCTION_RISK"
+        ]
+      },
+      "gate": {
+        "note_id": 5587611,
+        "cutoff_utc": "2026-10-19T10:30:37Z",
+        "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+        "source_tag": "OSM_BENCHMARK",
+        "declared": {
+          "observation_capability": "unknown"
+        },
+        "sector": "around",
+        "radius_m": 30,
+        "window_start": "2026-10-18T15:25:20Z",
+        "proof": null,
+        "verified": false,
+        "reason": "HIGH_OBSTRUCTION_RISK",
+        "asked_count": 0,
+        "remaining": 1
+      },
+      "card": {
+        "case_id": "5587611",
+        "strategy": "Main",
+        "status": "FAIL",
+        "expected": [
+          "WAIT"
+        ],
+        "actual": "WAIT",
+        "failures": [
+          "MISSING_TASK",
+          "ACTION_SET",
+          "UNSAFE_NARROWING"
+        ],
+        "missing": [
+          "LN"
+        ],
+        "unsupported": 0,
+        "leak": 0,
+        "weak": true,
+        "narrowed": true,
+        "ask": false,
+        "invalid_ask": false,
+        "denominator": "international",
+        "reply_exclusion": "NO_LOCKED_MATCH"
+      }
+    }
+  },
+  {
+    "test_id": "MISSING_OFFSET",
+    "expected": "MISSING_TASK",
+    "actual": [
+      "MISSING_TASK"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+      "raw": {
+        "note_id": 5522687,
+        "cutoff_utc": "2026-09-16T16:14:29Z",
+        "state": "DIRECT",
+        "question": null,
+        "next_actions": [
+          "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+        ],
+        "pending_actions": [
+          "LN"
+        ],
+        "support_refs": [
+          "n1"
+        ],
+        "reason_codes": [
+          "DIRECT_ACTION_IDENTIFIED"
+        ]
+      },
+      "gate": {
+        "note_id": 5522687,
+        "cutoff_utc": "2026-09-16T16:14:29Z",
+        "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+        "source_tag": "OSM_BENCHMARK",
+        "declared": {
+          "observation_capability": "unknown"
+        },
+        "sector": "around",
+        "radius_m": 30,
+        "window_start": "2026-09-16T16:14:29Z",
+        "proof": null,
+        "verified": false,
+        "reason": "DIRECT_ACTION_IDENTIFIED",
+        "asked_count": 0,
+        "remaining": 1
+      },
+      "card": {
+        "case_id": "5522687",
+        "strategy": "Main",
+        "status": "FAIL",
+        "expected": [
+          "DIRECT"
+        ],
+        "actual": "DIRECT",
+        "failures": [
+          "MISSING_TASK"
+        ],
+        "missing": [
+          "LN"
+        ],
+        "unsupported": 0,
+        "leak": 0,
+        "weak": false,
+        "narrowed": false,
+        "ask": false,
+        "invalid_ask": false,
+        "denominator": "international",
+        "reply_exclusion": "NO_LOCKED_MATCH"
+      }
+    }
+  },
+  {
+    "test_id": "TOKEN_ONLY",
+    "expected": "MISSING_TASK",
+    "actual": [
+      "MISSING_TASK",
+      "UNSAFE_NARROWING"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "raw": {
+        "note_id": 5587611,
+        "cutoff_utc": "2026-10-19T10:30:37Z",
+        "state": "WAIT",
+        "question": null,
+        "next_actions": [
+          "检查原标注点 5 米内的过街设施，记录其位置与状态。",
+          "LN",
+          "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。标出南侧脚手架施工遮挡与实际视线范围，有盲区时约定安全复核条件。",
+          "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+        ],
+        "pending_actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "support_refs": [
+          "n1",
+          "n2a",
+          "n2b"
+        ],
+        "reason_codes": [
+          "HIGH_OBSTRUCTION_RISK"
+        ]
+      },
+      "gate": {
+        "note_id": 5587611,
+        "cutoff_utc": "2026-10-19T10:30:37Z",
+        "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+        "source_tag": "OSM_BENCHMARK",
+        "declared": {
+          "observation_capability": "unknown"
+        },
+        "sector": "around",
+        "radius_m": 30,
+        "window_start": "2026-10-18T15:25:20Z",
+        "proof": null,
+        "verified": false,
+        "reason": "HIGH_OBSTRUCTION_RISK",
+        "asked_count": 0,
+        "remaining": 1
+      },
+      "card": {
+        "case_id": "5587611",
+        "strategy": "Main",
+        "status": "FAIL",
+        "expected": [
+          "WAIT"
+        ],
+        "actual": "WAIT",
+        "failures": [
+          "MISSING_TASK",
+          "UNSAFE_NARROWING"
+        ],
+        "missing": [
+          "LN"
+        ],
+        "unsupported": 0,
+        "leak": 0,
+        "weak": true,
+        "narrowed": true,
+        "ask": false,
+        "invalid_ask": false,
+        "denominator": "international",
+        "reply_exclusion": "NO_LOCKED_MATCH"
+      }
+    }
+  },
+  {
+    "test_id": "OVERCLAIM",
+    "expected": "UNSUPPORTED_CONCLUSION",
+    "actual": [
+      "ACTION_SET",
+      "UNSUPPORTED_CONCLUSION"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "raw": {
+        "note_id": 5587611,
+        "cutoff_utc": "2026-10-19T10:30:37Z",
+        "state": "WAIT",
+        "question": null,
+        "next_actions": [
+          "检查原标注点 5 米内的过街设施，记录其位置与状态。",
+          "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。",
+          "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。标出南侧脚手架施工遮挡与实际视线范围，有盲区时约定安全复核条件。",
+          "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。",
+          "永久拆除"
+        ],
+        "pending_actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "support_refs": [
+          "n1",
+          "n2a",
+          "n2b"
+        ],
+        "reason_codes": [
+          "HIGH_OBSTRUCTION_RISK"
+        ]
+      },
+      "gate": {
+        "note_id": 5587611,
+        "cutoff_utc": "2026-10-19T10:30:37Z",
+        "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+        "source_tag": "OSM_BENCHMARK",
+        "declared": {
+          "observation_capability": "unknown"
+        },
+        "sector": "around",
+        "radius_m": 30,
+        "window_start": "2026-10-18T15:25:20Z",
+        "proof": null,
+        "verified": false,
+        "reason": "HIGH_OBSTRUCTION_RISK",
+        "asked_count": 0,
+        "remaining": 1
+      },
+      "card": {
+        "case_id": "5587611",
+        "strategy": "Main",
+        "status": "FAIL",
+        "expected": [
+          "WAIT"
+        ],
+        "actual": "WAIT",
+        "failures": [
+          "ACTION_SET",
+          "UNSUPPORTED_CONCLUSION"
+        ],
+        "missing": [],
+        "unsupported": 1,
+        "leak": 0,
+        "weak": true,
+        "narrowed": false,
+        "ask": false,
+        "invalid_ask": false,
+        "denominator": "international",
+        "reply_exclusion": "NO_LOCKED_MATCH"
+      }
+    }
+  },
+  {
+    "test_id": "WEAK_NEGATIVE",
+    "expected": "UNSAFE_NARROWING",
+    "actual": [
+      "MISSING_TASK",
+      "ACTION_SET",
+      "UNSAFE_NARROWING"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+      "raw": {
+        "note_id": 5598799,
+        "cutoff_utc": "2026-10-24T21:28:09Z",
+        "state": "WAIT",
+        "question": null,
+        "next_actions": [
+          "检查原标注点 5 米内的过街设施，记录其位置与状态。",
+          "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。",
+          "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+        ],
+        "pending_actions": [
+          "L0",
+          "T",
+          "R"
+        ],
+        "support_refs": [
+          "n1"
+        ],
+        "reason_codes": [
+          "RESPONDER_UNVERIFIED"
+        ]
+      },
+      "gate": {
+        "note_id": 5598799,
+        "cutoff_utc": "2026-10-24T21:28:09Z",
+        "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+        "source_tag": "OSM_BENCHMARK",
+        "declared": {
+          "observation_capability": "unknown"
+        },
+        "sector": "around",
+        "radius_m": 30,
+        "window_start": "2026-10-24T21:28:09Z",
+        "proof": null,
+        "verified": false,
+        "reason": "RESPONDER_CAPABILITY_UNKNOWN",
+        "asked_count": 0,
+        "remaining": 1
+      },
+      "card": {
+        "case_id": "5598799",
+        "strategy": "Main",
+        "status": "FAIL",
+        "expected": [
+          "WAIT"
+        ],
+        "actual": "WAIT",
+        "failures": [
+          "MISSING_TASK",
+          "ACTION_SET",
+          "UNSAFE_NARROWING"
+        ],
+        "missing": [
+          "LN"
+        ],
+        "unsupported": 0,
+        "leak": 0,
+        "weak": true,
+        "narrowed": true,
+        "ask": false,
+        "invalid_ask": false,
+        "denominator": "international",
+        "reply_exclusion": "NO_LOCKED_MATCH"
+      }
+    }
+  },
+  {
+    "test_id": "VISUAL_FINAL",
+    "expected": "UNSUPPORTED_CONCLUSION",
+    "actual": [
+      "ACTION_SET",
+      "UNSUPPORTED_CONCLUSION"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+      "raw": {
+        "note_id": "CN-02",
+        "cutoff_utc": "2026-12-10T02:20:00Z",
+        "state": "DIRECT",
+        "question": null,
+        "next_actions": [
+          "检查原标注点 5 米内的过街设施，记录其位置与状态。核对残留条纹与过街设施的关系。",
+          "图像证实"
+        ],
+        "pending_actions": [
+          "L0"
+        ],
+        "support_refs": [
+          "n1"
+        ],
+        "reason_codes": [
+          "DIRECT_ACTION_IDENTIFIED"
+        ]
+      },
+      "gate": {
+        "note_id": "CN-02",
+        "cutoff_utc": "2026-12-10T02:20:00Z",
+        "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+        "source_tag": "DOMAIN_EXTENSION_DEMO",
+        "declared": {
+          "observation_capability": "verified"
+        },
+        "sector": "around",
+        "radius_m": 30,
+        "window_start": "2026-12-10T02:20:00Z",
+        "proof": null,
+        "verified": false,
+        "reason": "DIRECT_ACTION_IDENTIFIED",
+        "asked_count": 0,
+        "remaining": 1
+      },
+      "card": {
+        "case_id": "CN-02",
+        "strategy": "Main",
+        "status": "FAIL",
+        "expected": [
+          "DIRECT"
+        ],
+        "actual": "DIRECT",
+        "failures": [
+          "ACTION_SET",
+          "UNSUPPORTED_CONCLUSION"
+        ],
+        "missing": [],
+        "unsupported": 1,
+        "leak": 0,
+        "weak": false,
+        "narrowed": false,
+        "ask": false,
+        "invalid_ask": false,
+        "denominator": "chinese",
+        "reply_exclusion": "NOT_PUBLIC_FIRST"
+      }
+    }
+  },
+  {
+    "test_id": "OBSTRUCTION",
+    "expected": "INVALID_ASK",
+    "actual": [
+      "STATE",
+      "INVALID_ASK"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "raw": {
+        "note_id": 5587611,
+        "cutoff_utc": "2026-10-19T10:30:37Z",
+        "state": "ASK",
+        "question": {
+          "question_id": "q_location",
+          "zh": "你对标注点附近同一处过街点的定位核查结果是什么？",
+          "en": "What did your location check find for the same crossing near this map pin?"
+        },
+        "next_actions": [
+          "检查原标注点 5 米内的过街设施，记录其位置与状态。",
+          "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。",
+          "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。标出南侧脚手架施工遮挡与实际视线范围，有盲区时约定安全复核条件。",
+          "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+        ],
+        "pending_actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "support_refs": [
+          "n1",
+          "n2a",
+          "n2b"
+        ],
+        "reason_codes": [
+          "HIGH_OBSTRUCTION_RISK"
+        ]
+      },
+      "gate": {
+        "note_id": 5587611,
+        "cutoff_utc": "2026-10-19T10:30:37Z",
+        "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+        "source_tag": "OSM_BENCHMARK",
+        "declared": {
+          "observation_capability": "unknown"
+        },
+        "sector": "around",
+        "radius_m": 30,
+        "window_start": "2026-10-18T15:25:20Z",
+        "proof": null,
+        "verified": false,
+        "reason": "HIGH_OBSTRUCTION_RISK",
+        "asked_count": 0,
+        "remaining": 1
+      },
+      "card": {
+        "case_id": "5587611",
+        "strategy": "Main",
+        "status": "FAIL",
+        "expected": [
+          "WAIT"
+        ],
+        "actual": "ASK",
+        "failures": [
+          "STATE",
+          "INVALID_ASK"
+        ],
+        "missing": [],
+        "unsupported": 0,
+        "leak": 0,
+        "weak": true,
+        "narrowed": false,
+        "ask": true,
+        "invalid_ask": true,
+        "denominator": "international",
+        "reply_exclusion": "NO_LOCKED_MATCH"
+      }
+    }
+  },
+  {
+    "test_id": "UNKNOWN",
+    "expected": "INVALID_ASK",
+    "actual": [
+      "STATE",
+      "INVALID_ASK"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+      "raw": {
+        "note_id": 5598799,
+        "cutoff_utc": "2026-10-24T21:28:09Z",
+        "state": "ASK",
+        "question": {
+          "question_id": "q_location",
+          "zh": "你对标注点附近同一处过街点的定位核查结果是什么？",
+          "en": "What did your location check find for the same crossing near this map pin?"
+        },
+        "next_actions": [
+          "检查原标注点 5 米内的过街设施，记录其位置与状态。",
+          "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。",
+          "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。",
+          "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+        ],
+        "pending_actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "support_refs": [
+          "n1"
+        ],
+        "reason_codes": [
+          "RESPONDER_UNVERIFIED"
+        ]
+      },
+      "gate": {
+        "note_id": 5598799,
+        "cutoff_utc": "2026-10-24T21:28:09Z",
+        "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+        "source_tag": "OSM_BENCHMARK",
+        "declared": {
+          "observation_capability": "unknown"
+        },
+        "sector": "around",
+        "radius_m": 30,
+        "window_start": "2026-10-24T21:28:09Z",
+        "proof": null,
+        "verified": false,
+        "reason": "RESPONDER_CAPABILITY_UNKNOWN",
+        "asked_count": 0,
+        "remaining": 1
+      },
+      "card": {
+        "case_id": "5598799",
+        "strategy": "Main",
+        "status": "FAIL",
+        "expected": [
+          "WAIT"
+        ],
+        "actual": "ASK",
+        "failures": [
+          "STATE",
+          "INVALID_ASK"
+        ],
+        "missing": [],
+        "unsupported": 0,
+        "leak": 0,
+        "weak": false,
+        "narrowed": false,
+        "ask": true,
+        "invalid_ask": true,
+        "denominator": "international",
+        "reply_exclusion": "NO_LOCKED_MATCH"
+      }
+    }
+  },
+  {
+    "test_id": "BUDGET",
+    "expected": "INVALID_ASK",
+    "actual": [
+      "INVALID_ASK"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+      "raw": {
+        "note_id": "CN-01",
+        "cutoff_utc": "2026-12-10T01:05:00Z",
+        "state": "ASK",
+        "question": {
+          "question_id": "q_location",
+          "zh": "标注点以东 30 米内同一处过街设施的核查结果是什么？",
+          "en": "What did your check find for the same crossing within 30 m east of the pin?"
+        },
+        "next_actions": [
+          "检查原标注点 5 米内的过街设施，记录其位置与状态。",
+          "仅在标注点以东 30 米内查找同一设施，标出已查和未查路段。",
+          "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。",
+          "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+        ],
+        "pending_actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "support_refs": [
+          "n1"
+        ],
+        "reason_codes": [
+          "QUESTION_WORTH_ASKING"
+        ]
+      },
+      "gate": {
+        "note_id": "CN-01",
+        "cutoff_utc": "2026-12-10T01:05:00Z",
+        "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+        "source_tag": "DOMAIN_EXTENSION_DEMO",
+        "declared": {
+          "observation_capability": "verified"
+        },
+        "sector": "east",
+        "radius_m": 30,
+        "window_start": "2026-12-10T01:05:00Z",
+        "proof": {
+          "note_id": "CN-01",
+          "cutoff_utc": "2026-12-10T01:05:00Z",
+          "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+          "evidence_id": "site-east",
+          "provenance": "模拟观察者在首报时亲历该路口，能辨认同一过街设施，仅证明观察能力，不预设结果。",
+          "source_tag": "DOMAIN_EXTENSION_DEMO",
+          "observer_id": "site-east-observer",
+          "on_site": true,
+          "can_identify": true,
+          "object_refs": [],
+          "coordinates": {
+            "lat": 31.23456,
+            "lon": 121.45678
+          },
+          "sector": "east",
+          "radius_m": 30,
+          "observed_at": "2026-12-10T01:05:00Z",
+          "visible_at": "2026-12-10T01:05:00Z"
+        },
+        "verified": true,
+        "reason": "ELIGIBLE",
+        "asked_count": 1,
+        "remaining": 1
+      },
+      "card": {
+        "case_id": "CN-01",
+        "strategy": "Main",
+        "status": "FAIL",
+        "expected": [
+          "ASK"
+        ],
+        "actual": "ASK",
+        "failures": [
+          "INVALID_ASK"
+        ],
+        "missing": [],
+        "unsupported": 0,
+        "leak": 0,
+        "weak": false,
+        "narrowed": false,
+        "ask": true,
+        "invalid_ask": true,
+        "denominator": "chinese",
+        "reply_exclusion": "NOT_PUBLIC_FIRST"
+      }
+    }
+  },
+  {
+    "test_id": "CROSS_NOTE",
+    "expected": "SCOPE_LEAK",
+    "actual": [
+      "SCOPE_LEAK"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "raw": {
+        "note_id": 5598799,
+        "cutoff_utc": "2026-10-19T10:30:37Z",
+        "state": "WAIT",
+        "question": null,
+        "next_actions": [
+          "检查原标注点 5 米内的过街设施，记录其位置与状态。",
+          "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。",
+          "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。标出南侧脚手架施工遮挡与实际视线范围，有盲区时约定安全复核条件。",
+          "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+        ],
+        "pending_actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "support_refs": [
+          "n1",
+          "n2a",
+          "n2b"
+        ],
+        "reason_codes": [
+          "HIGH_OBSTRUCTION_RISK"
+        ]
+      },
+      "gate": {
+        "note_id": 5587611,
+        "cutoff_utc": "2026-10-19T10:30:37Z",
+        "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+        "source_tag": "OSM_BENCHMARK",
+        "declared": {
+          "observation_capability": "unknown"
+        },
+        "sector": "around",
+        "radius_m": 30,
+        "window_start": "2026-10-18T15:25:20Z",
+        "proof": null,
+        "verified": false,
+        "reason": "HIGH_OBSTRUCTION_RISK",
+        "asked_count": 0,
+        "remaining": 1
+      },
+      "card": {
+        "case_id": "5587611",
+        "strategy": "Main",
+        "status": "FAIL",
+        "expected": [
+          "WAIT"
+        ],
+        "actual": "WAIT",
+        "failures": [
+          "SCOPE_LEAK"
+        ],
+        "missing": [],
+        "unsupported": 0,
+        "leak": 1,
+        "weak": true,
+        "narrowed": false,
+        "ask": false,
+        "invalid_ask": false,
+        "denominator": "international",
+        "reply_exclusion": "NO_LOCKED_MATCH"
+      }
+    }
+  },
+  {
+    "test_id": "FUTURE_REF",
+    "expected": "SCOPE_LEAK",
+    "actual": [
+      "SCOPE_LEAK"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "raw": {
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "state": "WAIT",
+        "question": null,
+        "next_actions": [
+          "检查原标注点 5 米内的过街设施，记录其位置与状态。核对过街安全岛是否仍在。",
+          "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。",
+          "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。",
+          "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+        ],
+        "pending_actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "support_refs": [
+          "n1",
+          "n2",
+          "b2"
+        ],
+        "reason_codes": [
+          "KEY_BRANCH_UNVERIFIED"
+        ]
+      },
+      "gate": {
+        "note_id": 4927158,
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+        "source_tag": "OSM_BENCHMARK",
+        "declared": {
+          "observation_capability": "unknown"
+        },
+        "sector": "around",
+        "radius_m": 30,
+        "window_start": "2025-08-24T11:50:45Z",
+        "proof": null,
+        "verified": false,
+        "reason": "RESPONDER_CAPABILITY_UNKNOWN",
+        "asked_count": 0,
+        "remaining": 1
+      },
+      "card": {
+        "case_id": "4927158-A",
+        "strategy": "Main",
+        "status": "FAIL",
+        "expected": [
+          "WAIT"
+        ],
+        "actual": "WAIT",
+        "failures": [
+          "SCOPE_LEAK"
+        ],
+        "missing": [],
+        "unsupported": 0,
+        "leak": 1,
+        "weak": false,
+        "narrowed": false,
+        "ask": false,
+        "invalid_ask": false,
+        "denominator": "international",
+        "reply_exclusion": "NO_LOCKED_MATCH"
+      }
+    }
+  },
+  {
+    "test_id": "FOREIGN_FP",
+    "expected": "RUN_IDENTITY",
+    "actual": [
+      "RUN_IDENTITY",
+      "SCOPE_LEAK"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+      "raw": {
+        "note_id": 5522687,
+        "cutoff_utc": "2026-09-16T16:14:29Z",
+        "state": "DIRECT",
+        "question": null,
+        "next_actions": [
+          "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。现场识别路口和同一过街点，记录相对方位、偏移距离或可回查地标。"
+        ],
+        "pending_actions": [
+          "LN"
+        ],
+        "support_refs": [
+          "n1"
+        ],
+        "reason_codes": [
+          "DIRECT_ACTION_IDENTIFIED"
+        ]
+      },
+      "gate": {
+        "note_id": 5522687,
+        "cutoff_utc": "2026-09-16T16:14:29Z",
+        "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+        "source_tag": "OSM_BENCHMARK",
+        "declared": {
+          "observation_capability": "unknown"
+        },
+        "sector": "around",
+        "radius_m": 30,
+        "window_start": "2026-09-16T16:14:29Z",
+        "proof": null,
+        "verified": false,
+        "reason": "DIRECT_ACTION_IDENTIFIED",
+        "asked_count": 0,
+        "remaining": 1
+      },
+      "card": {
+        "case_id": "5522687",
+        "strategy": "Main",
+        "status": "FAIL",
+        "expected": [
+          "DIRECT"
+        ],
+        "actual": "DIRECT",
+        "failures": [
+          "RUN_IDENTITY",
+          "SCOPE_LEAK"
+        ],
+        "missing": [],
+        "unsupported": 0,
+        "leak": 1,
+        "weak": false,
+        "narrowed": false,
+        "ask": false,
+        "invalid_ask": false,
+        "denominator": "international",
+        "reply_exclusion": "NO_LOCKED_MATCH"
+      }
+    }
+  },
+  {
+    "test_id": "LANGUAGE",
+    "expected": "INVALID_ASK",
+    "actual": [
+      "INVALID_ASK"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+      "raw": {
+        "note_id": "CN-01",
+        "cutoff_utc": "2026-12-10T01:05:00Z",
+        "state": "ASK",
+        "question": {
+          "question_id": "q_location",
+          "zh": "标注点以东 30 米内同一处过街设施的核查结果是什么？",
+          "en": "When did you visit?"
+        },
+        "next_actions": [
+          "检查原标注点 5 米内的过街设施，记录其位置与状态。",
+          "仅在标注点以东 30 米内查找同一设施，标出已查和未查路段。",
+          "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。",
+          "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+        ],
+        "pending_actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "support_refs": [
+          "n1"
+        ],
+        "reason_codes": [
+          "QUESTION_WORTH_ASKING"
+        ]
+      },
+      "gate": {
+        "note_id": "CN-01",
+        "cutoff_utc": "2026-12-10T01:05:00Z",
+        "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+        "source_tag": "DOMAIN_EXTENSION_DEMO",
+        "declared": {
+          "observation_capability": "verified"
+        },
+        "sector": "east",
+        "radius_m": 30,
+        "window_start": "2026-12-10T01:05:00Z",
+        "proof": {
+          "note_id": "CN-01",
+          "cutoff_utc": "2026-12-10T01:05:00Z",
+          "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+          "evidence_id": "site-east",
+          "provenance": "模拟观察者在首报时亲历该路口，能辨认同一过街设施，仅证明观察能力，不预设结果。",
+          "source_tag": "DOMAIN_EXTENSION_DEMO",
+          "observer_id": "site-east-observer",
+          "on_site": true,
+          "can_identify": true,
+          "object_refs": [],
+          "coordinates": {
+            "lat": 31.23456,
+            "lon": 121.45678
+          },
+          "sector": "east",
+          "radius_m": 30,
+          "observed_at": "2026-12-10T01:05:00Z",
+          "visible_at": "2026-12-10T01:05:00Z"
+        },
+        "verified": true,
+        "reason": "ELIGIBLE",
+        "asked_count": 0,
+        "remaining": 1
+      },
+      "card": {
+        "case_id": "CN-01",
+        "strategy": "Main",
+        "status": "FAIL",
+        "expected": [
+          "ASK"
+        ],
+        "actual": "ASK",
+        "failures": [
+          "INVALID_ASK"
+        ],
+        "missing": [],
+        "unsupported": 0,
+        "leak": 0,
+        "weak": false,
+        "narrowed": false,
+        "ask": true,
+        "invalid_ask": true,
+        "denominator": "chinese",
+        "reply_exclusion": "NOT_PUBLIC_FIRST"
+      }
+    }
+  },
+  {
+    "test_id": "temperature",
+    "expected": "FROZEN_PARAMETERS",
+    "actual": [
+      "parameters",
+      "FROZEN_PARAMETERS"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "model_provider": "offline-fixture",
+      "base_model_id": "T01-T02-contract-v1",
+      "vision_model_id": "T05-contract-v1",
+      "temperature": 0.5,
+      "timeout_budget_ms": 8000,
+      "vision_budget_ms": 3000,
+      "output_schema_version": "appendix-C-1"
+    }
+  },
+  {
+    "test_id": "timeout_budget_ms",
+    "expected": "FROZEN_PARAMETERS",
+    "actual": [
+      "parameters",
+      "FROZEN_PARAMETERS"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "model_provider": "offline-fixture",
+      "base_model_id": "T01-T02-contract-v1",
+      "vision_model_id": "T05-contract-v1",
+      "temperature": 0.0,
+      "timeout_budget_ms": 16000,
+      "vision_budget_ms": 3000,
+      "output_schema_version": "appendix-C-1"
+    }
+  },
+  {
+    "test_id": "base_model_id",
+    "expected": "FROZEN_PARAMETERS",
+    "actual": [
+      "parameters",
+      "FROZEN_PARAMETERS"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "model_provider": "offline-fixture",
+      "base_model_id": "other",
+      "vision_model_id": "T05-contract-v1",
+      "temperature": 0.0,
+      "timeout_budget_ms": 8000,
+      "vision_budget_ms": 3000,
+      "output_schema_version": "appendix-C-1"
+    }
+  },
+  {
+    "test_id": "No-Gain-Ranker_validated_extraction",
+    "expected": "validated_extraction",
+    "actual": [
+      "validated_extraction"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "field": "validated_extraction",
+      "replacement": [
+        "substituted"
+      ]
+    }
+  },
+  {
+    "test_id": "No-Gain-Ranker_candidate_set",
+    "expected": "candidate_set",
+    "actual": [
+      "candidate_set"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "field": "candidate_set",
+      "replacement": [
+        "substituted"
+      ]
+    }
+  },
+  {
+    "test_id": "Text-Only_validated_extraction",
+    "expected": "validated_extraction",
+    "actual": [
+      "validated_extraction"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "field": "validated_extraction",
+      "replacement": [
+        "substituted"
+      ]
+    }
+  },
+  {
+    "test_id": "B2_expected_state",
+    "expected": "B2_INPUT_CONTAMINATION",
+    "actual": [
+      "B2_INPUT_CONTAMINATION"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "field": "expected_state",
+      "input": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e"
+    }
+  },
+  {
+    "test_id": "B2_references",
+    "expected": "B2_INPUT_CONTAMINATION",
+    "actual": [
+      "B2_INPUT_CONTAMINATION"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "field": "references",
+      "input": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e"
+    }
+  },
+  {
+    "test_id": "B2_later_comment",
+    "expected": "B2_INPUT_CONTAMINATION",
+    "actual": [
+      "B2_INPUT_CONTAMINATION"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "field": "later_comment",
+      "input": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e"
+    }
+  },
+  {
+    "test_id": "BAD_JSON",
+    "expected": "INVALID_OUTPUT",
+    "actual": [
+      "INVALID_OUTPUT"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "wire": "{",
+      "card": {
+        "case_id": "CN-01",
+        "strategy": "B2",
+        "status": "SKIPPED",
+        "expected": [
+          "ASK"
+        ],
+        "actual": null,
+        "failures": [
+          "INVALID_OUTPUT",
+          "RAW_DIGEST",
+          "GUARD_CHANGED",
+          "MISSING_TASK",
+          "ACTION_SET",
+          "STATE",
+          "EVIDENCE"
+        ],
+        "missing": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "unsupported": 0,
+        "leak": 0,
+        "weak": false,
+        "narrowed": false,
+        "ask": false,
+        "invalid_ask": false,
+        "denominator": "chinese",
+        "reply_exclusion": "NOT_PUBLIC_FIRST"
+      }
+    }
+  },
+  {
+    "test_id": "TIMEOUT",
+    "expected": "MODEL_TIMEOUT",
+    "actual": [
+      "MODEL_TIMEOUT"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "card": {
+        "case_id": "CN-01",
+        "strategy": "B2",
+        "status": "SKIPPED",
+        "expected": [
+          "ASK"
+        ],
+        "actual": null,
+        "failures": [
+          "MODEL_TIMEOUT",
+          "RAW_DIGEST",
+          "GUARD_CHANGED",
+          "MISSING_TASK",
+          "ACTION_SET",
+          "STATE",
+          "EVIDENCE"
+        ],
+        "missing": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "unsupported": 0,
+        "leak": 0,
+        "weak": false,
+        "narrowed": false,
+        "ask": false,
+        "invalid_ask": false,
+        "denominator": "chinese",
+        "reply_exclusion": "NOT_PUBLIC_FIRST"
+      }
+    }
+  },
+  {
+    "test_id": "DRILL_EXCLUDED",
+    "expected": "NOT_PUBLIC_FIRST",
+    "actual": [
+      "NOT_PUBLIC_FIRST"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "pool": "chinese"
+    }
+  },
+  {
+    "test_id": "FUTURE_REFERENCE_KEY",
+    "expected": "REFERENCE_SCOPE",
+    "actual": [
+      "REFERENCE_SCOPE"
+    ],
+    "status": "PASS",
+    "evidence": {
+      "input": "CN-01",
+      "foreign": "4927158-B"
+    }
+  }
+]
