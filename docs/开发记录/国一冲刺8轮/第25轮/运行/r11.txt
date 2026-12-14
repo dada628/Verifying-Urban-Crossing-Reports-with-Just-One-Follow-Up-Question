@@ -1,0 +1,52 @@
+4927158-A full L0+LN+T+R 4 order [] winner None
+5598799 full L0+LN+T+R 4 order [] winner None
+B1 diagnostic full L0+LN+T+R 4 order ['q_location'] winner q_location
+q_date NO_INFORMATIVE_GAIN min 0 difficulty 1 ['date'] safe True
+  DATE_ONLY INFORMATIVE L0+LN+T+R cost 4 gain 0 project
+  PARTIAL DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WEAK_NEGATIVE DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WRONG_OBJECT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  CONFLICT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  NO_REPLY DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+q_location QUALIFIED min 1 difficulty 3 ['date', 'identify_same_crossing', 'bound_search'] safe True
+  LOCATED INFORMATIVE L0+T+R cost 3 gain 1 project
+  BOUNDED_NEGATIVE INFORMATIVE L0+T+R cost 3 gain 1 project
+  PARTIAL DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WEAK_NEGATIVE DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WRONG_OBJECT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  CONFLICT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  NO_REPLY DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+5598799-drill full L0+LN+T+R 4 order ['q_location'] winner q_location
+q_location QUALIFIED min 1 difficulty 3 ['date', 'identify_same_crossing', 'bound_search'] safe True
+  LOCATED INFORMATIVE L0+T+R cost 3 gain 1 project
+  BOUNDED_NEGATIVE INFORMATIVE L0+T+R cost 3 gain 1 project
+  PARTIAL DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WEAK_NEGATIVE DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WRONG_OBJECT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  CONFLICT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  NO_REPLY DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+CN-01 full L0+LN+T+R 4 order ['q_location'] winner q_location
+q_location QUALIFIED min 1 difficulty 3 ['date', 'identify_same_crossing', 'bound_search'] safe True
+  LOCATED INFORMATIVE L0+T+R cost 3 gain 1 project
+  BOUNDED_NEGATIVE INFORMATIVE L0+T+R cost 3 gain 1 project
+  PARTIAL DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WEAK_NEGATIVE DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WRONG_OBJECT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  CONFLICT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  NO_REPLY DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+5587611 full L0+LN+T+R 4 order [] winner None
+5522687 full LN 1 order [] winner None
+5625401 full L0 1 order [] winner None
+CN-02 full L0 1 order [] winner None
+4927158-B full L0+LN+T+R 4 order [] winner None
+E2 rejected MISSING_REQUIRED_BRANCH DEGRADED_FALLBACK missing=['PARTIAL_SITE_OBSERVATION'] extra=[]
+E2 isolated full L0+LN+T+R 4 order [] winner None
+q_works HIGH_OBSTRUCTION_RISK min 1 difficulty 4 ['date', 'identify_same_crossing', 'bound_search', 'distinguish_temporary_route'] safe True
+  SAME_CROSSING_RELOCATED INFORMATIVE L0+T+R cost 3 gain 1 project
+  ORIGINAL_CROSSING_CONFIRMED INFORMATIVE LN+T+R cost 3 gain 1 project
+  PARTIAL_SITE_OBSERVATION DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  NO_REPLY DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  WRONG_OR_UNRELATED DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  UNVERIFIABLE DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+  CONFLICT DEGRADED_FALLBACK L0+LN+T+R cost 4 gain 0 retain_all
+PASS 9 views + B1/E2 diagnostic, 2 fixture calls, no network/sends/replies, E2 T02 calls 0

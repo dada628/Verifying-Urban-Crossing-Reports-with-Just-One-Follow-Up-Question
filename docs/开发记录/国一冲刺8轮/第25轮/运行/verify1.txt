@@ -1,0 +1,3 @@
+PASS Fig.5 {'len4_valid': 48, 'len5_valid': 480, 'omissions_rejected': 127} independent full matrix comparisons 528
+PASS T02 and ranker both rejected 3 x 127 masks
+PASS six T02 permutations ['q_crossing_coverage', 'q_works_scope', 'q_location'] one unsent draft, cost 4, zero network

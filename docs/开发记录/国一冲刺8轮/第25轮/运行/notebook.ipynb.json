@@ -1,0 +1,283 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "proof-0",
+   "metadata": {},
+   "source": [
+    "# 只补问一句　 /　第 25 轮　·　动作去重后，矩阵为什么还会拒收？\n",
+    "#### JupyterLab　｜　Codex 自动操作本地工作树　·　真实对话摘录与实际修复\n",
+    "在同一次会话中，先用未修改的图 5 探针检查当前代码，再改动排序器并复测。"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "proof-1",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "2026-12-14T17:27:07.807Z user\n",
+      "按《只补问一句·国一冲刺8轮提示词》执行第25轮「修复动作顺序归一化缺陷并扩展三类生产问句族」，严格按照手册\n",
+      "要求完成开发、实际验收、完整回归测试及细粒度Git提交，保留真实AI协作与失败修复记录，完成后给我全部验收产\n",
+      "物和第26轮完整开发提示词。\n"
+     ]
+    }
+   ],
+   "source": [
+    "from pathlib import Path\n",
+    "import json, subprocess, textwrap\n",
+    "root = Path.cwd().parents[3]\n",
+    "logs = root / \"artifacts/r25\"\n",
+    "def message(index):\n",
+    "    row = json.loads((logs/\"public.json\").read_text(\"utf8\"))[index]\n",
+    "    print(row[\"utc\"], row[\"role\"])\n",
+    "    print(textwrap.fill(row[\"text\"], 54))\n",
+    "message(0)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "proof-2",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "{'len4_valid': 2, 'len4_MatrixRow': 46, 'len5_valid': 20, 'len5_MatrixRow': 460, 'omissions_rejected': 127}\n",
+      "通过 22 / 528   拒收 506   漏分支拒收 127 / 127\n"
+     ]
+    }
+   ],
+   "source": [
+    "def run(*args):\n",
+    "    cmd = [root/\"backend/.venv/Scripts/python.exe\", \"-X\", \"utf8\", *args]\n",
+    "    return subprocess.check_output(cmd, cwd=root, encoding=\"utf8\")\n",
+    "def check(label):\n",
+    "    raw = run(\"scripts/paper_replay.py\", \"--probe\")\n",
+    "    (logs/(label+\".json\")).write_text(raw, \"utf8\")\n",
+    "    stats = json.loads(raw)[\"counts\"]\n",
+    "    print(stats)\n",
+    "    ok = stats[\"len4_valid\"] + stats[\"len5_valid\"]\n",
+    "    print(f\"通过 {ok} / 528   拒收 {528-ok}   漏分支拒收 {stats['omissions_rejected']} / 127\")\n",
+    "check(\"ide-before\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "id": "proof-3",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "2026-12-14T17:29:27.527Z commentary\n",
+      "当前提交 `ead6cc4` 已复现图 5 的问题。528 组里只有 22 组通过，506\n",
+      "组被矩阵校验拒收，127\n",
+      "组漏分支反例则全部正确拒收。我会保留矩阵对最终结果的严格校验，在生成矩阵前统一动作顺序，并记录原始输入。\n",
+      "ranker.py full = list(dict.fromkeys(full))\n",
+      "decision.py require(self.full_actions == list(FULL_ACTIONS) and self.total_cost == cost(self.full_actions)\n"
+     ]
+    }
+   ],
+   "source": [
+    "message(2)\n",
+    "ranker = root/\"backend/app/ranker.py\"\n",
+    "matrix = root/\"backend/app/schemas/decision.py\"\n",
+    "for src, needle in [(ranker,\"dict.fromkeys(full)\"), (matrix,\"self.full_actions ==\")]:\n",
+    "    print(src.name, next(x.strip() for x in src.read_text(\"utf8\").splitlines() if needle in x))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "id": "proof-4",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "原始输入 ['T', 'L0', 'T', 'R', 'LN']\n",
+      "仅去重   ['T', 'L0', 'R', 'LN']\n",
+      "冻结顺序 ['L0', 'LN', 'T', 'R']\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 先保留原始输入。字典去重没有改变首次出现的顺序。\n",
+    "actions = [\"T\", \"L0\", \"T\", \"R\", \"LN\"]\n",
+    "print(\"原始输入\", actions)\n",
+    "print(\"仅去重  \", list(dict.fromkeys(actions)))\n",
+    "price = root/\"backend/app/action_costs.py\"\n",
+    "print(\"冻结顺序\", [x[\"id\"] for x in json.loads((root/\"rules/action_costs.json\").read_text(\"utf8\"))[\"actions\"]])"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "id": "proof-5",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "已写入 action_costs.py\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 写入统一入口。未知动作必须拒收。\n",
+    "source = price.read_text(\"utf8\")\n",
+    "assert \"def canonicalize_actions\" not in source\n",
+    "price.write_text(source[:source.index(\"def cost(actions)\")]+\"\"\"def canonicalize_actions(actions) -> list[Action]:\n",
+    "    \\\"\\\"\\\"Project a multiset onto the order pinned by action_costs.json.\\\"\\\"\\\"\n",
+    "    if isinstance(actions, (str, bytes)):\n",
+    "        raise ValueError(\"UNKNOWN_ACTION\")\n",
+    "    unique = set()\n",
+    "    for item in actions:\n",
+    "        if not isinstance(item, str) or item not in UNITS:\n",
+    "            raise ValueError(\"UNKNOWN_ACTION\")\n",
+    "        unique.add(item)\n",
+    "    return [item for item in FULL_ACTIONS if item in unique]\n",
+    "\n",
+    "\n",
+    "def cost(actions):\n",
+    "    return sum(UNITS[k][\"cost\"] for k in canonicalize_actions(actions))\n",
+    "\"\"\", encoding=\"utf8\", newline=\"\\n\")\n",
+    "print(\"已写入\", price.name)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "id": "proof-6",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "已写入 ranker.py\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 每个候选独立保留归一化前的原始顺序和重复项。\n",
+    "def edit(path, pairs):\n",
+    "    data = path.read_text(\"utf8\")\n",
+    "    for before, after in pairs:\n",
+    "        assert data.count(before) == 1, before\n",
+    "        data = data.replace(before, after)\n",
+    "    path.write_text(data, encoding=\"utf8\", newline=\"\\n\")\n",
+    "    print(\"已写入\", path.name)\n",
+    "edit(ranker, [\n",
+    "    (\"import DIGEST, FULL_ACTIONS\", \"import Action, canonicalize_actions, DIGEST, FULL_ACTIONS\"),\n",
+    "    (\"    difficulty_features: Ids\", \"    normalized_from_order: list[Action]\\n    difficulty_features: Ids\"),\n",
+    "    (\"full = list(dict.fromkeys(full))\", \"original = list(full)\\n    full = canonicalize_actions(original)\"),\n",
+    "    (\"return Score(question_id=\", \"return Score(normalized_from_order=original, question_id=\"),\n",
+    "])"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "id": "proof-7",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "已写入 reprice_r11.py\n",
+      "保留 MatrixRow 严格校验和所有历史断言。\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 独立复算从配置中的动作表枚举，不导入生产函数。\n",
+    "edit(root/\"scripts/reprice_r11.py\", [\n",
+    "    (\"work = list(dict.fromkeys(full))\", \"work = [k for k in prices if k in full]\"),\n",
+    "    (\"results.append(dict(question_id=\", \"results.append(dict(normalized_from_order=list(full), question_id=\"),\n",
+    "])\n",
+    "print(\"保留 MatrixRow 严格校验和所有历史断言。\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "id": "proof-8",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "{'len4_valid': 48, 'len5_valid': 480, 'omissions_rejected': 127}\n",
+      "通过 528 / 528   拒收 0   漏分支拒收 127 / 127\n",
+      "ide-before 6812f294911d7adeb5dbdb0b\n",
+      "ide-after 6812f294911d7adeb5dbdb0b\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 重新跑同一组探针，对比动作排列与缺分支检查。\n",
+    "check(\"ide-after\")\n",
+    "for key in (\"ide-before\", \"ide-after\"):\n",
+    "    data = json.loads((logs/(key+\".json\")).read_text())\n",
+    "    print(key, data[\"candidate_sha256\"][:24])"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 9,
+   "id": "proof-9",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "........................................................................ [ 72%]\n",
+      "............................                                             [100%]\n",
+      "100 passed in 6.31s\n",
+      "\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(run(\"-m\", \"pytest\", \"-q\", \"backend/tests/test_ranker.py\",\n",
+    "          \"backend/tests/test_m3.py\", \"--tb=short\"))"
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.12.6"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}

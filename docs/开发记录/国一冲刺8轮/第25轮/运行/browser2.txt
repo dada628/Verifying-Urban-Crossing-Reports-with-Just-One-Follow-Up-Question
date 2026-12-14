@@ -1,0 +1,9 @@
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 322ms
+✓ Running next.config.mjs took 35ms
+Chromium 131.0.6778.33
+1440 PASS ['q_crossing_coverage', 'q_works_scope', 'q_location'] keyboard, bilingual, clipboard, SQLite, switch
+1280 PASS ['q_crossing_coverage', 'q_works_scope', 'q_location'] keyboard, bilingual, clipboard, SQLite, switch
+390 PASS ['q_crossing_coverage', 'q_works_scope', 'q_location'] keyboard, bilingual, clipboard, SQLite, switch

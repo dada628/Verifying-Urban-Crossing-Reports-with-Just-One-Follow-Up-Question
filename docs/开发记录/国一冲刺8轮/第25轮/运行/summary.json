@@ -1,0 +1,17 @@
+{
+  "figure": {
+    "len4_valid": 48,
+    "len5_valid": 480,
+    "omissions_rejected": 127
+  },
+  "competition": {
+    "rejected": 381,
+    "permutations": 6,
+    "order": [
+      "q_crossing_coverage",
+      "q_works_scope",
+      "q_location"
+    ],
+    "source": "SYNTHETIC_DRILL"
+  }
+}

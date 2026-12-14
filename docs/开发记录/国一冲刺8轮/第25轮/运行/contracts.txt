@@ -1,0 +1,1 @@
+PASS TypeScript matches Pydantic JSON Schema

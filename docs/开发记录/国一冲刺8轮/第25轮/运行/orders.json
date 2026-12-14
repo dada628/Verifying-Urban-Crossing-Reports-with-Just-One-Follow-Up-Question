@@ -1,0 +1,86 @@
+[
+  {
+    "input": [
+      "q_location",
+      "q_works_scope",
+      "q_crossing_coverage"
+    ],
+    "candidate_hash": "sha256:b597c2caee5f59381676c90cfba32e38883eb9a5beb1c7b4ea18ea7158144d02",
+    "order": [
+      "q_crossing_coverage",
+      "q_works_scope",
+      "q_location"
+    ],
+    "winner": "q_crossing_coverage"
+  },
+  {
+    "input": [
+      "q_location",
+      "q_crossing_coverage",
+      "q_works_scope"
+    ],
+    "candidate_hash": "sha256:78dd5bdd07560ed750ef266177d139c4261f86918075b9811eabef38792a2980",
+    "order": [
+      "q_crossing_coverage",
+      "q_works_scope",
+      "q_location"
+    ],
+    "winner": "q_crossing_coverage"
+  },
+  {
+    "input": [
+      "q_works_scope",
+      "q_location",
+      "q_crossing_coverage"
+    ],
+    "candidate_hash": "sha256:03c7f8806945d1a5c97a1eeb04bcd04ece491a7579af2422ce7983b96a632eb5",
+    "order": [
+      "q_crossing_coverage",
+      "q_works_scope",
+      "q_location"
+    ],
+    "winner": "q_crossing_coverage"
+  },
+  {
+    "input": [
+      "q_works_scope",
+      "q_crossing_coverage",
+      "q_location"
+    ],
+    "candidate_hash": "sha256:8aeec5e683670f8ed1501d2f40faa52b08f5bd7014162433d13eeed63e515e30",
+    "order": [
+      "q_crossing_coverage",
+      "q_works_scope",
+      "q_location"
+    ],
+    "winner": "q_crossing_coverage"
+  },
+  {
+    "input": [
+      "q_crossing_coverage",
+      "q_location",
+      "q_works_scope"
+    ],
+    "candidate_hash": "sha256:9e89db4b4ec4f6d6a3149e949fb966ca30c3c234cbbd42cf4ec9cadbfcf8fdba",
+    "order": [
+      "q_crossing_coverage",
+      "q_works_scope",
+      "q_location"
+    ],
+    "winner": "q_crossing_coverage"
+  },
+  {
+    "input": [
+      "q_crossing_coverage",
+      "q_works_scope",
+      "q_location"
+    ],
+    "candidate_hash": "sha256:bbf9cb9014a506ba97d66abddb95a84b2fc800881545fbfd03f97167c02da759",
+    "order": [
+      "q_crossing_coverage",
+      "q_works_scope",
+      "q_location"
+    ],
+    "winner": "q_crossing_coverage"
+  }
+]

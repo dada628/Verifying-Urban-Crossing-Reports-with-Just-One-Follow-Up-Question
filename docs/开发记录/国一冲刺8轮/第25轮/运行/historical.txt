@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<project>\scripts\check_r22.py", line 104, in <module>
+    validate(Path(sys.argv[1]))
+  File "<project>\scripts\check_r22.py", line 45, in validate
+    assert sha256(data).hexdigest()==pin,name
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: rules/branch_catalogs.json

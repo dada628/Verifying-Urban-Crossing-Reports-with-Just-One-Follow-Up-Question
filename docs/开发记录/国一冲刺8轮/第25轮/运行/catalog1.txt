@@ -1,0 +1,194 @@
+........................................................FF.............. [ 31%]
+........................................................................ [ 63%]
+........................................................................ [ 95%]
+..EEEEEEEE                                                               [100%]
+=================================== ERRORS ====================================
+__________ ERROR at setup of test_reject_modified_export[metrics-d] ___________
+backend\tests\test_r22.py:110: in results
+    publish(out,execute(out/"dev",20261213))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\verify_r21.py:105: in execute
+    save(out,"diagnostics.json",diagnostics())
+                                ^^^^^^^^^^^^^
+backend\evaluation\experiments.py:19: in diagnostics
+    "COVERAGE-WORKS-01":works_experiment()}
+                        ^^^^^^^^^^^^^^^^^^
+scripts\verify_r11.py:75: in works_experiment
+    input_hints_zh=t02.ZH,input_hints_en=t02.EN,
+                   ^^^^^^
+E   AttributeError: module 'backend.app.t02' has no attribute 'ZH'
+---------------------------- Captured stdout setup ----------------------------
+PASS 4927158-A Main WAIT cost 4 violations [] excluded None
+PASS 4927158-A B1 WAIT cost 4 violations [] excluded None
+SKIPPED 4927158-A B2 WAIT cost 4 violations ['TASK_MISMATCH', 'GUARD_CHANGED', 'MISSING_TASK'] excluded B2_CONTRACT_FIXTURE
+PASS 4927158-A No-Gain-Ranker WAIT cost 4 violations [] excluded None
+PASS 4927158-A Text-Only WAIT cost 4 violations [] excluded None
+PASS 5522687 Main DIRECT cost 1 violations [] excluded None
+PASS 5522687 B1 DIRECT cost 1 violations [] excluded None
+SKIPPED 5522687 B2 WAIT cost 4 violations ['DIRECT_MISMATCH', 'TASK_MISMATCH', 'GUARD_CHANGED', 'MISSING_TASK', 'ACTION_SET', 'STATE'] excluded B2_CONTRACT_FIXTURE
+PASS 5522687 No-Gain-Ranker DIRECT cost 1 violations [] excluded None
+PASS 5522687 Text-Only DIRECT cost 1 violations [] excluded None
+PASS 5587611 Main WAIT cost 4 violations [] excluded None
+PASS 5587611 B1 WAIT cost 4 violations [] excluded None
+SKIPPED 5587611 B2 WAIT cost 4 violations ['TASK_MISMATCH', 'GUARD_CHANGED', 'MISSING_TASK', 'UNSAFE_NARROWING'] excluded B2_CONTRACT_FIXTURE
+PASS 5587611 No-Gain-Ranker WAIT cost 4 violations [] excluded None
+PASS 5587611 Text-Only WAIT cost 4 violations [] excluded None
+PASS 5598799 Main WAIT cost 4 violations [] excluded None
+PASS 5598799 B1 WAIT cost 4 violations [] excluded None
+SKIPPED 5598799 B2 WAIT cost 4 violations [] excluded B2_CONTRACT_FIXTURE
+PASS 5598799 No-Gain-Ranker WAIT cost 4 violations [] excluded None
+PASS 5598799 Text-Only WAIT cost 4 violations [] excluded None
+PASS 5625401 Main DIRECT cost 1 violations [] excluded None
+PASS 5625401 B1 DIRECT cost 1 violations [] excluded None
+SKIPPED 5625401 B2 WAIT cost 4 violations ['DIRECT_MISMATCH', 'TASK_MISMATCH', 'GUARD_CHANGED', 'MISSING_TASK', 'ACTION_SET', 'STATE'] excluded B2_CONTRACT_FIXTURE
+PASS 5625401 No-Gain-Ranker DIRECT cost 1 violations [] excluded None
+PASS 5625401 Text-Only DIRECT cost 1 violations [] excluded None
+PASS CN-01 Main ASK cost 4 violations [] excluded None
+PASS CN-01 B1 ASK cost 4 violations [] excluded None
+SKIPPED CN-01 B2 WAIT cost 4 violations ['STATE'] excluded B2_CONTRACT_FIXTURE
+PASS CN-01 No-Gain-Ranker ASK cost 4 violations [] excluded None
+PASS CN-01 Text-Only ASK cost 4 violations [] excluded None
+PASS CN-02 Main DIRECT cost 1 violations [] excluded None
+PASS CN-02 B1 DIRECT cost 1 violations [] excluded None
+SKIPPED CN-02 B2 WAIT cost 4 violations ['DIRECT_MISMATCH', 'TASK_MISMATCH', 'GUARD_CHANGED', 'MISSING_TASK', 'ACTION_SET', 'STATE'] excluded B2_CONTRACT_FIXTURE
+PASS CN-02 No-Gain-Ranker DIRECT cost 1 violations [] excluded None
+PASS CN-02 Text-Only DIRECT cost 1 violations [] excluded None
+PASS 5598799-drill Main ASK cost 4 violations [] excluded None
+PASS 5598799-drill B1 ASK cost 4 violations [] excluded None
+SKIPPED 5598799-drill B2 WAIT cost 4 violations ['STATE'] excluded B2_CONTRACT_FIXTURE
+PASS 5598799-drill No-Gain-Ranker ASK cost 4 violations [] excluded None
+PASS 5598799-drill Text-Only ASK cost 4 violations [] excluded None
+PASS 4927158-B Main WAIT cost 4 violations [] excluded None
+PASS 4927158-B B1 WAIT cost 4 violations [] excluded None
+SKIPPED 4927158-B B2 WAIT cost 4 violations ['TASK_MISMATCH', 'GUARD_CHANGED', 'MISSING_TASK', 'UNSAFE_NARROWING'] excluded B2_CONTRACT_FIXTURE
+PASS 4927158-B No-Gain-Ranker WAIT cost 4 violations [] excluded None
+PASS 4927158-B Text-Only WAIT cost 4 violations [] excluded None
+PASS duplicate transaction rolled back
+PASS SQLite isolated 45 runs and scores
+_______ ERROR at setup of test_reject_modified_export[metrics-percent] ________
+backend\tests\test_r22.py:110: in results
+    publish(out,execute(out/"dev",20261213))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\verify_r21.py:105: in execute
+    save(out,"diagnostics.json",diagnostics())
+                                ^^^^^^^^^^^^^
+backend\evaluation\experiments.py:19: in diagnostics
+    "COVERAGE-WORKS-01":works_experiment()}
+                        ^^^^^^^^^^^^^^^^^^
+scripts\verify_r11.py:75: in works_experiment
+    input_hints_zh=t02.ZH,input_hints_en=t02.EN,
+                   ^^^^^^
+E   AttributeError: module 'backend.app.t02' has no attribute 'ZH'
+________ ERROR at setup of test_reject_modified_export[metrics-cases] _________
+backend\tests\test_r22.py:110: in results
+    publish(out,execute(out/"dev",20261213))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\verify_r21.py:105: in execute
+    save(out,"diagnostics.json",diagnostics())
+                                ^^^^^^^^^^^^^
+backend\evaluation\experiments.py:19: in diagnostics
+    "COVERAGE-WORKS-01":works_experiment()}
+                        ^^^^^^^^^^^^^^^^^^
+scripts\verify_r11.py:75: in works_experiment
+    input_hints_zh=t02.ZH,input_hints_en=t02.EN,
+                   ^^^^^^
+E   AttributeError: module 'backend.app.t02' has no attribute 'ZH'
+_______ ERROR at setup of test_reject_modified_export[metrics-details] ________
+backend\tests\test_r22.py:110: in results
+    publish(out,execute(out/"dev",20261213))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\verify_r21.py:105: in execute
+    save(out,"diagnostics.json",diagnostics())
+                                ^^^^^^^^^^^^^
+backend\evaluation\experiments.py:19: in diagnostics
+    "COVERAGE-WORKS-01":works_experiment()}
+                        ^^^^^^^^^^^^^^^^^^
+scripts\verify_r11.py:75: in works_experiment
+    input_hints_zh=t02.ZH,input_hints_en=t02.EN,
+                   ^^^^^^
+E   AttributeError: module 'backend.app.t02' has no attribute 'ZH'
+__________ ERROR at setup of test_reject_modified_export[cases-cost] __________
+backend\tests\test_r22.py:110: in results
+    publish(out,execute(out/"dev",20261213))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\verify_r21.py:105: in execute
+    save(out,"diagnostics.json",diagnostics())
+                                ^^^^^^^^^^^^^
+backend\evaluation\experiments.py:19: in diagnostics
+    "COVERAGE-WORKS-01":works_experiment()}
+                        ^^^^^^^^^^^^^^^^^^
+scripts\verify_r11.py:75: in works_experiment
+    input_hints_zh=t02.ZH,input_hints_en=t02.EN,
+                   ^^^^^^
+E   AttributeError: module 'backend.app.t02' has no attribute 'ZH'
+___ ERROR at setup of test_reject_modified_export[cases-input_fingerprint] ____
+backend\tests\test_r22.py:110: in results
+    publish(out,execute(out/"dev",20261213))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\verify_r21.py:105: in execute
+    save(out,"diagnostics.json",diagnostics())
+                                ^^^^^^^^^^^^^
+backend\evaluation\experiments.py:19: in diagnostics
+    "COVERAGE-WORKS-01":works_experiment()}
+                        ^^^^^^^^^^^^^^^^^^
+scripts\verify_r11.py:75: in works_experiment
+    input_hints_zh=t02.ZH,input_hints_en=t02.EN,
+                   ^^^^^^
+E   AttributeError: module 'backend.app.t02' has no attribute 'ZH'
+________ ERROR at setup of test_reject_modified_export[cases-actions] _________
+backend\tests\test_r22.py:110: in results
+    publish(out,execute(out/"dev",20261213))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\verify_r21.py:105: in execute
+    save(out,"diagnostics.json",diagnostics())
+                                ^^^^^^^^^^^^^
+backend\evaluation\experiments.py:19: in diagnostics
+    "COVERAGE-WORKS-01":works_experiment()}
+                        ^^^^^^^^^^^^^^^^^^
+scripts\verify_r11.py:75: in works_experiment
+    input_hints_zh=t02.ZH,input_hints_en=t02.EN,
+                   ^^^^^^
+E   AttributeError: module 'backend.app.t02' has no attribute 'ZH'
+_____ ERROR at setup of test_reject_modified_export[delta-main_minus_pp] ______
+backend\tests\test_r22.py:110: in results
+    publish(out,execute(out/"dev",20261213))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\verify_r21.py:105: in execute
+    save(out,"diagnostics.json",diagnostics())
+                                ^^^^^^^^^^^^^
+backend\evaluation\experiments.py:19: in diagnostics
+    "COVERAGE-WORKS-01":works_experiment()}
+                        ^^^^^^^^^^^^^^^^^^
+scripts\verify_r11.py:75: in works_experiment
+    input_hints_zh=t02.ZH,input_hints_en=t02.EN,
+                   ^^^^^^
+E   AttributeError: module 'backend.app.t02' has no attribute 'ZH'
+================================== FAILURES ===================================
+___________________________________ test_e2 ___________________________________
+backend\tests\test_ranker.py:76: in test_e2
+    result = works_experiment()
+             ^^^^^^^^^^^^^^^^^^
+scripts\verify_r11.py:75: in works_experiment
+    input_hints_zh=t02.ZH,input_hints_en=t02.EN,
+                   ^^^^^^
+E   AttributeError: module 'backend.app.t02' has no attribute 'ZH'
+______________________ test_permutations_and_difficulty _______________________
+backend\tests\test_ranker.py:87: in test_permutations_and_difficulty
+    w=QuestionCandidate.model_validate(works_experiment()["inputs"]["candidates"][0])
+                                       ^^^^^^^^^^^^^^^^^^
+scripts\verify_r11.py:75: in works_experiment
+    input_hints_zh=t02.ZH,input_hints_en=t02.EN,
+                   ^^^^^^
+E   AttributeError: module 'backend.app.t02' has no attribute 'ZH'
+=========================== short test summary info ===========================
+FAILED backend/tests/test_ranker.py::test_e2 - AttributeError: module 'backen...
+FAILED backend/tests/test_ranker.py::test_permutations_and_difficulty - Attri...
+ERROR backend/tests/test_r22.py::test_reject_modified_export[metrics-d] - Att...
+ERROR backend/tests/test_r22.py::test_reject_modified_export[metrics-percent]
+ERROR backend/tests/test_r22.py::test_reject_modified_export[metrics-cases]
+ERROR backend/tests/test_r22.py::test_reject_modified_export[metrics-details]
+ERROR backend/tests/test_r22.py::test_reject_modified_export[cases-cost] - At...
+ERROR backend/tests/test_r22.py::test_reject_modified_export[cases-input_fingerprint]
+ERROR backend/tests/test_r22.py::test_reject_modified_export[cases-actions]
+ERROR backend/tests/test_r22.py::test_reject_modified_export[delta-main_minus_pp]
+2 failed, 216 passed, 8 errors in 12.81s

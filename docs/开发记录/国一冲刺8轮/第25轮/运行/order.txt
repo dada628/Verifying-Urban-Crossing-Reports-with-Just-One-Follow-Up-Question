@@ -1,0 +1,12 @@
+......F                                                                  [100%]
+================================== FAILURES ===================================
+____________ test_repeated_action_does_not_replace_missing_action _____________
+backend\tests\test_r25_order.py:42: in test_repeated_action_does_not_replace_missing_action
+    with pytest.raises(ValueError, match="MATRIX_MISMATCH"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'MATRIX_MISMATCH'
+E     Actual message: "1 validation error for MatrixRow\n  单位成本与剩余动作不匹配 [type=GAIN_MISMATCH, input_value={'name': '同一设施已...0, 'handler': 'project'}, input_type=dict]"
+=========================== short test summary info ===========================
+FAILED backend/tests/test_r25_order.py::test_repeated_action_does_not_replace_missing_action
+1 failed, 6 passed in 0.63s

@@ -1,0 +1,18 @@
+PASS Fig.5 {'len4_valid': 48, 'len5_valid': 480, 'omissions_rejected': 127} independent full matrix comparisons 528
+PASS T02 and ranker both rejected 3 x 127 masks
+PASS six T02 permutations ['q_crossing_coverage', 'q_works_scope', 'q_location'] one unsent draft, cost 4, zero network
+PASS TypeScript matches Pydantic JSON Schema
+R22 historical preflight: checking 5 superseded blobs against original pins
+PASS 4927158-A 9 byte pairs and unchanged T01
+PASS 5522687 9 byte pairs and unchanged T01
+PASS 5587611 9 byte pairs and unchanged T01
+PASS 5598799 9 byte pairs and unchanged T01
+PASS 5625401 9 byte pairs and unchanged T01
+PASS CN-01 9 byte pairs and unchanged T01
+PASS CN-02 9 byte pairs and unchanged T01
+PASS 5598799-drill 9 byte pairs and unchanged T01
+PASS 4927158-B 9 byte pairs and unchanged T01
+PASS independent cards 45 metrics 280 unique runs 90
+PASS R22 read-only: 160 exclusions, 3 empty strata, 45 rows, 280 metrics, 16 deltas
+Browser contract accepted 528 / 528 inputs
+PASS 8 rejections: missing, unknown, empty, provenance, matrix order, gain, fallback, winner

@@ -1,0 +1,2 @@
+Browser contract accepted 528 / 528 inputs
+PASS 8 rejections: missing, unknown, empty, provenance, matrix order, gain, fallback, winner

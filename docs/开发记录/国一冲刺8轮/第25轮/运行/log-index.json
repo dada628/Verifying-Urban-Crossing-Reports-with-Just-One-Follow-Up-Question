@@ -1,0 +1,242 @@
+[
+  {
+    "original": "archive.txt",
+    "raw_sha256": "9f03227d38b00d3a036d99cba010eabdf9199f24880fe4a2aa246826e90b3160",
+    "archived": "archive.txt",
+    "redacted": false
+  },
+  {
+    "original": "base.txt",
+    "raw_sha256": "2be971489d66e65fde4026a4965f81b89fa1c58b1ff7b0783f56865bf2fe4e12",
+    "archived": "base.txt",
+    "redacted": false
+  },
+  {
+    "original": "browser1.txt",
+    "raw_sha256": "06d1d0aec42fe44e5f5f77e17a658b977687e5de57c3dd314e5a3d23e3d5be61",
+    "archived": "browser1.txt",
+    "redacted": false
+  },
+  {
+    "original": "browser2.txt",
+    "raw_sha256": "b4683ab0b85a4be264cf3c836f8dfea7e0f1aed6bd35345b63e204ad7c1d702a",
+    "archived": "browser2.txt",
+    "redacted": false
+  },
+  {
+    "original": "browser3.txt",
+    "raw_sha256": "55988fdedb64eabe2722c3840b839135b9b800c83646a36466319a9e834f5468",
+    "archived": "browser3.txt",
+    "redacted": false
+  },
+  {
+    "original": "browser4.txt",
+    "raw_sha256": "a90e29883106bd47bd2bf5abd2336acb1e00c0ed65f37537d3190121f5a107f4",
+    "archived": "browser4.txt",
+    "redacted": false
+  },
+  {
+    "original": "build2.txt",
+    "raw_sha256": "b7265ce49b9dee31184c5cba5693233c2befb77050bafe1f9535da309fadc6a6",
+    "archived": "build2.txt",
+    "redacted": false
+  },
+  {
+    "original": "build3.txt",
+    "raw_sha256": "b0bebb7794f92908e134e078466e9f52071405236d9fe9748a4c716716d4ff53",
+    "archived": "build3.txt",
+    "redacted": false
+  },
+  {
+    "original": "build4.txt",
+    "raw_sha256": "78632e4a05c90c183e97ea788727316891a45f0269dc4a9fc9977043c41c39fa",
+    "archived": "build4.txt",
+    "redacted": false
+  },
+  {
+    "original": "catalog1.txt",
+    "raw_sha256": "19024c346d7c1122ce9f73ec756aae20a7d0fa69b66cfdceff3b66f2ab01a07e",
+    "archived": "catalog1.txt",
+    "redacted": false
+  },
+  {
+    "original": "catalog2.txt",
+    "raw_sha256": "6ff6275ecc702f1d36741bb9be1dde6c126db67b1e16d79feee1fefcaa6e96dc",
+    "archived": "catalog2.txt",
+    "redacted": false
+  },
+  {
+    "original": "current-fixed.txt",
+    "raw_sha256": "7a5e66855913a16a633a1edc7eaf1380aaeaa7f70e89e03b452c187b7f8ee5fe",
+    "archived": "current-fixed.txt",
+    "redacted": false
+  },
+  {
+    "original": "export.txt",
+    "raw_sha256": "9face8c176c6c1a09252b24bf4aad569028a468dec95b29d2136ed32b1844c3f",
+    "archived": "export.txt",
+    "redacted": false
+  },
+  {
+    "original": "families1.txt",
+    "raw_sha256": "42d7385e64429a309f0cda534ad6061b81e26a6a32cce17fa5ffc977ca20da39",
+    "archived": "families1.txt",
+    "redacted": false
+  },
+  {
+    "original": "full1.txt",
+    "raw_sha256": "1f24c9f371c0f3a5f5d68e514cfb2d5623321cc245b81f75322f6be1068a4475",
+    "archived": "full1.txt",
+    "redacted": false
+  },
+  {
+    "original": "full2.txt",
+    "raw_sha256": "f66ec7a86b0ae99d0957dccb71710a550a89a1b4b6459c02eb5500614763b0d2",
+    "archived": "full2.txt",
+    "redacted": false
+  },
+  {
+    "original": "guard1s.txt",
+    "raw_sha256": "1750ecf275aeac026412e750b9ab2a2553b27bd0510f10ba60656bb576427bbd",
+    "archived": "guard1s.txt",
+    "redacted": true
+  },
+  {
+    "original": "guard2.txt",
+    "raw_sha256": "d9120593e08487a335635efd3df7a83f506088241da7cb5a0dfb8e3717a7a014",
+    "archived": "guard2.txt",
+    "redacted": false
+  },
+  {
+    "original": "historical-fixed.txt",
+    "raw_sha256": "c635aa99d0c046fc07fd984c3433090446d947632e82f33b786d9d03789d40d9",
+    "archived": "historical-fixed.txt",
+    "redacted": false
+  },
+  {
+    "original": "historical.txt",
+    "raw_sha256": "d410061fa0f982a3340914ad76d928ef20acc247e70afe78ed1df265229f0992",
+    "archived": "historical.txt",
+    "redacted": true
+  },
+  {
+    "original": "ide1.txt",
+    "raw_sha256": "8d1e6eab725a107790ac94317bc1391b1f2d8765fef3dd580e8b1e287eed392e",
+    "archived": "ide1.txt",
+    "redacted": false
+  },
+  {
+    "original": "order-fixed.txt",
+    "raw_sha256": "ead08515b46ce53cd7a79cf88b7d31265e2f714f176f6c716a7dcaebf785049e",
+    "archived": "order-fixed.txt",
+    "redacted": false
+  },
+  {
+    "original": "order.txt",
+    "raw_sha256": "cffec25c2a967c8588864665c0c2b511e9eee54268bde9563ad3833ce1791c1a",
+    "archived": "order.txt",
+    "redacted": false
+  },
+  {
+    "original": "prior1.txt",
+    "raw_sha256": "f487eaef3f29b37a11a7d4c783cf6c5d22c84f4593097c033418111b9184e28b",
+    "archived": "prior1.txt",
+    "redacted": false
+  },
+  {
+    "original": "r21.txt",
+    "raw_sha256": "df76fc6a3e6a4c950c8c36a24a23554e53824c8f0ecc223e2932da7eae305314",
+    "archived": "r21.txt",
+    "redacted": true
+  },
+  {
+    "original": "reg1x.txt",
+    "raw_sha256": "7244e0a89498a1f28b15058205627638607c7cec98ee638bafa2c648dd2eddc6",
+    "archived": "contracts.txt",
+    "redacted": false
+  },
+  {
+    "original": "reg1xx.txt",
+    "raw_sha256": "aba1e5d817f581e5ee3aa21701ed1e7490c00d9d75d0bb7a24077e5d36ab8781",
+    "archived": "replay.txt",
+    "redacted": false
+  },
+  {
+    "original": "reg1xxx.txt",
+    "raw_sha256": "3d77c0d60a89e67ce2099a94dfb1cd31249016af939ac93e8f3655f3a930dd79",
+    "archived": "r10.txt",
+    "redacted": false
+  },
+  {
+    "original": "reg1xxxx.txt",
+    "raw_sha256": "ed9519750420ece97f8a802dcfc995d110d3889fa06f4db1ed81d94c0e5bf6dc",
+    "archived": "r11.txt",
+    "redacted": false
+  },
+  {
+    "original": "reg1xxxxx.txt",
+    "raw_sha256": "d190b11e71d56cbf0f26542c84150689e08ea53d69da486673a43ef55e2b770b",
+    "archived": "r12.txt",
+    "redacted": false
+  },
+  {
+    "original": "reg1xxxxxx.txt",
+    "raw_sha256": "d81c0c2fc418389ee3ab4714658bfa89a2b645e7258bac05a2b07e9ddb7838cc",
+    "archived": "m3.txt",
+    "redacted": false
+  },
+  {
+    "original": "reg1xxxxxxx.txt",
+    "raw_sha256": "de0973c15f2f4cd0f27128064b4d3ae5cf1291e8d889734a07484de93abebc74",
+    "archived": "r22.txt",
+    "redacted": true
+  },
+  {
+    "original": "replay-base.txt",
+    "raw_sha256": "aba1e5d817f581e5ee3aa21701ed1e7490c00d9d75d0bb7a24077e5d36ab8781",
+    "archived": "replay-base.txt",
+    "redacted": false
+  },
+  {
+    "original": "runner.txt",
+    "raw_sha256": "cb141295eb850a20f2bf02b7e301d9316f56e57c8ac9cca51d79397c4724d71b",
+    "archived": "runner.txt",
+    "redacted": true
+  },
+  {
+    "original": "ts1.txt",
+    "raw_sha256": "042dba7b555ca6f01fa51f9349aa38d2047552632e69ce2d8e36cf0e8908cce1",
+    "archived": "ts1.txt",
+    "redacted": false
+  },
+  {
+    "original": "ts2.txt",
+    "raw_sha256": "e5046545a3a9fcc0cf6950c9402c78a2b227f07a6a658d2a0c1fbc5f4a194da0",
+    "archived": "ts2.txt",
+    "redacted": false
+  },
+  {
+    "original": "ts3.txt",
+    "raw_sha256": "e5046545a3a9fcc0cf6950c9402c78a2b227f07a6a658d2a0c1fbc5f4a194da0",
+    "archived": "ts3.txt",
+    "redacted": false
+  },
+  {
+    "original": "ts4.txt",
+    "raw_sha256": "e5046545a3a9fcc0cf6950c9402c78a2b227f07a6a658d2a0c1fbc5f4a194da0",
+    "archived": "ts4.txt",
+    "redacted": false
+  },
+  {
+    "original": "verify1.txt",
+    "raw_sha256": "62fe8804659bf0a6c609b1ffeb614922a3686bb4bdbe0ce16564ffaad7bd5a96",
+    "archived": "verify1.txt",
+    "redacted": false
+  },
+  {
+    "original": "verify2.txt",
+    "raw_sha256": "62fe8804659bf0a6c609b1ffeb614922a3686bb4bdbe0ce16564ffaad7bd5a96",
+    "archived": "verify2.txt",
+    "redacted": false
+  }
+]

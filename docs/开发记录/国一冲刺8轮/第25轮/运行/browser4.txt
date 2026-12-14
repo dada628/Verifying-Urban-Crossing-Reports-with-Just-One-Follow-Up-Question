@@ -1,0 +1,30 @@
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 630ms
+✓ Running next.config.mjs took 57ms
+Chromium 131.0.6778.33
+1440 PASS ['q_crossing_coverage', 'q_works_scope', 'q_location'] keyboard, bilingual, clipboard, SQLite, switch
+1280 PASS ['q_crossing_coverage', 'q_works_scope', 'q_location'] keyboard, bilingual, clipboard, SQLite, switch
+390 PASS ['q_crossing_coverage', 'q_works_scope', 'q_location'] keyboard, bilingual, clipboard, SQLite, switch
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 258ms
+✓ Running next.config.mjs took 30ms
+PASS 4927158 1440 d9361a4751ce44cbbf36ce0af261de0a WAIT 4
+PASS CN-01 1440 26f872231fc64a2a8d9893a03b3ceb7d ASK 4
+PASS 5522687 1440 38430082b04d4f38bcbaafd79bec1fd9 DIRECT 1
+PASS 5587611 1440 e0c47cf29a184965bad10bbf6935c123 WAIT 4
+PASS 5598799 1440 1b43334398aa409a9bf391f0a9daf10d WAIT 4
+PASS 5625401 1440 effc77688d1e4b6ba038c01bcc457ec3 DIRECT 1
+PASS CN-02 1440 821355c69af042e38804f42e27e6a1c8 DIRECT 1
+PASS 5598799-drill 1440 c12af04eba76448da0a176d202d1a8f2 ASK 4
+PASS 4927158 390 56d151e69ea94741a6182d5004695bd9 WAIT 4
+PASS CN-01 390 4f466557fb3a40d0a085b471f4a64bf5 ASK 4
+PASS 5522687 390 bf24823d36a44df4948ea29a6eb18b6b DIRECT 1
+PASS 5587611 390 f8bd940c786d4336a21e3ed57771428d WAIT 4
+PASS 5598799 390 22d2e6d321c646e69ad3aa5dc746d138 WAIT 4
+PASS 5625401 390 fbd2adc274f4402bb7b01f7073aa6947 DIRECT 1
+PASS CN-02 390 683cd289bc884287b7288c6f82238d78 DIRECT 1
+PASS 5598799-drill 390 b3ffac3670174723bbb08f7bbf60e766 ASK 4

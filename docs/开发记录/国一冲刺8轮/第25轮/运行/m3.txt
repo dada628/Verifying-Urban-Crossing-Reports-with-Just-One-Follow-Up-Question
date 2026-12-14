@@ -1,0 +1,7 @@
+PASS stability 6 permutations and 32 shuffles, deduplicated cost 4
+PASS draw CN-01 ASK SELECTED scores 1
+PASS draw 4927158-A WAIT RESPONDER_CAPABILITY_UNKNOWN scores 0
+PASS isolated WAIT-diagnostic [('q_date', 0)]
+PASS isolated COVERAGE-WORKS-01 [('q_works', 1)]
+PASS isolated B1 [('q_date', 0), ('q_location', 1)]
+PASS manual B/E, nine production comparisons and seeded sample reproduction

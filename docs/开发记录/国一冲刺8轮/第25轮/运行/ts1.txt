@@ -1,0 +1,6 @@
+
+> typecheck
+> tsc --noEmit
+
+app/workbench.tsx(284,7): error TS2322: Type '{ case_id: string; checkpoint: string; title: string; source_tag: "SYNTHETIC_DRILL"; }' is not assignable to type 'Entry'.
+  Property 'mode' is missing in type '{ case_id: string; checkpoint: string; title: string; source_tag: "SYNTHETIC_DRILL"; }' but required in type 'Badge'.
