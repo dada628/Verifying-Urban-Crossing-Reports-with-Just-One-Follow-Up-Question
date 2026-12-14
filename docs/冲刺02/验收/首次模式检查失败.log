@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<项目>\docs\冲刺02\验包.py", line 59, in <module>
+    main(Path(sys.argv[1]),Path(sys.argv[2]))
+  File "<项目>\docs\冲刺02\验包.py", line 36, in main
+    assert not pattern.search(body), name
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: scripts/check_r23.py

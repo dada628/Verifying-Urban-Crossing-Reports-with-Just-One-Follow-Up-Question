@@ -1,0 +1,20 @@
+PASS 8 轮公开消息 {'user': 9, 'commentary': 67, 'final_answer': 8} prior 为可回查的历史摘要条数
+PASS 历史版本失败与修复回执
+PASS 分发包文件摘要 41
+表4 location 最低可解收益 1 安全回退 5
+表4 date 最低可解收益 0 安全回退 5
+表5 Main 5/5 14/14 0/1 0/5
+表A1 {'WAIT': 3, 'DIRECT': 2}
+表5 B1 5/5 14/14 0/1 0/5
+表5 No-Gain-Ranker 5/5 14/14 0/1 0/5
+表5 Text-Only 5/5 14/14 0/1 0/5
+表A3 [(1, 'LOCATED', 3), (1, 'WRONG_OBJECT', 4), (2, 'BOUNDED_NEGATIVE', 3), (2, 'CONFLICT', 4), (3, 'PARTIAL', 4)]
+表6 215.9 248.2
+表6 142.7 124.4
+表6 83.4 82.0
+表6 116.5 121.3
+f8b1f28 无重复 48/48，含重复 0/480，拒收 480，编号检查 ACCEPTED
+d555b6c 无重复 48/48，含重复 480/480，拒收 0，编号检查 RESERVED_DIAGNOSTIC_ID
+21a623d 无重复 2/48，含重复 20/480，拒收 506，编号检查 RESERVED_DIAGNOSTIC_ID
+PASS  逐行复算 1,584 组输入，另核对各版本漏列拒收计数 127。
+PASS 只补问一句-本地候选包02.zip entries 42 bytes 36463887 SHA256 553895fdc59c4f0c164ae8780885ee5db1a0afab89953b83cfe0341256221d03

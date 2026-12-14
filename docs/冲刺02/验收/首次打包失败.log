@@ -1,0 +1,34 @@
+PASS 8 轮公开消息 {'user': 9, 'commentary': 67, 'final_answer': 8} prior 为可回查的历史摘要条数
+PASS 历史版本失败与修复回执
+PASS 分发包文件摘要 41
+表4 location 最低可解收益 1 安全回退 5
+表4 date 最低可解收益 0 安全回退 5
+表5 Main 5/5 14/14 0/1 0/5
+表A1 {'WAIT': 3, 'DIRECT': 2}
+表5 B1 5/5 14/14 0/1 0/5
+表5 No-Gain-Ranker 5/5 14/14 0/1 0/5
+表5 Text-Only 5/5 14/14 0/1 0/5
+表A3 [(1, 'LOCATED', 3), (1, 'WRONG_OBJECT', 4), (2, 'BOUNDED_NEGATIVE', 3), (2, 'CONFLICT', 4), (3, 'PARTIAL', 4)]
+表6 215.9 248.2
+表6 142.7 124.4
+表6 83.4 82.0
+表6 116.5 121.3
+Traceback (most recent call last):
+  File "<项目>\artifacts\plan02\交付\只补问一句-本地候选包02-独立验包\复算\复算.py", line 59, in <module>
+    main()
+  File "<项目>\artifacts\plan02\交付\只补问一句-本地候选包02-独立验包\复算\复算.py", line 25, in main
+    summaries = read("summary.json", SUMMARY)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<项目>\artifacts\plan02\交付\只补问一句-本地候选包02-独立验包\复算\复算.py", line 20, in read
+    require(sha256(raw).hexdigest() == fingerprint, f"{name} SHA-256 不符")
+  File "<项目>\artifacts\plan02\交付\只补问一句-本地候选包02-独立验包\复算\复算.py", line 15, in require
+    raise ValueError(reason)
+ValueError: summary.json SHA-256 不符
+Traceback (most recent call last):
+  File "<项目>\docs\冲刺02\打包.py", line 130, in <module>
+    build(Path(sys.argv[1]),Path(sys.argv[2]).resolve())
+  File "<项目>\docs\冲刺02\打包.py", line 123, in build
+    subprocess.run([sys.executable,'-B','-X','utf8',script],cwd=restored,check=True)
+  File "<本机用户>\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['<本机用户>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe', '-B', '-X', 'utf8', '复算/复算.py']' returned non-zero exit status 1.

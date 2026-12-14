@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>只补问一句 · 02 版评审入口</title>
+<style>
+*{box-sizing:border-box}html{background:#f4f6f8;color:#152836;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}
+body{margin:auto;max-width:1080px;padding:32px 5% 90px}a{color:#075e70;text-underline-offset:4px}
+header{background:#132f43;color:white;border-radius:12px;padding:clamp(20px,4vw,40px);border-top:5px solid #29a694}
+header a{color:#d4f9ef}h1{margin:8px 0;font-size:clamp(30px,5vw,44px)}h2{font-size:21px;margin:0 0 10px}h3{font-size:16px;margin:12px 0 0}
+header p{margin-top:0;color:#e0eef1}nav{display:flex;gap:9px 20px;flex-wrap:wrap;align-items:center}
+header nav a{padding:6px 0}header nav a:first-child{padding:7px 15px;background:#c4eee3;color:#14384a;border-radius:6px;text-decoration:none;font-weight:700}
+small{font-size:14px}section{background:white;border:1px solid #dfe6eb;border-radius:12px;margin-top:18px;padding:clamp(16px,3vw,30px)}
+p{margin:8px 0}b{font-weight:650}article{padding:12px 0;border-top:1px solid #d8e1e8}
+summary{cursor:pointer;color:#184966}details{border-top:1px solid #e2e9ed;padding:11px 0;scroll-margin:24px}
+pre{font:inherit;white-space:pre-wrap;border-left:3px solid #319688;padding:0 0 0 15px;margin:13px 0}pre,small,summary,p,code,article{overflow-wrap:anywhere}
+details:target{background:#f1fafa}a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #c46b16;outline-offset:4px}
+input{padding:9px;border:1px solid #8697ab;border-radius:5px;font:inherit;width:100%;margin-top:8px}output{display:block;margin:6px 0}
+em{font-style:normal;color:#617484;font-size:14px}a.quote{display:inline-block;margin-left:8px;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.steps b{display:block}
+@media(max-width:700px){body{padding:14px 12px 60px}.steps{grid-template-columns:auto;gap:5px}}
+</style>
+<header><small>城市过街设施报错高可信核验工作台　/　本地评审版 02</small>
+<h1>只补问一句</h1>
+<p>报错点找不到过街设施时，哪一句补问能让接手人少查一段路？</p>
+<nav><a href="技术报告.pdf">阅读技术报告 · 21 页</a><a href="技术报告.docx">可编辑 Word</a><a href="视频/只补问一句-演示.mp4">演示 · 06:30</a><a href="离线复演.zip">离线程序</a><a href="README.md">复演指南</a></nav></header>
+<section><h2>从三个画面复查判断</h2><div class="steps">
+<p><b><a href="技术报告.pdf#page=19">图 A1　先锁判，后揭示</a></b>首判时能看到哪两条原文？东北侧的疑问何时出现？<br><em>第 19 页 · 视频 00:36</em></p>
+<p><b><a href="技术报告.pdf#page=20">图 A2　问位置还是日期</a></b>沿用原案文字，另设一位能辨认该设施的观察者。<br><em>第 20 页 · 视频 01:52</em></p>
+<p><b><a href="技术报告.pdf#page=21">图 A3　发现认错了路口</a></b>沿着地图虚线和恢复的环带，看四项任务如何变成三项、再回到四项。<br><em>第 21 页 · 视频 02:41</em></p>
+</div></section>
+<section><h2>表 1 的四组协作记录</h2>
+<nav>@@NAV@@</nav><p>下列摘录可以回到原始消息。03:30–05:45 的协作演示重跑了 Chain-02 的历史测试，旁白由普通话语音合成。助手自查与参赛者提出的要求分别记录。</p>
+@@CARDS@@</section>
+<section><h2>数据与复核</h2><p>五件公开首判中，两件直接交接，三件暂缓补问。四路开发结果持平。单次模型 B2 尚无真实成绩，正式未见评测和实际工时节省均待验证。</p>
+<nav><a href="协作出处.md">原话索引</a><a href="协作复核.md">测试记录</a><a href="验收/选问机会.json">选问机会</a><a href="验收/两版测试复演.log">两版实测</a><a href="SHA256SUMS.txt">文件指纹</a></nav></section>
+<section id="find"><h2>查找八轮公开对话</h2><label for="search">按原话筛选消息</label><input id="search" type="search" placeholder="例如 q_date 或 未查区域"><output aria-live="polite">84 条消息</output><em>时间均为 UTC。原始消息摘要在替换本机路径前计算。</em></section>
+@@DIALOGUE@@
+<script>
+const q=document.querySelector('input'), rows=[...document.querySelectorAll('details')];
+function filter(){let n=0;for(const d of rows){d.hidden=!d.textContent.toLowerCase().includes(q.value.trim().toLowerCase());if(!d.hidden)n++}
+document.querySelector('output').textContent=n+' 条消息'}
+q.addEventListener('input',filter);
+function jump(hash){const d=document.getElementById(hash.slice(1));if(!d||d.tagName!=='DETAILS')return;
+q.value='';filter();d.open=true;d.querySelector('summary').focus();d.scrollIntoView({block:'start'})}
+for(const a of document.querySelectorAll('a.quote'))a.addEventListener('click',()=>jump(a.hash));
+window.addEventListener('hashchange',()=>jump(location.hash));jump(location.hash);
+</script>
+</html>

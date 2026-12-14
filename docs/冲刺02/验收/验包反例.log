@@ -1,0 +1,5 @@
+PASS 42 files, 41 digests, 243 runtime entries, path/key pattern checks
+PASS reject old pdf
+PASS reject old docx
+PASS reject second PDF
+PASS old package unchanged, archive 553895fdc59c4f0c164ae8780885ee5db1a0afab89953b83cfe0341256221d03
