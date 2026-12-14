@@ -1,0 +1,403 @@
+{
+  "mode": "OFFLINE_DEVELOPMENT_ONLY",
+  "http": 0,
+  "b2_unscored": 9,
+  "formal_blockers": [
+    "NO_UNSEEN_EVENTS",
+    "M5_ONLINE_UNVERIFIED",
+    "OPEN_VOCABULARY_UNVALIDATED",
+    "NO_SEALED_REFERENCE_SPECS",
+    "REAL_PAIR_VALIDATION_PENDING",
+    "MODEL_CONFIG_MISSING"
+  ],
+  "eligible_unseen_groups": 0,
+  "reference_groups": 142,
+  "real_pairs": 0,
+  "experiments": {
+    "international": {
+      "views": 5,
+      "gate_pass": 0,
+      "t02_fixture": 0,
+      "distinct_fact_competitions": 0,
+      "rank_changed_choices": 0,
+      "rank_change_rate": null,
+      "visual_cues": 0,
+      "distribution": {
+        "WAIT": 3,
+        "DIRECT": 2
+      }
+    },
+    "history": {
+      "views": 1,
+      "gate_pass": 0,
+      "t02_fixture": 0,
+      "distinct_fact_competitions": 0,
+      "rank_changed_choices": 0,
+      "rank_change_rate": null,
+      "visual_cues": 0,
+      "distribution": {
+        "WAIT": 1
+      }
+    },
+    "synthetic": {
+      "views": 1,
+      "gate_pass": 1,
+      "t02_fixture": 1,
+      "distinct_fact_competitions": 0,
+      "rank_changed_choices": 0,
+      "rank_change_rate": null,
+      "visual_cues": 0,
+      "distribution": {
+        "ASK": 1
+      }
+    },
+    "chinese": {
+      "views": 2,
+      "gate_pass": 1,
+      "t02_fixture": 1,
+      "distinct_fact_competitions": 0,
+      "rank_changed_choices": 0,
+      "rank_change_rate": null,
+      "visual_cues": 1,
+      "distribution": {
+        "ASK": 1,
+        "DIRECT": 1
+      }
+    }
+  },
+  "table5": {
+    "Main": {
+      "action_accuracy": [
+        5,
+        5
+      ],
+      "task_recall": [
+        14,
+        14
+      ],
+      "ask_precision": [
+        0,
+        0
+      ],
+      "unsupported_count": [
+        0,
+        5
+      ],
+      "scope_leak_count": [
+        0,
+        5
+      ],
+      "weak_narrowing": [
+        0,
+        1
+      ],
+      "invalid_ask": [
+        0,
+        0
+      ],
+      "valid_ask": [
+        0,
+        5
+      ],
+      "reasonable_wait": [
+        3,
+        5
+      ],
+      "correct_direct": [
+        2,
+        2
+      ],
+      "real_reply_eligible_count": [
+        0,
+        5
+      ],
+      "real_reply_accuracy": [
+        0,
+        0
+      ],
+      "common_reply_eligible_count": [
+        0,
+        5
+      ],
+      "common_reply_accuracy": [
+        0,
+        0
+      ]
+    },
+    "B1": {
+      "action_accuracy": [
+        5,
+        5
+      ],
+      "task_recall": [
+        14,
+        14
+      ],
+      "ask_precision": [
+        0,
+        0
+      ],
+      "unsupported_count": [
+        0,
+        5
+      ],
+      "scope_leak_count": [
+        0,
+        5
+      ],
+      "weak_narrowing": [
+        0,
+        1
+      ],
+      "invalid_ask": [
+        0,
+        0
+      ],
+      "valid_ask": [
+        0,
+        5
+      ],
+      "reasonable_wait": [
+        3,
+        5
+      ],
+      "correct_direct": [
+        2,
+        2
+      ],
+      "real_reply_eligible_count": [
+        0,
+        5
+      ],
+      "real_reply_accuracy": [
+        0,
+        0
+      ],
+      "common_reply_eligible_count": [
+        0,
+        5
+      ],
+      "common_reply_accuracy": [
+        0,
+        0
+      ]
+    },
+    "No-Gain-Ranker": {
+      "action_accuracy": [
+        5,
+        5
+      ],
+      "task_recall": [
+        14,
+        14
+      ],
+      "ask_precision": [
+        0,
+        0
+      ],
+      "unsupported_count": [
+        0,
+        5
+      ],
+      "scope_leak_count": [
+        0,
+        5
+      ],
+      "weak_narrowing": [
+        0,
+        1
+      ],
+      "invalid_ask": [
+        0,
+        0
+      ],
+      "valid_ask": [
+        0,
+        5
+      ],
+      "reasonable_wait": [
+        3,
+        5
+      ],
+      "correct_direct": [
+        2,
+        2
+      ],
+      "real_reply_eligible_count": [
+        0,
+        5
+      ],
+      "real_reply_accuracy": [
+        0,
+        0
+      ],
+      "common_reply_eligible_count": [
+        0,
+        5
+      ],
+      "common_reply_accuracy": [
+        0,
+        0
+      ]
+    },
+    "Text-Only": {
+      "action_accuracy": [
+        5,
+        5
+      ],
+      "task_recall": [
+        14,
+        14
+      ],
+      "ask_precision": [
+        0,
+        0
+      ],
+      "unsupported_count": [
+        0,
+        5
+      ],
+      "scope_leak_count": [
+        0,
+        5
+      ],
+      "weak_narrowing": [
+        0,
+        1
+      ],
+      "invalid_ask": [
+        0,
+        0
+      ],
+      "valid_ask": [
+        0,
+        5
+      ],
+      "reasonable_wait": [
+        3,
+        5
+      ],
+      "correct_direct": [
+        2,
+        2
+      ],
+      "real_reply_eligible_count": [
+        0,
+        5
+      ],
+      "real_reply_accuracy": [
+        0,
+        0
+      ],
+      "common_reply_eligible_count": [
+        0,
+        5
+      ],
+      "common_reply_accuracy": [
+        0,
+        0
+      ]
+    }
+  },
+  "views": {
+    "4927158-A": {
+      "pool": "international",
+      "reason": "RESPONDER_CAPABILITY_UNKNOWN",
+      "eligibility": false,
+      "fixture_calls": 0,
+      "eligible_facts": 0,
+      "state": "WAIT",
+      "cost": 4,
+      "visual_cues": 0,
+      "winner": null
+    },
+    "5522687": {
+      "pool": "international",
+      "reason": "DIRECT_ACTION_IDENTIFIED",
+      "eligibility": false,
+      "fixture_calls": 0,
+      "eligible_facts": 0,
+      "state": "DIRECT",
+      "cost": 1,
+      "visual_cues": 0,
+      "winner": null
+    },
+    "5587611": {
+      "pool": "international",
+      "reason": "HIGH_OBSTRUCTION_RISK",
+      "eligibility": false,
+      "fixture_calls": 0,
+      "eligible_facts": 0,
+      "state": "WAIT",
+      "cost": 4,
+      "visual_cues": 0,
+      "winner": null
+    },
+    "5598799": {
+      "pool": "international",
+      "reason": "RESPONDER_CAPABILITY_UNKNOWN",
+      "eligibility": false,
+      "fixture_calls": 0,
+      "eligible_facts": 0,
+      "state": "WAIT",
+      "cost": 4,
+      "visual_cues": 0,
+      "winner": null
+    },
+    "5625401": {
+      "pool": "international",
+      "reason": "DIRECT_ACTION_IDENTIFIED",
+      "eligibility": false,
+      "fixture_calls": 0,
+      "eligible_facts": 0,
+      "state": "DIRECT",
+      "cost": 1,
+      "visual_cues": 0,
+      "winner": null
+    },
+    "CN-01": {
+      "pool": "chinese",
+      "reason": "ELIGIBLE",
+      "eligibility": true,
+      "fixture_calls": 1,
+      "eligible_facts": 1,
+      "state": "ASK",
+      "cost": 4,
+      "visual_cues": 0,
+      "winner": "q_location"
+    },
+    "CN-02": {
+      "pool": "chinese",
+      "reason": "DIRECT_ACTION_IDENTIFIED",
+      "eligibility": false,
+      "fixture_calls": 0,
+      "eligible_facts": 0,
+      "state": "DIRECT",
+      "cost": 1,
+      "visual_cues": 1,
+      "winner": null
+    },
+    "5598799-drill": {
+      "pool": "synthetic",
+      "reason": "ELIGIBLE",
+      "eligibility": true,
+      "fixture_calls": 1,
+      "eligible_facts": 1,
+      "state": "ASK",
+      "cost": 4,
+      "visual_cues": 0,
+      "winner": "q_location"
+    },
+    "4927158-B": {
+      "pool": "history",
+      "reason": "HIGH_OBSTRUCTION_RISK",
+      "eligibility": false,
+      "fixture_calls": 0,
+      "eligible_facts": 0,
+      "state": "WAIT",
+      "cost": 4,
+      "visual_cues": 0,
+      "winner": null
+    }
+  }
+}

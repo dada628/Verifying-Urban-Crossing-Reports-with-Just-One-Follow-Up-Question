@@ -1,0 +1,38 @@
+参赛者 · 开发指令 2026-12-12T15:25:53.694Z
+
+要求 Q2 的 DATE_ONLY 分支保留全部4个动作，净收益为0，min_informative_gain
+= 0，确定性淘汰。第10轮已经对仅问日期的生产候选执行 NO_ACTION_CHANGE
+拒收，因此应建立独立、明确标识的诊断候选复算入口，使 Q2 能够参与同案收益对照实验，禁止为了完成对照实验而放宽
+T02 生产候选校验条件或将 Q2 混入真实生产候选。
+助手 · 进度原文 2026-12-12T15:44:54.365Z
+
+桌面和 390 像素移动端已逐行核对分支表。追加测试又暴露两个边界问题，定位候选能冒用
+`q_date`，重复动作会导致矩阵校验异常。现在生产路径保留了诊断专用编号，动作在投影前去重，44
+项专项测试已通过。正在重跑修复后的全部回归。
+f8b1f28 · -m pytest -q backend/tests/test_ranker.py --tb=no -k reserved_diagnostic_id or repeated_action
+
+FAILED backend/tests/test_ranker.py::test_reserved_diagnostic_id_is_never_a_winner
+FAILED backend/tests/test_ranker.py::test_repeated_action_cannot_inflate_matrix
+2 failed, 42 deselected in 3.61s
+
+ backend/app/t02/validation.py
++    if q.question_id == "q_date":
++        return "RESERVED_DIAGNOSTIC_ID"
+
+ backend/app/ranker.py
++    full = list(dict.fromkeys(full))
+d555b6c · -m pytest -q backend/tests/test_ranker.py --tb=no -k reserved_diagnostic_id or repeated_action
+
+2 passed, 42 deselected in 0.93s
+参赛者 · 开发指令 2026-12-12T16:06:54.060Z
+
+第三类，Q2 仅问日期的零收益反例。使用与 Q1 完全相同的合格观察者输入，在独立诊断入口单独提交
+Q2，确保其分支覆盖完整，DATE_ONLY 可解分支保留 L0、LN、T、R 全部必要动作，remaining
+_cost=4、gain=0、min_informative_gain=0，回退分支全部安全。断言 Q2
+被确定性淘汰，孤立候选场景最终输出
+WAIT、question_id=null、必要动作和总成本完整保留。继续验证 Q1 与 Q2
+同输入同时比较时仅 Q1 获选。保留生产 T02 对日期问句的 NO_ACTION_CHANGE 拒收和
+q_date 诊断专用编号保护，禁止放宽生产候选校验、禁止将诊断问句写入真实交接草稿或剪贴板。
+d555b6c · -m pytest -q backend/tests/test_ranker.py --tb=no
+
+44 passed in 2.68s
