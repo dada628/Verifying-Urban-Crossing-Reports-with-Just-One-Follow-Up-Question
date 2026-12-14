@@ -1,0 +1,5 @@
+artifacts/plan01/交付/只补问一句-本地候选包01.zip  36464784  11078954b882af5a6eff3450e6bed94afd595b92153ca8ff9376312f626715d8
+artifacts/plan01/runtime.zip  669631  b0bdd420a97fa7d00540b6d9361aed2156d52d1e2e55018fa2f2405a9f8cb762
+artifacts/plan02/交付/只补问一句-本地候选包02.zip  36463887  553895fdc59c4f0c164ae8780885ee5db1a0afab89953b83cfe0341256221d03
+artifacts/plan02/复建/只补问一句-本地候选包02.zip  36463887  553895fdc59c4f0c164ae8780885ee5db1a0afab89953b83cfe0341256221d03
+PASS identical archive bytes in two separate builds from the same inputs
