@@ -95,6 +95,25 @@ aside .ledger .unit{padding:5px 0;font-size:13px}
 aside .ledger .route-evidence strong{font-size:13px}
 aside .ledger .unit code,aside .ledger .route-evidence a{background:#dfebff;color:#154b98}
 .qualification,.proof,.ranking,.t01,.flow,.trace,.transfer,.receipt,.sheet,.visual-card{border-radius:6px;border-color:var(--edge)}
+.comparison{margin:14px 0 20px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.comparison h2{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.comparison small{color:#47617b;font-size:12px;font-weight:400}
+.comparison p{margin:7px 0}
+.comparison>table{width:100%;font-size:13px;border-spacing:0;border:1px solid var(--edge);border-radius:8px;overflow:hidden}
+.comparison>table :is(th,td){padding:4px;text-align:center}
+.comparison>table thead{background:#edf2fa;color:#425675}
+.comparison>table tr[data-winner=true]{background:#e2f5ec;color:#075643;font-weight:650}
+.comparison>table button{font-weight:600;color:#1d5497;border-radius:5px;padding:8px}
+.comparison>table button[aria-pressed=true]{background:#174f89;color:white}
+.comparison-detail{padding:12px;background:#f7f9fc;border-radius:8px;border:1px solid var(--edge)}
+.comparison-detail .rank-matrix{margin:8px 0 0;padding-top:8px}
+.comparison-detail a{padding:3px 5px;text-decoration:underline;color:#164f96}
+@media(max-width:540px){
+ .comparison>table :is(th,td){padding:3px 1px;font-size:12px}
+ .comparison>table button{min-height:44px;padding:2px 4px}
+ .comparison-detail{padding:8px}
+ .comparison>table tbody th{width:27%}
+}
 .qualification,.proof,.ranking,.t01,.flow,.trace,.receipt,.sheet{background:#f4f7fb;color:var(--ink)}
 .t01 summary,.switch-vision,.ranking summary,.copy,.proof summary,.proof a,.trace summary,.flow .flow-title,.flow-title b,.transfer h3{color:#164f96}
 .disclosure{grid-column:2/-1;margin:0;width:100%;scroll-margin-top:12px;order:4}

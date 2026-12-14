@@ -5,7 +5,11 @@ const {catalogs,rules}=rankRules;
 
 function validScore(s:Score,a:ActionPlan) {
   const cat=catalogs[s.catalog_id as keyof typeof catalogs];
-  if (!cat || cat.missing_fact!==s.missing_fact || !s.fallback_safe) return false;
+  // The raw multiset can be shuffled. Only its projection and signed rows have canonical order.
+  if (!cat || cat.missing_fact!==s.missing_fact || !s.fallback_safe ||
+      !Array.isArray(s.normalized_from_order)) return false;
+  const units=new Set(s.normalized_from_order);
+  if (units.size!==a.lines.length || !a.lines.every(x=>units.has(x.action))) return false;
   const requirements=rules.requirements[cat.missing_fact];
   const branches=[...cat.INFORMATIVE,...cat.DEGRADED_FALLBACK];
   if (!same(s.difficulty_features,requirements) ||
@@ -43,6 +47,7 @@ export function matchesRanking(a:ActionPlan,t:T02View) {
       rank.scores.length!==t.candidates.length || !/^sha256:[a-f0-9]{64}$/.test(rank.candidate_hash)) return false;
   const ids=rank.scores.map(s=>s.question_id);
   if (ids.includes("q_date") || new Set(ids).size!==ids.length || !rank.scores.every(s=>validScore(s,a) &&
+        same(s.normalized_from_order,rank.scores[0].normalized_from_order) &&
       t.candidates.some(q=>q.question_id===s.question_id && q.catalog_id===s.catalog_id &&
         q.missing_fact===s.missing_fact && same(q.evidence_refs,s.evidence_refs)))) return false;
   const order=rank.scores.filter(s=>s.reason==="QUALIFIED").sort((x,y)=>

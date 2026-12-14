@@ -12,7 +12,7 @@ export type View = {sheets?:FieldSheet[]|null;trace:StageEvent[]; snapshot: Revi
 
 function matchesGate(s:ReviewInput,h:Handoff,a:ActionPlan,r:T02View,t:TextExtraction) {
   const g=r?.gate, proof=g?.proof, same=(x:unknown,y:unknown)=>JSON.stringify(x)===JSON.stringify(y);
-  if (!g || (r.mode==="live_model"?r.fixture_calls!==0:r.mode!=="offline_replay" || r.network_calls!==0) || r.sent!==0 || r.replies!==0 ||
+  if (!g || r.prompt_version!=="t02-1.1" || (r.mode==="live_model"?r.fixture_calls!==0:r.mode!=="offline_replay" || r.network_calls!==0) || r.sent!==0 || r.replies!==0 ||
       r.catalog_hash!==t02Rules.digest || g.input_fingerprint!==s.input_fingerprint ||
       g.source_tag!==s.source_tag || g.cutoff_utc!==s.cutoff_utc || g.note_id!==s.note_id ||
       g.asked_count!==s.asked_count || g.remaining!==1-s.asked_count || !same(g.declared,s.responder_context)) return false;
@@ -35,14 +35,20 @@ function matchesGate(s:ReviewInput,h:Handoff,a:ActionPlan,r:T02View,t:TextExtrac
   if (r.fixture_calls===undefined||r.network_calls===undefined||r.fixture_calls+Math.min(1,r.network_calls)!==1 || !r.output_hash || !!draft!==!!candidate ||
       (draft && (!candidate || draft.question_id!==candidate.question_id || draft.zh!==candidate.zh || draft.en!==candidate.en ||
       !same(draft.input_hints_zh,candidate.input_hints_zh) || !same(draft.input_hints_en,candidate.input_hints_en)))) return false;
-  const required=t.observations.filter(o=>o.kind==="REPORTED_ABSENCE" || o.kind==="WORKS_CLUE" ||
-    (o.kind==="POSITION_CLUE" && o.refs.some(x=>x.quote.includes("往东")))).map(o=>o.id);
-  return r.candidates.every(q=>q.evidence_refs.length===required.length &&
-    required.every(id=>q.evidence_refs.includes(id) && a.support_refs.includes(id)) &&
-    same(q.input_hints_zh,t02Rules.zh) && same(q.input_hints_en,t02Rules.en) &&
-    t02Rules.forms.some(f=>f.sector===g.sector && f.catalog===q.catalog_id && f.missing_fact===q.missing_fact &&
-      f.zh===q.zh && f.en===q.en && same([...f.INFORMATIVE].sort(),[...q.informative_branches].sort()) &&
-      same([...f.DEGRADED_FALLBACK].sort(),[...q.fallback_branches].sort())));
+  const direction=t.observations.filter(o=>o.kind==="POSITION_CLUE" && o.refs.some(x=>x.quote.includes("往东")));
+  return r.candidates.every(q=>{
+    const works=q.missing_fact==="works_scope", origin=q.missing_fact==="crossing_coverage";
+    const required=t.observations.filter(o=>o.kind===(works?"WORKS_CLUE":"REPORTED_ABSENCE"));
+    if (!required.length || (origin && (east || s.object_refs.length)) ||
+        !t.unknowns.includes(works?"construction_status":origin?"site_visibility":"nearby_identity")) return false;
+    const ids=[...required,...direction].map(o=>o.id);
+    return q.evidence_refs.length===ids.length && ids.every(id=>q.evidence_refs.includes(id) && a.support_refs.includes(id)) &&
+      t02Rules.forms.some(f=>f.sector===g.sector && f.catalog===q.catalog_id && f.missing_fact===q.missing_fact &&
+        f.question_id===q.question_id && f.question_id!=="q_works" && f.requirement===q.responder_requirement &&
+        same(q.input_hints_zh,f.input_hints_zh) && same(q.input_hints_en,f.input_hints_en) &&
+        f.pair[0]===q.zh && f.pair[1]===q.en && same([...f.INFORMATIVE].sort(),[...q.informative_branches].sort()) &&
+        same([...f.DEGRADED_FALLBACK].sort(),[...q.fallback_branches].sort()));
+  });
 }
 
 function matchesPlan(s:ReviewInput,h:Handoff,p:Proof,v:VisualReport,t:TextExtraction,a:ActionPlan) {
@@ -145,7 +151,8 @@ export async function read(entry: Entry, signal?: AbortSignal, update?:(rows:Sta
         seg.segment_id === ref.segment_id && (ref.quote.trim() ? seg.text.includes(ref.quote) :
           o.kind === "NOTE_STATUS_EVENT" && !seg.text && !ref.quote && ["closed","reopened"].includes(seg.event))))) ||
       !matchesChain(s,h,t,b.proof) || !matchesImage(s,h,b.vision) || !matchesPlan(s,h,b.proof,b.vision,t,b.plan) ||
-      !matchesGate(s,h,b.plan,b.t02,t) || !matchesRanking(b.plan,b.t02) || !a.cache_key || a.cache_key !== b.cache_key ||
+      !matchesGate(s,h,b.plan,b.t02,t) || !matchesRanking(b.plan,b.t02) ||
+      await digest(b.t02.candidates)!==b.plan.ranking?.candidate_hash || !a.cache_key || a.cache_key !== b.cache_key ||
       s.input_fingerprint !== b.input_fingerprint || s.source_tag !== entry.source_tag ||
       b.source_tag!==s.source_tag||b.mode!==b.t02.mode||(!b.proof.manual&&b.mode!==b.vision.mode)||
       (b.mode==="live_model" ? b.sheets?.length!==2||b.sheets.some((z,i)=>

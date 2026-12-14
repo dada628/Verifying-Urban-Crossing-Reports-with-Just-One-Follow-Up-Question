@@ -3,7 +3,48 @@ import type {Score} from "../src/types/contracts";
 
 import {useState} from "react";
 const features:Record<string,string>={date:"日期",identify_same_crossing:"辨认设施",bound_search:"查找范围",
-  distinguish_temporary_route:"分辨临时通道"};
+  distinguish_temporary_route:"分辨临时通道",observe_works_boundary:"辨认施工边界",clear_origin_view:"看清原位"};
+const labels:Record<string,string>={nearby_identity_location:"同一设施定位",crossing_coverage:"原位覆盖",
+  works_scope:"施工范围",works_location:"施工定位",observation_date:"仅问日期"};
+
+function Comparison({view}:{view:View}) {
+  const rank=view.plan.ranking!;
+  const rows=rank.order.map(id=>rank.scores.find(s=>s.question_id===id)!);
+  const [focus,select]=useState(rank.winner);
+  const score=rows.find(s=>s.question_id===focus)??rows[0];
+  const q=view.t02.candidates.find(c=>c.question_id===score.question_id)!;
+  const first=rows[0], second=rows[1];
+  const tie=first.min_informative_gain!==second.min_informative_gain?"最低收益更高":
+    first.difficulty!==second.difficulty?"同等收益下，可答难度更低":"收益与难度均相同，按问句编号字典序优先";
+  return <section className="comparison" aria-label="生产候选对照">
+    <h2>只选一句 <small>内部比较 · 未发送</small></h2>
+    <p>当前保留 {rank.total_cost} 项任务。下表仅展示收到可解答复后的变化。</p>
+    <table aria-label="排序依据">
+      <thead><tr><th>候选</th><th>可暂缓</th><th>最低收益</th><th>难度</th><th>结果</th></tr></thead>
+      <tbody>{rows.map(s=>{
+        const solved=s.branch_matrix.filter(b=>b.tier==="INFORMATIVE");
+        const saved=rank.full_actions.filter(k=>solved.every(b=>!b.remaining_actions.includes(k)));
+        return <tr key={s.question_id} data-candidate={s.question_id} data-winner={rank.winner===s.question_id}>
+          <th><button aria-pressed={s.question_id===score.question_id} onClick={()=>select(s.question_id)}>
+            {labels[s.missing_fact]}</button></th><td>{saved.join(" · ")}</td>
+          <td>{s.min_informative_gain}</td><td>{s.difficulty}</td>
+          <td>{rank.winner===s.question_id?"入选":"未选"}</td></tr>;
+      })}</tbody>
+    </table>
+    <p><b>{labels[first.missing_fact]}</b>入选。与次选相比，{tie}。</p>
+    <div className="comparison-detail" aria-live="polite">
+      <small>点击候选名称切换试算 · 草稿保持不变</small>
+      <p>{q.zh}</p>
+      <details><summary>查看中英文问句与填答提示</summary>
+        {q.input_hints_zh.map(h=><p key={h}>{h}</p>)}
+        <p lang="en">{q.en}</p>
+        {q.input_hints_en.map(h=><p lang="en" key={h}>{h}</p>)}
+      </details>
+      <Matrix key={q.question_id} s={score} view={view} control={false}/>
+    </div>
+    <small>受限答复均保留全部动作，收益为 0。规则 {rank.rule_version}</small>
+  </section>;
+}
 
 function Matrix({s,view,control}:{s:Score;view:View;control:boolean}) {
   const rank=view.plan.ranking!;
@@ -11,7 +52,7 @@ function Matrix({s,view,control}:{s:Score;view:View;control:boolean}) {
   const selected=!control && rank.winner===s.question_id;
   return <div className="rank-matrix" data-id={s.question_id}>
     <div className="rank-header">
-      <strong>{control?"Q2 · 仅问日期":s.missing_fact==="works_location"?"施工定位":"Q1 · 同一设施定位"}</strong>
+      <strong>{control?"Q2 · 仅问日期":rank.scores.length===1 && s.missing_fact==="nearby_identity_location"?"Q1 · 同一设施定位":labels[s.missing_fact]}</strong>
       <span>{selected?"唯一入选":s.reason==="NO_INFORMATIVE_GAIN"?"零收益淘汰":"未入选"}</span>
     </div>
     <p>{control?"隔离诊断 · 不进入对外草稿":"生产候选"}　最低收益 <b>{s.min_informative_gain}</b> · 难度 {s.difficulty}</p>
@@ -36,6 +77,7 @@ function Matrix({s,view,control}:{s:Score;view:View;control:boolean}) {
 
 export function RankPanel({view}:{view:View}) {
   const r=view.plan.ranking!;
+  if (r.order.length>1) return <Comparison view={view}/>;
   return <details className="ranking" data-result={r.reason}>
     <summary>单句收益复算 <span>{r.winner?"入选 1 条":r.gate==="ELIGIBLE"?"无合格候选":"前置拦截"}</span></summary>
     <p>当前待核 <strong>{r.total_cost} 单元</strong> · {r.full_actions.join(" / ")}，尚未撤销动作。</p>

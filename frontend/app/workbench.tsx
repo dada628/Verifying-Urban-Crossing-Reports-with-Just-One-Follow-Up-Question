@@ -23,7 +23,7 @@ const causes: Record<string,string> = {
   RESPONDER_UNVERIFIED: "报料人的现场观察范围未核实，暂不追问。",
   HIGH_OBSTRUCTION_RISK: "现场存在遮挡风险，保留全部核验动作。",
   DIRECT_ACTION_IDENTIFIED: "已有明确的现场核查地点，可交由人工复核。",
-  QUESTION_WORTH_ASKING: "观察资格通过，已拟好一条位置补问，等待人工确认。",
+  QUESTION_WORTH_ASKING: "观察资格通过，已拟好一条补问，等待人工确认。",
 };
 const icons = {
   queue:"M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3",
@@ -206,6 +206,7 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
       <div className="case-meta"><b>#{entry.case_id}</b><span>{entry.source_tag}</span></div>
       <h1>{entry.title}</h1>{b&&<div className="revealed-target">{h.target}</div>}
       <div className="cut"><Icon name="clock"/>截点 {b?"B":entry.checkpoint}<Time utc={s.cutoff_utc}/></div>
+      {opened&&!b&&!status&&view.t02.candidates.length>1&&<RankPanel view={view}/>}
       <div className="location">
         <h2><Icon name="pin"/>{s.source_tag==="DOMAIN_EXTENSION_DEMO"?"模拟坐标":"报错坐标"}<small>{lat}, {lon}</small></h2>
         <CoordinateMap key={String(!!b)} pin={s.coordinates} scope={s.input_fingerprint}
@@ -219,7 +220,7 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
       <VisualEvidence entry={entry} view={view} toggle={toggle} photo={desk.photo} selected={desk.selected}/>
       {!b&&<TextEvidence key={view.cache_key} view={view}/>}
       {!b&&!status&&<Qualification view={view} toggle={toggle}/>}
-      {opened&&!b&&!status&&<RankPanel view={view}/>}
+      {opened&&!b&&!status&&view.t02.candidates.length<=1&&<RankPanel view={view}/>}
     </article>
     <aside id="task-desk" tabIndex={-1} data-state={phase}>
       <div className="state"><div><b>{phase}</b><strong>{title}</strong><small>{price} 项待核</small></div>
@@ -264,7 +265,7 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
           {view.vision.image_sha256 && <code>{view.vision.image_sha256}</code>}
         </details>}
       </div>}
-    {h.question && <Workflow language={{en,setEn}} view={view} route={routeId(entry)} onFlow={desk.setFlow}/>}
+    {h.question?.question_id==="q_location" && <Workflow language={{en,setEn}} view={view} route={routeId(entry)} onFlow={desk.setFlow}/>}
       {opened&&!b&&!status&&view.sheets&&<details className="trace" data-sheets>
         <summary>本次核验交接 · 中文 / English</summary>
         {view.sheets.map(z=><section key={z.language} lang={z.language}>
@@ -279,6 +280,9 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
     {dual&&<Disclosure view={view} update={desk.setSeal}/>}
   </div>;
 }
+
+const competition:Entry={case_id:"CN-25",checkpoint:"T0",title:"三类补问如何取舍",
+  mode:"offline_replay",source_tag:"SYNTHETIC_DRILL"};
 
 export default function Workbench({entries,initial,issue}:{entries:Entry[];initial:View|null;issue:string}) {
   const [entry,setEntry]=useState<Entry|undefined>(entries[0]);
@@ -308,8 +312,9 @@ export default function Workbench({entries,initial,issue}:{entries:Entry[];initi
     <main>
       <nav aria-label="案例列表">
         <h2><Icon name="queue"/>核验案例<small>{entries.length} 例</small></h2>
-        <select aria-label="切换案例" value={entry?.case_id??""} onChange={e=>select(entries.find(x=>x.case_id===e.target.value)!)}>
+        <select aria-label="切换案例" value={entry?.case_id??""} onChange={e=>select([...entries,competition].find(x=>x.case_id===e.target.value)!)}>
           {entries.map(x=><option key={x.case_id} value={x.case_id}>#{x.case_id}　{x.title}</option>)}
+          <option value={competition.case_id}>合成演练 · {competition.title}</option>
         </select>
         {["OSM_BENCHMARK","DOMAIN_EXTENSION_DEMO"].map(tag=>
           <div className="group" key={tag}><h3>{tag==="OSM_BENCHMARK"?"国际公开基准":"中文迁移演示"}</h3>
@@ -317,6 +322,11 @@ export default function Workbench({entries,initial,issue}:{entries:Entry[];initi
             <button key={x.case_id} data-id={x.case_id} aria-current={x.case_id===entry?.case_id?"true":undefined} onClick={()=>select(x)}>
               <span>#{x.case_id} <em>{tag==="OSM_BENCHMARK"?"OSM":"演示"}</em></span><strong>{x.title}</strong><Icon name="arrow"/>
             </button>)}</div>)}
+        <div className="group"><h3>独立演练 · 不计入评测</h3>
+          <button data-id={competition.case_id} aria-current={entry?.case_id===competition.case_id?"true":undefined}
+            onClick={()=>select(competition)}><span>#{competition.case_id} <em>合成</em></span>
+            <strong>{competition.title}</strong><Icon name="arrow"/></button>
+        </div>
       </nav>
       {entry && view ? <Detail key={routeId(entry)} entry={entry} view={view} toggle={()=>{
         const original=entries.find(x=>x.case_id===entry.case_id)!;
