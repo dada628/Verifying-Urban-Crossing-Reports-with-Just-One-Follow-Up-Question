@@ -1,0 +1,6 @@
+Firefox 132.0
+PASS A.4 2 -> 19 y 82.9
+PASS A1bc 8 -> 19 y 412.9
+PASS A1a 8 -> 19 y 151.9
+PASS A2 10 -> 20 y 82.9
+PASS A3 10 -> 21 y 82.9
