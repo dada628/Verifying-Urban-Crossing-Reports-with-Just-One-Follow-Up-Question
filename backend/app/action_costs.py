@@ -40,9 +40,17 @@ def spatial_action(metres: float) -> Action | None:
     return "LN" if metres <= NEARBY_M else None
 
 
-def cost(actions):
-    """Union for repeated evidence. The public decision schema rejects duplicate action IDs."""
-    unique = set(actions)
-    if not unique <= UNITS.keys():
+def canonicalize_actions(actions) -> list[Action]:
+    """Project a multiset onto the order pinned by action_costs.json."""
+    if isinstance(actions, (str, bytes)):
         raise ValueError("UNKNOWN_ACTION")
-    return sum(UNITS[k]["cost"] for k in unique)
+    unique = set()
+    for item in actions:
+        if not isinstance(item, str) or item not in UNITS:
+            raise ValueError("UNKNOWN_ACTION")
+        unique.add(item)
+    return [item for item in FULL_ACTIONS if item in unique]
+
+
+def cost(actions):
+    return sum(UNITS[k]["cost"] for k in canonicalize_actions(actions))

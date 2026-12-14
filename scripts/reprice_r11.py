@@ -29,8 +29,10 @@ def compute(candidates, full, evidence, blocked=None, matrix_version=None):
         labels = json.loads(raw)
         require(labels["version"]==matrix_version, "MATRIX_VERSION")
     prices, catalogs, cfg = read_rules()
+    full = list(full)
     require(set(full)<=prices.keys(),"UNKNOWN_ACTION")
-    work = list(dict.fromkeys(full))
+    require(not candidates or set(full)==prices.keys(), "MATRIX_MISMATCH")
+    work = [k for k in prices if k in full]
     total = sum(prices[k] for k in work)
     ids = [q["question_id"] for q in candidates]
     require(len(set(ids))==len(ids),"DUPLICATE_ID")
@@ -66,7 +68,7 @@ def compute(candidates, full, evidence, blocked=None, matrix_version=None):
                                   full_actions=work, total_cost=total)
         minimum = total-max(x["remaining_cost"] for x in matrix if x["branch_id"] in info)
         features = cfg["requirements"][fact]
-        results.append(dict(question_id=q["question_id"],missing_fact=fact,catalog_id=q["catalog_id"],
+        results.append(dict(normalized_from_order=list(full), question_id=q["question_id"],missing_fact=fact,catalog_id=q["catalog_id"],
                             evidence_refs=q["evidence_refs"],difficulty_features=features,
                             difficulty=sum(cfg["difficulty"][x] for x in features),
                             min_informative_gain=minimum,fallback_safe=True,branch_matrix=matrix,

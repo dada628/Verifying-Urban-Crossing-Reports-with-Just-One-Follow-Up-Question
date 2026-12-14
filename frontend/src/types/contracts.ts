@@ -621,6 +621,7 @@ export interface Score {
   catalog_id: string;
   missing_fact: string;
   evidence_refs: Array<string>;
+  normalized_from_order: Array<"L0" | "LN" | "T" | "R">;
   difficulty_features: Array<string>;
   difficulty: number;
   branch_matrix: Array<MatrixRow>;

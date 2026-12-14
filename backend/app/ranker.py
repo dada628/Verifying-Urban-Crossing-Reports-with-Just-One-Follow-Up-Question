@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from .matrix import MATRIX, read_matrix
 
-from .action_costs import DIGEST, FULL_ACTIONS, cost, load_rules
+from .action_costs import Action, canonicalize_actions, DIGEST, FULL_ACTIONS, cost, load_rules
 from .schemas import QuestionCandidate, sha256_json
 from .schemas.common import Contract, Fingerprint, Id, Ids, SnapshotKey, State
 from .schemas.decision import Actions, CATALOGS, MatrixRow
@@ -42,6 +42,7 @@ class Score(Contract):
     catalog_id: Id
     missing_fact: Id
     evidence_refs: Ids
+    normalized_from_order: list[Action]
     difficulty_features: Ids
     difficulty: int
     branch_matrix: list[MatrixRow]
@@ -97,7 +98,10 @@ def score(q, registry, policy, full, blocker=None):
     """Lower-level arithmetic shared by authorized selection and isolated diagnostics."""
     spec = check_coverage(q, registry)
     q = QuestionCandidate.model_validate(q)
-    full = list(dict.fromkeys(full))
+    original = list(full)
+    full = canonicalize_actions(original)
+    if tuple(full) != FULL_ACTIONS:
+        raise ValueError("MATRIX_MISMATCH: incomplete action set")
     total = cost(full)
     rows, gains = [], []
     for tier in ("INFORMATIVE", "DEGRADED_FALLBACK"):
@@ -122,7 +126,7 @@ def score(q, registry, policy, full, blocker=None):
                                   remaining_cost=remaining, gain=total-remaining, handler=handler))
     minimum = min(gains)
     features = policy["requirements"][q.missing_fact]
-    return Score(question_id=q.question_id, catalog_id=q.catalog_id, missing_fact=q.missing_fact,
+    return Score(normalized_from_order=original, question_id=q.question_id, catalog_id=q.catalog_id, missing_fact=q.missing_fact,
                  evidence_refs=q.evidence_refs, difficulty_features=features,
                  difficulty=sum(policy["difficulty"][f] for f in features),
                  branch_matrix=rows, min_informative_gain=minimum, fallback_safe=True,
@@ -132,6 +136,8 @@ def score(q, registry, policy, full, blocker=None):
 def compare(candidates, full, allowed_refs, blocker=None):
     """Pure computation. The return value has no authority to change a workflow."""
     registry, policy = load_policy()
+    full = tuple(full)
+    canonicalize_actions(full)  # Reject unknown units even for an empty candidate pool.
     if len(candidates) > 3:
         raise ValueError("TOO_MANY_CANDIDATES")
     ids = [q.question_id for q in candidates]
