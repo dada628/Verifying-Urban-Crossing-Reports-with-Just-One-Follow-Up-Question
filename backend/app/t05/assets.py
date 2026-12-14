@@ -33,7 +33,9 @@ def drill(store):
 
 
 def approved_drill(store, review):
-    from ..t02.gate import observer_drill
+    from ..t02.gate import competition_drill, observer_drill
+    if review.note_id == "CN-25":
+        return competition_drill()
     return observer_drill(store) if review.note_id == 5598799 else drill(store)
 
 

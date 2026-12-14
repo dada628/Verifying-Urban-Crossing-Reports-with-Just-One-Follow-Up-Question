@@ -1,0 +1,24 @@
+{
+  "note_id": "CN-25",
+  "cutoff_utc": "2026-12-15T01:00:00Z",
+  "source_tag": "SYNTHETIC_DRILL",
+  "coordinates": {
+    "lat": 31.221,
+    "lon": 121.459
+  },
+  "object_refs": [],
+  "asked_count": 0,
+  "allowed_segments": [
+    {
+      "event": "opened",
+      "segment_id": "n1",
+      "visible_at_utc": "2026-12-15T01:00:00Z",
+      "text": "原点没看到斑马线。附近施工。"
+    }
+  ],
+  "attachment_refs": [],
+  "responder_context": {
+    "observation_capability": "verified_on_site"
+  },
+  "input_fingerprint": "sha256:41ff04d2b5f1f6582e63cfc5e337fe6a13572b77301f69cb42db299ec9e7e4e0"
+}

@@ -23,7 +23,7 @@ from backend.app.snapshot_builder import cache_key
 from backend.app.schemas import ReviewInput, SourceTag, Handoff, TextExtraction, canonical_json
 from backend.app.t05 import VisualReport
 from backend.app.t02 import T02Receipt, T02View
-from backend.app.t02.gate import observer_drill
+from backend.app.t02.gate import competition_drill, observer_drill
 from backend.app.validator import Proof, Rejected, check_run, manual_text
 from backend.app.routing import ActionPlan, check_plan
 from backend.app.t05.assets import drill, local_image
@@ -102,6 +102,7 @@ class HandoffView(Badge):
 
 
 IDS = {str(n): n for n in EXAMPLES}
+DRILLS = {"5587611-drill", "5598799-drill", "CN-25-drill"}
 
 
 @app.get("/api/cases")
@@ -113,10 +114,12 @@ def catalog() -> list[CatalogEntry]:
 
 
 def load(case_id):
-    if case_id not in IDS and case_id not in ("5587611-drill","5598799-drill"):
+    if case_id not in IDS and case_id not in DRILLS:
         raise HTTPException(404, "CASE_NOT_FOUND")
     try:
         store = Snapshots()
+        if case_id == "CN-25-drill":
+            return competition_drill(), "r25.synthetic"
         if case_id == "5598799-drill":
             return observer_drill(store), store.manifest["version"]
         if case_id == "5587611-drill":
@@ -170,7 +173,7 @@ def handoff(case_id: str, response: Response, request: Request = None) -> Handof
 
 @app.get("/api/cases/{case_id}/stream-assess")
 async def stream_assess(case_id: str, request: Request):
-    if case_id not in IDS and case_id not in ("5587611-drill", "5598799-drill"):
+    if case_id not in IDS and case_id not in DRILLS:
         raise HTTPException(404, "CASE_NOT_FOUND")
     if request.query_params:
         raise HTTPException(400, "FIXED_INITIAL_SCOPE")

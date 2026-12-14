@@ -50,8 +50,13 @@ def location_question(chinese):
         fallback_branches=["PARTIAL", "WEAK_NEGATIVE", "WRONG_OBJECT", "CONFLICT", "NO_REPLY"])
 
 
+COMPETITION = Example("原位未见与施工边界", "原报错点及其邻近过街位置",
+                      ("核对原位及邻近设施的位置与可见性", "查明施工边界，对照历史记录核实变化"),
+                      ("报料者的观察范围", "附近同一设施是否存在", "施工变化是否临时或持续"))
+
+
 def handoff_policy(n, status, visual, plan):
-    example = EXAMPLES[n]
+    example = COMPETITION if n == "CN-25" else EXAMPLES[n]
     actions, target = list(example.actions), example.target
     if plan.state == "ASK":
         actions = ["人工核对草稿中的对象与范围，确认后再联系报料人", *actions]

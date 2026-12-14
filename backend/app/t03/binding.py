@@ -62,6 +62,9 @@ def parent(db, review, request, run_id=None):
           and decision["branch_matrix"]==next(s for s in json.loads(rank)["scores"]
                                               if s["question_id"]==verified.ranking.winner)["branch_matrix"]
           and all(getattr(candidate,k)==v for k,v in draft.question.model_dump().items()),"PARENT_MISMATCH")
+    # The R13 reply grammar only understands a nearby location. Do not route an
+    # answer to a coverage or works question through the location parser.
+    check(candidate.missing_fact=="nearby_identity_location", "UNSUPPORTED_REPLY_FAMILY")
     return dict(run_id=uid,input_fingerprint=review.input_fingerprint,draft_fingerprint=draft.draft_fingerprint,
                 note_id=review.note_id,source_tag=review.source_tag.value,question=draft.question,
                 question_version=receipt.prompt_version,question_hash=sha256_json(draft.question),

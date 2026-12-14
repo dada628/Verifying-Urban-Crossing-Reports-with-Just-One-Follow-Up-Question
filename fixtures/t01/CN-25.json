@@ -1,0 +1,42 @@
+{
+  "text_fingerprint": "sha256:d5076934e3dff54daa66aba33c971e828a887807cf051a38c816a89a31bd795f",
+  "output": {
+    "note_id": "CN-25",
+    "cutoff_utc": "2026-12-15T01:00:00Z",
+    "scope": "CROSSING",
+    "observations": [
+      {
+        "id": "o1",
+        "kind": "REPORTED_ABSENCE",
+        "source_level": "REPORTER_CLAIM",
+        "summary": "报告者称原标注点位未见到过街点",
+        "refs": [
+          {
+            "segment_id": "n1",
+            "quote": "原点没看到斑马线"
+          }
+        ]
+      },
+      {
+        "id": "o2",
+        "kind": "WORKS_CLUE",
+        "source_level": "REPORTER_CLAIM",
+        "summary": "原文提及施工或可见性线索",
+        "refs": [
+          {
+            "segment_id": "n1",
+            "quote": "附近施工"
+          }
+        ]
+      }
+    ],
+    "obstruction_hint": false,
+    "unknowns": [
+      "nearby_identity",
+      "site_visibility",
+      "duration",
+      "construction_status",
+      "existence"
+    ]
+  }
+}

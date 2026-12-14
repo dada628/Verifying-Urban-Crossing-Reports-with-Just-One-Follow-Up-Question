@@ -12,11 +12,21 @@ from ..schemas.evidence import Coordinates, Responder
 ROOT = Path(__file__).resolve().parents[3]
 # Bind the entire authorized first slice, never just the case number or account.
 PINS = {
+    "sha256:41ff04d2b5f1f6582e63cfc5e337fe6a13572b77301f69cb42db299ec9e7e4e0":
+        ("site-competition", "5a0bb4c806f4c9eea9d45bbdbfdec5f075bff812cb62eb5667394cfe896fe0c6"),
     "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf":
         ("site-around", "10f10c505ce5e49ae5d478127e3f79f1ce1abc98e2151061a23fd3be2bb6eff8"),
     "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e":
         ("site-east", "654ae21a696eac8703a5ae0f966d9cabf69646fc531333f05b3b12996bc9aed1"),
 }
+
+
+def competition_drill():
+    """A separate synthetic first report. Never included in the seven-case catalog."""
+    raw = (ROOT / "fixtures/t02/competition.json").read_bytes()
+    if sha256(raw).hexdigest() != "f57709d691cc829805f64506bc66870d00a6032bd03e6c394a2947c4dc7a64ed":
+        raise ValueError("DRILL_SNAPSHOT_MISMATCH")
+    return ReviewInput.model_validate_json(raw)
 
 
 def observer_drill(store):
