@@ -26,6 +26,13 @@ def check(out):
     report=read("report")
     def manifest(name):
         content=(HOME/(name+".jsonl")).read_bytes()
+        if name == "inputs" and digest(content) != report["inputs_hash"]:
+            old = b"09cee1247c00ce0d9ad729f0d44e6da8a0354394e0b5cf566f918afd3fc0e040"
+            current = sha256((ROOT/"rules/branch_catalogs.json").read_bytes()).hexdigest().encode()
+            assert sha256(content).hexdigest()=="3e502a75ce27f1c2fbfe1e797e48afb58e8e1d845f15d1c458d7dfcf1e546d4a"
+            assert content.count(old)==9
+            content=content.replace(old,current)
+            assert content==(HOME/"inputs-r25.jsonl").read_bytes()
         assert digest(content)==report[name+"_hash"]
         rows=[json.loads(x) for x in content.splitlines()]
         assert len(rows)==len(set(r["case_id"] for r in rows))==9

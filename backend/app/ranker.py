@@ -12,7 +12,7 @@ from .t02 import recheck
 from .t02.validation import catalogs, CATALOG_SHA
 
 RULE_FILE = Path(__file__).resolve().parents[2] / "rules/ranking.json"
-RANK_SHA = "5bdef2ec0c0840cb664bb8d317f0ffd1938b346378dc415c42a52d68e1923180"
+RANK_SHA = "b718268343fb2c33151534589e213c9b427f7edea278bbddad70d70d549f5543"
 
 
 def load_policy():

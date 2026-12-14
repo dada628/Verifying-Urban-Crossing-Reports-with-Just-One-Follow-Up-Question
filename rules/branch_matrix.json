@@ -1,6 +1,6 @@
 {
   "version": "matrix-1.0",
-  "rule_version": "single-question-1.0",
+  "rule_version": "single-question-1.1",
   "branches": {
     "LOCATED": {
       "name": "同一设施已定位",
@@ -66,6 +66,26 @@
       "name": "无法核实",
       "condition": "缺少可复查的时间、地点或具体观察。",
       "strategy": "保留全部动作"
+    },
+    "WORKS_BOUNDARY_CLEAR": {
+      "name": "施工边界已查明",
+      "condition": "同一处路口、观察日期和施工边界明确，原位及邻近路径的受影响范围均可辨认。",
+      "strategy": "免去本次施工核验"
+    },
+    "NO_ACTIVE_WORKS": {
+      "name": "覆盖范围内无施工",
+      "condition": "注明日期，完整查看原位与邻近路径，确认无在施工程、围挡或临时改道。",
+      "strategy": "免去本次施工核验"
+    },
+    "ORIGIN_VERIFIED_PRESENT": {
+      "name": "原位可见同一设施",
+      "condition": "日期及路口侧明确，原点 5 米内视线清晰，已辨认同一处设施。",
+      "strategy": "免去本次原位核验"
+    },
+    "ORIGIN_CLEAR_ABSENT": {
+      "name": "原位完整覆盖未见",
+      "condition": "日期及路口侧明确，无遮挡查遍原点 5 米范围后未见，仅限当次原位观察。",
+      "strategy": "免去本次原位核验"
     }
   }
 }

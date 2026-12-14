@@ -25,7 +25,7 @@ def read_rules():
 def compute(candidates, full, evidence, blocked=None, matrix_version=None):
     if matrix_version is not None:
         raw = (ROOT/"rules/branch_matrix.json").read_bytes()
-        require(sha256(raw).hexdigest()=="8b7328b70165637477fffbc27cd49f974ad66a77e6f0bd095c2a54c7730aeee0", "MATRIX_DIGEST")
+        require(sha256(raw).hexdigest()=="a49e8d5e3bc3b84e05fc6a1c2495e8f6a3cbe993933ee5d33e577730946e9394", "MATRIX_DIGEST")
         labels = json.loads(raw)
         require(labels["version"]==matrix_version, "MATRIX_VERSION")
     prices, catalogs, cfg = read_rules()

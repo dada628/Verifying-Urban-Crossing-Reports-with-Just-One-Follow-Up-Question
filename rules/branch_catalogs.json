@@ -39,5 +39,33 @@
       "UNVERIFIABLE",
       "CONFLICT"
     ]
+  },
+  "cat_works_scope_1.0": {
+    "missing_fact": "works_scope",
+    "INFORMATIVE": [
+      "WORKS_BOUNDARY_CLEAR",
+      "NO_ACTIVE_WORKS"
+    ],
+    "DEGRADED_FALLBACK": [
+      "PARTIAL",
+      "WEAK_NEGATIVE",
+      "WRONG_OBJECT",
+      "CONFLICT",
+      "NO_REPLY"
+    ]
+  },
+  "cat_crossing_coverage_1.0": {
+    "missing_fact": "crossing_coverage",
+    "INFORMATIVE": [
+      "ORIGIN_VERIFIED_PRESENT",
+      "ORIGIN_CLEAR_ABSENT"
+    ],
+    "DEGRADED_FALLBACK": [
+      "PARTIAL",
+      "WEAK_NEGATIVE",
+      "WRONG_OBJECT",
+      "CONFLICT",
+      "NO_REPLY"
+    ]
   }
 }

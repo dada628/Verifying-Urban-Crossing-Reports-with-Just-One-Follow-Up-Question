@@ -14,7 +14,7 @@ from backend.app.disclosure.contracts import AssessmentView, AssessmentLockReque
 from backend.app.t03.contracts import ReplyView, Submission, LockRequest
 from backend.app.t05 import VisualReport
 from backend.app.t02 import T02View
-from backend.app.t02.validation import PAIRS, ZH, EN, catalogs, CATALOG_SHA
+from backend.app.t02.validation import PAIRS, form, catalogs, CATALOG_SHA
 from backend.app.validator import Proof
 from backend.app.routing import ActionPlan
 from backend.app.matrix import MATRIX
@@ -62,9 +62,9 @@ def render() -> str:
         lines.append("")
     lines.append("export const actionRules = " + FILE.read_text(encoding="utf8").strip() + " as const;")
     lines.append(f'export const configHash = "sha256:{DIGEST}";')
-    forms = [dict(sector=sector, catalog=key, zh=zh, en=en, **catalogs()[key])
-             for (sector, key), (zh, en) in PAIRS.items()]
-    policy = dict(forms=forms, zh=ZH, en=EN, digest="sha256:" + CATALOG_SHA)
+    forms = [dict(sector=sector, catalog=key, **form(sector,key), **catalogs()[key])
+             for sector, key in PAIRS]
+    policy = dict(forms=forms, digest="sha256:" + CATALOG_SHA)
     lines.append("export const t02Rules = " + json.dumps(policy, ensure_ascii=False, indent=2) + " as const;")
     registry, rules = load_policy()
     lines.append("export const matrixRules = " + json.dumps(MATRIX, ensure_ascii=False, indent=2) + " as const;")

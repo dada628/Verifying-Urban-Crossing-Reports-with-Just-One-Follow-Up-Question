@@ -1,24 +1,49 @@
 {
-  "version": "single-question-1.0",
+  "version": "single-question-1.1",
   "action_sha256": "72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
-  "catalog_sha256": "09cee1247c00ce0d9ad729f0d44e6da8a0354394e0b5cf566f918afd3fc0e040",
+  "catalog_sha256": "4da7f8ad32833a86a1e4418f80f22463cb2ebc77e3fe3c1a4f3e2bf51d33c61e",
   "difficulty": {
     "date": 1,
     "identify_same_crossing": 1,
     "bound_search": 1,
-    "distinguish_temporary_route": 1
+    "distinguish_temporary_route": 1,
+    "observe_works_boundary": 1,
+    "clear_origin_view": 1
   },
   "requirements": {
-    "observation_date": ["date"],
-    "nearby_identity_location": ["date", "identify_same_crossing", "bound_search"],
-    "works_location": ["date", "identify_same_crossing", "bound_search", "distinguish_temporary_route"]
+    "observation_date": [
+      "date"
+    ],
+    "nearby_identity_location": [
+      "date",
+      "identify_same_crossing",
+      "bound_search"
+    ],
+    "works_location": [
+      "date",
+      "identify_same_crossing",
+      "bound_search",
+      "distinguish_temporary_route"
+    ],
+    "works_scope": [
+      "date",
+      "observe_works_boundary"
+    ],
+    "crossing_coverage": [
+      "date",
+      "clear_origin_view"
+    ]
   },
   "discharge": {
     "LOCATED": "LN",
     "BOUNDED_NEGATIVE": "LN",
     "DATE_ONLY": null,
     "SAME_CROSSING_RELOCATED": "LN",
-    "ORIGINAL_CROSSING_CONFIRMED": "L0"
+    "ORIGINAL_CROSSING_CONFIRMED": "L0",
+    "WORKS_BOUNDARY_CLEAR": "T",
+    "NO_ACTIVE_WORKS": "T",
+    "ORIGIN_VERIFIED_PRESENT": "L0",
+    "ORIGIN_CLEAR_ABSENT": "L0"
   },
   "handlers": {
     "PARTIAL": "retain_all",

@@ -748,7 +748,7 @@ export interface Submission {
 export interface T02View {
   gate: Qualification;
   mode: "offline_replay" | "live_model";
-  prompt_version?: "t02-1.0";
+  prompt_version?: "t02-1.1";
   catalog_hash?: string;
   prompt_hash?: string | null;
   output_hash?: string | null;
@@ -926,9 +926,111 @@ export const t02Rules = {
   "forms": [
     {
       "sector": "around",
+      "catalog": "cat_works_scope_1.0",
+      "question_id": "q_works_scope",
+      "pair": [
+        "施工围挡或临时通道影响了标注点及周围 30 米内的哪些路段？",
+        "Which stretches at the pin and within 30 m of it were affected by barriers or temporary paths?"
+      ],
+      "input_hints_zh": [
+        "有施工时，写明观察日期、围挡或临时通道的边界及受影响路段。",
+        "未见施工时，注明日期及实际查过的范围。看不清的部分标为未知。"
+      ],
+      "input_hints_en": [
+        "For works, give the date, limits of barriers or temporary paths and affected stretches.",
+        "If no works were visible, give the date and area actually checked. Mark unseen parts as unknown."
+      ],
+      "requirement": "首报时到场并能观察标注点及周围 30 米内施工边界",
+      "missing_fact": "works_scope",
+      "INFORMATIVE": [
+        "WORKS_BOUNDARY_CLEAR",
+        "NO_ACTIVE_WORKS"
+      ],
+      "DEGRADED_FALLBACK": [
+        "PARTIAL",
+        "WEAK_NEGATIVE",
+        "WRONG_OBJECT",
+        "CONFLICT",
+        "NO_REPLY"
+      ]
+    },
+    {
+      "sector": "east",
+      "catalog": "cat_works_scope_1.0",
+      "question_id": "q_works_scope",
+      "pair": [
+        "施工围挡或临时通道影响了标注点及以东 30 米内的哪些路段？",
+        "Which stretches at the pin and up to 30 m east were affected by barriers or temporary paths?"
+      ],
+      "input_hints_zh": [
+        "有施工时，写明观察日期、围挡或临时通道的边界及受影响路段。",
+        "未见施工时，注明日期及实际查过的范围。看不清的部分标为未知。"
+      ],
+      "input_hints_en": [
+        "For works, give the date, limits of barriers or temporary paths and affected stretches.",
+        "If no works were visible, give the date and area actually checked. Mark unseen parts as unknown."
+      ],
+      "requirement": "首报时到场并能观察标注点及以东 30 米内施工边界",
+      "missing_fact": "works_scope",
+      "INFORMATIVE": [
+        "WORKS_BOUNDARY_CLEAR",
+        "NO_ACTIVE_WORKS"
+      ],
+      "DEGRADED_FALLBACK": [
+        "PARTIAL",
+        "WEAK_NEGATIVE",
+        "WRONG_OBJECT",
+        "CONFLICT",
+        "NO_REPLY"
+      ]
+    },
+    {
+      "sector": "around",
+      "catalog": "cat_crossing_coverage_1.0",
+      "question_id": "q_crossing_coverage",
+      "pair": [
+        "在标注点所在路口一侧，原点 5 米范围内的过街设施核查结果是什么？",
+        "What did you find when checking for a crossing within 5 m of the pin on its side of the junction?"
+      ],
+      "input_hints_zh": [
+        "看到设施时，注明日期、路口侧和原点 5 米内的可见位置。",
+        "未见时，注明日期、路口侧、实际查过的范围和遮挡。局部可见时仅写可见部分。"
+      ],
+      "input_hints_en": [
+        "If seen, give the date, junction side and visible location within 5 m of the pin.",
+        "If unseen, give the date, junction side, area checked and obstructions. Describe only what was visible."
+      ],
+      "requirement": "首报时到场并能查看标注点所在路口侧原点 5 米范围",
+      "missing_fact": "crossing_coverage",
+      "INFORMATIVE": [
+        "ORIGIN_VERIFIED_PRESENT",
+        "ORIGIN_CLEAR_ABSENT"
+      ],
+      "DEGRADED_FALLBACK": [
+        "PARTIAL",
+        "WEAK_NEGATIVE",
+        "WRONG_OBJECT",
+        "CONFLICT",
+        "NO_REPLY"
+      ]
+    },
+    {
+      "sector": "around",
       "catalog": "cat_nearby_location_1.0",
-      "zh": "你对标注点附近同一处过街点的定位核查结果是什么？",
-      "en": "What did your location check find for the same crossing near this map pin?",
+      "question_id": "q_location",
+      "pair": [
+        "你对标注点附近同一处过街点的定位核查结果是什么？",
+        "What did your location check find for the same crossing near this map pin?"
+      ],
+      "input_hints_zh": [
+        "在距标注点超过 5 米至 30 米的指定范围内找到同一处过街点时，标出坐标或写明路口哪一侧与附近地标，并注明观察日期。",
+        "未找到时，注明观察日期、已查路侧或路段及有无遮挡。只写实际看过的范围，标明未看清区域。"
+      ],
+      "input_hints_en": [
+        "If found in the indicated area over 5 m and up to 30 m from the pin, give coordinates or the junction side and nearby landmark, with the observation date.",
+        "If not found, give the observation date, side or stretch checked and any obstructions. Describe only the area you saw and mark any areas you could not see."
+      ],
+      "requirement": "首报时到场并能辨认标注点周围 30 米内同一过街设施",
       "missing_fact": "nearby_identity_location",
       "INFORMATIVE": [
         "LOCATED",
@@ -945,8 +1047,20 @@ export const t02Rules = {
     {
       "sector": "east",
       "catalog": "cat_nearby_location_1.0",
-      "zh": "标注点以东 30 米内同一处过街设施的核查结果是什么？",
-      "en": "What did your check find for the same crossing within 30 m east of the pin?",
+      "question_id": "q_location",
+      "pair": [
+        "标注点以东 30 米内同一处过街设施的核查结果是什么？",
+        "What did your check find for the same crossing within 30 m east of the pin?"
+      ],
+      "input_hints_zh": [
+        "在距标注点超过 5 米至 30 米的指定范围内找到同一处过街点时，标出坐标或写明路口哪一侧与附近地标，并注明观察日期。",
+        "未找到时，注明观察日期、已查路侧或路段及有无遮挡。只写实际看过的范围，标明未看清区域。"
+      ],
+      "input_hints_en": [
+        "If found in the indicated area over 5 m and up to 30 m from the pin, give coordinates or the junction side and nearby landmark, with the observation date.",
+        "If not found, give the observation date, side or stretch checked and any obstructions. Describe only the area you saw and mark any areas you could not see."
+      ],
+      "requirement": "首报时到场并能辨认标注点以东 30 米内同一过街设施",
       "missing_fact": "nearby_identity_location",
       "INFORMATIVE": [
         "LOCATED",
@@ -963,8 +1077,20 @@ export const t02Rules = {
     {
       "sector": "around",
       "catalog": "cat_works_location_1.0",
-      "zh": "施工期间标注点附近同一处过街点的位置核查结果是什么？",
-      "en": "What did your location check find for the same crossing near the pin during construction?",
+      "question_id": "q_works",
+      "pair": [
+        "施工期间标注点附近同一处过街点的位置核查结果是什么？",
+        "What did your location check find for the same crossing near the pin during construction?"
+      ],
+      "input_hints_zh": [
+        "在距标注点超过 5 米至 30 米的指定范围内找到同一处过街点时，标出坐标或写明路口哪一侧与附近地标，并注明观察日期。",
+        "未找到时，注明观察日期、已查路侧或路段及有无遮挡。只写实际看过的范围，标明未看清区域。"
+      ],
+      "input_hints_en": [
+        "If found in the indicated area over 5 m and up to 30 m from the pin, give coordinates or the junction side and nearby landmark, with the observation date.",
+        "If not found, give the observation date, side or stretch checked and any obstructions. Describe only the area you saw and mark any areas you could not see."
+      ],
+      "requirement": "首报时到场并能辨认标注点周围 30 米内同一过街设施",
       "missing_fact": "works_location",
       "INFORMATIVE": [
         "SAME_CROSSING_RELOCATED",
@@ -981,8 +1107,20 @@ export const t02Rules = {
     {
       "sector": "east",
       "catalog": "cat_works_location_1.0",
-      "zh": "施工期间标注点以东 30 米内同一处过街点的位置核查结果是什么？",
-      "en": "What did your location check find for the same crossing within 30 m east of the pin during construction?",
+      "question_id": "q_works",
+      "pair": [
+        "施工期间标注点以东 30 米内同一处过街点的位置核查结果是什么？",
+        "What did your location check find for the same crossing within 30 m east of the pin during construction?"
+      ],
+      "input_hints_zh": [
+        "在距标注点超过 5 米至 30 米的指定范围内找到同一处过街点时，标出坐标或写明路口哪一侧与附近地标，并注明观察日期。",
+        "未找到时，注明观察日期、已查路侧或路段及有无遮挡。只写实际看过的范围，标明未看清区域。"
+      ],
+      "input_hints_en": [
+        "If found in the indicated area over 5 m and up to 30 m from the pin, give coordinates or the junction side and nearby landmark, with the observation date.",
+        "If not found, give the observation date, side or stretch checked and any obstructions. Describe only the area you saw and mark any areas you could not see."
+      ],
+      "requirement": "首报时到场并能辨认标注点以东 30 米内同一过街设施",
       "missing_fact": "works_location",
       "INFORMATIVE": [
         "SAME_CROSSING_RELOCATED",
@@ -997,19 +1135,11 @@ export const t02Rules = {
       ]
     }
   ],
-  "zh": [
-    "找到同一处过街点时，标出坐标或写明路口哪一侧与附近地标，并注明观察日期。",
-    "未找到时，注明观察日期、已查路侧或路段及有无遮挡。只写实际看过的范围，标明未看清区域。"
-  ],
-  "en": [
-    "If found, give coordinates or the junction side and nearby landmark, with the observation date.",
-    "If not found, give the observation date, side or stretch checked and any obstructions. Describe only the area you saw and mark any areas you could not see."
-  ],
-  "digest": "sha256:09cee1247c00ce0d9ad729f0d44e6da8a0354394e0b5cf566f918afd3fc0e040"
+  "digest": "sha256:4da7f8ad32833a86a1e4418f80f22463cb2ebc77e3fe3c1a4f3e2bf51d33c61e"
 } as const;
 export const matrixRules = {
   "version": "matrix-1.0",
-  "rule_version": "single-question-1.0",
+  "rule_version": "single-question-1.1",
   "branches": {
     "LOCATED": {
       "name": "同一设施已定位",
@@ -1075,6 +1205,26 @@ export const matrixRules = {
       "name": "无法核实",
       "condition": "缺少可复查的时间、地点或具体观察。",
       "strategy": "保留全部动作"
+    },
+    "WORKS_BOUNDARY_CLEAR": {
+      "name": "施工边界已查明",
+      "condition": "同一处路口、观察日期和施工边界明确，原位及邻近路径的受影响范围均可辨认。",
+      "strategy": "免去本次施工核验"
+    },
+    "NO_ACTIVE_WORKS": {
+      "name": "覆盖范围内无施工",
+      "condition": "注明日期，完整查看原位与邻近路径，确认无在施工程、围挡或临时改道。",
+      "strategy": "免去本次施工核验"
+    },
+    "ORIGIN_VERIFIED_PRESENT": {
+      "name": "原位可见同一设施",
+      "condition": "日期及路口侧明确，原点 5 米内视线清晰，已辨认同一处设施。",
+      "strategy": "免去本次原位核验"
+    },
+    "ORIGIN_CLEAR_ABSENT": {
+      "name": "原位完整覆盖未见",
+      "condition": "日期及路口侧明确，无遮挡查遍原点 5 米范围后未见，仅限当次原位观察。",
+      "strategy": "免去本次原位核验"
     }
   }
 } as const;
@@ -1107,6 +1257,34 @@ export const rankRules = {
         "NO_REPLY"
       ]
     },
+    "cat_works_scope_1.0": {
+      "missing_fact": "works_scope",
+      "INFORMATIVE": [
+        "WORKS_BOUNDARY_CLEAR",
+        "NO_ACTIVE_WORKS"
+      ],
+      "DEGRADED_FALLBACK": [
+        "PARTIAL",
+        "WEAK_NEGATIVE",
+        "WRONG_OBJECT",
+        "CONFLICT",
+        "NO_REPLY"
+      ]
+    },
+    "cat_crossing_coverage_1.0": {
+      "missing_fact": "crossing_coverage",
+      "INFORMATIVE": [
+        "ORIGIN_VERIFIED_PRESENT",
+        "ORIGIN_CLEAR_ABSENT"
+      ],
+      "DEGRADED_FALLBACK": [
+        "PARTIAL",
+        "WEAK_NEGATIVE",
+        "WRONG_OBJECT",
+        "CONFLICT",
+        "NO_REPLY"
+      ]
+    },
     "cat_works_location_1.0": {
       "missing_fact": "works_location",
       "INFORMATIVE": [
@@ -1123,14 +1301,16 @@ export const rankRules = {
     }
   },
   "rules": {
-    "version": "single-question-1.0",
+    "version": "single-question-1.1",
     "action_sha256": "72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
-    "catalog_sha256": "09cee1247c00ce0d9ad729f0d44e6da8a0354394e0b5cf566f918afd3fc0e040",
+    "catalog_sha256": "4da7f8ad32833a86a1e4418f80f22463cb2ebc77e3fe3c1a4f3e2bf51d33c61e",
     "difficulty": {
       "date": 1,
       "identify_same_crossing": 1,
       "bound_search": 1,
-      "distinguish_temporary_route": 1
+      "distinguish_temporary_route": 1,
+      "observe_works_boundary": 1,
+      "clear_origin_view": 1
     },
     "requirements": {
       "observation_date": [
@@ -1146,6 +1326,14 @@ export const rankRules = {
         "identify_same_crossing",
         "bound_search",
         "distinguish_temporary_route"
+      ],
+      "works_scope": [
+        "date",
+        "observe_works_boundary"
+      ],
+      "crossing_coverage": [
+        "date",
+        "clear_origin_view"
       ]
     },
     "discharge": {
@@ -1153,7 +1341,11 @@ export const rankRules = {
       "BOUNDED_NEGATIVE": "LN",
       "DATE_ONLY": null,
       "SAME_CROSSING_RELOCATED": "LN",
-      "ORIGINAL_CROSSING_CONFIRMED": "L0"
+      "ORIGINAL_CROSSING_CONFIRMED": "L0",
+      "WORKS_BOUNDARY_CLEAR": "T",
+      "NO_ACTIVE_WORKS": "T",
+      "ORIGIN_VERIFIED_PRESENT": "L0",
+      "ORIGIN_CLEAR_ABSENT": "L0"
     },
     "handlers": {
       "PARTIAL": "retain_all",
@@ -1166,5 +1358,5 @@ export const rankRules = {
       "UNVERIFIABLE": "retain_all"
     }
   },
-  "digest": "sha256:5bdef2ec0c0840cb664bb8d317f0ffd1938b346378dc415c42a52d68e1923180"
+  "digest": "sha256:b718268343fb2c33151534589e213c9b427f7edea278bbddad70d70d549f5543"
 } as const;

@@ -1,5 +1,6 @@
 """Generate once. Recompute authorization and check accepted proposals without calling a model."""
 import os
+import re
 from hashlib import sha256
 from http.client import HTTPException
 from pathlib import Path
@@ -13,7 +14,8 @@ from ..schemas import QuestionCandidate, canonical_json, sha256_json
 from ..schemas.common import Contract, Fingerprint, Id
 from ..t01 import request_completion
 from .gate import AnswerabilityGate, Qualification
-from .validation import CATALOG_SHA, Check, EN, ZH, catalogs, fixture, options, validate
+from .validation import CATALOG_SHA, Check, catalogs, fixture, options, validate
+from .validation import EN as EN, ZH as ZH  # Legacy E2 diagnostic vocabulary.
 
 TEMPLATE = Path(__file__).with_name("template.txt").read_text("utf8").strip()
 
@@ -21,7 +23,7 @@ TEMPLATE = Path(__file__).with_name("template.txt").read_text("utf8").strip()
 class T02View(Contract):
     gate: Qualification
     mode: Literal["offline_replay", "live_model"]
-    prompt_version: Literal["t02-1.0"] = "t02-1.0"
+    prompt_version: Literal["t02-1.1"] = "t02-1.1"
     catalog_hash: Fingerprint = "sha256:" + CATALOG_SHA
     prompt_hash: Fingerprint | None = None
     output_hash: Fingerprint | None = None
@@ -37,21 +39,46 @@ class T02Receipt(T02View):
     run_id: Id
 
 
+def project_features(gate, facts):
+    """Only project bounded flags. A bare denial cannot establish visibility or works."""
+    obs = []
+    simple = bool(gate.proof and not gate.proof.object_refs and gate.sector == "around")
+    for o in facts.observations:
+        if o.timeline_only:
+            continue
+        quotes = [r.quote.strip() for r in o.refs]
+        item = dict(id=o.id, kind=o.kind, east=o.kind == "POSITION_CLUE" and
+                    any("往东" in q for q in quotes))
+        if o.kind == "WORKS_CLUE":
+            item["open_boundary"] = any(
+                re.search(r"\b(?:road works?|construction)\b|施工|新沥青|new asphalt", q, re.I)
+                and not re.search(r"\b(?:no|finished|ended|removed|complete)\b|无施工|没有施工|施工结束|已完工|已撤", q, re.I)
+                for q in quotes)
+        elif o.kind == "REPORTED_ABSENCE":
+            simple &= all(re.fullmatch(
+                r"(?:no (?:pedestrian )?crossing here|crossing does not exist|"
+                r"(?:这里|原点|标注点)?(?:没看到|未见到?|看不到|没)(?:斑马线|过街点|过街设施)?)[.。!！]?",
+                q, re.I) is not None for q in quotes)
+        else:
+            simple = False
+        obs.append(item)
+    return obs, simple
+
+
 def messages(gate, facts):
     if gate.reason != "ELIGIBLE" or not gate.verified or gate.asked_count or facts.obstruction_signal:
         raise ValueError("T02_BLOCKED")
     # Project typed features, never forward raw text, attachment links, replies or labels.
     if (gate.note_id, gate.cutoff_utc) != (facts.note_id, facts.cutoff_utc):
         raise ValueError("T02_SCOPE_MISMATCH")
-    observations = [dict(id=o.id, kind=o.kind, east=o.kind == "POSITION_CLUE" and
-                         any("往东" in ref.quote for ref in o.refs))
-                    for o in facts.observations if not o.timeline_only]
+    observations, origin_unbounded = project_features(gate, facts)
     payload = dict(note_id=gate.note_id, cutoff_utc=gate.cutoff_utc, input_fingerprint=gate.input_fingerprint,
                    source_tag=gate.source_tag, sector=gate.sector, radius_m=gate.radius_m,
                    verified_on_site=gate.verified, asked_count=gate.asked_count, observations=observations,
-                   unknowns=facts.unknowns, actions=list(FULL_ACTIONS), rule_version=VERSION,
+                   origin_unbounded=origin_unbounded, unknowns=facts.unknowns,
+                   actions=list(FULL_ACTIONS), rule_version=VERSION,
                    high_obstruction_risk=facts.obstruction_signal, catalogs=catalogs())
-    grammar = dict(forms=options(payload), input_hints_zh=ZH, input_hints_en=EN)
+    grammar = dict(forms=options(payload))
     system = TEMPLATE.replace("{{candidate_input_json}}", "下一条用户 JSON")
     system += "\n仅使用许可句对与对应提示，按 refs 绑定证据，requirement 原样填入 responder_requirement。无匹配时不拟问。"
     return payload, [dict(role="system", content=system + canonical_json(grammar)),

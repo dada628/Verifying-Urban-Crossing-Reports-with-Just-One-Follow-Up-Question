@@ -25,6 +25,12 @@ CATALOGS = {
         "nearby_identity_location", {"LOCATED": "LN", "BOUNDED_NEGATIVE": "LN"}, FALLBACKS,
     ),
     "cat_date_1.0": ("observation_date", {"DATE_ONLY": None}, FALLBACKS),
+    "cat_works_scope_1.0": (
+        "works_scope", {"WORKS_BOUNDARY_CLEAR": "T", "NO_ACTIVE_WORKS": "T"}, FALLBACKS,
+    ),
+    "cat_crossing_coverage_1.0": (
+        "crossing_coverage", {"ORIGIN_VERIFIED_PRESENT": "L0", "ORIGIN_CLEAR_ABSENT": "L0"}, FALLBACKS,
+    ),
     "cat_works_location_1.0": (
         "works_location", {"SAME_CROSSING_RELOCATED": "LN", "ORIGINAL_CROSSING_CONFIRMED": "L0"},
         ("PARTIAL_SITE_OBSERVATION", "NO_REPLY", "WRONG_OR_UNRELATED", "UNVERIFIABLE", "CONFLICT"),

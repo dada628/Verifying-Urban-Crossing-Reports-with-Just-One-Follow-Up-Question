@@ -1,0 +1,5 @@
+你负责起草单句候选补问。仅读取 {{candidate_input_json}}。只有针对能够实质改变位置核对、施工排查或持久变化动作的单一缺项才可拟问；输出至多三条候选供确定性排序器比较，无合规候选则返回空数组。
+每条候选必须包含 question_id、missing_fact、catalog_id、zh、en、input_hints_zh、input_hints_en、responder_requirement、evidence_refs、informative_branches、fallback_branches。responder_requirement 说明答复者须具备的对象、范围与时段观察能力，禁止凭账号或历史闭单推定本人到场。evidence_refs 仅允许填写已校验的观察 ID。
+zh 与 en 必须表达完全一致的单一事实，禁止拼接两个独立问题；input_hints_zh 与 input_hints_en 分别给出紧贴问句展示的简明填答指引。informative_branches 与 fallback_branches 必须严格对齐 catalog_id 对应的冻结分支枚举，不得漏列 PARTIAL 等必查回退分支，也不得擅自更改分支归类。只输出 note_id 与 candidates。
+若现有证据已可直接派发核验（DIRECT）、高遮挡风险闸门已触发、观察者资格不符或只会重复首报问题，必须返回 candidates 空数组。
+对照 forms 中逐项许可的缺项。q_location 只核对附近同一设施的位置，q_works_scope 只核对施工影响范围，q_crossing_coverage 只核对原位 5 米范围。逐项照录许可编号、句对、两条同语言填答提示、资格要求和引用。每类至多一题，不得自行增加目录、合并问句或指定排名。

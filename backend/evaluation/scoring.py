@@ -11,12 +11,13 @@ from .development import HOME, development
 
 KEYS = ("validated_extraction","visual_candidates","validator_result","action_plan",
         "obstruction_result","answerability_result","candidate_set","candidate_validation","pre_rank_payload")
-PINS = {"inputs":"3e502a75ce27f1c2fbfe1e797e48afb58e8e1d845f15d1c458d7dfcf1e546d4a",
+PINS = {"inputs":"ba718d01eabf0acb871521687f5d092f2224f747162d6f23502c172db8abdde2",
         "references":"555aa29173be74c8069de2f131c57ee88332f4cbef80bc342887d56ac0e291d1"}
 
 
 def frozen(key, schema):
-    data = (HOME/(key+".jsonl")).read_bytes()
+    # R25 keeps the original nine reviews intact and pins a separate catalog binding.
+    data = (HOME/("inputs-r25.jsonl" if key == "inputs" else key+".jsonl")).read_bytes()
     if sha256(data).hexdigest() != PINS[key]:
         raise ValueError("UNPINNED_"+key)
     return [schema.model_validate_json(line) for line in data.splitlines()]

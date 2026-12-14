@@ -11,10 +11,20 @@ from ..schemas.decision import CATALOGS
 from ..validator import decode, Rejected
 from .gate import ROOT
 
-CATALOG_SHA = "09cee1247c00ce0d9ad729f0d44e6da8a0354394e0b5cf566f918afd3fc0e040"
+CATALOG_SHA = "4da7f8ad32833a86a1e4418f80f22463cb2ebc77e3fe3c1a4f3e2bf51d33c61e"
 NEAR = "cat_nearby_location_1.0"
 WORKS = "cat_works_location_1.0"
+SCOPE = "cat_works_scope_1.0"
+COVERAGE = "cat_crossing_coverage_1.0"
+QUESTION_IDS = {NEAR: "q_location", SCOPE: "q_works_scope",
+                COVERAGE: "q_crossing_coverage", WORKS: "q_works"}
 PAIRS = {
+    ("around", SCOPE): ("施工围挡或临时通道影响了标注点及周围 30 米内的哪些路段？",
+                        "Which stretches at the pin and within 30 m of it were affected by barriers or temporary paths?"),
+    ("east", SCOPE): ("施工围挡或临时通道影响了标注点及以东 30 米内的哪些路段？",
+                      "Which stretches at the pin and up to 30 m east were affected by barriers or temporary paths?"),
+    ("around", COVERAGE): ("在标注点所在路口一侧，原点 5 米范围内的过街设施核查结果是什么？",
+                           "What did you find when checking for a crossing within 5 m of the pin on its side of the junction?"),
     ("around", NEAR): ("你对标注点附近同一处过街点的定位核查结果是什么？",
                        "What did your location check find for the same crossing near this map pin?"),
     ("east", NEAR): ("标注点以东 30 米内同一处过街设施的核查结果是什么？",
@@ -24,11 +34,37 @@ PAIRS = {
     ("east", WORKS): ("施工期间标注点以东 30 米内同一处过街点的位置核查结果是什么？",
                       "What did your location check find for the same crossing within 30 m east of the pin during construction?"),
 }
-ZH = ["找到同一处过街点时，标出坐标或写明路口哪一侧与附近地标，并注明观察日期。",
+ZH = ["在距标注点超过 5 米至 30 米的指定范围内找到同一处过街点时，标出坐标或写明路口哪一侧与附近地标，并注明观察日期。",
       "未找到时，注明观察日期、已查路侧或路段及有无遮挡。只写实际看过的范围，标明未看清区域。"]
-EN = ["If found, give coordinates or the junction side and nearby landmark, with the observation date.",
+EN = ["If found in the indicated area over 5 m and up to 30 m from the pin, give coordinates or the junction side and nearby landmark, with the observation date.",
       "If not found, give the observation date, side or stretch checked and any obstructions. "
       "Describe only the area you saw and mark any areas you could not see."]
+
+
+HINTS = {
+    NEAR: (ZH, EN), WORKS: (ZH, EN),
+    SCOPE: (
+        ["有施工时，写明观察日期、围挡或临时通道的边界及受影响路段。",
+         "未见施工时，注明日期及实际查过的范围。看不清的部分标为未知。"],
+        ["For works, give the date, limits of barriers or temporary paths and affected stretches.",
+         "If no works were visible, give the date and area actually checked. Mark unseen parts as unknown."]),
+    COVERAGE: (
+        ["看到设施时，注明日期、路口侧和原点 5 米内的可见位置。",
+         "未见时，注明日期、路口侧、实际查过的范围和遮挡。局部可见时仅写可见部分。"],
+        ["If seen, give the date, junction side and visible location within 5 m of the pin.",
+         "If unseen, give the date, junction side, area checked and obstructions. Describe only what was visible."]),
+}
+
+
+def form(sector, key):
+    scope = "以东" if sector == "east" else "周围"
+    requirement = {
+        SCOPE: f"首报时到场并能观察标注点及{scope} 30 米内施工边界",
+        COVERAGE: "首报时到场并能查看标注点所在路口侧原点 5 米范围",
+    }.get(key, f"首报时到场并能辨认标注点{scope} 30 米内同一过街设施")
+    zh, en = HINTS[key]
+    return dict(question_id=QUESTION_IDS[key], pair=PAIRS[sector, key],
+                input_hints_zh=zh, input_hints_en=en, requirement=requirement)
 
 
 class Check(Contract):
@@ -46,27 +82,41 @@ def catalogs():
 
 
 def options(payload):
-    """A single open location slot, specialized by actual works evidence when present."""
+    """Enumerate independent facts using server-projected observations, never a case ID."""
+    if (not payload["verified_on_site"] or payload["asked_count"] or payload["high_obstruction_risk"]
+            or payload["radius_m"] < 30):
+        return {}
     obs = payload["observations"]
     absent = [o["id"] for o in obs if o["kind"] == "REPORTED_ABSENCE"]
-    if not absent or "nearby_identity" not in payload["unknowns"] or "LN" not in payload["actions"]:
-        return {}
     works = [o["id"] for o in obs if o["kind"] == "WORKS_CLUE"]
-    catalog = WORKS if works else NEAR
-    refs = absent + [o["id"] for o in obs if o["east"]] + works
+    east = [o["id"] for o in obs if o["east"]]
     sector = payload["sector"]
-    scope = "以东" if sector == "east" else "周围"
-    return {catalog: dict(refs=list(dict.fromkeys(refs)), pair=PAIRS[sector, catalog],
-                          requirement=f"首报时到场并能辨认标注点{scope} 30 米内同一过街设施")}
+    unknown = set(payload["unknowns"])
+    actions = set(payload["actions"])
+    allowed = {}
+    if absent and "nearby_identity" in unknown and "LN" in actions:
+        # Unqualified legacy WORKS_CLUE has no specific evidence of an open boundary.
+        legacy = works and not any("open_boundary" in o for o in obs if o["kind"] == "WORKS_CLUE")
+        key = WORKS if legacy else NEAR
+        refs = absent + east + (works if legacy else [])
+        allowed[key] = dict(refs=refs, **form(sector, key))
+    boundaries = [o["id"] for o in obs if o["kind"] == "WORKS_CLUE" and o.get("open_boundary")]
+    if boundaries and "construction_status" in unknown and "T" in actions:
+        allowed[SCOPE] = dict(refs=boundaries + east, **form(sector, SCOPE))
+    if (absent and sector == "around" and payload.get("origin_unbounded")
+            and "site_visibility" in unknown and "L0" in actions):
+        allowed[COVERAGE] = dict(refs=absent, **form(sector, COVERAGE))
+    return allowed
 
 
 def fixture(payload):
     out = []
     for key, rule in options(payload).items():
         spec = payload["catalogs"][key]
-        out.append(dict(question_id="q_works" if key == WORKS else "q_location",
+        out.append(dict(question_id=rule["question_id"],
                         missing_fact=spec["missing_fact"], catalog_id=key,
-                        zh=rule["pair"][0], en=rule["pair"][1], input_hints_zh=ZH, input_hints_en=EN,
+                        zh=rule["pair"][0], en=rule["pair"][1],
+                        input_hints_zh=rule["input_hints_zh"], input_hints_en=rule["input_hints_en"],
                         responder_requirement=rule["requirement"], evidence_refs=rule["refs"],
                         informative_branches=spec["INFORMATIVE"], fallback_branches=spec["DEGRADED_FALLBACK"]))
     return canonical_json(dict(note_id=payload["note_id"], candidates=out))
@@ -90,7 +140,7 @@ def check_one(q, payload):
         return "MULTIPLE_FACTS"
     if (q.zh, q.en) != rule["pair"]:
         return "BILINGUAL_PAIR_MISMATCH"
-    if q.input_hints_zh != ZH or q.input_hints_en != EN:
+    if q.input_hints_zh != rule["input_hints_zh"] or q.input_hints_en != rule["input_hints_en"]:
         return "HINT_PAIR_MISMATCH"
     return "ACCEPTED"
 
@@ -123,6 +173,8 @@ def validate(raw, payload):
             if code == "ACCEPTED":
                 if q.missing_fact in seen:
                     code = "DUPLICATE_FACT"
+                elif q.question_id != QUESTION_IDS[q.catalog_id]:
+                    code = "QUESTION_ID_MISMATCH"
                 else:
                     accepted.append(q)
                     seen.add(q.missing_fact)
