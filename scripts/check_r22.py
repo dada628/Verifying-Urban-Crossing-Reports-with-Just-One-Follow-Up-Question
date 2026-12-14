@@ -24,6 +24,17 @@ def validate(out):
     if not __debug__:
         raise RuntimeError("Assertions required")
     gate = read(out/"preflight.json")
+    # Only the exact archived preflight/report pair may use the five historical files.
+    # Current exports must match the working rules and the R25 catalog binding.
+    frozen = {}
+    if sha256((out/"preflight.json").read_bytes()).hexdigest() == "549171fc75f200e3047c18ac4f676aea1a83d7d9452cf157c5a88f7c1b3d246e":
+        assert sha256((out/"dev/report.json").read_bytes()).hexdigest() == "eee8f96eb5b402956844561b35bf2957e833f7dca375bd0738053f890b7e14aa"
+        frozen = read(ROOT/"backend/evaluation/history/r22.json")
+        assert set(frozen) == {"rules/branch_catalogs.json","rules/branch_matrix.json","rules/ranking.json",
+                               "backend/evaluation/scoring.py","backend/app/t02/template.txt"}
+        print("R22 historical preflight: checking 5 superseded blobs against original pins")
+    else:
+        assert "backend/evaluation/inputs-r25.jsonl" in gate["pins"]
     assert gate["version"]=="r22.dev.2"
     assert gate["t01_checkout_hashes"]==[
         "63d4f8ccfcf59596cd3b4ba9ccfc3e1ab9d518a5340c9609fb603086159713e1",
@@ -36,7 +47,7 @@ def validate(out):
     for name,pin in gate["pins"].items():
         path=(ROOT/name).resolve()
         assert path.is_relative_to(ROOT)
-        data=path.read_bytes()
+        data=frozen[name].encode("utf8") if name in frozen else path.read_bytes()
         if name=="backend/app/t01/template.txt":
             assert sha256(data).hexdigest() in gate["t01_checkout_hashes"]
             data=data.replace(b"\r\n",b"\n")
