@@ -1,0 +1,12 @@
+start 10.34
+0 11.69
+1 12.98
+2 14.59
+3 16.23
+failed 17.98
+cells 10 dialogs 0
+Traceback (most recent call last):
+  File "<ROOT>/传智杯数智创新与AI应用挑战赛1\artifacts\plan01\record_ide.py", line 95, in <module>
+    if n==4:assert '2 failed' in result
+                   ^^^^^^^^^^^^^^^^^^^^
+AssertionError

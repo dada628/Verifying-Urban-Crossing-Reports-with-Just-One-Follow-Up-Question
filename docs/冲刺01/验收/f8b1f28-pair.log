@@ -1,0 +1,9 @@
+FF                                                                       [100%]
+
+=========================== short test summary info ===========================
+
+FAILED backend/tests/test_ranker.py::test_reserved_diagnostic_id_is_never_a_winner
+
+FAILED backend/tests/test_ranker.py::test_repeated_action_cannot_inflate_matrix
+
+2 failed, 42 deselected in 1.04s

@@ -1,0 +1,63 @@
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 306ms
+✓ Running next.config.mjs took 38ms
+4927158 WAIT 4 sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5
+A 1.016
+progress 1.578
+quote 2.047
+locked 3.406
+B 4.016
+northeast 4.672
+map 5.359
+5587611 WAIT 4 sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9
+risk 6.781
+5598799 WAIT 4 sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113
+unknown 8.188
+5598799 ASK 4 sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf
+question 9.609
+English 10.266
+Q1 10.984
+rules 11.656
+Q2 12.281
+location 13.781
+point 14.656
+point-map 15.328
+withdraw 16.406
+restored-map 17.031
+handoff 18.078
+CN-01 ASK 4 sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e
+east 19.469
+5522687 DIRECT 1 sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0
+direct 20.797
+5625401 DIRECT 1 sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b
+direct2 22.219
+5598799 WAIT 4 sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113
+Traceback (most recent call last):
+  File "<ROOT>/传智杯数智创新与AI应用挑战赛1\artifacts\plan01\desk.py", line 136, in <module>
+    try:play()
+        ^^^^^^
+  File "<ROOT>/传智杯数智创新与AI应用挑战赛1\artifacts\plan01\desk.py", line 124, in play
+    click(flow,'部分观察');w=step('接收流程答复');assert w[-1]['state']['total_cost']==4
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "<ROOT>/传智杯数智创新与AI应用挑战赛1\artifacts\plan01\cache01\repo\scripts\r20_browser.py", line 90, in click
+    parent.get_by_text(label,exact=True).click()
+  File "<ROOT>/传智杯数智创新与AI应用挑战赛1\artifacts\plan01\cache01\repo\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 15450, in click
+    self._sync(
+  File "<ROOT>/传智杯数智创新与AI应用挑战赛1\artifacts\plan01\cache01\repo\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "<ROOT>/传智杯数智创新与AI应用挑战赛1\artifacts\plan01\cache01\repo\.venv\Lib\site-packages\playwright\_impl\_locator.py", line 156, in click
+    return await self._frame.click(self._selector, strict=True, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<ROOT>/传智杯数智创新与AI应用挑战赛1\artifacts\plan01\cache01\repo\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 488, in click
+    await self._channel.send("click", locals_to_params(locals()))
+  File "<ROOT>/传智杯数智创新与AI应用挑战赛1\artifacts\plan01\cache01\repo\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<ROOT>/传智杯数智创新与AI应用挑战赛1\artifacts\plan01\cache01\repo\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Locator.click: Timeout 6000ms exceeded.
+Call log:
+  - waiting for locator(".flow").get_by_text("部分观察", exact=True)

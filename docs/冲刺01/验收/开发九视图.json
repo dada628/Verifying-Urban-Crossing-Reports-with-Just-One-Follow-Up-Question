@@ -1,0 +1,101 @@
+[
+  {
+    "case": "4927158-A",
+    "gate": "RESPONDER_CAPABILITY_UNKNOWN",
+    "t02": 0,
+    "accepted": 0,
+    "decision": "WAIT",
+    "cost": 4,
+    "fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+    "denominator": "international",
+    "reply_exclusion": "NO_LOCKED_MATCH"
+  },
+  {
+    "case": "4927158-B",
+    "gate": "HIGH_OBSTRUCTION_RISK",
+    "t02": 0,
+    "accepted": 0,
+    "decision": "WAIT",
+    "cost": 4,
+    "fingerprint": "sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b",
+    "denominator": "history",
+    "reply_exclusion": "NOT_PUBLIC_FIRST"
+  },
+  {
+    "case": "5522687",
+    "gate": "DIRECT_ACTION_IDENTIFIED",
+    "t02": 0,
+    "accepted": 0,
+    "decision": "DIRECT",
+    "cost": 1,
+    "fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+    "denominator": "international",
+    "reply_exclusion": "NO_LOCKED_MATCH"
+  },
+  {
+    "case": "5587611",
+    "gate": "HIGH_OBSTRUCTION_RISK",
+    "t02": 0,
+    "accepted": 0,
+    "decision": "WAIT",
+    "cost": 4,
+    "fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+    "denominator": "international",
+    "reply_exclusion": "NO_LOCKED_MATCH"
+  },
+  {
+    "case": "5598799",
+    "gate": "RESPONDER_CAPABILITY_UNKNOWN",
+    "t02": 0,
+    "accepted": 0,
+    "decision": "WAIT",
+    "cost": 4,
+    "fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+    "denominator": "international",
+    "reply_exclusion": "NO_LOCKED_MATCH"
+  },
+  {
+    "case": "5598799-drill",
+    "gate": "ELIGIBLE",
+    "t02": 1,
+    "accepted": 1,
+    "decision": "ASK",
+    "cost": 4,
+    "fingerprint": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+    "denominator": "synthetic",
+    "reply_exclusion": "NOT_PUBLIC_FIRST"
+  },
+  {
+    "case": "5625401",
+    "gate": "DIRECT_ACTION_IDENTIFIED",
+    "t02": 0,
+    "accepted": 0,
+    "decision": "DIRECT",
+    "cost": 1,
+    "fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+    "denominator": "international",
+    "reply_exclusion": "NO_LOCKED_MATCH"
+  },
+  {
+    "case": "CN-01",
+    "gate": "ELIGIBLE",
+    "t02": 1,
+    "accepted": 1,
+    "decision": "ASK",
+    "cost": 4,
+    "fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+    "denominator": "chinese",
+    "reply_exclusion": "NOT_PUBLIC_FIRST"
+  },
+  {
+    "case": "CN-02",
+    "gate": "DIRECT_ACTION_IDENTIFIED",
+    "t02": 0,
+    "accepted": 0,
+    "decision": "DIRECT",
+    "cost": 1,
+    "fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+    "denominator": "chinese",
+    "reply_exclusion": "NOT_PUBLIC_FIRST"
+  }
+]

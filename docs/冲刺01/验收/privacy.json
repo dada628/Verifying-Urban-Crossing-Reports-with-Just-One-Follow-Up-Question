@@ -1,0 +1,14 @@
+{
+  "head": "2d04bd123852d0b85664e29a294577409d34da3a",
+  "counts": {
+    "commit": 232,
+    "text": 1877,
+    "tree": 1157,
+    "blob": 2063,
+    "media_or_container": 418,
+    "text_needing_path_review": 85
+  },
+  "author_identities": 2,
+  "review": [],
+  "exclusions": "HEAD ancestors, text heuristics only. Review metadata, images, containers and permissions manually."
+}
