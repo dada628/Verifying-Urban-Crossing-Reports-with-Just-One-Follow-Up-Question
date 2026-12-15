@@ -1,0 +1,183 @@
+"use client";
+import {useEffect,useRef,useState,type FormEvent} from "react";
+import CoordinateMap from "./coordinate-map";
+import {names,review,type Intake,type Pin,type Snapshot,type Progress,type Result} from "./custom-stream";
+
+const stages=["冻结首报与截点","回查文本原句","检查照片来源","核对风险与观察资格","核对补问条件","生成双语交接"];
+const reasons:Record<string,string>={
+  HIGH_OBSTRUCTION_RISK:"视线受阻，暂停补问并保留全部任务",
+  DIRECT_ACTION_IDENTIFIED:"已明确现场位置，直接交接核验",
+  RESPONDER_CAPABILITY_UNKNOWN:"缺少到场凭据，暂不补问",
+  EVIDENCE_BLOCKED:"证据不足，保留原文转人工",
+};
+const today=()=>new Date().toISOString().slice(0,10);
+function save(result:Result,lang:"zh"|"en",kind:"json"|"md"){
+  const link=document.createElement("a");
+  const value=kind==="json"?JSON.stringify(result,null,2):result.T04[lang].markdown;
+  link.href=URL.createObjectURL(new Blob([value],{type:kind==="json"?"application/json":"text/markdown;charset=utf-8"}));
+  link.download="custom-"+result.T04.receipt.run+"-"+lang+"."+kind;
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+}
+
+export function IntakeDrawer({close,start}:{close:()=>void;start:(v:Intake)=>void}){
+  const modal=useRef<HTMLDialogElement>(null);
+  const [osm,switchTo]=useState(false), [note,setNote]=useState("");
+  const [text,setText]=useState(""), [observed,date]=useState("");
+  const [lat,y]=useState(""),[lon,x]=useState("");
+  const [photo,setPhoto]=useState(""),[taken,setTaken]=useState("");
+  const [permission,consent]=useState(false),[busy,reading]=useState(false),[warning,warn]=useState("");
+  const [online,allow]=useState(false);
+  const serial=useRef(0);
+  useEffect(()=>{
+    const el=modal.current!;el.showModal();
+    return ()=>{serial.current++;el.close();};
+  },[]);
+  const valid=!!lat&&!!lon&&Math.abs(Number(lat))<85&&Math.abs(Number(lon))<=180;
+  const pin=valid?{lat:Number(lat),lon:Number(lon)}:{lat:31.2304,lon:121.4737};
+  function pick(p:Pin){y(String(p.lat));x(String(p.lon));}
+  function choose(f?:File){
+    const id=++serial.current;
+    warn("");setPhoto("");setTaken("");consent(false);reading(false);
+    if(!f)return;
+    if(!["image/png","image/jpeg"].includes(f.type)||f.size>4194304){warn("请使用 4 MB 以内的 JPEG 或 PNG 图片。");return;}
+    const reader=new FileReader();reading(true);
+    reader.onerror=()=>{if(id===serial.current){warn("无法读取照片。");reading(false);}};
+    reader.onload=async()=>{
+      if(id!==serial.current)return;
+      const img=new Image();
+      try{
+        img.src=String(reader.result);
+        await img.decode();
+        if(id!==serial.current)return;
+        if(Math.min(img.width,img.height)<64||img.width*img.height>12500000)throw Error();
+        setPhoto(img.src);
+      }catch{if(id===serial.current)warn("照片无法解码或尺寸不符合要求，请重新选择。");}
+      finally{if(id===serial.current)reading(false);}
+    };
+    reader.readAsDataURL(f);
+  }
+  function submit(e:FormEvent){
+    e.preventDefault();
+    if(osm){if(note.trim())start({kind:"OSM_NOTE",note:note.trim()});return;}
+    if(!text.trim()||!valid||warning||busy)return;
+    start({kind:"MANUAL",text,observed,...pin,photo,taken,permission});
+  }
+  return <dialog className="intake" ref={modal} aria-labelledby="intake-title" onCancel={close}>
+    <form onSubmit={submit}>
+      <div className="intake-head"><div><small>独立核验 · 不计入评测</small><h2 id="intake-title">新建／导入报错</h2></div>
+        <button type="button" aria-label="关闭录入" onClick={close}>×</button></div>
+      <div className="intake-body">
+        <div className="switch-kind">{["手动填写","导入 OSM Note"].map((s,i)=>
+          <button type="button" key={s} aria-pressed={osm===!!i} onClick={()=>switchTo(!!i)}>{s}</button>)}</div>
+        {osm?<><label>公开 Note 编号或链接<input required maxLength={180} value={note} onChange={e=>setNote(e.target.value)} placeholder="例如 5522687"/></label>
+          <p>只读取 OpenStreetMap 的首条公开报错。后续评论、关单记录和外部附件不进入首判。</p></>:
+        <>
+          <label>现场描述<textarea required maxLength={4000} rows={3} value={text} onChange={e=>setText(e.target.value)}
+            placeholder="描述过街点的位置、可见标线与施工遮挡。请勿填写个人联系方式。"/></label>
+          <label>观察日期<input type="date" required max={today()} value={observed} onChange={e=>date(e.target.value)}/></label>
+          <div className="pair">
+            <label>纬度<input type="number" required step="any" min="-84.9999999" max="84.9999999" value={lat} onChange={e=>y(e.target.value)} placeholder="−85 至 85"/></label>
+            <label>经度<input type="number" required step="any" min="-180" max="180" value={lon} onChange={e=>x(e.target.value)} placeholder="−180 至 180"/></label>
+          </div>
+          <p>{valid?"点击地图调整报错点。":"先填写坐标或点选地图。初始视图为上海示例，尚未选点。"}</p>
+          <label className="agree"><input type="checkbox" checked={online} onChange={e=>allow(e.target.checked)}/>使用街道底图，向 OSM 请求当前区域瓦片</label>
+          <CoordinateMap key={String(online)} pin={pin} pending={valid?["L0","LN"]:[]} expanded={false} east={false}
+            risk={false} image={false} priority={null} withdrawn={false} streets={online} onPick={pick} scope="editor" active={valid?"已选点":"示例"}/>
+          <label>{photo?"替换照片":"现场照片（选填）"}<input type="file" accept="image/jpeg,image/png" onChange={e=>{choose(e.target.files?.[0]);e.target.value="";}}/></label>
+          <small>限一张 JPEG 或 PNG，最多 4 MB。请先移除定位、遮挡人脸与车牌。照片仅在本地解码，不发给模型。</small>
+          {warning&&<p role="alert">{warning} <button type="button" onClick={()=>choose()}>取消附件</button></p>}
+          {photo&&<div className="photo-fields">
+            <img src={photo} alt="所选现场照片预览"/>
+            <button type="button" onClick={()=>choose()}>移除照片</button>
+            <label>拍摄日期<input type="date" required max={observed||today()} value={taken} onChange={e=>setTaken(e.target.value)}/></label>
+            <label className="agree"><input type="checkbox" required checked={permission} onChange={e=>consent(e.target.checked)}/>我有权使用该照片，已核对隐私及日期。</label>
+          </div>}
+        </>}
+      </div>
+      <div className="intake-foot"><button type="button" onClick={close}>取消</button>
+        <button className="primary-live" type="submit" disabled={osm?!note.trim():busy||!!warning||!valid||!text.trim()}>{busy&&!osm?"读取照片中…":"开始核验"}</button></div>
+    </form>
+  </dialog>;
+}
+
+export function CustomDesk({form,edit,clear}:{form:Intake;edit:()=>void;clear:()=>void}){
+  const [result,set]=useState<Result|null>(null),[error,fail]=useState("");
+  const [rows,progress]=useState<Progress[]>([]),[snapshot,keep]=useState<Snapshot|null>(null);
+  const [task,select]=useState(""),[lang,language]=useState<"zh"|"en">("zh");
+  const [retry,again]=useState(0),[jump,focus]=useState("");
+  const active=useRef<AbortController|null>(null);
+  const started=useRef("");
+  useEffect(()=>{
+    const control=new AbortController(),run=crypto.randomUUID().replaceAll("-","");
+    active.current=control;started.current=run;
+    set(null);progress([]);keep(null);fail("");select("");focus("");
+    const purge=()=>{control.abort();void fetch("/api/custom/"+run,{method:"DELETE",keepalive:true}).catch(()=>{});};
+    addEventListener("pagehide",purge);
+    const timeout=setTimeout(()=>{control.abort();fail("响应超时，保留可见首报供人工核验。");},12000);
+    void review(run,form,control.signal,(row,s)=>{
+      if(!control.signal.aborted){progress(old=>[...old,row]);if(s)keep(s);}
+    }).then(r=>{if(!control.signal.aborted)set(r);}).catch(e=>{
+      if(!control.signal.aborted)fail(e instanceof TypeError?"连接中断，请检查本地服务。":e.message);
+    }).finally(()=>clearTimeout(timeout));
+    return ()=>{clearTimeout(timeout);removeEventListener("pagehide",purge);purge();};
+  },[form,retry]);
+  const s=snapshot;
+  const pinBack=()=>{focus("report");document.getElementById("custom-original")?.focus();};
+  return <div className="scene custom-scene">
+    <div className="context"><strong>自主录入</strong><span>CUSTOM_LIVE_INPUT</span><span>{form.kind==="MANUAL"?"中文手动报错":"公开 Note 首报"}</span>
+      <button onClick={clear}>清除并返回</button></div>
+    <article data-run={started.current} data-fingerprint={s?.input_fingerprint}>
+      <div className="case-meta"><b>独立工作区</b><span>不计入基准或实答评测</span></div>
+      <h1>{form.kind==="MANUAL"?"现场报错核验":"公开报错核验"+(s?" #"+s.note_id:"")}</h1>
+      {s&&<>
+        <div className="cut">首报截点 <time>{s.cutoff_utc}</time></div>
+        <div className="location"><h2>报错点<small>{s.pin.lat}, {s.pin.lon}</small></h2>
+          <CoordinateMap pin={s.pin} pending={result?.rank.actions??[]} expanded={false} east={false} priority={null}
+            withdrawn={false} streets preferGrid={form.kind==="MANUAL"} scope={s.input_fingerprint}
+            risk={!!result?.gate.risks.length} image={false} active={jump} task={task} onPin={pinBack}/>
+          {form.kind==="MANUAL"&&<small>手动位置默认不联网。切换街道底图会向 OSM 请求当前区域瓦片。</small>}
+        </div>
+        <section className="source-live" tabIndex={-1} id="custom-original">
+          <h2>首报原文 <small>report · {s.observed??s.cutoff_utc}</small></h2>
+          <blockquote>{s.segments[0].text}</blockquote>
+          {s.external_media&&<small>原文链接未访问，附件内容待核实。</small>}
+          {s.unverified_objects.length>0&&<p>待核对象　{s.unverified_objects.join("、")}</p>}
+          {result?.T01.observations.map(o=><button key={o.id} onClick={()=>{focus(o.id);document.querySelector(".survey")?.scrollIntoView({block:"center"});}}>{o.id} · {o.refs[0]?.quote} ↗</button>)}
+        </section>
+        {s.photo&&form.kind==="MANUAL"&&<figure className="live-preview">
+          <img src={form.photo} alt="本地上传照片，内容待人工核验"/>
+          <figcaption>人工核图 · {s.photo.taken} · {s.photo.width} × {s.photo.height}　未调用视觉模型，未生成图像结论。</figcaption>
+        </figure>}
+      </>}
+      {!s&&!error&&<div className="waiting" role="status">正在读取首报…</div>}
+      <div className="edit-live"><button onClick={edit}>新建另一条</button></div>
+    </article>
+    <aside id="task-desk" tabIndex={-1} data-state={result?.rank.state}>
+      <div className="state"><div><b>{result?.rank.state??(error?"中断":"核验中")}</b>
+        <strong>{result?"人工核验草稿":"独立核验"}</strong><small>{result&&result.rank.total_cost+" 项待核"}</small></div>
+        <p>{result?reasons[result.gate.reason]:"本地规则 · 无模型调用"}</p></div>
+      <section className="live-flow" aria-live="polite">
+        <h2>执行进度 <small>累计耗时</small></h2>
+        {stages.map((title,i)=><div key={title} data-done={!!rows[i]}><span>{rows[i]?"✓":i+1}　{title}</span>
+          <small>{rows[i]?rows[i].ms+" ms":"…"}</small></div>)}
+      </section>
+      {error?<div className="edit-live" role="alert"><p>{error}</p>
+        <p>不采纳未完成的判定。人工核对原位、邻近范围、施工遮挡和历史变化。</p>
+        <button onClick={()=>again(retry+1)}>重试核验</button></div>:
+      !result?<div className="edit-live"><button onClick={()=>{active.current?.abort();fail("已取消本轮核验。");}}>取消核验</button></div>:
+      <section className="live-draft">
+        <p>到场资格未知 · 已发问 0 / 1 · 未发送</p>
+        <small>{result.gate.reason} · {result.T05.reason}</small>
+        <div className="switch-kind">{(["zh","en"] as const).map(k=><button key={k} aria-pressed={lang===k} onClick={()=>language(k)}>{k==="zh"?"中文":"English"}</button>)}</div>
+        <h2>{lang==="zh"?"待核任务":"Field checks"}<small>× {result.rank.total_cost}</small></h2>
+        {result.T04[lang].tasks.map(t=><button data-action={t.action} aria-pressed={task===t.action} key={t.action}
+          onClick={()=>{select(t.action);document.querySelector(".survey")?.scrollIntoView({block:"center"});}}>
+          <b>{t.action}</b><span>{t.text}</span></button>)}
+        <button className="source-link" onClick={pinBack}>返回原文 report ↗</button>
+        <div className="live-save"><button className="primary-live" onClick={()=>save(result,lang,"md")}>导出 Markdown</button>
+          <button onClick={()=>save(result,lang,"json")}>JSON</button></div>
+        <details><summary>查看核验回执</summary><code>{result.T04.receipt.run}</code><code>{result.T04.receipt.input_fingerprint}</code></details>
+      </section>}
+    </aside>
+  </div>;
+}

@@ -10,6 +10,8 @@ import Workflow from "./workflow";
 import ReplyPanel from "./reply-panel";
 import { RankPanel } from "./rank-panel";
 import CoordinateMap from "./coordinate-map";
+import {IntakeDrawer,CustomDesk} from "./custom-desk";
+import type {Intake} from "./custom-stream";
 import { read, routeId, message, type Entry, type View } from "./read";
 import { stateLabels } from "../src/types/state-labels";
 import { actionRules, type ActionLine } from "../src/types/contracts";
@@ -293,6 +295,8 @@ const competition:Entry={case_id:"CN-25",checkpoint:"T0",title:"三类补问如�
   mode:"offline_replay",source_tag:"SYNTHETIC_DRILL"};
 
 export default function Workbench({entries,initial,issue}:{entries:Entry[];initial:View|null;issue:string}) {
+  const [drawer,open]=useState(false);
+  const [custom,loadCustom]=useState<Intake|null>(null);
   const [entry,setEntry]=useState<Entry|undefined>(entries[0]);
   const [view,setView]=useState(initial);
   const [error,setError]=useState(issue);
@@ -301,6 +305,7 @@ export default function Workbench({entries,initial,issue}:{entries:Entry[];initi
   const request=useRef<AbortController|null>(null);
   useEffect(()=>()=>request.current?.abort(),[]);
   async function select(next:Entry) {
+    loadCustom(null);open(false);
     request.current?.abort();
     const current=new AbortController();
     request.current=current;
@@ -314,13 +319,19 @@ export default function Workbench({entries,initial,issue}:{entries:Entry[];initi
   }
   const mode=(view?.trace??rows)[0]?.adapter;
   return <>
+    {drawer&&<IntakeDrawer close={()=>open(false)} start={data=>{
+      request.current?.abort();progress([]);preserve(null);setView(null);setError("");setEntry(undefined);
+      loadCustom(data);open(false);window.scrollTo(0,0);
+    }}/>}
     <a className="skip" href="#task-desk">跳至核验操作</a><header><div className="brand"><span className="crosswalk"/><strong>只补问一句</strong>
       <span className="subtitle">过街设施核验工作台</span>
-      <span className="offline">{mode==="local"?"本机兼容模型":mode==="online"?"在线模型":mode?"离线确定性回放":"核验准备中"} <small>{mode==="missing_key"?"缺少密钥":mode==="offline"?"免 Key":view?.proof.manual?"转人工":""}</small></span></div></header>
+      <span className="offline">{custom?"本地规则 · 人工核验":mode==="local"?"本机兼容模型":mode==="online"?"在线模型":mode?"离线确定性回放":"核验准备中"} <small>{mode==="missing_key"?"缺少密钥":mode==="offline"?"免 Key":view?.proof.manual?"转人工":""}</small></span></div></header>
     <main>
       <nav aria-label="案例列表">
         <h2><Icon name="queue"/>核验案例<small>{entries.length} 例</small></h2>
+        <button className="intake-open" onClick={()=>open(true)} aria-haspopup="dialog">＋ 新建／导入报错</button>
         <select aria-label="切换案例" value={entry?.case_id??""} onChange={e=>select([...entries,competition].find(x=>x.case_id===e.target.value)!)}>
+          {custom&&<option value="" disabled>当前自主录入</option>}
           {entries.map(x=><option key={x.case_id} value={x.case_id}>#{x.case_id}　{x.title}</option>)}
           <option value={competition.case_id}>合成演练 · {competition.title}</option>
         </select>
@@ -336,7 +347,7 @@ export default function Workbench({entries,initial,issue}:{entries:Entry[];initi
             <strong>{competition.title}</strong><Icon name="arrow"/></button>
         </div>
       </nav>
-      {entry && view ? <Detail key={routeId(entry)} entry={entry} view={view} toggle={()=>{
+      {custom?<CustomDesk form={custom} edit={()=>open(true)} clear={()=>{if(entries.length)void select(entries[0]);else location.reload();}}/>:entry && view ? <Detail key={routeId(entry)} entry={entry} view={view} toggle={()=>{
         const original=entries.find(x=>x.case_id===entry.case_id)!;
         select(entry.source_tag==="SYNTHETIC_DRILL" ? original :
           {...original,source_tag:"SYNTHETIC_DRILL",title:entry.case_id==="5598799"?"观察资格 · 合成演练":"施工遮挡 · 独立演练"});
