@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Response, Request, Body
+from backend.custom_review import router as custom_router
 from backend.app import disclosure, streaming
 from backend.app.t04 import store as transfers, render, FieldSheet
 from backend.app.disclosure.contracts import AssessmentView,RevealResult
@@ -53,6 +54,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="只补问一句", lifespan=lifespan)
+app.include_router(custom_router(lambda: DATABASE))
 
 
 class Health(BaseModel):

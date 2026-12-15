@@ -1,0 +1,182 @@
+"""A separate untrusted-input namespace. No credentials, fixture lookup or dispatch."""
+import asyncio
+from contextlib import closing
+from datetime import datetime, timezone
+import json
+import re
+import sqlite3
+from time import monotonic
+from typing import Callable
+from pathlib import Path
+
+from fastapi import APIRouter, HTTPException, Request
+from fastapi.responses import StreamingResponse
+from pydantic import ValidationError
+
+from backend.custom_input import Form, Invalid, freeze, SOURCE
+from backend.app.schemas import canonical_json, sha256_json
+from backend.app.validator import text_input, manual_text
+from backend.app.obstruction import active_risks
+from backend.app.t01.validation import CLUES, INSTRUCTION, SHELL, SUMMARIES, claims_in, merge, negative_in
+from backend.app.t02 import generate
+from backend.app.t02.gate import AnswerabilityGate
+from backend.app.t04.words import STEPS, CHECK, REOPEN
+from backend.app.t05 import combine, VisualReport
+from backend.app.routing import preflight, route
+
+STAGES = ("snapshot", "T01", "T05", "gate", "rank", "T04")
+LIMIT = 5_620_000
+TTL = 24 * 3600
+
+
+def extract(review):
+    """Conservative literal observations only. No free text generation or case identity branching."""
+    segment = review.allowed_segments[0]
+    raw = segment.text
+    if (not re.search(r"过街|斑马线|人行横道|\bcrossing\b",raw,re.I)
+            or INSTRUCTION.search(raw) or SHELL.search(raw)):
+        return merge(manual_text(review)), True
+    clauses = [q.strip() for _,q in claims_in(raw)]
+    rows = []
+    for q in clauses:
+        for kind, pattern in CLUES.items():
+            if not pattern.search(q) or kind == "REPORTED_ABSENCE" and not negative_in(q):
+                continue
+            rows.append(dict(id="o"+str(len(rows)+1), kind=kind, source_level="REPORTER_CLAIM",
+                             summary=SUMMARIES[kind],refs=[dict(segment_id=segment.segment_id,quote=q)]))
+    if not 1 <= len(rows) <= 24:
+        return merge(manual_text(review)), True
+    data = dict(note_id=review.note_id,cutoff_utc=review.cutoff_utc,scope="CROSSING",observations=rows,
+                obstruction_hint=any(active_risks(c,clauses) for c in clauses),
+                unknowns=["nearby_identity","site_visibility","construction_status","duration","attachment_content"])
+    try:
+        return merge(text_input(review, canonical_json(data))), False
+    except ValueError:
+        return merge(manual_text(review)), True
+
+
+def make_sheet(snapshot, plan, language):
+    """T04 controlled action vocabulary, evidence as a quoted code block, no auto-send."""
+    en = int(language=="en")
+    tasks = [dict(action=r.action,cost=r.cost,text=STEPS[r.action][en]) for r in plan.lines]
+    lines = ["# " + ("Field verification draft" if en else "现场核验交接草稿"),
+             SOURCE+" · "+snapshot["kind"]+" · "+str(snapshot["note_id"]), snapshot["cutoff_utc"],
+             str(snapshot["pin"]["lat"])+", "+str(snapshot["pin"]["lon"]),
+             snapshot["input_fingerprint"],plan.state+" · "+plan.reason+" · "+str(plan.total_cost),
+             "Manual review · unsent" if en else "人工复核 · 未发送"]
+    if snapshot["kind"]=="OSM_NOTE":
+        lines.append("© OpenStreetMap contributors · https://www.openstreetmap.org/note/"+str(snapshot["note_id"]))
+    if snapshot["observed"]:
+        lines.append(("Observation date " if en else "填报观察日期 ")+snapshot["observed"])
+    for s in snapshot["segments"]:
+        lines.extend(["",s["segment_id"]+" · "+s["visible_at_utc"],""])
+        lines.extend("    "+v for v in s["text"].splitlines())
+    if snapshot["photo"]:
+        lines.extend(["",("Unverified photo · human review only" if en else "照片仅供人工复核，未作视觉推断"),
+                      snapshot["photo"]["taken"],snapshot["photo"]["sha256"]])
+    lines.extend([""]+["- "+t["action"]+" × "+str(t["cost"])+"  "+t["text"] for t in tasks])
+    lines.extend(["",CHECK[en],"",REOPEN[0][en]])
+    return dict(language=language,tasks=tasks,markdown="\n".join(lines)+"\n")
+
+
+def stages(review, snapshot, run):
+    yield "snapshot", snapshot
+    facts, degraded = extract(review)
+    yield "T01", dict(manual=degraded, observations=[x.model_dump() for x in facts.observations])
+    available = snapshot["photo"] is not None
+    report = VisualReport(note_id=review.note_id,cutoff_utc=review.cutoff_utc,
+                          source_tag=review.source_tag.value,input_fingerprint=review.input_fingerprint,
+                          mode="offline_replay", origin="UNVERIFIED" if available else "NO_ATTACHMENT",
+                          status="unavailable" if available else "absent",
+                          reason="VISUAL_DEGRADED_TEXT_ONLY" if available else "NO_IMAGE")
+    _, facts = combine(review, facts, report)
+    yield "T05", dict(reason=report.reason, candidate_count=0, model_calls=0)
+    _, stage, _, risks = preflight(review,facts,degraded=degraded)
+    gate = AnswerabilityGate.check(review,facts,stage)
+    if gate.verified or gate.reason=="ELIGIBLE":
+        raise Invalid("UNTRUSTED_QUALIFICATION")
+    yield "gate", dict(reason=gate.reason,risks=[r.model_dump() for r in risks],asked_count=gate.asked_count)
+    receipt = generate(review,facts,run,monotonic()+8,degraded=degraded)
+    _, candidate, plan = route(review,facts,degraded=degraded,t02=receipt,run_id=run)
+    if (receipt.gate!=gate or receipt.network_calls or receipt.fixture_calls or candidate
+            or plan.state=="ASK" or plan.input_fingerprint != snapshot["projection_hash"]):
+        raise Invalid("UNSAFE_ROUTE")
+    yield "rank", dict(state=plan.state, reason=plan.reason, actions=[r.action for r in plan.lines],
+                       total_cost=plan.total_cost, matrix=[], candidates=[], calls=0, rule=plan.rule_version)
+    yield "T04", {lang:make_sheet(snapshot, plan, lang) for lang in ("zh","en")}
+
+
+def audit(database, run, result=None):
+    """Separate, expiring digest log. A cancellation tombstone also covers late completion."""
+    path = database.with_name(database.name+".custom.sqlite3")
+    with closing(sqlite3.connect(path,timeout=2)) as db, db:
+        db.execute("BEGIN IMMEDIATE")
+        db.execute("""CREATE TABLE IF NOT EXISTS custom_runs (
+            id TEXT PRIMARY KEY, created INTEGER NOT NULL, status TEXT, receipt TEXT)""")
+        db.execute("DELETE FROM custom_runs WHERE created < unixepoch()-?",(TTL,))
+        if result is None:
+            db.execute("INSERT OR REPLACE INTO custom_runs VALUES (?,unixepoch(),'cancelled',NULL)",(run,))
+            return
+        safe = dict(run=run,source_tag=SOURCE,kind=result["snapshot"]["kind"],
+                    cutoff_utc=result["snapshot"]["cutoff_utc"],input_fingerprint=result["snapshot"]["input_fingerprint"],
+                    **result["rank"], gate=result["gate"]["reason"], digest=sha256_json(result))
+        db.execute("INSERT INTO custom_runs VALUES (?,unixepoch(),'finished',?)",(run,canonical_json(safe)))
+        return safe
+
+
+async def stream(form, database):
+    run, started = form.run, monotonic()
+    def frame(seq, stage, data):
+        return "data: "+canonical_json(dict(seq=seq,run=run,stage=stage,data=data,
+                                             ms=round(1000*(monotonic()-started),2)))+"\n\n"
+    yield frame(0,"start",{"mode":"LOCAL_RULES_MANUAL","source_tag":SOURCE})
+    try:
+        review,snapshot = await asyncio.wait_for(asyncio.to_thread(
+            freeze,form,datetime.now(timezone.utc)),timeout=7)
+        result = {}
+        for i,(name,value) in enumerate(stages(review,snapshot,run),1):
+            result[name]=value
+            if name=="T04":
+                result["receipt"]=audit(database(),run,result)
+                value=dict(value,receipt=result["receipt"])
+            yield frame(i,name,value)
+            await asyncio.sleep(0)
+        return
+    except Invalid as e:
+        code=str(e)
+    except TimeoutError:
+        code="NOTE_TIMEOUT"
+    except sqlite3.IntegrityError:
+        code="STALE_RUN"
+    except Exception:
+        code="MANUAL_REVIEW_REQUIRED"
+    yield frame(-1,"error",{"code":code})
+
+
+def router(database: Callable[[],Path]):
+    api=APIRouter(prefix="/api/custom")
+
+    @api.post("/review")
+    async def start(request:Request):
+        if request.headers.get("content-type","").split(";")[0]!="application/json":
+            raise HTTPException(415,"JSON_ONLY")
+        body=bytearray()
+        async for chunk in request.stream():
+            if len(body)+len(chunk)>LIMIT:
+                raise HTTPException(413,"PHOTO_TYPE_OR_SIZE")
+            body.extend(chunk)
+        try:
+            form=Form.model_validate_json(body)
+        except ValidationError:
+            raise HTTPException(422,"INPUT_INVALID") from None
+        return StreamingResponse(stream(form,database),media_type="text/event-stream",
+                                 headers={"Cache-Control":"no-store,no-transform","X-Accel-Buffering":"no"})
+
+    @api.delete("/{run}")
+    def clear(run:str):
+        if not re.fullmatch("[0-9a-f]{32}",run):
+            raise HTTPException(422,"RUN_ID")
+        audit(database(),run)
+        return {"cleared": True}
+
+    return api
