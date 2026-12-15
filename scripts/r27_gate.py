@@ -9,7 +9,7 @@ import sys
 from decimal import Decimal
 from urllib.parse import urlsplit
 
-from scripts.fresh_sampling import ROOT, PIN, P, pin_check
+from scripts.fresh_sampling import ROOT, PIN, P, pin_check, FEATURES, LOW, HIGH
 
 ARMS = ("Main", "B1", "B2", "No-Gain-Ranker", "Text-Only")
 
@@ -92,6 +92,8 @@ def formal_ready(code, row):
     return (code == 0 and row.get("status") == "PASS" and row.get("protocol") == PIN
             and row.get("complete") is True and row.get("blockers") == []
             and row.get("overlap") == 0 and 25 <= row.get("selected", 0) <= 30
+            and all(lo <= row.get("slices", {}).get(k, -1) <= min(hi, row["selected"])
+                    for k,lo,hi in zip(FEATURES,LOW,HIGH,strict=True))
             and bool(re.fullmatch("[a-f0-9]{64}", row.get("manifest", ""))))
 
 
