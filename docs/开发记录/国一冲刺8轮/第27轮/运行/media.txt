@@ -1,0 +1,5 @@
+dev-1.svg 21 labels within bounds
+dev-2.svg 27 labels within bounds
+dev-3.svg 21 labels within bounds
+dev-4.svg 27 labels within bounds
+IDE [1920, 1080, 86.8]

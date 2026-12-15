@@ -1,0 +1,16 @@
+PASS 4927158-A 9 byte pairs and unchanged T01
+PASS 5522687 9 byte pairs and unchanged T01
+PASS 5587611 9 byte pairs and unchanged T01
+PASS 5598799 9 byte pairs and unchanged T01
+PASS 5625401 9 byte pairs and unchanged T01
+PASS CN-01 9 byte pairs and unchanged T01
+PASS CN-02 9 byte pairs and unchanged T01
+PASS 5598799-drill 9 byte pairs and unchanged T01
+PASS 4927158-B 9 byte pairs and unchanged T01
+PASS independent cards 45 metrics 280 unique runs 90
+PASS R22 read-only: 160 exclusions, 3 empty strata, 45 rows, 280 metrics, 16 deltas
+DEV Main minus B1 +0.00 pp n 5
+DEV Main minus B2 N/A n 0
+DEV Main minus No-Gain-Ranker +0.00 pp n 5
+DEV Main minus Text-Only +0.00 pp n 5
+PASS 45 rows 500 metrics, 81 digest pairs; real reply denominator 0; formal N/A

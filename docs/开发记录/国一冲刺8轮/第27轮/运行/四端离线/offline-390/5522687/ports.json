@@ -1,0 +1,46 @@
+{
+  "ui": {
+    "note_id": "5522687",
+    "cutoff_utc": "2026-09-16T16:14:29Z",
+    "source_tag": "OSM_BENCHMARK",
+    "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+    "draft_fingerprint": "sha256:3033e7bc1defbab4f47a84f142bd4b3825ee5d2785d773c872ab31cd3e77bd93",
+    "state": "DIRECT",
+    "pending_actions": "LN",
+    "total_cost": "1",
+    "evidence_refs": "n1"
+  },
+  "sqlite": {
+    "note_id": "5522687",
+    "cutoff_utc": "2026-09-16T16:14:29Z",
+    "source_tag": "OSM_BENCHMARK",
+    "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+    "draft_fingerprint": "sha256:3033e7bc1defbab4f47a84f142bd4b3825ee5d2785d773c872ab31cd3e77bd93",
+    "state": "DIRECT",
+    "total_cost": "1",
+    "pending_actions": "LN",
+    "evidence_refs": "n1"
+  },
+  "sse": {
+    "note_id": "5522687",
+    "cutoff_utc": "2026-09-16T16:14:29Z",
+    "source_tag": "OSM_BENCHMARK",
+    "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+    "draft_fingerprint": "sha256:3033e7bc1defbab4f47a84f142bd4b3825ee5d2785d773c872ab31cd3e77bd93",
+    "state": "DIRECT",
+    "pending_actions": "LN",
+    "total_cost": "1",
+    "evidence_refs": "n1"
+  },
+  "markdown": {
+    "note_id": "5522687",
+    "cutoff_utc": "2026-09-16T16:14:29Z",
+    "source_tag": "OSM_BENCHMARK",
+    "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+    "draft_fingerprint": "sha256:3033e7bc1defbab4f47a84f142bd4b3825ee5d2785d773c872ab31cd3e77bd93",
+    "state": "DIRECT",
+    "pending_actions": "LN",
+    "total_cost": "1",
+    "evidence_refs": "n1"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "run_id": "ed8ff2eb11d643a5bf010e7b43b4b567",
+  "cutoff_utc": "2026-12-10T02:20:00Z",
+  "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+  "draft_fingerprint": "sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a",
+  "rule_version": "crossing-rule-1.1",
+  "actual_state": "DIRECT",
+  "reason_codes": [
+    "DIRECT_ACTION_IDENTIFIED"
+  ],
+  "pending_actions": [
+    "L0"
+  ],
+  "total_cost": 1,
+  "asked_count": 0,
+  "question_id": null,
+  "branch_matrix": null,
+  "evidence_refs": [
+    "n1",
+    "v1"
+  ],
+  "elapsed_ms": 37.059,
+  "sqlite_consistency": true,
+  "sse_consistency": true,
+  "export_consistency": true,
+  "test_id": "offline-CN-02",
+  "case_id": "CN-02",
+  "note_id": "CN-02",
+  "source_tag": "DOMAIN_EXTENSION_DEMO",
+  "mode_requested": "offline",
+  "mode_effective": "offline",
+  "expected_state": "DIRECT",
+  "status": "PASS",
+  "model_provider": null,
+  "text_model_id": null,
+  "vision_model_id": null,
+  "fixture_calls": 2,
+  "network_calls": 0,
+  "repair_calls": 0,
+  "fallback_reason": [],
+  "assertions": [
+    "six stages",
+    "8 SQLite receipts",
+    "cursor replay",
+    "map actions",
+    "gate",
+    "state",
+    "budget",
+    "branch safety",
+    "4 sources x 9 fields, zh/en downloads"
+  ],
+  "failure_diff": [],
+  "width": 1280,
+  "first_dom_ms": 251.66,
+  "stage": "done",
+  "ui_ready_ms": 153.1,
+  "gate": "DIRECT_ACTION_IDENTIFIED",
+  "visual": "OK",
+  "stages": [
+    {
+      "stage": "snapshot",
+      "status": "completed",
+      "fixture": 0,
+      "network": 0,
+      "ms": 5.8
+    },
+    {
+      "stage": "T01",
+      "status": "completed",
+      "fixture": 1,
+      "network": 0,
+      "ms": 6.752
+    },
+    {
+      "stage": "T05",
+      "status": "completed",
+      "fixture": 1,
+      "network": 0,
+      "ms": 7.467
+    },
+    {
+      "stage": "gate",
+      "status": "blocked",
+      "fixture": 0,
+      "network": 0,
+      "ms": 1.204
+    },
+    {
+      "stage": "rank",
+      "status": "skipped",
+      "fixture": 0,
+      "network": 0,
+      "ms": 5.008
+    },
+    {
+      "stage": "T04",
+      "status": "completed",
+      "fixture": 0,
+      "network": 0,
+      "ms": 10.828
+    }
+  ],
+  "ports": {
+    "ui": {
+      "note_id": "CN-02",
+      "cutoff_utc": "2026-12-10T02:20:00Z",
+      "source_tag": "DOMAIN_EXTENSION_DEMO",
+      "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+      "draft_fingerprint": "sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a",
+      "state": "DIRECT",
+      "pending_actions": "L0",
+      "total_cost": "1",
+      "evidence_refs": "n1,v1"
+    },
+    "sqlite": {
+      "note_id": "CN-02",
+      "cutoff_utc": "2026-12-10T02:20:00Z",
+      "source_tag": "DOMAIN_EXTENSION_DEMO",
+      "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+      "draft_fingerprint": "sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a",
+      "state": "DIRECT",
+      "total_cost": "1",
+      "pending_actions": "L0",
+      "evidence_refs": "n1,v1"
+    },
+    "sse": {
+      "note_id": "CN-02",
+      "cutoff_utc": "2026-12-10T02:20:00Z",
+      "source_tag": "DOMAIN_EXTENSION_DEMO",
+      "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+      "draft_fingerprint": "sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a",
+      "state": "DIRECT",
+      "pending_actions": "L0",
+      "total_cost": "1",
+      "evidence_refs": "n1,v1"
+    },
+    "markdown": {
+      "note_id": "CN-02",
+      "cutoff_utc": "2026-12-10T02:20:00Z",
+      "source_tag": "DOMAIN_EXTENSION_DEMO",
+      "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+      "draft_fingerprint": "sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a",
+      "state": "DIRECT",
+      "pending_actions": "L0",
+      "total_cost": "1",
+      "evidence_refs": "n1,v1"
+    }
+  }
+}

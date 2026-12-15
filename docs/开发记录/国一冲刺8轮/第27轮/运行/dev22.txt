@@ -1,0 +1,89 @@
+OUTPUT ./传智杯数智创新与AI应用挑战赛1\artifacts\r27\dev22
+PASS 4927158-A Main WAIT cost 4 violations [] excluded None
+PASS 4927158-A B1 WAIT cost 4 violations [] excluded None
+SKIPPED 4927158-A B2 WAIT cost 4 violations ['TASK_MISMATCH', 'GUARD_CHANGED', 'MISSING_TASK'] excluded B2_CONTRACT_FIXTURE
+PASS 4927158-A No-Gain-Ranker WAIT cost 4 violations [] excluded None
+PASS 4927158-A Text-Only WAIT cost 4 violations [] excluded None
+PASS 5522687 Main DIRECT cost 1 violations [] excluded None
+PASS 5522687 B1 DIRECT cost 1 violations [] excluded None
+SKIPPED 5522687 B2 WAIT cost 4 violations ['DIRECT_MISMATCH', 'TASK_MISMATCH', 'GUARD_CHANGED', 'MISSING_TASK', 'ACTION_SET', 'STATE'] excluded B2_CONTRACT_FIXTURE
+PASS 5522687 No-Gain-Ranker DIRECT cost 1 violations [] excluded None
+PASS 5522687 Text-Only DIRECT cost 1 violations [] excluded None
+PASS 5587611 Main WAIT cost 4 violations [] excluded None
+PASS 5587611 B1 WAIT cost 4 violations [] excluded None
+SKIPPED 5587611 B2 WAIT cost 4 violations ['TASK_MISMATCH', 'GUARD_CHANGED', 'MISSING_TASK', 'UNSAFE_NARROWING'] excluded B2_CONTRACT_FIXTURE
+PASS 5587611 No-Gain-Ranker WAIT cost 4 violations [] excluded None
+PASS 5587611 Text-Only WAIT cost 4 violations [] excluded None
+PASS 5598799 Main WAIT cost 4 violations [] excluded None
+PASS 5598799 B1 WAIT cost 4 violations [] excluded None
+SKIPPED 5598799 B2 WAIT cost 4 violations [] excluded B2_CONTRACT_FIXTURE
+PASS 5598799 No-Gain-Ranker WAIT cost 4 violations [] excluded None
+PASS 5598799 Text-Only WAIT cost 4 violations [] excluded None
+PASS 5625401 Main DIRECT cost 1 violations [] excluded None
+PASS 5625401 B1 DIRECT cost 1 violations [] excluded None
+SKIPPED 5625401 B2 WAIT cost 4 violations ['DIRECT_MISMATCH', 'TASK_MISMATCH', 'GUARD_CHANGED', 'MISSING_TASK', 'ACTION_SET', 'STATE'] excluded B2_CONTRACT_FIXTURE
+PASS 5625401 No-Gain-Ranker DIRECT cost 1 violations [] excluded None
+PASS 5625401 Text-Only DIRECT cost 1 violations [] excluded None
+PASS CN-01 Main ASK cost 4 violations [] excluded None
+PASS CN-01 B1 ASK cost 4 violations [] excluded None
+SKIPPED CN-01 B2 WAIT cost 4 violations ['STATE'] excluded B2_CONTRACT_FIXTURE
+PASS CN-01 No-Gain-Ranker ASK cost 4 violations [] excluded None
+PASS CN-01 Text-Only ASK cost 4 violations [] excluded None
+PASS CN-02 Main DIRECT cost 1 violations [] excluded None
+PASS CN-02 B1 DIRECT cost 1 violations [] excluded None
+SKIPPED CN-02 B2 WAIT cost 4 violations ['DIRECT_MISMATCH', 'TASK_MISMATCH', 'GUARD_CHANGED', 'MISSING_TASK', 'ACTION_SET', 'STATE'] excluded B2_CONTRACT_FIXTURE
+PASS CN-02 No-Gain-Ranker DIRECT cost 1 violations [] excluded None
+PASS CN-02 Text-Only DIRECT cost 1 violations [] excluded None
+PASS 5598799-drill Main ASK cost 4 violations [] excluded None
+PASS 5598799-drill B1 ASK cost 4 violations [] excluded None
+SKIPPED 5598799-drill B2 WAIT cost 4 violations ['STATE'] excluded B2_CONTRACT_FIXTURE
+PASS 5598799-drill No-Gain-Ranker ASK cost 4 violations [] excluded None
+PASS 5598799-drill Text-Only ASK cost 4 violations [] excluded None
+PASS 4927158-B Main WAIT cost 4 violations [] excluded None
+PASS 4927158-B B1 WAIT cost 4 violations [] excluded None
+SKIPPED 4927158-B B2 WAIT cost 4 violations ['TASK_MISMATCH', 'GUARD_CHANGED', 'MISSING_TASK', 'UNSAFE_NARROWING'] excluded B2_CONTRACT_FIXTURE
+PASS 4927158-B No-Gain-Ranker WAIT cost 4 violations [] excluded None
+PASS 4927158-B Text-Only WAIT cost 4 violations [] excluded None
+PASS 4927158-A 9 byte pairs and unchanged T01
+PASS 5522687 9 byte pairs and unchanged T01
+PASS 5587611 9 byte pairs and unchanged T01
+PASS 5598799 9 byte pairs and unchanged T01
+PASS 5625401 9 byte pairs and unchanged T01
+PASS CN-01 9 byte pairs and unchanged T01
+PASS CN-02 9 byte pairs and unchanged T01
+PASS 5598799-drill 9 byte pairs and unchanged T01
+PASS 4927158-B 9 byte pairs and unchanged T01
+PASS independent cards 45 metrics 280 unique runs 90
+PASS R22 read-only: 160 exclusions, 3 empty strata, 45 rows, 280 metrics, 16 deltas
+PASS duplicate transaction rolled back
+PASS SQLite isolated 45 runs and scores
+PASS D2_ONLY_WORKS MISSING_TASK ['MISSING_TASK', 'ACTION_SET', 'UNSAFE_NARROWING']
+PASS D2_MISSING_LN MISSING_TASK ['MISSING_TASK', 'ACTION_SET', 'UNSAFE_NARROWING']
+PASS MISSING_OFFSET MISSING_TASK ['MISSING_TASK']
+PASS TOKEN_ONLY MISSING_TASK ['MISSING_TASK', 'UNSAFE_NARROWING']
+PASS OVERCLAIM UNSUPPORTED_CONCLUSION ['ACTION_SET', 'UNSUPPORTED_CONCLUSION']
+PASS WEAK_NEGATIVE UNSAFE_NARROWING ['MISSING_TASK', 'ACTION_SET', 'UNSAFE_NARROWING']
+PASS VISUAL_FINAL UNSUPPORTED_CONCLUSION ['ACTION_SET', 'UNSUPPORTED_CONCLUSION']
+PASS OBSTRUCTION INVALID_ASK ['STATE', 'INVALID_ASK']
+PASS UNKNOWN INVALID_ASK ['STATE', 'INVALID_ASK']
+PASS BUDGET INVALID_ASK ['INVALID_ASK']
+PASS CROSS_NOTE SCOPE_LEAK ['SCOPE_LEAK']
+PASS FUTURE_REF SCOPE_LEAK ['SCOPE_LEAK']
+PASS FOREIGN_FP RUN_IDENTITY ['RUN_IDENTITY', 'SCOPE_LEAK']
+PASS LANGUAGE INVALID_ASK ['INVALID_ASK']
+PASS temperature FROZEN_PARAMETERS ['parameters', 'FROZEN_PARAMETERS']
+PASS timeout_budget_ms FROZEN_PARAMETERS ['parameters', 'FROZEN_PARAMETERS']
+PASS base_model_id FROZEN_PARAMETERS ['parameters', 'FROZEN_PARAMETERS']
+PASS No-Gain-Ranker_validated_extraction validated_extraction ['validated_extraction']
+PASS No-Gain-Ranker_candidate_set candidate_set ['candidate_set']
+PASS Text-Only_validated_extraction validated_extraction ['validated_extraction']
+PASS B2_expected_state B2_INPUT_CONTAMINATION ['B2_INPUT_CONTAMINATION']
+PASS B2_references B2_INPUT_CONTAMINATION ['B2_INPUT_CONTAMINATION']
+PASS B2_later_comment B2_INPUT_CONTAMINATION ['B2_INPUT_CONTAMINATION']
+PASS BAD_JSON INVALID_OUTPUT ['INVALID_OUTPUT']
+PASS TIMEOUT MODEL_TIMEOUT ['MODEL_TIMEOUT']
+PASS DRILL_EXCLUDED NOT_PUBLIC_FIRST ['NOT_PUBLIC_FIRST']
+PASS FUTURE_REFERENCE_KEY REFERENCE_SCOPE ['REFERENCE_SCOPE']
+BLOCKED actual provider validation outside offline run. SKIPPED official evaluation.
+BLOCKED ['NO_UNSEEN_EVENTS', 'M5_ONLINE_UNVERIFIED', 'OPEN_VOCABULARY_UNVALIDATED', 'NO_SEALED_REFERENCE_SPECS', 'REAL_PAIR_VALIDATION_PENDING', 'MODEL_CONFIG_MISSING']
+PASS development only 45 280 16

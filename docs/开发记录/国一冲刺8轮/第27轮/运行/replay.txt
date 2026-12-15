@@ -1,0 +1,12 @@
+A model {'Cringle Street': 0, 'Moat Street': 0, 'NE': 0, 'road work': 0, 'temporary pedestrian paths': 0, 'reopened': 0}
+A API {'Cringle Street': 0, 'Moat Street': 0, 'NE': 0, 'road work': 0, 'temporary pedestrian paths': 0, 'reopened': 0}
+PASS shared model/rule/evaluation/API 4927158 OSM_BENCHMARK sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5
+PASS 2026-09-23T09:34:44Z ['n1', 'n2'] sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5 cache sha256:6778ab92e75b4dc57652c3e8e8703fef9dd79001b2ae418ec3f1989fd7ffce01
+PASS 2026-09-23T17:57:24Z ['n1', 'n2', 'b1', 'b2', 'b3a', 'b3'] sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b cache sha256:54ed7f92734d0e14c494bfac062e578d5537733d2d52e79c7a112f68d75de217
+PASS shared model/rule/evaluation/API 5522687 OSM_BENCHMARK sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0
+PASS shared model/rule/evaluation/API 5587611 OSM_BENCHMARK sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9
+PASS shared model/rule/evaluation/API 5598799 OSM_BENCHMARK sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113
+PASS shared model/rule/evaluation/API 5625401 OSM_BENCHMARK sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b
+PASS shared model/rule/evaluation/API CN-01 DOMAIN_EXTENSION_DEMO sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e
+PASS shared model/rule/evaluation/API CN-02 DOMAIN_EXTENSION_DEMO sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1
+PASS 7 cases, 2 cutoffs, offline only; B kept outside public API

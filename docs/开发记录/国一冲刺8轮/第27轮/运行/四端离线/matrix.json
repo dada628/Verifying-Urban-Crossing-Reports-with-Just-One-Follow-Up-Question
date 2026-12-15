@@ -1,0 +1,1955 @@
+[
+  {
+    "run_id": "74d7b180c89a418d800e70a8e702a29a",
+    "cutoff_utc": "2026-09-23T09:34:44Z",
+    "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+    "draft_fingerprint": "sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e",
+    "rule_version": "crossing-rule-1.1",
+    "actual_state": "WAIT",
+    "reason_codes": [
+      "KEY_BRANCH_UNVERIFIED"
+    ],
+    "pending_actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "total_cost": 4,
+    "asked_count": 0,
+    "question_id": null,
+    "branch_matrix": null,
+    "evidence_refs": [
+      "n1",
+      "n2"
+    ],
+    "elapsed_ms": 29.826,
+    "sqlite_consistency": true,
+    "sse_consistency": true,
+    "export_consistency": true,
+    "test_id": "offline-4927158",
+    "case_id": "4927158",
+    "note_id": "4927158",
+    "source_tag": "OSM_BENCHMARK",
+    "mode_requested": "offline",
+    "mode_effective": "offline",
+    "expected_state": "WAIT",
+    "status": "PASS",
+    "model_provider": null,
+    "text_model_id": null,
+    "vision_model_id": null,
+    "fixture_calls": 1,
+    "network_calls": 0,
+    "repair_calls": 0,
+    "fallback_reason": [
+      "VISUAL_DEGRADED_TEXT_ONLY"
+    ],
+    "assertions": [
+      "six stages",
+      "8 SQLite receipts",
+      "cursor replay",
+      "map actions",
+      "gate",
+      "state",
+      "budget",
+      "branch safety",
+      "4 sources x 9 fields, zh/en downloads",
+      "authorized B diff, jump and downloads"
+    ],
+    "failure_diff": [],
+    "width": 1440,
+    "first_dom_ms": 372.0,
+    "stage": "done",
+    "ui_ready_ms": 215.88,
+    "gate": "RESPONDER_CAPABILITY_UNKNOWN",
+    "visual": "NO_CACHED_IMAGE",
+    "stages": [
+      {
+        "stage": "snapshot",
+        "status": "completed",
+        "fixture": 0,
+        "network": 0,
+        "ms": 3.255
+      },
+      {
+        "stage": "T01",
+        "status": "completed",
+        "fixture": 1,
+        "network": 0,
+        "ms": 9.115
+      },
+      {
+        "stage": "T05",
+        "status": "blocked",
+        "fixture": 0,
+        "network": 0,
+        "ms": 4.835
+      },
+      {
+        "stage": "gate",
+        "status": "blocked",
+        "fixture": 0,
+        "network": 0,
+        "ms": 1.258
+      },
+      {
+        "stage": "rank",
+        "status": "skipped",
+        "fixture": 0,
+        "network": 0,
+        "ms": 3.613
+      },
+      {
+        "stage": "T04",
+        "status": "completed",
+        "fixture": 0,
+        "network": 0,
+        "ms": 7.75
+      }
+    ],
+    "ports": {
+      "ui": {
+        "note_id": "4927158",
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "source_tag": "OSM_BENCHMARK",
+        "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+        "draft_fingerprint": "sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e",
+        "state": "WAIT",
+        "pending_actions": "L0,LN,T,R",
+        "total_cost": "4",
+        "evidence_refs": "n1,n2"
+      },
+      "sqlite": {
+        "note_id": "4927158",
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "source_tag": "OSM_BENCHMARK",
+        "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+        "draft_fingerprint": "sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e",
+        "state": "WAIT",
+        "total_cost": "4",
+        "pending_actions": "L0,LN,T,R",
+        "evidence_refs": "n1,n2"
+      },
+      "sse": {
+        "note_id": "4927158",
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "source_tag": "OSM_BENCHMARK",
+        "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+        "draft_fingerprint": "sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e",
+        "state": "WAIT",
+        "pending_actions": "L0,LN,T,R",
+        "total_cost": "4",
+        "evidence_refs": "n1,n2"
+      },
+      "markdown": {
+        "note_id": "4927158",
+        "cutoff_utc": "2026-09-23T09:34:44Z",
+        "source_tag": "OSM_BENCHMARK",
+        "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+        "draft_fingerprint": "sha256:beb2f0a5e762d6aff3db24f5c3fab50cd6484f903cab57d3043150678f66c68e",
+        "state": "WAIT",
+        "pending_actions": "L0,LN,T,R",
+        "total_cost": "4",
+        "evidence_refs": "n1,n2"
+      }
+    }
+  },
+  {
+    "run_id": "d66630b03eac4221b6ac11022bd5d879",
+    "cutoff_utc": "2026-12-10T01:05:00Z",
+    "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+    "draft_fingerprint": "sha256:d9b3cb829edc8ab51d6c11fdc0bd99a688905df2a8e067fbbb7076a669f0e817",
+    "rule_version": "crossing-rule-1.1",
+    "actual_state": "ASK",
+    "reason_codes": [
+      "QUESTION_WORTH_ASKING"
+    ],
+    "pending_actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "total_cost": 4,
+    "asked_count": 0,
+    "question_id": "q_location",
+    "branch_matrix": {
+      "note_id": "CN-01",
+      "cutoff_utc": "2026-12-10T01:05:00Z",
+      "matrix_version": "matrix-1.0",
+      "source_tag": "DOMAIN_EXTENSION_DEMO",
+      "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+      "rule_version": "single-question-1.1",
+      "config_sha256": "sha256:b718268343fb2c33151534589e213c9b427f7edea278bbddad70d70d549f5543",
+      "catalog_sha256": "sha256:4da7f8ad32833a86a1e4418f80f22463cb2ebc77e3fe3c1a4f3e2bf51d33c61e",
+      "action_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+      "gate": "ELIGIBLE",
+      "asked_count": 0,
+      "candidate_hash": "sha256:db3fe170c71b2e292719bfbaad9a00efeb9e87a1472a1bf5130a31996d5208d2",
+      "full_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "total_cost": 4,
+      "scores": [
+        {
+          "question_id": "q_location",
+          "catalog_id": "cat_nearby_location_1.0",
+          "missing_fact": "nearby_identity_location",
+          "evidence_refs": [
+            "o2",
+            "o3"
+          ],
+          "normalized_from_order": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "difficulty_features": [
+            "date",
+            "identify_same_crossing",
+            "bound_search"
+          ],
+          "difficulty": 3,
+          "branch_matrix": [
+            {
+              "branch_id": "LOCATED",
+              "tier": "INFORMATIVE",
+              "remaining_actions": [
+                "L0",
+                "T",
+                "R"
+              ],
+              "gain": 1,
+              "name": "同一设施已定位",
+              "condition": "能确认同一设施，有可复查的位置和观察日期。",
+              "strategy": "免去邻近查找",
+              "question_id": "q_location",
+              "evidence_refs": [
+                "o2",
+                "o3"
+              ],
+              "catalog_id": "cat_nearby_location_1.0",
+              "rule_version": "single-question-1.1",
+              "matrix_version": "matrix-1.0",
+              "full_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "total_cost": 4,
+              "remaining_cost": 3,
+              "handler": "project"
+            },
+            {
+              "branch_id": "BOUNDED_NEGATIVE",
+              "tier": "INFORMATIVE",
+              "remaining_actions": [
+                "L0",
+                "T",
+                "R"
+              ],
+              "gain": 1,
+              "name": "完整覆盖后未见",
+              "condition": "日期与路口明确，完整查过距原点大于 5 米至 30 米的范围，无遮挡且未见同一设施。",
+              "strategy": "免去邻近查找",
+              "question_id": "q_location",
+              "evidence_refs": [
+                "o2",
+                "o3"
+              ],
+              "catalog_id": "cat_nearby_location_1.0",
+              "rule_version": "single-question-1.1",
+              "matrix_version": "matrix-1.0",
+              "full_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "total_cost": 4,
+              "remaining_cost": 3,
+              "handler": "project"
+            },
+            {
+              "branch_id": "PARTIAL",
+              "tier": "DEGRADED_FALLBACK",
+              "remaining_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "gain": 0,
+              "name": "仅部分可见",
+              "condition": "能核对地点和时间，但有盲区或无法辨认同一设施。",
+              "strategy": "保留全部动作",
+              "question_id": "q_location",
+              "evidence_refs": [
+                "o2",
+                "o3"
+              ],
+              "catalog_id": "cat_nearby_location_1.0",
+              "rule_version": "single-question-1.1",
+              "matrix_version": "matrix-1.0",
+              "full_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "total_cost": 4,
+              "remaining_cost": 4,
+              "handler": "retain_all"
+            },
+            {
+              "branch_id": "WEAK_NEGATIVE",
+              "tier": "DEGRADED_FALLBACK",
+              "remaining_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "gain": 0,
+              "name": "笼统称未见",
+              "condition": "只称未见，无法核实查找范围或观察条件。",
+              "strategy": "保留全部动作",
+              "question_id": "q_location",
+              "evidence_refs": [
+                "o2",
+                "o3"
+              ],
+              "catalog_id": "cat_nearby_location_1.0",
+              "rule_version": "single-question-1.1",
+              "matrix_version": "matrix-1.0",
+              "full_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "total_cost": 4,
+              "remaining_cost": 4,
+              "handler": "retain_all"
+            },
+            {
+              "branch_id": "WRONG_OBJECT",
+              "tier": "DEGRADED_FALLBACK",
+              "remaining_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "gain": 0,
+              "name": "目标不符",
+              "condition": "描述的是另一处设施或另一个路口。",
+              "strategy": "保留全部动作",
+              "question_id": "q_location",
+              "evidence_refs": [
+                "o2",
+                "o3"
+              ],
+              "catalog_id": "cat_nearby_location_1.0",
+              "rule_version": "single-question-1.1",
+              "matrix_version": "matrix-1.0",
+              "full_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "total_cost": 4,
+              "remaining_cost": 4,
+              "handler": "retain_all"
+            },
+            {
+              "branch_id": "CONFLICT",
+              "tier": "DEGRADED_FALLBACK",
+              "remaining_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "gain": 0,
+              "name": "信息冲突",
+              "condition": "同一时段的可核查观察互相矛盾，冲突尚未消解。",
+              "strategy": "保留全部动作",
+              "question_id": "q_location",
+              "evidence_refs": [
+                "o2",
+                "o3"
+              ],
+              "catalog_id": "cat_nearby_location_1.0",
+              "rule_version": "single-question-1.1",
+              "matrix_version": "matrix-1.0",
+              "full_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "total_cost": 4,
+              "remaining_cost": 4,
+              "handler": "retain_all"
+            },
+            {
+              "branch_id": "NO_REPLY",
+              "tier": "DEGRADED_FALLBACK",
+              "remaining_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "gain": 0,
+              "name": "没有回复",
+              "condition": "截至约定时间没有收到答复。",
+              "strategy": "保留全部动作",
+              "question_id": "q_location",
+              "evidence_refs": [
+                "o2",
+                "o3"
+              ],
+              "catalog_id": "cat_nearby_location_1.0",
+              "rule_version": "single-question-1.1",
+              "matrix_version": "matrix-1.0",
+              "full_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "total_cost": 4,
+              "remaining_cost": 4,
+              "handler": "retain_all"
+            }
+          ],
+          "min_informative_gain": 1,
+          "fallback_safe": true,
+          "reason": "QUALIFIED"
+        }
+      ],
+      "order": [
+        "q_location"
+      ],
+      "winner": "q_location",
+      "reason": "SELECTED",
+      "state": "ASK",
+      "diagnostic": []
+    },
+    "evidence_refs": [
+      "n1"
+    ],
+    "elapsed_ms": 38.43,
+    "sqlite_consistency": true,
+    "sse_consistency": true,
+    "export_consistency": true,
+    "test_id": "offline-CN-01",
+    "case_id": "CN-01",
+    "note_id": "CN-01",
+    "source_tag": "DOMAIN_EXTENSION_DEMO",
+    "mode_requested": "offline",
+    "mode_effective": "offline",
+    "expected_state": "ASK",
+    "status": "PASS",
+    "model_provider": null,
+    "text_model_id": null,
+    "vision_model_id": null,
+    "fixture_calls": 2,
+    "network_calls": 0,
+    "repair_calls": 0,
+    "fallback_reason": [],
+    "assertions": [
+      "six stages",
+      "8 SQLite receipts",
+      "cursor replay",
+      "map actions",
+      "gate",
+      "state",
+      "budget",
+      "branch safety",
+      "4 sources x 9 fields, zh/en downloads",
+      "reply withdrawal 4-3-4"
+    ],
+    "failure_diff": [],
+    "width": 1440,
+    "first_dom_ms": 372.0,
+    "stage": "done",
+    "ui_ready_ms": 405.0,
+    "gate": "ELIGIBLE",
+    "visual": "NO_ATTACHMENT",
+    "stages": [
+      {
+        "stage": "snapshot",
+        "status": "completed",
+        "fixture": 0,
+        "network": 0,
+        "ms": 3.34
+      },
+      {
+        "stage": "T01",
+        "status": "completed",
+        "fixture": 1,
+        "network": 0,
+        "ms": 7.098
+      },
+      {
+        "stage": "T05",
+        "status": "skipped",
+        "fixture": 0,
+        "network": 0,
+        "ms": 1.246
+      },
+      {
+        "stage": "gate",
+        "status": "completed",
+        "fixture": 0,
+        "network": 0,
+        "ms": 3.702
+      },
+      {
+        "stage": "rank",
+        "status": "completed",
+        "fixture": 1,
+        "network": 0,
+        "ms": 10.246
+      },
+      {
+        "stage": "T04",
+        "status": "completed",
+        "fixture": 0,
+        "network": 0,
+        "ms": 12.798
+      }
+    ],
+    "ports": {
+      "ui": {
+        "note_id": "CN-01",
+        "cutoff_utc": "2026-12-10T01:05:00Z",
+        "source_tag": "DOMAIN_EXTENSION_DEMO",
+        "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+        "draft_fingerprint": "sha256:d9b3cb829edc8ab51d6c11fdc0bd99a688905df2a8e067fbbb7076a669f0e817",
+        "state": "ASK",
+        "pending_actions": "L0,LN,T,R",
+        "total_cost": "4",
+        "evidence_refs": "n1"
+      },
+      "sqlite": {
+        "note_id": "CN-01",
+        "cutoff_utc": "2026-12-10T01:05:00Z",
+        "source_tag": "DOMAIN_EXTENSION_DEMO",
+        "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+        "draft_fingerprint": "sha256:d9b3cb829edc8ab51d6c11fdc0bd99a688905df2a8e067fbbb7076a669f0e817",
+        "state": "ASK",
+        "total_cost": "4",
+        "pending_actions": "L0,LN,T,R",
+        "evidence_refs": "n1"
+      },
+      "sse": {
+        "note_id": "CN-01",
+        "cutoff_utc": "2026-12-10T01:05:00Z",
+        "source_tag": "DOMAIN_EXTENSION_DEMO",
+        "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+        "draft_fingerprint": "sha256:d9b3cb829edc8ab51d6c11fdc0bd99a688905df2a8e067fbbb7076a669f0e817",
+        "state": "ASK",
+        "pending_actions": "L0,LN,T,R",
+        "total_cost": "4",
+        "evidence_refs": "n1"
+      },
+      "markdown": {
+        "note_id": "CN-01",
+        "cutoff_utc": "2026-12-10T01:05:00Z",
+        "source_tag": "DOMAIN_EXTENSION_DEMO",
+        "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+        "draft_fingerprint": "sha256:d9b3cb829edc8ab51d6c11fdc0bd99a688905df2a8e067fbbb7076a669f0e817",
+        "state": "ASK",
+        "pending_actions": "L0,LN,T,R",
+        "total_cost": "4",
+        "evidence_refs": "n1"
+      }
+    }
+  },
+  {
+    "run_id": "856f99f268264b49b1ad4a3043f02c38",
+    "cutoff_utc": "2026-09-16T16:14:29Z",
+    "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+    "draft_fingerprint": "sha256:3033e7bc1defbab4f47a84f142bd4b3825ee5d2785d773c872ab31cd3e77bd93",
+    "rule_version": "crossing-rule-1.1",
+    "actual_state": "DIRECT",
+    "reason_codes": [
+      "DIRECT_ACTION_IDENTIFIED"
+    ],
+    "pending_actions": [
+      "LN"
+    ],
+    "total_cost": 1,
+    "asked_count": 0,
+    "question_id": null,
+    "branch_matrix": null,
+    "evidence_refs": [
+      "n1"
+    ],
+    "elapsed_ms": 38.22,
+    "sqlite_consistency": true,
+    "sse_consistency": true,
+    "export_consistency": true,
+    "test_id": "offline-5522687",
+    "case_id": "5522687",
+    "note_id": "5522687",
+    "source_tag": "OSM_BENCHMARK",
+    "mode_requested": "offline",
+    "mode_effective": "offline",
+    "expected_state": "DIRECT",
+    "status": "PASS",
+    "model_provider": null,
+    "text_model_id": null,
+    "vision_model_id": null,
+    "fixture_calls": 1,
+    "network_calls": 0,
+    "repair_calls": 0,
+    "fallback_reason": [
+      "VISUAL_DEGRADED_TEXT_ONLY"
+    ],
+    "assertions": [
+      "six stages",
+      "8 SQLite receipts",
+      "cursor replay",
+      "map actions",
+      "gate",
+      "state",
+      "budget",
+      "branch safety",
+      "4 sources x 9 fields, zh/en downloads"
+    ],
+    "failure_diff": [],
+    "width": 1440,
+    "first_dom_ms": 372.0,
+    "stage": "done",
+    "ui_ready_ms": 204.84,
+    "gate": "DIRECT_ACTION_IDENTIFIED",
+    "visual": "NO_CACHED_IMAGE",
+    "stages": [
+      {
+        "stage": "snapshot",
+        "status": "completed",
+        "fixture": 0,
+        "network": 0,
+        "ms": 3.792
+      },
+      {
+        "stage": "T01",
+        "status": "completed",
+        "fixture": 1,
+        "network": 0,
+        "ms": 6.239
+      },
+      {
+        "stage": "T05",
+        "status": "blocked",
+        "fixture": 0,
+        "network": 0,
+        "ms": 6.376
+      },
+      {
+        "stage": "gate",
+        "status": "blocked",
+        "fixture": 0,
+        "network": 0,
+        "ms": 1.041
+      },
+      {
+        "stage": "rank",
+        "status": "skipped",
+        "fixture": 0,
+        "network": 0,
+        "ms": 5.989
+      },
+      {
+        "stage": "T04",
+        "status": "completed",
+        "fixture": 0,
+        "network": 0,
+        "ms": 14.783
+      }
+    ],
+    "ports": {
+      "ui": {
+        "note_id": "5522687",
+        "cutoff_utc": "2026-09-16T16:14:29Z",
+        "source_tag": "OSM_BENCHMARK",
+        "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+        "draft_fingerprint": "sha256:3033e7bc1defbab4f47a84f142bd4b3825ee5d2785d773c872ab31cd3e77bd93",
+        "state": "DIRECT",
+        "pending_actions": "LN",
+        "total_cost": "1",
+        "evidence_refs": "n1"
+      },
+      "sqlite": {
+        "note_id": "5522687",
+        "cutoff_utc": "2026-09-16T16:14:29Z",
+        "source_tag": "OSM_BENCHMARK",
+        "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+        "draft_fingerprint": "sha256:3033e7bc1defbab4f47a84f142bd4b3825ee5d2785d773c872ab31cd3e77bd93",
+        "state": "DIRECT",
+        "total_cost": "1",
+        "pending_actions": "LN",
+        "evidence_refs": "n1"
+      },
+      "sse": {
+        "note_id": "5522687",
+        "cutoff_utc": "2026-09-16T16:14:29Z",
+        "source_tag": "OSM_BENCHMARK",
+        "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+        "draft_fingerprint": "sha256:3033e7bc1defbab4f47a84f142bd4b3825ee5d2785d773c872ab31cd3e77bd93",
+        "state": "DIRECT",
+        "pending_actions": "LN",
+        "total_cost": "1",
+        "evidence_refs": "n1"
+      },
+      "markdown": {
+        "note_id": "5522687",
+        "cutoff_utc": "2026-09-16T16:14:29Z",
+        "source_tag": "OSM_BENCHMARK",
+        "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+        "draft_fingerprint": "sha256:3033e7bc1defbab4f47a84f142bd4b3825ee5d2785d773c872ab31cd3e77bd93",
+        "state": "DIRECT",
+        "pending_actions": "LN",
+        "total_cost": "1",
+        "evidence_refs": "n1"
+      }
+    }
+  },
+  {
+    "run_id": "4cd68d0baf8e48ac8568196ca102c6d7",
+    "cutoff_utc": "2026-10-19T10:30:37Z",
+    "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+    "draft_fingerprint": "sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8",
+    "rule_version": "crossing-rule-1.1",
+    "actual_state": "WAIT",
+    "reason_codes": [
+      "HIGH_OBSTRUCTION_RISK"
+    ],
+    "pending_actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "total_cost": 4,
+    "asked_count": 0,
+    "question_id": null,
+    "branch_matrix": null,
+    "evidence_refs": [
+      "n1",
+      "n2a",
+      "n2b"
+    ],
+    "elapsed_ms": 47.761,
+    "sqlite_consistency": true,
+    "sse_consistency": true,
+    "export_consistency": true,
+    "test_id": "offline-5587611",
+    "case_id": "5587611",
+    "note_id": "5587611",
+    "source_tag": "OSM_BENCHMARK",
+    "mode_requested": "offline",
+    "mode_effective": "offline",
+    "expected_state": "WAIT",
+    "status": "PASS",
+    "model_provider": null,
+    "text_model_id": null,
+    "vision_model_id": null,
+    "fixture_calls": 1,
+    "network_calls": 0,
+    "repair_calls": 0,
+    "fallback_reason": [
+      "VISUAL_DEGRADED_TEXT_ONLY"
+    ],
+    "assertions": [
+      "six stages",
+      "8 SQLite receipts",
+      "cursor replay",
+      "map actions",
+      "gate",
+      "state",
+      "budget",
+      "branch safety",
+      "4 sources x 9 fields, zh/en downloads"
+    ],
+    "failure_diff": [],
+    "width": 1440,
+    "first_dom_ms": 372.0,
+    "stage": "done",
+    "ui_ready_ms": 418.64,
+    "gate": "HIGH_OBSTRUCTION_RISK",
+    "visual": "NO_CACHED_IMAGE",
+    "stages": [
+      {
+        "stage": "snapshot",
+        "status": "completed",
+        "fixture": 0,
+        "network": 0,
+        "ms": 8.019
+      },
+      {
+        "stage": "T01",
+        "status": "completed",
+        "fixture": 1,
+        "network": 0,
+        "ms": 8.927
+      },
+      {
+        "stage": "T05",
+        "status": "blocked",
+        "fixture": 0,
+        "network": 0,
+        "ms": 8.535
+      },
+      {
+        "stage": "gate",
+        "status": "blocked",
+        "fixture": 0,
+        "network": 0,
+        "ms": 3.226
+      },
+      {
+        "stage": "rank",
+        "status": "skipped",
+        "fixture": 0,
+        "network": 0,
+        "ms": 6.606
+      },
+      {
+        "stage": "T04",
+        "status": "completed",
+        "fixture": 0,
+        "network": 0,
+        "ms": 12.448
+      }
+    ],
+    "ports": {
+      "ui": {
+        "note_id": "5587611",
+        "cutoff_utc": "2026-10-19T10:30:37Z",
+        "source_tag": "OSM_BENCHMARK",
+        "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+        "draft_fingerprint": "sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8",
+        "state": "WAIT",
+        "pending_actions": "L0,LN,T,R",
+        "total_cost": "4",
+        "evidence_refs": "n1,n2a,n2b"
+      },
+      "sqlite": {
+        "note_id": "5587611",
+        "cutoff_utc": "2026-10-19T10:30:37Z",
+        "source_tag": "OSM_BENCHMARK",
+        "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+        "draft_fingerprint": "sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8",
+        "state": "WAIT",
+        "total_cost": "4",
+        "pending_actions": "L0,LN,T,R",
+        "evidence_refs": "n1,n2a,n2b"
+      },
+      "sse": {
+        "note_id": "5587611",
+        "cutoff_utc": "2026-10-19T10:30:37Z",
+        "source_tag": "OSM_BENCHMARK",
+        "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+        "draft_fingerprint": "sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8",
+        "state": "WAIT",
+        "pending_actions": "L0,LN,T,R",
+        "total_cost": "4",
+        "evidence_refs": "n1,n2a,n2b"
+      },
+      "markdown": {
+        "note_id": "5587611",
+        "cutoff_utc": "2026-10-19T10:30:37Z",
+        "source_tag": "OSM_BENCHMARK",
+        "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+        "draft_fingerprint": "sha256:8c559a98adae318e19bbb9560407071e99a4d59c9d2de74dc56fd2c4b0c4b0c8",
+        "state": "WAIT",
+        "pending_actions": "L0,LN,T,R",
+        "total_cost": "4",
+        "evidence_refs": "n1,n2a,n2b"
+      }
+    }
+  },
+  {
+    "run_id": "a18df356bdcf4e5ab4ca221a2add2566",
+    "cutoff_utc": "2026-10-24T21:28:09Z",
+    "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+    "draft_fingerprint": "sha256:4aedeb04b93ce19f4461d2a11fd1a185f4e8415f244afc263980a02cd278f90b",
+    "rule_version": "crossing-rule-1.1",
+    "actual_state": "WAIT",
+    "reason_codes": [
+      "RESPONDER_UNVERIFIED"
+    ],
+    "pending_actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "total_cost": 4,
+    "asked_count": 0,
+    "question_id": null,
+    "branch_matrix": null,
+    "evidence_refs": [
+      "n1"
+    ],
+    "elapsed_ms": 33.527,
+    "sqlite_consistency": true,
+    "sse_consistency": true,
+    "export_consistency": true,
+    "test_id": "offline-5598799",
+    "case_id": "5598799",
+    "note_id": "5598799",
+    "source_tag": "OSM_BENCHMARK",
+    "mode_requested": "offline",
+    "mode_effective": "offline",
+    "expected_state": "WAIT",
+    "status": "PASS",
+    "model_provider": null,
+    "text_model_id": null,
+    "vision_model_id": null,
+    "fixture_calls": 1,
+    "network_calls": 0,
+    "repair_calls": 0,
+    "fallback_reason": [
+      "VISUAL_DEGRADED_TEXT_ONLY"
+    ],
+    "assertions": [
+      "six stages",
+      "8 SQLite receipts",
+      "cursor replay",
+      "map actions",
+      "gate",
+      "state",
+      "budget",
+      "branch safety",
+      "4 sources x 9 fields, zh/en downloads"
+    ],
+    "failure_diff": [],
+    "width": 1440,
+    "first_dom_ms": 372.0,
+    "stage": "done",
+    "ui_ready_ms": 159.98,
+    "gate": "RESPONDER_CAPABILITY_UNKNOWN",
+    "visual": "NO_CACHED_IMAGE",
+    "stages": [
+      {
+        "stage": "snapshot",
+        "status": "completed",
+        "fixture": 0,
+        "network": 0,
+        "ms": 5.472
+      },
+      {
+        "stage": "T01",
+        "status": "completed",
+        "fixture": 1,
+        "network": 0,
+        "ms": 8.534
+      },
+      {
+        "stage": "T05",
+        "status": "blocked",
+        "fixture": 0,
+        "network": 0,
+        "ms": 5.7
+      },
+      {
+        "stage": "gate",
+        "status": "blocked",
+        "fixture": 0,
+        "network": 0,
+        "ms": 1.333
+      },
+      {
+        "stage": "rank",
+        "status": "skipped",
+        "fixture": 0,
+        "network": 0,
+        "ms": 4.361
+      },
+      {
+        "stage": "T04",
+        "status": "completed",
+        "fixture": 0,
+        "network": 0,
+        "ms": 8.127
+      }
+    ],
+    "ports": {
+      "ui": {
+        "note_id": "5598799",
+        "cutoff_utc": "2026-10-24T21:28:09Z",
+        "source_tag": "OSM_BENCHMARK",
+        "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+        "draft_fingerprint": "sha256:4aedeb04b93ce19f4461d2a11fd1a185f4e8415f244afc263980a02cd278f90b",
+        "state": "WAIT",
+        "pending_actions": "L0,LN,T,R",
+        "total_cost": "4",
+        "evidence_refs": "n1"
+      },
+      "sqlite": {
+        "note_id": "5598799",
+        "cutoff_utc": "2026-10-24T21:28:09Z",
+        "source_tag": "OSM_BENCHMARK",
+        "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+        "draft_fingerprint": "sha256:4aedeb04b93ce19f4461d2a11fd1a185f4e8415f244afc263980a02cd278f90b",
+        "state": "WAIT",
+        "total_cost": "4",
+        "pending_actions": "L0,LN,T,R",
+        "evidence_refs": "n1"
+      },
+      "sse": {
+        "note_id": "5598799",
+        "cutoff_utc": "2026-10-24T21:28:09Z",
+        "source_tag": "OSM_BENCHMARK",
+        "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+        "draft_fingerprint": "sha256:4aedeb04b93ce19f4461d2a11fd1a185f4e8415f244afc263980a02cd278f90b",
+        "state": "WAIT",
+        "pending_actions": "L0,LN,T,R",
+        "total_cost": "4",
+        "evidence_refs": "n1"
+      },
+      "markdown": {
+        "note_id": "5598799",
+        "cutoff_utc": "2026-10-24T21:28:09Z",
+        "source_tag": "OSM_BENCHMARK",
+        "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+        "draft_fingerprint": "sha256:4aedeb04b93ce19f4461d2a11fd1a185f4e8415f244afc263980a02cd278f90b",
+        "state": "WAIT",
+        "pending_actions": "L0,LN,T,R",
+        "total_cost": "4",
+        "evidence_refs": "n1"
+      }
+    }
+  },
+  {
+    "run_id": "ad99e4b61a494128a6466e8208fbcd90",
+    "cutoff_utc": "2026-11-10T10:26:51Z",
+    "input_fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+    "draft_fingerprint": "sha256:dcfee2bd20c66428cbdda6080daa31030ccaac70b69e03f28bcd09b1e1460633",
+    "rule_version": "crossing-rule-1.1",
+    "actual_state": "DIRECT",
+    "reason_codes": [
+      "DIRECT_ACTION_IDENTIFIED"
+    ],
+    "pending_actions": [
+      "L0"
+    ],
+    "total_cost": 1,
+    "asked_count": 0,
+    "question_id": null,
+    "branch_matrix": null,
+    "evidence_refs": [
+      "n1"
+    ],
+    "elapsed_ms": 27.886,
+    "sqlite_consistency": true,
+    "sse_consistency": true,
+    "export_consistency": true,
+    "test_id": "offline-5625401",
+    "case_id": "5625401",
+    "note_id": "5625401",
+    "source_tag": "OSM_BENCHMARK",
+    "mode_requested": "offline",
+    "mode_effective": "offline",
+    "expected_state": "DIRECT",
+    "status": "PASS",
+    "model_provider": null,
+    "text_model_id": null,
+    "vision_model_id": null,
+    "fixture_calls": 1,
+    "network_calls": 0,
+    "repair_calls": 0,
+    "fallback_reason": [],
+    "assertions": [
+      "six stages",
+      "8 SQLite receipts",
+      "cursor replay",
+      "map actions",
+      "gate",
+      "state",
+      "budget",
+      "branch safety",
+      "4 sources x 9 fields, zh/en downloads"
+    ],
+    "failure_diff": [],
+    "width": 1440,
+    "first_dom_ms": 372.0,
+    "stage": "done",
+    "ui_ready_ms": 148.57,
+    "gate": "DIRECT_ACTION_IDENTIFIED",
+    "visual": "NO_ATTACHMENT",
+    "stages": [
+      {
+        "stage": "snapshot",
+        "status": "completed",
+        "fixture": 0,
+        "network": 0,
+        "ms": 4.768
+      },
+      {
+        "stage": "T01",
+        "status": "completed",
+        "fixture": 1,
+        "network": 0,
+        "ms": 7.399
+      },
+      {
+        "stage": "T05",
+        "status": "skipped",
+        "fixture": 0,
+        "network": 0,
+        "ms": 1.996
+      },
+      {
+        "stage": "gate",
+        "status": "blocked",
+        "fixture": 0,
+        "network": 0,
+        "ms": 1.445
+      },
+      {
+        "stage": "rank",
+        "status": "skipped",
+        "fixture": 0,
+        "network": 0,
+        "ms": 3.682
+      },
+      {
+        "stage": "T04",
+        "status": "completed",
+        "fixture": 0,
+        "network": 0,
+        "ms": 8.596
+      }
+    ],
+    "ports": {
+      "ui": {
+        "note_id": "5625401",
+        "cutoff_utc": "2026-11-10T10:26:51Z",
+        "source_tag": "OSM_BENCHMARK",
+        "input_fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+        "draft_fingerprint": "sha256:dcfee2bd20c66428cbdda6080daa31030ccaac70b69e03f28bcd09b1e1460633",
+        "state": "DIRECT",
+        "pending_actions": "L0",
+        "total_cost": "1",
+        "evidence_refs": "n1"
+      },
+      "sqlite": {
+        "note_id": "5625401",
+        "cutoff_utc": "2026-11-10T10:26:51Z",
+        "source_tag": "OSM_BENCHMARK",
+        "input_fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+        "draft_fingerprint": "sha256:dcfee2bd20c66428cbdda6080daa31030ccaac70b69e03f28bcd09b1e1460633",
+        "state": "DIRECT",
+        "total_cost": "1",
+        "pending_actions": "L0",
+        "evidence_refs": "n1"
+      },
+      "sse": {
+        "note_id": "5625401",
+        "cutoff_utc": "2026-11-10T10:26:51Z",
+        "source_tag": "OSM_BENCHMARK",
+        "input_fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+        "draft_fingerprint": "sha256:dcfee2bd20c66428cbdda6080daa31030ccaac70b69e03f28bcd09b1e1460633",
+        "state": "DIRECT",
+        "pending_actions": "L0",
+        "total_cost": "1",
+        "evidence_refs": "n1"
+      },
+      "markdown": {
+        "note_id": "5625401",
+        "cutoff_utc": "2026-11-10T10:26:51Z",
+        "source_tag": "OSM_BENCHMARK",
+        "input_fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+        "draft_fingerprint": "sha256:dcfee2bd20c66428cbdda6080daa31030ccaac70b69e03f28bcd09b1e1460633",
+        "state": "DIRECT",
+        "pending_actions": "L0",
+        "total_cost": "1",
+        "evidence_refs": "n1"
+      }
+    }
+  },
+  {
+    "run_id": "2cc620320955485485b2d02dbad95879",
+    "cutoff_utc": "2026-12-10T02:20:00Z",
+    "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+    "draft_fingerprint": "sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a",
+    "rule_version": "crossing-rule-1.1",
+    "actual_state": "DIRECT",
+    "reason_codes": [
+      "DIRECT_ACTION_IDENTIFIED"
+    ],
+    "pending_actions": [
+      "L0"
+    ],
+    "total_cost": 1,
+    "asked_count": 0,
+    "question_id": null,
+    "branch_matrix": null,
+    "evidence_refs": [
+      "n1",
+      "v1"
+    ],
+    "elapsed_ms": 40.49,
+    "sqlite_consistency": true,
+    "sse_consistency": true,
+    "export_consistency": true,
+    "test_id": "offline-CN-02",
+    "case_id": "CN-02",
+    "note_id": "CN-02",
+    "source_tag": "DOMAIN_EXTENSION_DEMO",
+    "mode_requested": "offline",
+    "mode_effective": "offline",
+    "expected_state": "DIRECT",
+    "status": "PASS",
+    "model_provider": null,
+    "text_model_id": null,
+    "vision_model_id": null,
+    "fixture_calls": 2,
+    "network_calls": 0,
+    "repair_calls": 0,
+    "fallback_reason": [],
+    "assertions": [
+      "six stages",
+      "8 SQLite receipts",
+      "cursor replay",
+      "map actions",
+      "gate",
+      "state",
+      "budget",
+      "branch safety",
+      "4 sources x 9 fields, zh/en downloads"
+    ],
+    "failure_diff": [],
+    "width": 1440,
+    "first_dom_ms": 372.0,
+    "stage": "done",
+    "ui_ready_ms": 275.57,
+    "gate": "DIRECT_ACTION_IDENTIFIED",
+    "visual": "OK",
+    "stages": [
+      {
+        "stage": "snapshot",
+        "status": "completed",
+        "fixture": 0,
+        "network": 0,
+        "ms": 4.288
+      },
+      {
+        "stage": "T01",
+        "status": "completed",
+        "fixture": 1,
+        "network": 0,
+        "ms": 10.707
+      },
+      {
+        "stage": "T05",
+        "status": "completed",
+        "fixture": 1,
+        "network": 0,
+        "ms": 8.156
+      },
+      {
+        "stage": "gate",
+        "status": "blocked",
+        "fixture": 0,
+        "network": 0,
+        "ms": 0.937
+      },
+      {
+        "stage": "rank",
+        "status": "skipped",
+        "fixture": 0,
+        "network": 0,
+        "ms": 3.477
+      },
+      {
+        "stage": "T04",
+        "status": "completed",
+        "fixture": 0,
+        "network": 0,
+        "ms": 12.925
+      }
+    ],
+    "ports": {
+      "ui": {
+        "note_id": "CN-02",
+        "cutoff_utc": "2026-12-10T02:20:00Z",
+        "source_tag": "DOMAIN_EXTENSION_DEMO",
+        "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+        "draft_fingerprint": "sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a",
+        "state": "DIRECT",
+        "pending_actions": "L0",
+        "total_cost": "1",
+        "evidence_refs": "n1,v1"
+      },
+      "sqlite": {
+        "note_id": "CN-02",
+        "cutoff_utc": "2026-12-10T02:20:00Z",
+        "source_tag": "DOMAIN_EXTENSION_DEMO",
+        "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+        "draft_fingerprint": "sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a",
+        "state": "DIRECT",
+        "total_cost": "1",
+        "pending_actions": "L0",
+        "evidence_refs": "n1,v1"
+      },
+      "sse": {
+        "note_id": "CN-02",
+        "cutoff_utc": "2026-12-10T02:20:00Z",
+        "source_tag": "DOMAIN_EXTENSION_DEMO",
+        "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+        "draft_fingerprint": "sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a",
+        "state": "DIRECT",
+        "pending_actions": "L0",
+        "total_cost": "1",
+        "evidence_refs": "n1,v1"
+      },
+      "markdown": {
+        "note_id": "CN-02",
+        "cutoff_utc": "2026-12-10T02:20:00Z",
+        "source_tag": "DOMAIN_EXTENSION_DEMO",
+        "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+        "draft_fingerprint": "sha256:e1f499d3e8b3d850873f7c6d34c9efa0888d85f1899da193e91214377617e70a",
+        "state": "DIRECT",
+        "pending_actions": "L0",
+        "total_cost": "1",
+        "evidence_refs": "n1,v1"
+      }
+    }
+  },
+  {
+    "run_id": "66f53c41b7394f55a26e63f5e374a1cd",
+    "cutoff_utc": "2026-10-24T21:28:09Z",
+    "input_fingerprint": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+    "draft_fingerprint": "sha256:912e061279bc6963736df026bd74687dcbdd0db1bf74ca1832dd1618a58ef287",
+    "rule_version": "crossing-rule-1.1",
+    "actual_state": "ASK",
+    "reason_codes": [
+      "QUESTION_WORTH_ASKING"
+    ],
+    "pending_actions": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "total_cost": 4,
+    "asked_count": 0,
+    "question_id": "q_location",
+    "branch_matrix": {
+      "note_id": 5598799,
+      "cutoff_utc": "2026-10-24T21:28:09Z",
+      "matrix_version": "matrix-1.0",
+      "source_tag": "SYNTHETIC_DRILL",
+      "input_fingerprint": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+      "rule_version": "single-question-1.1",
+      "config_sha256": "sha256:b718268343fb2c33151534589e213c9b427f7edea278bbddad70d70d549f5543",
+      "catalog_sha256": "sha256:4da7f8ad32833a86a1e4418f80f22463cb2ebc77e3fe3c1a4f3e2bf51d33c61e",
+      "action_sha256": "sha256:72b5beb47f3d99708525ad8dbb3c1420c5435dc8e8e839005aaf718fbb825609",
+      "gate": "ELIGIBLE",
+      "asked_count": 0,
+      "candidate_hash": "sha256:78e1b76c50399ba911b6bc3d7818479f631034d99df277b1fb6b844867319be9",
+      "full_actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "total_cost": 4,
+      "scores": [
+        {
+          "question_id": "q_location",
+          "catalog_id": "cat_nearby_location_1.0",
+          "missing_fact": "nearby_identity_location",
+          "evidence_refs": [
+            "o1"
+          ],
+          "normalized_from_order": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "difficulty_features": [
+            "date",
+            "identify_same_crossing",
+            "bound_search"
+          ],
+          "difficulty": 3,
+          "branch_matrix": [
+            {
+              "branch_id": "LOCATED",
+              "tier": "INFORMATIVE",
+              "remaining_actions": [
+                "L0",
+                "T",
+                "R"
+              ],
+              "gain": 1,
+              "name": "同一设施已定位",
+              "condition": "能确认同一设施，有可复查的位置和观察日期。",
+              "strategy": "免去邻近查找",
+              "question_id": "q_location",
+              "evidence_refs": [
+                "o1"
+              ],
+              "catalog_id": "cat_nearby_location_1.0",
+              "rule_version": "single-question-1.1",
+              "matrix_version": "matrix-1.0",
+              "full_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "total_cost": 4,
+              "remaining_cost": 3,
+              "handler": "project"
+            },
+            {
+              "branch_id": "BOUNDED_NEGATIVE",
+              "tier": "INFORMATIVE",
+              "remaining_actions": [
+                "L0",
+                "T",
+                "R"
+              ],
+              "gain": 1,
+              "name": "完整覆盖后未见",
+              "condition": "日期与路口明确，完整查过距原点大于 5 米至 30 米的范围，无遮挡且未见同一设施。",
+              "strategy": "免去邻近查找",
+              "question_id": "q_location",
+              "evidence_refs": [
+                "o1"
+              ],
+              "catalog_id": "cat_nearby_location_1.0",
+              "rule_version": "single-question-1.1",
+              "matrix_version": "matrix-1.0",
+              "full_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "total_cost": 4,
+              "remaining_cost": 3,
+              "handler": "project"
+            },
+            {
+              "branch_id": "PARTIAL",
+              "tier": "DEGRADED_FALLBACK",
+              "remaining_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "gain": 0,
+              "name": "仅部分可见",
+              "condition": "能核对地点和时间，但有盲区或无法辨认同一设施。",
+              "strategy": "保留全部动作",
+              "question_id": "q_location",
+              "evidence_refs": [
+                "o1"
+              ],
+              "catalog_id": "cat_nearby_location_1.0",
+              "rule_version": "single-question-1.1",
+              "matrix_version": "matrix-1.0",
+              "full_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "total_cost": 4,
+              "remaining_cost": 4,
+              "handler": "retain_all"
+            },
+            {
+              "branch_id": "WEAK_NEGATIVE",
+              "tier": "DEGRADED_FALLBACK",
+              "remaining_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "gain": 0,
+              "name": "笼统称未见",
+              "condition": "只称未见，无法核实查找范围或观察条件。",
+              "strategy": "保留全部动作",
+              "question_id": "q_location",
+              "evidence_refs": [
+                "o1"
+              ],
+              "catalog_id": "cat_nearby_location_1.0",
+              "rule_version": "single-question-1.1",
+              "matrix_version": "matrix-1.0",
+              "full_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "total_cost": 4,
+              "remaining_cost": 4,
+              "handler": "retain_all"
+            },
+            {
+              "branch_id": "WRONG_OBJECT",
+              "tier": "DEGRADED_FALLBACK",
+              "remaining_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "gain": 0,
+              "name": "目标不符",
+              "condition": "描述的是另一处设施或另一个路口。",
+              "strategy": "保留全部动作",
+              "question_id": "q_location",
+              "evidence_refs": [
+                "o1"
+              ],
+              "catalog_id": "cat_nearby_location_1.0",
+              "rule_version": "single-question-1.1",
+              "matrix_version": "matrix-1.0",
+              "full_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "total_cost": 4,
+              "remaining_cost": 4,
+              "handler": "retain_all"
+            },
+            {
+              "branch_id": "CONFLICT",
+              "tier": "DEGRADED_FALLBACK",
+              "remaining_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "gain": 0,
+              "name": "信息冲突",
+              "condition": "同一时段的可核查观察互相矛盾，冲突尚未消解。",
+              "strategy": "保留全部动作",
+              "question_id": "q_location",
+              "evidence_refs": [
+                "o1"
+              ],
+              "catalog_id": "cat_nearby_location_1.0",
+              "rule_version": "single-question-1.1",
+              "matrix_version": "matrix-1.0",
+              "full_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "total_cost": 4,
+              "remaining_cost": 4,
+              "handler": "retain_all"
+            },
+            {
+              "branch_id": "NO_REPLY",
+              "tier": "DEGRADED_FALLBACK",
+              "remaining_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "gain": 0,
+              "name": "没有回复",
+              "condition": "截至约定时间没有收到答复。",
+              "strategy": "保留全部动作",
+              "question_id": "q_location",
+              "evidence_refs": [
+                "o1"
+              ],
+              "catalog_id": "cat_nearby_location_1.0",
+              "rule_version": "single-question-1.1",
+              "matrix_version": "matrix-1.0",
+              "full_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "total_cost": 4,
+              "remaining_cost": 4,
+              "handler": "retain_all"
+            }
+          ],
+          "min_informative_gain": 1,
+          "fallback_safe": true,
+          "reason": "QUALIFIED"
+        }
+      ],
+      "order": [
+        "q_location"
+      ],
+      "winner": "q_location",
+      "reason": "SELECTED",
+      "state": "ASK",
+      "diagnostic": [
+        {
+          "question_id": "q_date",
+          "catalog_id": "cat_date_1.0",
+          "missing_fact": "observation_date",
+          "evidence_refs": [
+            "o1"
+          ],
+          "normalized_from_order": [
+            "L0",
+            "LN",
+            "T",
+            "R"
+          ],
+          "difficulty_features": [
+            "date"
+          ],
+          "difficulty": 1,
+          "branch_matrix": [
+            {
+              "branch_id": "DATE_ONLY",
+              "tier": "INFORMATIVE",
+              "remaining_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "gain": 0,
+              "name": "仅补充日期",
+              "condition": "只能核实观察日期，未补充位置或范围。",
+              "strategy": "日期不足以核销动作",
+              "question_id": "q_date",
+              "evidence_refs": [
+                "o1"
+              ],
+              "catalog_id": "cat_date_1.0",
+              "rule_version": "single-question-1.1",
+              "matrix_version": "matrix-1.0",
+              "full_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "total_cost": 4,
+              "remaining_cost": 4,
+              "handler": "project"
+            },
+            {
+              "branch_id": "PARTIAL",
+              "tier": "DEGRADED_FALLBACK",
+              "remaining_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "gain": 0,
+              "name": "仅部分可见",
+              "condition": "能核对地点和时间，但有盲区或无法辨认同一设施。",
+              "strategy": "保留全部动作",
+              "question_id": "q_date",
+              "evidence_refs": [
+                "o1"
+              ],
+              "catalog_id": "cat_date_1.0",
+              "rule_version": "single-question-1.1",
+              "matrix_version": "matrix-1.0",
+              "full_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "total_cost": 4,
+              "remaining_cost": 4,
+              "handler": "retain_all"
+            },
+            {
+              "branch_id": "WEAK_NEGATIVE",
+              "tier": "DEGRADED_FALLBACK",
+              "remaining_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "gain": 0,
+              "name": "笼统称未见",
+              "condition": "只称未见，无法核实查找范围或观察条件。",
+              "strategy": "保留全部动作",
+              "question_id": "q_date",
+              "evidence_refs": [
+                "o1"
+              ],
+              "catalog_id": "cat_date_1.0",
+              "rule_version": "single-question-1.1",
+              "matrix_version": "matrix-1.0",
+              "full_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "total_cost": 4,
+              "remaining_cost": 4,
+              "handler": "retain_all"
+            },
+            {
+              "branch_id": "WRONG_OBJECT",
+              "tier": "DEGRADED_FALLBACK",
+              "remaining_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "gain": 0,
+              "name": "目标不符",
+              "condition": "描述的是另一处设施或另一个路口。",
+              "strategy": "保留全部动作",
+              "question_id": "q_date",
+              "evidence_refs": [
+                "o1"
+              ],
+              "catalog_id": "cat_date_1.0",
+              "rule_version": "single-question-1.1",
+              "matrix_version": "matrix-1.0",
+              "full_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "total_cost": 4,
+              "remaining_cost": 4,
+              "handler": "retain_all"
+            },
+            {
+              "branch_id": "CONFLICT",
+              "tier": "DEGRADED_FALLBACK",
+              "remaining_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "gain": 0,
+              "name": "信息冲突",
+              "condition": "同一时段的可核查观察互相矛盾，冲突尚未消解。",
+              "strategy": "保留全部动作",
+              "question_id": "q_date",
+              "evidence_refs": [
+                "o1"
+              ],
+              "catalog_id": "cat_date_1.0",
+              "rule_version": "single-question-1.1",
+              "matrix_version": "matrix-1.0",
+              "full_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "total_cost": 4,
+              "remaining_cost": 4,
+              "handler": "retain_all"
+            },
+            {
+              "branch_id": "NO_REPLY",
+              "tier": "DEGRADED_FALLBACK",
+              "remaining_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "gain": 0,
+              "name": "没有回复",
+              "condition": "截至约定时间没有收到答复。",
+              "strategy": "保留全部动作",
+              "question_id": "q_date",
+              "evidence_refs": [
+                "o1"
+              ],
+              "catalog_id": "cat_date_1.0",
+              "rule_version": "single-question-1.1",
+              "matrix_version": "matrix-1.0",
+              "full_actions": [
+                "L0",
+                "LN",
+                "T",
+                "R"
+              ],
+              "total_cost": 4,
+              "remaining_cost": 4,
+              "handler": "retain_all"
+            }
+          ],
+          "min_informative_gain": 0,
+          "fallback_safe": true,
+          "reason": "NO_INFORMATIVE_GAIN"
+        }
+      ]
+    },
+    "evidence_refs": [
+      "n1"
+    ],
+    "elapsed_ms": 51.712,
+    "sqlite_consistency": true,
+    "sse_consistency": true,
+    "export_consistency": true,
+    "test_id": "offline-5598799-drill",
+    "case_id": "5598799-drill",
+    "note_id": "5598799",
+    "source_tag": "SYNTHETIC_DRILL",
+    "mode_requested": "offline",
+    "mode_effective": "offline",
+    "expected_state": "ASK",
+    "status": "PASS",
+    "model_provider": null,
+    "text_model_id": null,
+    "vision_model_id": null,
+    "fixture_calls": 2,
+    "network_calls": 0,
+    "repair_calls": 0,
+    "fallback_reason": [
+      "VISUAL_DEGRADED_TEXT_ONLY"
+    ],
+    "assertions": [
+      "six stages",
+      "8 SQLite receipts",
+      "cursor replay",
+      "map actions",
+      "gate",
+      "state",
+      "budget",
+      "branch safety",
+      "4 sources x 9 fields, zh/en downloads",
+      "reply withdrawal 4-3-4",
+      "transfer cancellation and refresh"
+    ],
+    "failure_diff": [],
+    "width": 1440,
+    "first_dom_ms": 372.0,
+    "stage": "done",
+    "ui_ready_ms": 563.53,
+    "gate": "ELIGIBLE",
+    "visual": "NO_CACHED_IMAGE",
+    "stages": [
+      {
+        "stage": "snapshot",
+        "status": "completed",
+        "fixture": 0,
+        "network": 0,
+        "ms": 5.07
+      },
+      {
+        "stage": "T01",
+        "status": "completed",
+        "fixture": 1,
+        "network": 0,
+        "ms": 10.615
+      },
+      {
+        "stage": "T05",
+        "status": "blocked",
+        "fixture": 0,
+        "network": 0,
+        "ms": 5.289
+      },
+      {
+        "stage": "gate",
+        "status": "completed",
+        "fixture": 0,
+        "network": 0,
+        "ms": 2.774
+      },
+      {
+        "stage": "rank",
+        "status": "completed",
+        "fixture": 1,
+        "network": 0,
+        "ms": 11.737
+      },
+      {
+        "stage": "T04",
+        "status": "completed",
+        "fixture": 0,
+        "network": 0,
+        "ms": 16.227
+      }
+    ],
+    "ports": {
+      "ui": {
+        "note_id": "5598799",
+        "cutoff_utc": "2026-10-24T21:28:09Z",
+        "source_tag": "SYNTHETIC_DRILL",
+        "input_fingerprint": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+        "draft_fingerprint": "sha256:912e061279bc6963736df026bd74687dcbdd0db1bf74ca1832dd1618a58ef287",
+        "state": "ASK",
+        "pending_actions": "L0,LN,T,R",
+        "total_cost": "4",
+        "evidence_refs": "n1"
+      },
+      "sqlite": {
+        "note_id": "5598799",
+        "cutoff_utc": "2026-10-24T21:28:09Z",
+        "source_tag": "SYNTHETIC_DRILL",
+        "input_fingerprint": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+        "draft_fingerprint": "sha256:912e061279bc6963736df026bd74687dcbdd0db1bf74ca1832dd1618a58ef287",
+        "state": "ASK",
+        "total_cost": "4",
+        "pending_actions": "L0,LN,T,R",
+        "evidence_refs": "n1"
+      },
+      "sse": {
+        "note_id": "5598799",
+        "cutoff_utc": "2026-10-24T21:28:09Z",
+        "source_tag": "SYNTHETIC_DRILL",
+        "input_fingerprint": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+        "draft_fingerprint": "sha256:912e061279bc6963736df026bd74687dcbdd0db1bf74ca1832dd1618a58ef287",
+        "state": "ASK",
+        "pending_actions": "L0,LN,T,R",
+        "total_cost": "4",
+        "evidence_refs": "n1"
+      },
+      "markdown": {
+        "note_id": "5598799",
+        "cutoff_utc": "2026-10-24T21:28:09Z",
+        "source_tag": "SYNTHETIC_DRILL",
+        "input_fingerprint": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+        "draft_fingerprint": "sha256:912e061279bc6963736df026bd74687dcbdd0db1bf74ca1832dd1618a58ef287",
+        "state": "ASK",
+        "pending_actions": "L0,LN,T,R",
+        "total_cost": "4",
+        "evidence_refs": "n1"
+      }
+    }
+  }
+]

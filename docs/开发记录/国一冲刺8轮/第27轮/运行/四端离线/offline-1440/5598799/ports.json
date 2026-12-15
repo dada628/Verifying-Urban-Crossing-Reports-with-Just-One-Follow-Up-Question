@@ -1,0 +1,46 @@
+{
+  "ui": {
+    "note_id": "5598799",
+    "cutoff_utc": "2026-10-24T21:28:09Z",
+    "source_tag": "OSM_BENCHMARK",
+    "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+    "draft_fingerprint": "sha256:4aedeb04b93ce19f4461d2a11fd1a185f4e8415f244afc263980a02cd278f90b",
+    "state": "WAIT",
+    "pending_actions": "L0,LN,T,R",
+    "total_cost": "4",
+    "evidence_refs": "n1"
+  },
+  "sqlite": {
+    "note_id": "5598799",
+    "cutoff_utc": "2026-10-24T21:28:09Z",
+    "source_tag": "OSM_BENCHMARK",
+    "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+    "draft_fingerprint": "sha256:4aedeb04b93ce19f4461d2a11fd1a185f4e8415f244afc263980a02cd278f90b",
+    "state": "WAIT",
+    "total_cost": "4",
+    "pending_actions": "L0,LN,T,R",
+    "evidence_refs": "n1"
+  },
+  "sse": {
+    "note_id": "5598799",
+    "cutoff_utc": "2026-10-24T21:28:09Z",
+    "source_tag": "OSM_BENCHMARK",
+    "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+    "draft_fingerprint": "sha256:4aedeb04b93ce19f4461d2a11fd1a185f4e8415f244afc263980a02cd278f90b",
+    "state": "WAIT",
+    "pending_actions": "L0,LN,T,R",
+    "total_cost": "4",
+    "evidence_refs": "n1"
+  },
+  "markdown": {
+    "note_id": "5598799",
+    "cutoff_utc": "2026-10-24T21:28:09Z",
+    "source_tag": "OSM_BENCHMARK",
+    "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+    "draft_fingerprint": "sha256:4aedeb04b93ce19f4461d2a11fd1a185f4e8415f244afc263980a02cd278f90b",
+    "state": "WAIT",
+    "pending_actions": "L0,LN,T,R",
+    "total_cost": "4",
+    "evidence_refs": "n1"
+  }
+}
