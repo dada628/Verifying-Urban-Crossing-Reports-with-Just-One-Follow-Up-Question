@@ -50,3 +50,23 @@ def test_anchor_and_escape(tmp_path):
 
 def test_digest_mutation():
     assert audit.digest(b"frozen")!=audit.digest(b"mutated")
+
+def test_reject_rehashed_or_extra_file(tmp_path):
+    from scripts.r29_candidate import check
+    audit.save(tmp_path/'RELEASE.json',{'files':[{'path':'a','after':audit.digest(b'v1')}]})
+    f=tmp_path/'a'
+    f.write_bytes(b'v1')
+    check(tmp_path)
+    f.write_bytes(b'v2')
+    with pytest.raises(ValueError,match='digest mismatch'):check(tmp_path)
+    f.write_bytes(b'v1')
+    (tmp_path/'.env').write_bytes(b'')
+    with pytest.raises(ValueError,match='inventory mismatch'):check(tmp_path)
+
+
+def test_redaction_keeps_json_and_evidence():
+    from scripts.r29_candidate import clean
+    raw={"where":"Z"+":./log","error":"FAILED"}
+    import json
+    out=json.loads(clean(json.dumps(raw)))
+    assert out["error"]=="FAILED" and "fiction" not in out["where"]
