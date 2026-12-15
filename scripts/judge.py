@@ -18,7 +18,8 @@ BIN = "Scripts/python.exe" if os.name == "nt" else "bin/python"
 BACK, WEB = ROOT/"backend/.venv"/BIN, ROOT/".venv"/BIN
 FRONT = ROOT/"frontend"
 LOCKS = ("backend/requirements.lock", "backend/requirements-test.lock", "scripts/browser.lock",
-         "frontend/package.json", "frontend/package-lock.json")
+         "frontend/package.json", "frontend/package-lock.json", "backend/requirements-workbench.lock",
+         "backend/requirements-workbench-test.lock")
 
 
 def isolate():
@@ -173,7 +174,7 @@ def main():
 
     try:
         step("environment", precheck)
-        step("backend", dependencies, BACK, LOCKS[1], args)
+        step("backend", dependencies, BACK, LOCKS[-1], args)
         step("playwright", dependencies, WEB, LOCKS[2], args)
         step("npm", frontend, args)
         if not args.wheels and not args.serve:

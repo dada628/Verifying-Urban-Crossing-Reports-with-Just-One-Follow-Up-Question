@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Start the local replay from the repository root or any working directory."""
+import os
+import shutil
+import socket
+import subprocess
+import sys
+import time
+import webbrowser
+from pathlib import Path
+from urllib.request import urlopen
+
+ROOT = Path(__file__).resolve().parents[1]
+WIN = os.name == "nt"
+PY = ROOT / "backend/.venv" / ("Scripts/python.exe" if WIN else "bin/python")
+NEXT = ROOT / "frontend/node_modules/next/dist/bin/next"
+ENV = {k: v for k, v in os.environ.items() if not k.startswith(("OPENAI_", "CROSSING_MODEL_"))}
+ENV.update(NEXT_TELEMETRY_DISABLED="1", PYTHONUTF8="1", PYTHONUNBUFFERED="1")
+
+
+def run(*argv, cwd=ROOT):
+    subprocess.run(argv, cwd=cwd, env=ENV, check=True)
+
+
+def launch(argv, cwd):
+    backend = argv[0] == PY and "--online" in sys.argv
+    env = dict(os.environ, CROSSING_MODEL_MODE="online") if backend else ENV
+    return subprocess.Popen(argv, cwd=cwd, env=env)
+
+
+def ready(proc, url):
+    for _ in range(100):
+        if proc.poll() is not None:
+            raise SystemExit(f"Service exited with {proc.returncode}")
+        try:
+            with urlopen(url, timeout=2) as response:
+                if response.status == 200:
+                    return
+        except OSError:
+            time.sleep(.2)
+    raise SystemExit(f"Startup timed out: {url}")
+
+
+def main():
+    for port in (8000, 3000):
+        with socket.socket() as sock:
+            if WIN:
+                sock.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+            try:
+                sock.bind(("127.0.0.1", port))
+            except OSError:
+                raise SystemExit(f"Port {port} is busy. Stop the previous service before retrying.")
+    node = shutil.which("node")
+    npm = shutil.which("npm.cmd" if WIN else "npm")
+    if not node or not npm:
+        raise SystemExit("Node.js and npm are required.")
+    if not PY.exists():
+        run(sys.executable, "-m", "venv", ROOT / "backend/.venv")
+    if subprocess.run([PY, "-c", "import fastapi, uvicorn, pydantic, PIL"], env=ENV,
+                      stderr=subprocess.DEVNULL).returncode:
+        run(PY, "-m", "pip", "install", "-r", "backend/requirements-workbench.lock")
+    if not NEXT.exists():
+        run(npm, "ci", "--no-audit", "--no-fund", cwd=ROOT / "frontend")
+    print("Online backend | building workbench" if "--online" in sys.argv else "M1 offline_replay | model credentials removed | building workbench", flush=True)
+    run(node, NEXT, "build", cwd=ROOT / "frontend")
+    processes = []
+    try:
+        processes.append(launch([PY, "-m", "uvicorn", "backend.main:app", "--host", "127.0.0.1",
+                                 "--port", "8000"], ROOT))
+        ready(processes[0], "http://127.0.0.1:8000/api/health")
+        processes.append(launch([node, NEXT, "start", "--hostname", "127.0.0.1", "--port", "3000"],
+                                ROOT / "frontend"))
+        url = "http://127.0.0.1:3000/"
+        ready(processes[1], url)
+        print("READY", url, "| Ctrl+C to stop both services", flush=True)
+        if "--open" in sys.argv:
+            webbrowser.open(url)
+        while all(p.poll() is None for p in processes):
+            time.sleep(.5)
+        raise SystemExit("A service exited unexpectedly.")
+    except KeyboardInterrupt:
+        print("Stopping local services.")
+    finally:
+        for p in reversed(processes):
+            if p.poll() is None:
+                if WIN:
+                    subprocess.run(["taskkill", "/PID", str(p.pid), "/T", "/F"], capture_output=True)
+                else:
+                    p.terminate()
+                p.wait(timeout=10)
+
+
+if __name__ == "__main__":
+    main()

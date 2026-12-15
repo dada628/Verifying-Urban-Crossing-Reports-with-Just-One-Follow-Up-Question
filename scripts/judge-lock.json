@@ -3,5 +3,7 @@
   "backend/requirements-test.lock": "498edecf699b1c236ae74ec3e53a9e2567d4cf8bb630202a80078b2cc6114c16",
   "scripts/browser.lock": "79a18cc036f720ea9a4ad08eb4c75f34ac6067dfd101e96f35d4375097a0c56b",
   "frontend/package.json": "019afb567b2e33ffb5e186cecc3f4773d04399666cde1db2fd633e4498cc1d66",
-  "frontend/package-lock.json": "238cad2efaf75e6edbb06e276a5afa83d50fa9fc04e831a356f682eb6b97cbb3"
+  "frontend/package-lock.json": "238cad2efaf75e6edbb06e276a5afa83d50fa9fc04e831a356f682eb6b97cbb3",
+  "backend/requirements-workbench.lock": "213de3bf0376572394261c9af8a5bb9bf22f953775d39eb428568498a53e2fe0",
+  "backend/requirements-workbench-test.lock": "0d681fb99079bda805ca387132931611aac56962592b9659d745b27656dacb58"
 }
