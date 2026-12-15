@@ -69,9 +69,10 @@ export default function CoordinateMap(p:Props){
     setStatus("loading");setZoom(1);
     const key=[lat,lon,expanded,east].join("|");
     if(camera.current?.key!==key)camera.current=null;
+    let unsubscribe: (()=>void)|undefined;
     const close=()=>{
       dead=true;clearTimeout(timer);observer?.disconnect();
-      map?.remove();reset.current=()=>{};
+      unsubscribe?.();map?.remove();reset.current=()=>{};
     };
     const failed=(why:string)=>{
       if(dead)return;
@@ -83,7 +84,7 @@ export default function CoordinateMap(p:Props){
       setStatus("failed");close();
     };
     const timeout=()=>failed("加载超时");
-    let timer=setTimeout(timeout,1550);
+    let timer=setTimeout(timeout,1450);
     const disconnect=()=>{if(street)failed("网络断开");};
     window.addEventListener("offline",disconnect);
     if(street&&!navigator.onLine)disconnect();
@@ -102,11 +103,13 @@ export default function CoordinateMap(p:Props){
       const saved=camera.current;
       if(saved)m.setView(saved.center,saved.zoom,{animate:false});else fit();
       const remember=()=>{
+        if(dead)return;
         const pos=m.getCenter();
         camera.current={key,center:[pos.lat,pos.lng],zoom:m.getZoom()};
       };
       remember();
       m.on("moveend zoomend",remember);
+      unsubscribe=()=>{m.off("moveend zoomend",remember);};
       m.on("click",e=>picker.current?.({lat:+e.latlng.lat.toFixed(7),lon:+e.latlng.wrap().lng.toFixed(7)}));
       let width=el.clientWidth;
       observer=new ResizeObserver(()=>{
@@ -117,7 +120,7 @@ export default function CoordinateMap(p:Props){
         {maxNativeZoom:street?19:22,maxZoom:22,crossOrigin:"anonymous",referrerPolicy:"origin",noWrap:true,keepBuffer:0});
       tile.on("tileerror",()=>queueMicrotask(()=>failed("瓦片未加载")));
       let initial=true;
-      tile.on("loading",()=>{if(!initial&&!dead){clearTimeout(timer);timer=setTimeout(timeout,1550);}});
+      tile.on("loading",()=>{if(!initial&&!dead){clearTimeout(timer);timer=setTimeout(timeout,1450);}});
       tile.on("load",()=>{if(!dead){initial=false;clearTimeout(timer);setStatus("ready");}});
       tile.addTo(m);
       const layer=(points:Point[]|Point[][],color:string,fillOpacity:number,css:string,dashArray?:string)=>
