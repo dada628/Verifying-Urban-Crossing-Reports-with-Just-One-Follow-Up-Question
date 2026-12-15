@@ -1,0 +1,98 @@
+# Keep the original byte hashes of both LF and CRLF evidence exports.
+/fixtures/replay/*.json -text whitespace=cr-at-eol
+/fixtures/cases/**/*.json text eol=lf
+/fixtures/media/*.svg text eol=lf
+/docs/开发记录/24轮/第05轮/**/*.json text eol=lf
+/docs/开发记录/24轮/第06轮/**/*.json text eol=lf
+/backend/app/t01/template.txt text eol=lf
+/fixtures/t01/*.json text eol=lf
+/fixtures/t05/*.json text eol=lf
+/fixtures/t05/*.svg text eol=lf
+/backend/app/t05/template.txt text eol=lf
+/docs/开发记录/24轮/第07轮/**/*.json text eol=lf
+/docs/开发记录/24轮/第08轮/**/*.json text eol=lf
+/docs/开发记录/24轮/第09轮/**/*.json text eol=lf
+/rules/*.json text eol=lf
+/backend/app/t02/template.txt text eol=lf
+/fixtures/t02/*.json text eol=lf
+/docs/开发记录/24轮/第10轮/**/*.json text eol=lf
+/docs/开发记录/24轮/第11轮/**/*.json text eol=lf
+/docs/开发记录/24轮/第12轮/**/*.json text eol=lf
+/backend/app/t03/template.txt text eol=lf
+/fixtures/t03/*.json text eol=lf
+/docs/开发记录/24轮/第13轮/**/*.json text eol=lf
+/docs/开发记录/24轮/第14轮/**/*.json text eol=lf
+/docs/开发记录/24轮/第15轮/**/*.json text eol=lf
+/backend/app/t04/template.txt text eol=lf
+/docs/开发记录/24轮/第16轮/** text=auto eol=lf
+/docs/开发记录/24轮/第16轮/**/*.png -text
+/docs/开发记录/24轮/第17轮/** text=auto eol=lf
+/docs/开发记录/24轮/第17轮/**/*.png -text
+/docs/开发记录/24轮/第18轮/** text=auto eol=lf
+/docs/开发记录/24轮/第18轮/**/*.png -text
+/docs/开发记录/24轮/第18轮/**/*.webm -text
+# SSE frame delimiters include the final blank line. Keep wire captures and log bytes verbatim.
+/docs/开发记录/24轮/第18轮/**/*.sse -text whitespace=-blank-at-eof
+/docs/开发记录/24轮/第18轮/**/*.json -text whitespace=cr-at-eol
+/docs/开发记录/24轮/第18轮/*.txt -text whitespace=cr-at-eol
+/docs/开发记录/24轮/第19轮/** text=auto eol=lf
+/docs/开发记录/24轮/第19轮/**/*.png -text
+/docs/开发记录/24轮/第19轮/**/*.webm -text
+/docs/开发记录/24轮/第19轮/**/*.json -text whitespace=cr-at-eol
+/docs/开发记录/24轮/第19轮/*.txt -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+/docs/开发记录/24轮/第19轮/**/*.txt -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+
+/docs/开发记录/24轮/第20轮/** text=auto eol=lf
+/docs/开发记录/24轮/第20轮/**/*.png -text
+/docs/开发记录/24轮/第20轮/**/*.webm -text
+/docs/开发记录/24轮/第20轮/**/*.json -text whitespace=cr-at-eol
+/docs/开发记录/24轮/第20轮/**/*.sse -text whitespace=cr-at-eol,-blank-at-eof
+/docs/开发记录/24轮/第20轮/复验/**/*.md -text whitespace=cr-at-eol,-blank-at-eof
+/docs/开发记录/24轮/第20轮/双语故障/**/*.md -text whitespace=cr-at-eol,-blank-at-eof
+/docs/开发记录/24轮/第20轮/**/*.txt -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+
+/backend/evaluation/** text eol=lf
+/docs/开发记录/24轮/第21轮/** text=auto eol=lf
+/docs/开发记录/24轮/第21轮/**/*.txt -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+/docs/开发记录/24轮/第21轮/**/*.json -text whitespace=cr-at-eol
+/docs/开发记录/24轮/第22轮/** text=auto eol=lf
+/docs/开发记录/24轮/第22轮/**/*.txt -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+/docs/开发记录/24轮/第22轮/**/*.json -text whitespace=cr-at-eol
+/docs/开发记录/24轮/第22轮/**/*.png -text
+/docs/ai-evolution/diff/*.diff -text whitespace=-blank-at-eof,-blank-at-eol,-space-before-tab
+/docs/ai-evolution/原始摘录/*.md text eol=lf
+/docs/开发记录/24轮/第23轮/** text=auto eol=lf
+/docs/开发记录/24轮/第23轮/**/*.txt -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+/docs/开发记录/24轮/第23轮/**/*.sse -text whitespace=-blank-at-eof,-blank-at-eol
+/docs/开发记录/24轮/第23轮/**/*.png -text
+/docs/开发记录/24轮/第23轮/**/*.webm -text
+/docs/开发记录/24轮/第23轮/**/*.json -text whitespace=cr-at-eol
+/docs/开发记录/24轮/第24轮/** text=auto eol=lf
+/docs/开发记录/24轮/第24轮/运行/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+/docs/开发记录/24轮/第24轮/原始指令.txt -text whitespace=cr-at-eol
+/docs/开发记录/24轮/第24轮/*.pdf -text
+/docs/开发记录/24轮/第24轮/交付/** -text whitespace=cr-at-eol
+/docs/技术报告/补充材料/实验/** -text whitespace=cr-at-eol
+/docs/技术报告/**/*.log -text whitespace=cr-at-eol
+/docs/开发记录/国一冲刺8轮/第25轮/** text=auto eol=lf
+/docs/开发记录/国一冲刺8轮/第25轮/运行/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+/docs/开发记录/国一冲刺8轮/第25轮/界面/*.png -text
+/docs/开发记录/国一冲刺8轮/第25轮/IDE.mp4 -text
+/docs/ai-evolution/R25* text eol=lf
+/scripts/fresh_protocol.json text eol=lf
+/docs/开发记录/国一冲刺8轮/第26轮/** text=auto eol=lf
+/docs/开发记录/国一冲刺8轮/第26轮/*.webm -text
+/docs/开发记录/国一冲刺8轮/第26轮/运行/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+/docs/开发记录/国一冲刺8轮/第27轮/** text=auto eol=lf
+/docs/开发记录/国一冲刺8轮/第27轮/*.webm -text
+/docs/开发记录/国一冲刺8轮/第27轮/运行/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+/docs/开发记录/国一冲刺8轮/第27轮/开发验证/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+/docs/开发记录/国一冲刺8轮/第28轮/** text=auto eol=lf
+/docs/开发记录/国一冲刺8轮/第28轮/界面/** -text
+/docs/开发记录/国一冲刺8轮/第28轮/*.webm -text
+/docs/开发记录/国一冲刺8轮/第28轮/运行/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+/docs/开发记录/国一冲刺8轮/第29轮/** text=auto eol=lf
+/docs/开发记录/国一冲刺8轮/第29轮/界面/** -text
+/docs/开发记录/国一冲刺8轮/第29轮/运行/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+/docs/开发记录/国一冲刺8轮/第30轮/** text=auto eol=lf
+/docs/开发记录/国一冲刺8轮/第30轮/*.csv -text
