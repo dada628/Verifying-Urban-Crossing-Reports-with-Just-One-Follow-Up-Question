@@ -63,6 +63,10 @@ class Budget:
                 raise ValueError("REPAIR_SCOPE")
             if same and (len(same) != 1 or rows[-1] != same[0] or same[0][2] != "FORMAT" or arm == "B2"):
                 raise ValueError("REPLAY")
+            # A previous FORMAT followed by a call already spent this run's only repair.
+            # Inspect persisted rows so opening a new connection cannot replenish it.
+            if same and any(r[2] == "FORMAT" for r in rows[:-1]):
+                raise ValueError("REPAIR_EXHAUSTED")
             end = (rows[0][1] if rows else now) + 8_000_000_000
             if stage == "T05":
                 end = min(end, (same[0][1] if same else now) + 3_000_000_000)
