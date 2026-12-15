@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 import json
 import re
 import sqlite3
-from time import monotonic
+from time import monotonic, perf_counter
 from typing import Callable
 from pathlib import Path
 
@@ -127,10 +127,10 @@ def audit(database, run, result=None):
 
 
 async def stream(form, database):
-    run, started = form.run, monotonic()
+    run, started = form.run, perf_counter()
     def frame(seq, stage, data):
         return "data: "+canonical_json(dict(seq=seq,run=run,stage=stage,data=data,
-                                             ms=round(1000*(monotonic()-started),2)))+"\n\n"
+                                             ms=round(1000*(perf_counter()-started),2)))+"\n\n"
     yield frame(0,"start",{"mode":"LOCAL_RULES_MANUAL","source_tag":SOURCE})
     try:
         review,snapshot = await asyncio.wait_for(asyncio.to_thread(

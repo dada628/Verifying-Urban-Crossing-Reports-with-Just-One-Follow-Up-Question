@@ -296,6 +296,7 @@ const competition:Entry={case_id:"CN-25",checkpoint:"T0",title:"三类补问如�
 
 export default function Workbench({entries,initial,issue}:{entries:Entry[];initial:View|null;issue:string}) {
   const [drawer,open]=useState(false);
+  const [submission,advance]=useState(0);
   const [custom,loadCustom]=useState<Intake|null>(null);
   const [entry,setEntry]=useState<Entry|undefined>(entries[0]);
   const [view,setView]=useState(initial);
@@ -321,7 +322,7 @@ export default function Workbench({entries,initial,issue}:{entries:Entry[];initi
   return <>
     {drawer&&<IntakeDrawer close={()=>open(false)} start={data=>{
       request.current?.abort();progress([]);preserve(null);setView(null);setError("");setEntry(undefined);
-      loadCustom(data);open(false);window.scrollTo(0,0);
+      advance(n=>n+1);loadCustom(data);open(false);window.scrollTo(0,0);
     }}/>}
     <a className="skip" href="#task-desk">跳至核验操作</a><header><div className="brand"><span className="crosswalk"/><strong>只补问一句</strong>
       <span className="subtitle">过街设施核验工作台</span>
@@ -347,7 +348,7 @@ export default function Workbench({entries,initial,issue}:{entries:Entry[];initi
             <strong>{competition.title}</strong><Icon name="arrow"/></button>
         </div>
       </nav>
-      {custom?<CustomDesk form={custom} edit={()=>open(true)} clear={()=>{if(entries.length)void select(entries[0]);else location.reload();}}/>:entry && view ? <Detail key={routeId(entry)} entry={entry} view={view} toggle={()=>{
+      {custom?<CustomDesk key={submission} form={custom} edit={()=>open(true)} clear={()=>{if(entries.length)void select(entries[0]);else location.reload();}}/>:entry && view ? <Detail key={routeId(entry)} entry={entry} view={view} toggle={()=>{
         const original=entries.find(x=>x.case_id===entry.case_id)!;
         select(entry.source_tag==="SYNTHETIC_DRILL" ? original :
           {...original,source_tag:"SYNTHETIC_DRILL",title:entry.case_id==="5598799"?"观察资格 · 合成演练":"施工遮挡 · 独立演练"});

@@ -105,15 +105,16 @@ export function CustomDesk({form,edit,clear}:{form:Intake;edit:()=>void;clear:()
   const [rows,progress]=useState<Progress[]>([]),[snapshot,keep]=useState<Snapshot|null>(null);
   const [task,select]=useState(""),[lang,language]=useState<"zh"|"en">("zh");
   const [retry,again]=useState(0),[jump,focus]=useState("");
-  const active=useRef<AbortController|null>(null);
+  const active=useRef<(()=>void)|null>(null);
   const started=useRef("");
   useEffect(()=>{
     const control=new AbortController(),run=crypto.randomUUID().replaceAll("-","");
-    active.current=control;started.current=run;
+    started.current=run;
     set(null);progress([]);keep(null);fail("");select("");focus("");
     const purge=()=>{control.abort();void fetch("/api/custom/"+run,{method:"DELETE",keepalive:true}).catch(()=>{});};
+    active.current=purge;
     addEventListener("pagehide",purge);
-    const timeout=setTimeout(()=>{control.abort();fail("响应超时，保留可见首报供人工核验。");},12000);
+    const timeout=setTimeout(()=>{purge();fail("响应超时，保留可见首报供人工核验。");},12000);
     void review(run,form,control.signal,(row,s)=>{
       if(!control.signal.aborted){progress(old=>[...old,row]);if(s)keep(s);}
     }).then(r=>{if(!control.signal.aborted)set(r);}).catch(e=>{
@@ -164,7 +165,7 @@ export function CustomDesk({form,edit,clear}:{form:Intake;edit:()=>void;clear:()
       {error?<div className="edit-live" role="alert"><p>{error}</p>
         <p>不采纳未完成的判定。人工核对原位、邻近范围、施工遮挡和历史变化。</p>
         <button onClick={()=>again(retry+1)}>重试核验</button></div>:
-      !result?<div className="edit-live"><button onClick={()=>{active.current?.abort();fail("已取消本轮核验。");}}>取消核验</button></div>:
+      !result?<div className="edit-live"><button onClick={()=>{active.current?.();fail("已取消本轮核验。");}}>取消核验</button></div>:
       <section className="live-draft">
         <p>到场资格未知 · 已发问 0 / 1 · 未发送</p>
         <small>{result.gate.reason} · {result.T05.reason}</small>
