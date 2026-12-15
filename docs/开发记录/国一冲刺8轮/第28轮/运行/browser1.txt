@@ -1,0 +1,56 @@
+(node:9256) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of repo/frontend/app/geography.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to .\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 535ms
+✓ Running next.config.mjs took 57ms
+PASS 51.4809798 inner 121 vertices max radial error (m) 7.2e-10
+PASS 51.4809798 outer 121 vertices max radial error (m) 1.7e-09
+PASS 51.4809798 east 61 vertices max radial error (m) 1.7e-09
+PASS 51.4809798 eastPin 61 vertices max radial error (m) 7.2e-10
+PASS 51.4809798 quadrant 31 vertices max radial error (m) 1.7e-09
+PASS 31.23456 inner 121 vertices max radial error (m) 6.96e-10
+PASS 31.23456 outer 121 vertices max radial error (m) 8.55e-10
+PASS 31.23456 east 61 vertices max radial error (m) 8.55e-10
+PASS 31.23456 eastPin 61 vertices max radial error (m) 6.96e-10
+PASS 31.23456 quadrant 31 vertices max radial error (m) 8.55e-10
+PASS -67 inner 121 vertices max radial error (m) 2.63e-09
+PASS -67 outer 121 vertices max radial error (m) 1.34e-09
+PASS -67 east 61 vertices max radial error (m) 1.34e-09
+PASS -67 eastPin 61 vertices max radial error (m) 2.63e-09
+PASS -67 quadrant 31 vertices max radial error (m) 1.34e-09
+PASS substitutions rejected 5 boundary classes ['L0', 'L0', 'LN', 'LN', 'LN', None]
+Chromium 131.0.6778.33
+FAILED 1440 []
+Traceback (most recent call last):
+  File ".\scripts\verify_r28.py", line 243, in <module>
+    main()
+  File ".\scripts\verify_r28.py", line 238, in main
+    exercise(browser,w,folder,db,arg.live_osm and w==1440,arg.photo)
+  File ".\scripts\verify_r28.py", line 103, in exercise
+    result=check("DIRECT","number" if not idx else "url")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ".\scripts\verify_r28.py", line 49, in check
+    frames=[json.loads(x[6:]) for x in events[-1].text().splitlines() if x]
+                                       ^^^^^^^^^^^^^^^^^
+  File ".\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 613, in text
+    return mapping.from_maybe_impl(self._sync(self._impl_obj.text()))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ".\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File ".\.venv\Lib\site-packages\playwright\_impl\_network.py", line 862, in text
+    content = await self.body()
+              ^^^^^^^^^^^^^^^^^
+  File ".\.venv\Lib\site-packages\playwright\_impl\_network.py", line 858, in body
+    binary = await self._channel.send("body")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ".\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ".\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Response.text: Protocol error (Network.getResponseBody): No data found for resource with given identifier

@@ -1,0 +1,57 @@
+F.                                                                       [100%]
+================================== FAILURES ===================================
+______________ test_old_rules_are_checked_against_their_own_pins ______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000024E506D8EC0>
+
+    def test_old_rules_are_checked_against_their_own_pins(monkeypatch):
+>       check_r22.validate(ORIGINAL)
+
+backend\tests\test_r25_archive.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+out = WindowsPath('./docs/开发记录/24轮/第22轮/开发验证')
+
+    def validate(out):
+        if not __debug__:
+            raise RuntimeError("Assertions required")
+        gate = read(out/"preflight.json")
+        # Only the exact archived preflight/report pair may use the five historical files.
+        # Current exports must match the working rules and the R25 catalog binding.
+        frozen = {}
+        if sha256((out/"preflight.json").read_bytes()).hexdigest() == "549171fc75f200e3047c18ac4f676aea1a83d7d9452cf157c5a88f7c1b3d246e":
+            assert sha256((out/"dev/report.json").read_bytes()).hexdigest() == "eee8f96eb5b402956844561b35bf2957e833f7dca375bd0738053f890b7e14aa"
+            frozen = read(ROOT/"backend/evaluation/history/r22.json")
+            assert set(frozen) == {"rules/branch_catalogs.json","rules/branch_matrix.json","rules/ranking.json",
+                                   "backend/evaluation/scoring.py","backend/app/t02/template.txt"}
+            print("R22 historical preflight: checking 5 superseded blobs against original pins")
+        else:
+            assert "backend/evaluation/inputs-r25.jsonl" in gate["pins"]
+        assert gate["version"]=="r22.dev.2"
+        assert gate["t01_checkout_hashes"]==[
+            "63d4f8ccfcf59596cd3b4ba9ccfc3e1ab9d518a5340c9609fb603086159713e1",
+            "f0677e877e25b6866ae7d461b1b11d4aaeef0afedc1651707d423218e59aff9f"]
+        assert gate["status"]=="BLOCKED" and gate["formal_scores"] is None
+        assert gate["requests"]==gate["sample_count"]==0 and "NO_UNSEEN_EVENTS" in gate["blockers"]
+        assert gate["seed"]==20261213 and gate["timeout_ms"]==8000 and gate["vision_ms"]==3000
+        assert {"rules/action_costs.json","rules/branch_catalogs.json","backend/evaluation/b2.txt",
+                "backend/app/t01/template.txt"}<=set(gate["pins"])
+        for name,pin in gate["pins"].items():
+            path=(ROOT/name).resolve()
+            assert path.is_relative_to(ROOT)
+            data=frozen[name].encode("utf8") if name in frozen else path.read_bytes()
+            if name=="backend/app/t01/template.txt":
+                assert sha256(data).hexdigest() in gate["t01_checkout_hashes"]
+                data=data.replace(b"\r\n",b"\n")
+            if name.endswith((".py",".lock","package-lock.json")):
+                data=data.replace(b"\r\n",b"\n")
+>           assert sha256(data).hexdigest()==pin,name
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: backend/requirements-test.lock
+
+scripts\check_r22.py:56: AssertionError
+---------------------------- Captured stdout call -----------------------------
+R22 historical preflight: checking 5 superseded blobs against original pins
+=========================== short test summary info ===========================
+FAILED backend/tests/test_r25_archive.py::test_old_rules_are_checked_against_their_own_pins
+1 failed, 1 passed in 0.19s

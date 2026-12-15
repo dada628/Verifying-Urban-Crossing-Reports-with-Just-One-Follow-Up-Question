@@ -1,0 +1,47 @@
+(node:8284) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of repo/frontend/app/geography.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to .\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 205ms
+✓ Running next.config.mjs took 26ms
+PASS 51.4809798 inner 121 vertices max radial error (m) 7.2e-10
+PASS 51.4809798 outer 121 vertices max radial error (m) 1.7e-09
+PASS 51.4809798 east 61 vertices max radial error (m) 1.7e-09
+PASS 51.4809798 eastPin 61 vertices max radial error (m) 7.2e-10
+PASS 51.4809798 quadrant 31 vertices max radial error (m) 1.7e-09
+PASS 31.23456 inner 121 vertices max radial error (m) 6.96e-10
+PASS 31.23456 outer 121 vertices max radial error (m) 8.55e-10
+PASS 31.23456 east 61 vertices max radial error (m) 8.55e-10
+PASS 31.23456 eastPin 61 vertices max radial error (m) 6.96e-10
+PASS 31.23456 quadrant 31 vertices max radial error (m) 8.55e-10
+PASS -67 inner 121 vertices max radial error (m) 2.63e-09
+PASS -67 outer 121 vertices max radial error (m) 1.34e-09
+PASS -67 east 61 vertices max radial error (m) 1.34e-09
+PASS -67 eastPin 61 vertices max radial error (m) 2.63e-09
+PASS -67 quadrant 31 vertices max radial error (m) 1.34e-09
+PASS substitutions rejected 5 boundary classes ['L0', 'L0', 'LN', 'LN', 'LN', None]
+Chromium 131.0.6778.33
+PASS 1440 number fe13b4bb6389467a819da4691918d59d DIRECT ['LN'] sha256:e7c2e5bedb46f520a8fad6bdbd6b7c148e8b33502050abb1bb676288bb1ae898 SSE UI SQLite zh en JSON
+import through export + ready check (ms) 2773 tile timings (ms) [923, 963, 989, 1101, 1134, 1032]
+PASS real OSM 0 successful tile responses 6
+PASS 1440 url 14a83e5451414375af92c74640f68755 DIRECT ['LN'] sha256:9c2cf889cfd3a5c2e32829c583b073d0cc5476381e44ccc56c2da1521f252366 SSE UI SQLite zh en JSON
+import through export + ready check (ms) 2304 tile timings (ms) [923, 963, 989, 1101, 1134, 1032, 178, 185, 186, 185, 185, 186]
+PASS real OSM 1 successful tile responses 12
+fallback abort 76 ms
+fallback stalled 1907 ms
+PASS browser offline 14 ms
+PASS reconnect 73 ms
+PASS 1440 manual 2ac0ac4e04eb486c813b0ea6e60c27ca WAIT ['L0', 'LN', 'T', 'R'] sha256:b0f59daf14aa9aa23e45a6307d136901d9cf9fdb70a64e2c090622b8b0e86bef SSE UI SQLite zh en JSON
+FAILED 1440 ["TypeError: Cannot read properties of undefined (reading '_leaflet_pos')\n    at be (http://127.0.0.1:3000/_next/static/chunks/3hcf3krk-2lic.js:1:20326)\n    at c._getMapPanePos (http://127.0.0.1:3000/_next/static/chunks/3hcf3krk-2lic.js:1:42727)\n    at c.containerPointToLayerPoint (http://127.0.0.1:3000/_next/static/chunks/3hcf3krk-2lic.js:1:37193)\n    at c._getCenterLayerPoint (http://127.0.0.1:3000/_next/static/chunks/3hcf3krk-2lic.js:1:43547)\n    at c.getCenter (http://127.0.0.1:3000/_next/static/chunks/3hcf3krk-2lic.js:1:34801)\n    at c.j (http://127.0.0.1:3000/_next/static/chunks/38bdkv7akqe9r.js:1:52047)\n    at c.fire (http://127.0.0.1:3000/_next/static/chunks/3hcf3krk-2lic.js:1:5138)"]
+Traceback (most recent call last):
+  File ".\scripts\verify_r28.py", line 256, in <module>
+    main()
+  File ".\scripts\verify_r28.py", line 251, in main
+    exercise(browser,w,folder,db,arg.live_osm and w==1440,arg.photo)
+  File ".\scripts\verify_r28.py", line 221, in exercise
+    assert not p.locator(".custom-scene").count() and not failures,failures
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ["TypeError: Cannot read properties of undefined (reading '_leaflet_pos')\n    at be (http://127.0.0.1:3000/_next/static/chunks/3hcf3krk-2lic.js:1:20326)\n    at c._getMapPanePos (http://127.0.0.1:3000/_next/static/chunks/3hcf3krk-2lic.js:1:42727)\n    at c.containerPointToLayerPoint (http://127.0.0.1:3000/_next/static/chunks/3hcf3krk-2lic.js:1:37193)\n    at c._getCenterLayerPoint (http://127.0.0.1:3000/_next/static/chunks/3hcf3krk-2lic.js:1:43547)\n    at c.getCenter (http://127.0.0.1:3000/_next/static/chunks/3hcf3krk-2lic.js:1:34801)\n    at c.j (http://127.0.0.1:3000/_next/static/chunks/38bdkv7akqe9r.js:1:52047)\n    at c.fire (http://127.0.0.1:3000/_next/static/chunks/3hcf3krk-2lic.js:1:5138)"]

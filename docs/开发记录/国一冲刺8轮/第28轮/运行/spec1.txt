@@ -1,0 +1,9 @@
+............................................F........                    [100%]
+================================== FAILURES ===================================
+_________________________ test_long_object_not_person _________________________
+backend\tests\test_r28.py:128: in test_long_object_not_person
+    assert not s["external_media"]
+E   assert not True
+=========================== short test summary info ===========================
+FAILED backend/tests/test_r28.py::test_long_object_not_person - assert not True
+1 failed, 52 passed in 2.44s

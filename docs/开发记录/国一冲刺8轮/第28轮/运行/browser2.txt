@@ -1,0 +1,45 @@
+(node:32040) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of repo/frontend/app/geography.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to .\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 217ms
+✓ Running next.config.mjs took 31ms
+PASS 51.4809798 inner 121 vertices max radial error (m) 7.2e-10
+PASS 51.4809798 outer 121 vertices max radial error (m) 1.7e-09
+PASS 51.4809798 east 61 vertices max radial error (m) 1.7e-09
+PASS 51.4809798 eastPin 61 vertices max radial error (m) 7.2e-10
+PASS 51.4809798 quadrant 31 vertices max radial error (m) 1.7e-09
+PASS 31.23456 inner 121 vertices max radial error (m) 6.96e-10
+PASS 31.23456 outer 121 vertices max radial error (m) 8.55e-10
+PASS 31.23456 east 61 vertices max radial error (m) 8.55e-10
+PASS 31.23456 eastPin 61 vertices max radial error (m) 6.96e-10
+PASS 31.23456 quadrant 31 vertices max radial error (m) 8.55e-10
+PASS -67 inner 121 vertices max radial error (m) 2.63e-09
+PASS -67 outer 121 vertices max radial error (m) 1.34e-09
+PASS -67 east 61 vertices max radial error (m) 1.34e-09
+PASS -67 eastPin 61 vertices max radial error (m) 2.63e-09
+PASS -67 quadrant 31 vertices max radial error (m) 1.34e-09
+PASS substitutions rejected 5 boundary classes ['L0', 'L0', 'LN', 'LN', 'LN', None]
+Chromium 131.0.6778.33
+PASS 1440 number dca35b53f2574dc980d058ec97cfa020 DIRECT ['LN'] sha256:16740b9f4a3c20ad13875cc993b8df96b722ad19f4ff38970b96bdb8060de3ff SSE UI SQLite zh en JSON
+PASS real OSM 0 successful tile responses 6
+PASS 1440 url c45bc886e1ee4f40acc679b192c09932 DIRECT ['LN'] sha256:2b7eb137571dba49137c9965c72728e8ec66c3381fedad5be4d05e419b9b7b09 SSE UI SQLite zh en JSON
+PASS real OSM 1 successful tile responses 12
+fallback abort 70 ms
+fallback stalled 1908 ms
+PASS browser offline 16 ms
+PASS reconnect
+PASS 1440 manual 2c857cba80e04aad8551e257ddd42c20 WAIT ['L0', 'LN', 'T', 'R'] sha256:c7cc4091390eff460587ad00cf852657cd1da0e06ff09397ed787dffed4899e5 SSE UI SQLite zh en JSON
+FAILED 1440 ["Cannot read properties of undefined (reading '_leaflet_pos')"]
+Traceback (most recent call last):
+  File ".\scripts\verify_r28.py", line 252, in <module>
+    main()
+  File ".\scripts\verify_r28.py", line 247, in main
+    exercise(browser,w,folder,db,arg.live_osm and w==1440,arg.photo)
+  File ".\scripts\verify_r28.py", line 217, in exercise
+    assert not p.locator(".custom-scene").count() and not failures,failures
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ["Cannot read properties of undefined (reading '_leaflet_pos')"]

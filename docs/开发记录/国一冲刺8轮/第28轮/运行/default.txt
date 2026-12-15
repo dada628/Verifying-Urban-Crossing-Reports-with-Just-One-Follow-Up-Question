@@ -1,0 +1,65 @@
+R28 output artifacts/r28-a45b239e3c5b4510a625bbd1aba67fd6
+........................................................                 [100%]
+56 passed in 1.72s
+PASS TypeScript matches Pydantic JSON Schema
+
+> typecheck
+> tsc --noEmit
+
+
+> build
+> next build
+
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.mjs took 39ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 496ms
+  Running TypeScript ...
+  Finished TypeScript in 1896ms ...
+  Collecting page data using 4 workers ...
+  Generating static pages using 4 workers (0/2) ...
+✓ Generating static pages using 4 workers (2/2) in 161ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+└ ○ /_not-found
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+(node:13596) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of repo/frontend/app/geography.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to .\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 309ms
+✓ Running next.config.mjs took 42ms
+PASS 51.4809798 inner 121 vertices max radial error (m) 7.2e-10
+PASS 51.4809798 outer 121 vertices max radial error (m) 1.7e-09
+PASS 51.4809798 east 61 vertices max radial error (m) 1.7e-09
+PASS 51.4809798 eastPin 61 vertices max radial error (m) 7.2e-10
+PASS 51.4809798 quadrant 31 vertices max radial error (m) 1.7e-09
+PASS 31.23456 inner 121 vertices max radial error (m) 6.96e-10
+PASS 31.23456 outer 121 vertices max radial error (m) 8.55e-10
+PASS 31.23456 east 61 vertices max radial error (m) 8.55e-10
+PASS 31.23456 eastPin 61 vertices max radial error (m) 6.96e-10
+PASS 31.23456 quadrant 31 vertices max radial error (m) 8.55e-10
+PASS -67 inner 121 vertices max radial error (m) 2.63e-09
+PASS -67 outer 121 vertices max radial error (m) 1.34e-09
+PASS -67 east 61 vertices max radial error (m) 1.34e-09
+PASS -67 eastPin 61 vertices max radial error (m) 2.63e-09
+PASS -67 quadrant 31 vertices max radial error (m) 1.34e-09
+PASS substitutions rejected 5 boundary classes ['L0', 'L0', 'LN', 'LN', 'LN', None]
+Chromium 131.0.6778.33
+PASS 1440 manual 6c2798cb57eb47c898ed3d5722afa94f WAIT ['L0', 'LN', 'T', 'R'] sha256:972f347cbfcf1042a6fdbd8481c3ffaf30b41273571cd43c0e61e77779c05847 SSE UI SQLite zh en JSON
+PASS 1440 keyboard, map pick, retry, clear, late switch, no overflow
+PASS 1280 manual c3c5451240da4a84bdd530514e095554 WAIT ['L0', 'LN', 'T', 'R'] sha256:1da1acb83b9576689e9cab0b5ff0fdba68efadf550c194321719660e70c76a45 SSE UI SQLite zh en JSON
+PASS 1280 keyboard, map pick, retry, clear, late switch, no overflow
+PASS 390 manual d3b2ec4c07d04222aedd2142436b7d3d WAIT ['L0', 'LN', 'T', 'R'] sha256:ca47b067b09bcb462adc8809818497b2f9af0233dc0ee754a2715331618c4c1e SSE UI SQLite zh en JSON
+PASS 390 keyboard, map pick, retry, clear, late switch, no overflow
+PASS R28 engineering only. See artifacts/r28-a45b239e3c5b4510a625bbd1aba67fd6

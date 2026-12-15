@@ -1,0 +1,43 @@
+{
+  "scope": "formal",
+  "checks": {
+    "LOCAL_ENV": false,
+    "AUTHORIZED": false,
+    "ONLINE": false,
+    "PROVIDER": false,
+    "KEY": false,
+    "TEXT_MODEL": false,
+    "VISION_MODEL": false,
+    "CAPABILITIES": false,
+    "REQUEST_LIMIT": false,
+    "FEE_LIMIT": false,
+    "PRODUCTION_PINS": true,
+    "SEALED_R26": false
+  },
+  "requests": 0,
+  "billing": null,
+  "read_only": true,
+  "protocol": "7b5120f7a00c51d6e6aedd5f0d5a46aa27cdd91e7194ca2e13506b4fe83000b4",
+  "pins": 90,
+  "exit_r26": 2,
+  "selected": 0,
+  "reasons": [
+    "INCOMPLETE_SOURCE",
+    "INSUFFICIENT_CANDIDATES",
+    "STRATA"
+  ],
+  "blockers": [
+    "LOCAL_ENV",
+    "AUTHORIZED",
+    "ONLINE",
+    "PROVIDER",
+    "KEY",
+    "TEXT_MODEL",
+    "VISION_MODEL",
+    "CAPABILITIES",
+    "REQUEST_LIMIT",
+    "FEE_LIMIT",
+    "SEALED_R26"
+  ],
+  "status": "BLOCKED"
+}

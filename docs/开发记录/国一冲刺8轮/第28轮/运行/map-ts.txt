@@ -1,0 +1,5 @@
+
+> typecheck
+> tsc --noEmit
+
+app/workbench.tsx(220,41): error TS2339: Property 'showPhoto' does not exist on type '{ seal: Seal; setSeal: Dispatch<SetStateAction<Seal>>; setFlow: Dispatch<SetStateAction<WorkflowView | null>>; ... 12 more ...; timeline: Element; }'.

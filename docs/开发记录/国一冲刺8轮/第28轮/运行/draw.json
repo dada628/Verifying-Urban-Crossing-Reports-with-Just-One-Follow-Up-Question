@@ -1,0 +1,21 @@
+{
+  "seed": 20261213,
+  "pools": [
+    [
+      "4927158",
+      "5522687",
+      "5587611",
+      "5598799",
+      "5625401"
+    ],
+    [
+      "CN-01",
+      "CN-02"
+    ]
+  ],
+  "algorithm": "Python random.Random(seed), choice in listed order per stratum",
+  "selected": [
+    "5587611",
+    "CN-02"
+  ]
+}

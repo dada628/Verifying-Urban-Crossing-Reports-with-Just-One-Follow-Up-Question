@@ -1,0 +1,12 @@
+R25 output .\artifacts\r25-8909c78338
+RUN r25
+PASS Fig.5 {'len4_valid': 48, 'len5_valid': 480, 'omissions_rejected': 127} independent full matrix comparisons 528
+PASS T02 and ranker both rejected 3 x 127 masks
+PASS six T02 permutations ['q_crossing_coverage', 'q_works_scope', 'q_location'] one unsent draft, cost 4, zero network
+RUN contracts
+PASS TypeScript matches Pydantic JSON Schema
+RUN compile
+RUN client
+Browser contract accepted 528 / 528 inputs
+PASS 8 rejections: missing, unknown, empty, provenance, matrix order, gain, fallback, winner
+PASS .\artifacts\r25-8909c78338

@@ -1,0 +1,14 @@
+{
+  "status": "BLOCKED",
+  "missing": [
+    "OPENAI_API_KEY",
+    "OPENAI_BASE_URL",
+    "OPENAI_MODEL",
+    "OPENAI_VISION_MODEL",
+    "REMOTE_HTTPS_ENDPOINT"
+  ],
+  "provider": null,
+  "text_model_id": null,
+  "vision_model_id": null,
+  "structure": "json_object"
+}

@@ -1,0 +1,28 @@
+..................................                                       [100%]
+34 passed in 3.04s
+PASS TypeScript matches Pydantic JSON Schema
+{"status": "BLOCKED", "protocol": "7b5120f7a00c51d6e6aedd5f0d5a46aa27cdd91e7194ca2e13506b4fe83000b4", "cutoff": "2026-12-15T04:20:38Z", "complete": false, "requests": 12, "raw": 15, "parsed": 9, "pending": 2, "groups": 9, "breakdown": {"NO_INITIAL_CROSSING": 1, "NO_SITE_SIGNAL": 2, "PENDING_REVIEW": 2, "PRIVATE": 4}, "edge_counts": {}, "checked_old_pool": 160, "old_groups": 142, "old_benchmarks": 5, "legacy_rows": 111, "reviewed": 2, "selected": 0, "blockers": ["INCOMPLETE_SOURCE", "INSUFFICIENT_CANDIDATES", "STRATA"], "reviewed_slices": {"site": 0, "photo": 0, "weak": 0, "direct": 1, "reply": 0}, "shortfall": {"site": 8, "photo": 6, "weak": 6, "direct": 4, "reply": 5}}
+{
+  "status": "BLOCKED",
+  "scope": "screening only",
+  "protocol": "7b5120f7a00c51d6e6aedd5f0d5a46aa27cdd91e7194ca2e13506b4fe83000b4",
+  "capture": "092361f470154f8383c27847206e5ce478a67926da96a4f1fa30458e95791109",
+  "protected_files": 22,
+  "protected_digest": "308ed1233e54851e40e5a282166d97572b35dcc0cabb701f07610a047dd0705c",
+  "checked_files": 90,
+  "windows": 12,
+  "raw": 15,
+  "parsed": 9,
+  "quarantined": 6,
+  "legacy": 111,
+  "pool": 160,
+  "unique_known": 237,
+  "development_views": 10,
+  "pair_checks": 2529,
+  "internal_pairs": 36,
+  "detected_edges": 0,
+  "missing_object_refs": 6,
+  "review_count": 2,
+  "formal_count": 0,
+  "overlap_formal": null
+}

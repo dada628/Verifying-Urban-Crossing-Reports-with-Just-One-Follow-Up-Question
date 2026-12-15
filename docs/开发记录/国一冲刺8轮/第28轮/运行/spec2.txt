@@ -1,0 +1,12 @@
+............................................F........                    [100%]
+================================== FAILURES ===================================
+_________________________ test_long_object_not_person _________________________
+backend\tests\test_r28.py:126: in test_long_object_not_person
+    review,s=ci.freeze(f,NOW,lambda _:response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\custom_input.py:168: in freeze
+    raise Invalid("TEXT_PRIVACY")
+E   backend.custom_input.Invalid: TEXT_PRIVACY
+=========================== short test summary info ===========================
+FAILED backend/tests/test_r28.py::test_long_object_not_person - backend.custo...
+1 failed, 52 passed in 1.37s
