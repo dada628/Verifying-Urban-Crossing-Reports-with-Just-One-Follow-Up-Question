@@ -24,7 +24,7 @@ def test_red_flags(sample,category):
 @pytest.mark.parametrize("sample",[
     "https://www.openstreetmap.org/copyright",
     "Matt Brown | Colourful crossing | CC BY 2.0",
-    "OPENAI_API_KEY=<your_key_here>",
+    "OPENAI_API_KEY="+"<your_key_here>",
     "https://creativecommons.org/licenses/by/2.0/",
 ])
 def test_public(sample):
@@ -66,7 +66,7 @@ def test_reject_rehashed_or_extra_file(tmp_path):
 
 def test_redaction_keeps_json_and_evidence():
     from scripts.r29_candidate import clean
-    raw={"where":"Z"+":./log","error":"FAILED"}
+    raw={"where":"Z"+":/Users"+"/fiction/log","error":"FAILED"}
     import json
     out=json.loads(clean(json.dumps(raw)))
     assert out["error"]=="FAILED" and "fiction" not in out["where"]

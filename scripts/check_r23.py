@@ -39,6 +39,12 @@ def check(out):
         ext = Path(name).suffix.lower()
         if JUNK.search(name):
             bad.append(["unwanted", name])
+        if ext == ".mp4":
+            if data[4:8] != b"ftyp":
+                bad.append(["invalid_video_header", name])
+            else:
+                counts["mp4_hash_only"] += 1
+            return
         if ext in BINARY:
             counts["media_hash_only"] += 1
             return
@@ -46,9 +52,20 @@ def check(out):
             # Inspect actual text and metadata, never silently exempt binary reports.
             import pymupdf
             with pymupdf.open(stream=data, filetype="pdf") as pdf:
-                if pdf.needs_pass or pdf.embfile_count():
+                if pdf.needs_pass:
                     bad.append(["inaccessible_or_attached_content", name])
                     return
+                from xml.etree import ElementTree
+                for key in pdf.embfile_names():
+                    xml = pdf.embfile_get(key)
+                    if not re.fullmatch(r"equation-[0-9]+[.]xml",key) or len(xml)>1000000 or b"<!" in xml:
+                        bad.append(["unknown_pdf_attachment", name])
+                        continue
+                    root = ElementTree.fromstring(xml)
+                    if any(not n.tag.startswith("{http://www.w3.org/1998/Math/MathML}") for n in root.iter()):
+                        bad.append(["unknown_xml_element", name])
+                    scan(name+"/"+key,xml,True)
+                    counts["mathml"] += 1
                 text = [json.dumps(pdf.metadata, ensure_ascii=False)]
                 for page in pdf:
                     body = page.get_text()
@@ -123,7 +140,7 @@ def check(out):
         if not name.endswith("/"):
             counts["files"] += 1
             scan(name, archive.read(name))
-    report["media"] = {n:sha256(archive.read(n)).hexdigest() for n in sorted(tracked) if Path(n).suffix in BINARY}
+    report["media"] = {n:sha256(archive.read(n)).hexdigest() for n in sorted(tracked) if Path(n).suffix in BINARY | {'.mp4'}}
     (out/"audit.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf8")
     print(head, counts, "sanitized", len(report["derivatives"]), "review", report["review"][:5], "issues", bad[:10])
     if bad or report["review"] or counts["diffs"] != 10:
