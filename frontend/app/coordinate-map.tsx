@@ -8,6 +8,8 @@ type Props={
   pin:Coordinates; pending:string[]; east:boolean; expanded:boolean;
   priority:Point|null; withdrawn:boolean; streets:boolean; active:string;
   risk:boolean; image:boolean; scope:string;
+  onPick?:(point:Coordinates)=>void; onPin?:()=>void; task?:string;
+  preferGrid?:boolean;
 };
 const blue="#175ac8",teal="#00837a",amber="#bd5705",muted="#77899d";
 const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -45,7 +47,11 @@ export default function CoordinateMap(p:Props){
   const g=useMemo(()=>geometry({lat,lon},actionRules),[lat,lon]);
   const root=useRef<HTMLDivElement>(null);
 
-  const [source,setSource]=useState<"local"|"osm">("local");
+  const [source,setSource]=useState<"local"|"osm">(p.streets&&!p.preferGrid?"osm":"local");
+  const camera=useRef<{center:Point;zoom:number;key:string}|null>(null);
+  const picker=useRef(p.onPick),pinClick=useRef(p.onPin);
+  useEffect(()=>{picker.current=p.onPick;pinClick.current=p.onPin;});
+  const [delay,setDelay]=useState<number|null>(null);
   const [status,setStatus]=useState("loading");
   const [failure,report]=useState("");
   const [retry,attempt]=useState(0);
@@ -59,13 +65,28 @@ export default function CoordinateMap(p:Props){
   useEffect(()=>{
     const el=root.current!;
     let dead=false,observer:ResizeObserver|undefined,map:MapInstance|undefined;
+    const start=performance.now();
     setStatus("loading");setZoom(1);
+    const key=[lat,lon,expanded,east].join("|");
+    if(camera.current?.key!==key)camera.current=null;
     const close=()=>{
       dead=true;clearTimeout(timer);observer?.disconnect();
       map?.remove();reset.current=()=>{};
     };
-    const failed=(why:string)=>{if(!dead){report(why);setStatus("failed");close();}};
-    let timer=setTimeout(()=>failed("加载超时"),4500);
+    const failed=(why:string)=>{
+      if(dead)return;
+      report(why);
+      if(street){
+        setDelay(Math.round(performance.now()-start));
+        if(retry===0&&map){setSource("local");close();return;}
+      }
+      setStatus("failed");close();
+    };
+    const timeout=()=>failed("加载超时");
+    let timer=setTimeout(timeout,1550);
+    const disconnect=()=>{if(street)failed("网络断开");};
+    window.addEventListener("offline",disconnect);
+    if(street&&!navigator.onLine)disconnect();
     void import("leaflet").then(L=>{
       if(dead)return;
       if(!L.Browser.svg)throw Error("NO_VECTOR_LAYER");
@@ -78,17 +99,26 @@ export default function CoordinateMap(p:Props){
         m.fitBounds(g.outer,{padding:[28,28],animate:false});
       };
       reset.current=fit;
-      fit();
+      const saved=camera.current;
+      if(saved)m.setView(saved.center,saved.zoom,{animate:false});else fit();
+      const remember=()=>{
+        const pos=m.getCenter();
+        camera.current={key,center:[pos.lat,pos.lng],zoom:m.getZoom()};
+      };
+      remember();
+      m.on("moveend zoomend",remember);
+      m.on("click",e=>picker.current?.({lat:+e.latlng.lat.toFixed(7),lon:+e.latlng.wrap().lng.toFixed(7)}));
       let width=el.clientWidth;
       observer=new ResizeObserver(()=>{
-        if(!dead&&width!==el.clientWidth){width=el.clientWidth;fit();}
+        if(!dead&&width!==el.clientWidth){width=el.clientWidth;m.invalidateSize({animate:false});}
       });
       observer.observe(el);
       const tile=L.tileLayer(street?"https://tile.openstreetmap.org/{z}/{x}/{y}.png":"/survey-grid.svg",
         {maxNativeZoom:street?19:22,maxZoom:22,crossOrigin:"anonymous",referrerPolicy:"origin",noWrap:true,keepBuffer:0});
       tile.on("tileerror",()=>queueMicrotask(()=>failed("瓦片未加载")));
-      tile.on("loading",()=>{clearTimeout(timer);timer=setTimeout(()=>failed("加载超时"),4500);});
-      tile.on("load",()=>{if(!dead){clearTimeout(timer);setStatus("ready");}});
+      let initial=true;
+      tile.on("loading",()=>{if(!initial&&!dead){clearTimeout(timer);timer=setTimeout(timeout,1550);}});
+      tile.on("load",()=>{if(!dead){initial=false;clearTimeout(timer);setStatus("ready");}});
       tile.addTo(m);
       const layer=(points:Point[]|Point[][],color:string,fillOpacity:number,css:string,dashArray?:string)=>
         L.polygon(points,{color,weight:2,fillOpacity,dashArray,interactive:false,className:css,smoothFactor:0}).addTo(m);
@@ -106,45 +136,52 @@ export default function CoordinateMap(p:Props){
         layer(g.focus,amber,.27,"extension-ring");
         tag(g.aim,"方位参考");
       }
-      L.marker(g.center,{keyboard:false,interactive:false,icon:L.divIcon({className:"origin-pin",
-        iconSize:[24,32],iconAnchor:[12,29],html:'<span></span>'})}).addTo(m);
+      L.marker(g.center,{keyboard:!!pinClick.current,interactive:!!pinClick.current,title:"回到报错原文",
+        icon:L.divIcon({className:"origin-pin",
+        iconSize:[24,32],iconAnchor:[12,29],html:'<span></span>'})}).addTo(m).on("click",()=>pinClick.current?.());
       if(north!==undefined&&west!==undefined){
         L.circleMarker([north,west],{radius:6,weight:2,color:"white",fillColor:amber,fillOpacity:1,
           className:"priority-pin"}).addTo(m).bindTooltip("优先核验 · 演练",{permanent:true,direction:"right"});
       }
       L.control.scale({imperial:false}).addTo(m);
-      if(expanded){
+      if(expanded&&!saved){
         const z=m.getZoom()-.34;
         if(reduce())m.setView(g.aim,z,{animate:false});
         else m.flyTo(g.aim,z,{duration:.6});
       }
     }).catch(()=>failed("地图初始化失败"));
-    return ()=>{if(!dead)close();};
-  },[g,street,retry,expanded,east,near,far,north,west]);
+    return ()=>{window.removeEventListener("offline",disconnect);if(!dead)close();};
+  },[g,street,retry,expanded,east,near,far,north,west,lat,lon]);
+  useEffect(()=>{if(p.active||p.task)reset.current();},[p.active,p.task]);
 
-  return <div className="survey" data-scope={p.scope} data-source={fallback?"svg":street?"osm":"grid"}
+  return <div className="survey" data-scope={p.scope} data-task={p.task} data-fallback-ms={delay??undefined} data-source={fallback?"svg":street?"osm":"grid"}
     data-map={status} data-sector={expanded?"expanded":east?"east":"around"} data-pending={p.pending.join(",")}>
     <div className="map-frame">
-      <div key={source+retry} ref={root} className="coordinate-map" aria-label="地理核验范围，上下左右键平移，加减键缩放" aria-hidden={fallback} inert={fallback}/>
+      <div key={source+retry} ref={root} className="coordinate-map" aria-label="地理核验范围，上下左右键平移，加减键缩放" aria-hidden={fallback} inert={fallback} hidden={fallback}/>
+      {p.streets&&<div className="map-mode" role="group" aria-label="切换地图">
+        <button type="button" aria-pressed={street&&!fallback} onClick={()=>{report("");setDelay(null);attempt(v=>v+1);setSource("osm");}}>街道底图</button>
+        <button type="button" aria-pressed={!street||fallback} onClick={()=>{report("");setDelay(null);setSource("local");attempt(v=>v+1);}}>离线方位网格</button>
+      </div>}
+      {(p.risk||p.image)&&<span className="map-caution">{[p.risk?"遮挡待核":"",p.image?"图像待核":""].filter(Boolean).join(" · ")}</span>}
       {fallback&&<>
         <Diagram area={g} data={p} zoom={zoom}/>
         <div className="svg-zoom">{[1,-1].map(k=><button key={k} aria-label={k>0?"放大":"缩小"}
           onClick={()=>setZoom(x=>Math.min(3,Math.max(.6,x+.2*k)))}>{k>0?"+":"−"}</button>)}</div>
       </>}
       <div className="north" aria-label="北朝上">N<span>▲</span></div>
-      <button className="recenter" onClick={()=>{setZoom(1);reset.current();}}>回到报错点</button>
+      <button type="button" className="recenter" onClick={()=>{setZoom(1);reset.current();}}>回到报错点</button>
       <div className="map-label" role="status">{fallback?"离线 SVG · 相对方位":street?"在线街道 · 仅供定位":"本地坐标网格"}
-        {p.active&&" · "+p.active}</div>
+        {p.active&&" · "+p.active}{p.task&&" · "+p.task}</div>
       {street&&!fallback&&<a className="osm" href="https://www.openstreetmap.org/copyright" rel="noreferrer" target="_blank">© OpenStreetMap contributors</a>}
     </div>
     <div className="map-key">
       <span data-on={near}>L0 · {g.near} m{!near&&" 参考"}</span>
       <span data-on={far}>LN · {g.near}–{g.far} m{east&&" 东侧"}{!far&&" 非待核"}</span>
       {p.risk&&<b>施工遮挡待核</b>}{p.image&&<b>图像待核</b>}
-      {fallback&&<button onClick={()=>attempt(v=>v+1)}>重试底图</button>}
-      {p.streets&&<button title="联网后仅加载当前区域的 OpenStreetMap 瓦片，位置仅供参考" onClick={()=>setSource(street?"local":"osm")}>{street?"本地网格":"在线街道图 ↗"}</button>}
+      {fallback&&<button type="button" onClick={()=>attempt(v=>v+1)}>重试底图</button>}
+      {p.streets&&(failure||fallback)&&<button type="button" onClick={()=>{report("");setDelay(null);setSource(fallback?"local":"osm");attempt(v=>v+1);}}>{fallback?"本地网格":"在线街道图 ↗"}</button>}
     </div>
-    {fallback&&<p role="status">{failure}，已切换方位示意。网格不表示道路。</p>}
+    {failure&&<p role="status">{failure}，已切换方位示意。网格不表示道路。</p>}
     {expanded&&<p className="extension">东北方位示意 · 黄色区域用于聚焦，非实测边界。请分开核对两处设施。</p>}
     {p.priority&&<p>演练优先点　{p.priority.join(", ")} · 暂核销 LN</p>}
     {p.withdrawn&&<p>已撤回优先位置 · 恢复邻近查找 LN</p>}

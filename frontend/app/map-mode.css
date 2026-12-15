@@ -1,0 +1,21 @@
+.map-frame .coordinate-map[hidden]{display:none}
+.map-mode,.map-caution{position:absolute;z-index:1001;top:10px;right:10px;display:flex;background:#fff;box-shadow:0 1px 6px #16305228;border:1px solid #b9cde0;border-radius:9px;padding:3px}
+.map-mode button{padding:0 10px;min-height:36px;font-size:13px;font-weight:600;color:#2c465c;border-radius:6px}
+.map-mode [aria-pressed=true]{background:#103d47;color:white}
+.survey:has(.map-mode) .recenter{top:61px;right:10px}
+.survey:has(.map-mode) .north{top:105px;right:10px}
+.map-caution{top:auto;right:auto;bottom:34px;left:10px;font-size:12px;color:#803705;background:#fff4db;border-color:#dfaf64;padding:4px 8px;font-weight:650}
+.survey[data-task=L0] .pin-ring,.survey[data-task=LN] .nearby-ring,.survey[data-task=T] :is(.extension-ring,.nearby-ring),.survey[data-task=R] :is(.pin-ring,.nearby-ring){stroke:#c05400;stroke-width:3.5;fill:#ffbe53;fill-opacity:.35}
+.survey[data-task=T] .map-caution{background:#803705;color:white}
+.ledger button.unit,.current-plan button{width:100%;text-align:left;min-height:44px}
+.ledger button.unit:is(:hover,[aria-pressed=true]),.current-plan button:is(:hover,[aria-pressed=true]){background:#fff4df;box-shadow:inset 3px 0 #c05400}
+.map-frame .origin-pin[role=button]{cursor:pointer}
+.map-frame .osm{color:#154272;line-height:1.7;padding-inline:5px}
+@media(max-width:700px){
+ .map-mode button,.survey .recenter,.survey .map-key button,.svg-zoom button{min-height:44px}
+ .map-frame .leaflet-bar a{width:42px;height:42px;line-height:42px}
+ .survey:has(.map-mode) .recenter{top:70px}
+ .survey:has(.map-mode) .north{top:120px}
+ .map-caution{bottom:62px}
+ .map-label{max-width:70%;overflow-wrap:anywhere}
+}

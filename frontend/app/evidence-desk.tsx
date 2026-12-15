@@ -122,5 +122,5 @@ export function useDesk(view:View){
       </section>;
     })}</div>
   </div>;
-  return {seal,setSeal,setFlow,b,status,last,actions,priority,snapshot,handoff,plan,visit,selected,photo,toolbar,timeline};
+  return {seal,setSeal,setFlow,b,status,last,actions,priority,snapshot,handoff,plan,visit,selected,photo,showPhoto,toolbar,timeline};
 }

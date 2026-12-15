@@ -119,16 +119,16 @@ function task(line:ActionLine) {
   return unit.task+scope;
 }
 
-function ActionLedger({view}:{view:View}) {
+function ActionLedger({view,focus,choose}:{view:View;focus:string;choose:(id:string)=>void}) {
   const a=view.plan, p=view.proof;
   const gates={DIRECT:"核验地点明确",OBSTRUCTION:"遮挡风险高，暂缓补问",
     EVIDENCE:p.manual?"抽取失效，转人工":"图文冲突，转人工",CONTINUE:"进入补问条件检查"};
   const refs=a.direct_refs.length ? a.direct_refs : a.support_refs;
   return <div className="ledger" data-gate={a.gate}>
     <h2><Icon name="queue"/>核验动作<small>合计 <b>{a.total_cost}</b> 个工作单元</small></h2>
-    {a.lines.map(l=><div className="unit" key={l.action} data-action={l.action}>
+    {a.lines.map(l=><button className="unit" key={l.action} data-action={l.action} aria-pressed={l.action===focus} onClick={()=>choose(l.action)}>
       <code>{l.action}</code><span>{view.t02.gate.sector==="east"&&l.action==="LN"?"限标注点以东 · ":""}{task(l)}</span><strong>× {l.cost}</strong>
-    </div>)}
+    </button>)}
     <div className="route-evidence">
       <strong>{gates[a.gate]}</strong>
       {refs.map(id=><a key={id} href={"#ref-"+p.links.find(r=>r.observation_id===id)!.segment_id}>{id} ↗</a>)}
@@ -170,7 +170,14 @@ function Qualification({view,toggle}:{view:View;toggle:()=>void}) {
 function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
   const [en,setEn]=useState(false);
   const desk=useDesk(view);
+  const [highlight,mark]=useState("");
+  const pointTo=(id:string)=>{
+    mark(id);
+    document.querySelector(".survey")?.scrollIntoView({block:"center"});
+  };
   const {snapshot:s,handoff:h,plan,actions,b,status,last}=desk;
+  const focus=actions.some(x=>x===highlight)?highlight:"";
+  useEffect(()=>mark(""),[s.input_fingerprint,status,desk.selected]);
   const {lat,lon}=s.coordinates;
   const phase=status?.phase??h.state;
   const dual=entry.checkpoint==="A";
@@ -210,6 +217,7 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
       <div className="location">
         <h2><Icon name="pin"/>{s.source_tag==="DOMAIN_EXTENSION_DEMO"?"模拟坐标":"报错坐标"}<small>{lat}, {lon}</small></h2>
         <CoordinateMap key={String(!!b)} pin={s.coordinates} scope={s.input_fingerprint}
+          task={focus} onPin={()=>{desk.showPhoto(false);requestAnimationFrame(()=>document.querySelector<HTMLElement>("article blockquote")?.scrollIntoView({block:"center"}));}}
           pending={actions} east={view.t02.gate.sector==="east"} expanded={expanded} priority={desk.priority}
           withdrawn={!!last?.withdrawal} streets={s.source_tag==="OSM_BENCHMARK"&&(!dual||!!b)}
           active={desk.selected} risk={plan.high_obstruction_risk} image={!!view.vision.output}/>
@@ -227,10 +235,10 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
         <p>{status?last?.withdrawal?"已撤回旧依据，恢复完整核验。":status.reason:causes[h.reason_codes[0]]}</p></div>
       {dual&&<a className="review-entry" href="#review-lock">{b?"查看首判与历史对照":desk.seal.stage+" · 进入审阅"} <Icon name="arrow"/></a>}
       {!b&&!status&&<Pipeline rows={view.trace} view={view}/>}
-      {opened&&!status&&!b&&<ActionLedger view={view}/>}
+      {opened&&!status&&!b&&<ActionLedger view={view} focus={focus} choose={pointTo}/>}
       {(b||status)&&<div className="current-plan">
         <b>当前待核 · 成本 {price}</b>
-        {actions.map(id=><p key={id}>{id}　{actionRules.actions.find(x=>x.id===id)?.task}</p>)}
+        {actions.map(id=><button type="button" key={id} aria-pressed={focus===id} onClick={()=>pointTo(id)}>{id}　{actionRules.actions.find(x=>x.id===id)?.task}</button>)}
         {last?.draft.filter(d=>!actionRules.actions.some(a=>d===a.task)).map((d,i)=><p key={i}>{d}</p>)}
       </div>}
       {failure && !b && <div className="guard-notice" role="status">
