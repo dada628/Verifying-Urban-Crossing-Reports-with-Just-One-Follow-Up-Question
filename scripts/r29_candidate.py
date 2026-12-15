@@ -1,12 +1,15 @@
 """Build a separate, non-publishing snapshot from committed bytes only."""
-import argparse, json, re
+import argparse, json, re, sys, os
 from pathlib import Path
+from urllib.parse import unquote
+if __name__=="__main__":
+    sys.dont_write_bytecode=True
 from io import BytesIO
 from zipfile import ZipFile
 if __package__:
-    from .audit_release_hygiene import ROOT,R28,R29,PRIVATE,classify,git,digest,inspect_text,save,safe
+    from .audit_release_hygiene import ROOT,R28,R29,PRIVATE,links,classify,git,digest,inspect_text,save,safe
 else:
-    from audit_release_hygiene import ROOT,R28,R29,PRIVATE,classify,git,digest,inspect_text,save,safe
+    from audit_release_hygiene import ROOT,R28,R29,PRIVATE,links,classify,git,digest,inspect_text,save,safe
 
 def reason(name):
     if PRIVATE.search(name):return 'private'
@@ -71,6 +74,29 @@ def build(out,history):
             target=out/name
             target.parent.mkdir(exist_ok=True,parents=True)
             target.write_bytes(data)
+    # Keep a byte-identical text view of each source before annotating missing archive links.
+    for row in list(allrows):
+        name=row['path']
+        if not row['after'] or not name.endswith('.md'):continue
+        missing=set(links(out,name)['broken'])
+        if not missing:continue
+        if name=='README.md' or name.startswith(R28+'/'):raise ValueError('required link missing')
+        source=out/name
+        saved=source.read_bytes()
+        original="references/"+name+".txt"
+        mirror=out/original
+        mirror.parent.mkdir(exist_ok=True,parents=True)
+        mirror.write_bytes(saved)
+        allrows.append(dict(path=original,before=row['before'],after=digest(saved),
+                            bytes_in=0,bytes_out=len(saved),action='text_view',source=name))
+        def annotate(match):
+            target=unquote(match[2].strip().strip('<>'))
+            if target not in missing:return match[0]
+            return match[1]+"（历史引用，未随此包提供）"
+        body=re.sub(r"!?\[([^\]\n]*)\]\(([^)\n]+)\)",annotate,saved.decode('utf8'))
+        rel=os.path.relpath(mirror,source.parent).replace(chr(92),'/')
+        source.write_bytes((body+"\n\n[查看原始引用文本]("+rel+")\n").encode('utf8'))
+        row.update(after=digest(source.read_bytes()),bytes_out=source.stat().st_size,action='annotate_links')
     bypath={r['path']:r for r in allrows}
     old=[]
     for src in history['history']['original']:
