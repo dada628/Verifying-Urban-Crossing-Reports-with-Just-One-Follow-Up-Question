@@ -86,9 +86,11 @@ def stages(review, snapshot, run):
     available = snapshot["photo"] is not None
     report = VisualReport(note_id=review.note_id,cutoff_utc=review.cutoff_utc,
                           source_tag=review.source_tag.value,input_fingerprint=review.input_fingerprint,
-                          mode="offline_replay", origin="UNVERIFIED" if available else "NO_ATTACHMENT",
-                          status="unavailable" if available else "absent",
-                          reason="VISUAL_DEGRADED_TEXT_ONLY" if available else "NO_IMAGE")
+                          mode="offline_replay", origin="UNVERIFIED" if available else (
+                              "PUBLIC_LINK" if snapshot["external_media"] else "NO_ATTACHMENT"),
+                          status="unavailable" if available or snapshot["external_media"] else "absent",
+                          reason="VISUAL_DEGRADED_TEXT_ONLY" if available else (
+                              "NO_CACHED_IMAGE" if snapshot["external_media"] else "NO_IMAGE"))
     _, facts = combine(review, facts, report)
     yield "T05", dict(reason=report.reason, candidate_count=0, model_calls=0)
     _, stage, _, risks = preflight(review,facts,degraded=degraded)

@@ -15,6 +15,7 @@ from backend.app.snapshot_builder import History, SnapshotBuilder
 from backend.app.schemas import sha256_json
 
 SOURCE = "CUSTOM_LIVE_INPUT"
+OBJECT_URL = re.compile(r"https?://(?:www\.)?(?:osm|openstreetmap)\.org/(?:node|way|relation)/[1-9]\d{0,14}(?=$|[\s.,)。，])", re.I)
 MAX_BYTES = 4 * 1024 * 1024
 ID = re.compile(r"(?:(?i:https://(?:www\.)?openstreetmap\.org/note/))?([1-9][0-9]{0,11})/?(?:#map=\d{1,2}/-?\d{1,3}(?:\.\d+)?/-?\d{1,3}(?:\.\d+)?)?")
 PRIVATE = re.compile(r"[\x00-\x08\x0b-\x1f\u202a-\u202e\u2066-\u2069]|[\w.+-]+@[\w.-]+\.\w+|(?<!\d)1[3-9]\d{9}(?!\d)|sk-[\w-]{10,}|(?:cookie|token|password|authorization|api.?key)\s*[:=]", re.I)
@@ -164,7 +165,11 @@ def freeze(form, now, fetch=fetch_note):
     if (type(lat) not in (float,int) or type(lon) not in (float,int)
             or not -85 < lat < 85 or not -180 <= lon <= 180):
         raise Invalid("COORDINATES")
-    if not isinstance(text,str) or not text.strip() or len(text)>4000 or PRIVATE.search(text):
+    if not isinstance(text,str) or not text.strip() or len(text)>4000:
+        raise Invalid("TEXT_PRIVACY")
+    # Exempt only complete OSM object links, without changing the original quotation.
+    other = OBJECT_URL.sub("", text)
+    if PRIVATE.search(other):
         raise Invalid("TEXT_PRIVACY")
     # Frozen ReviewInput only admits four historical tags. Use the extension namespace
     # inside SnapshotBuilder. The public envelope, hash and database always carry CUSTOM.
@@ -185,6 +190,6 @@ def freeze(form, now, fetch=fetch_note):
                   captured_at=captured, observed=form.observed or None, photo=metadata,
                   pin=review.coordinates.model_dump(), segments=[s.model_dump() for s in review.allowed_segments],
                   unverified_objects=sorted(set(re.findall(r"\b(?:node|way|relation)/[1-9]\d{0,14}\b",text))),
-                  external_media=bool(re.search(r"https?://",text)), projection_hash=review.input_fingerprint)
+                  external_media=bool(re.search(r"https?://",other)), projection_hash=review.input_fingerprint)
     public["input_fingerprint"] = sha256_json(public)
     return review, public
