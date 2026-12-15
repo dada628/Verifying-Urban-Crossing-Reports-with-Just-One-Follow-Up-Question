@@ -1,0 +1,10 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+________________ test_only_one_repair_across_stages_and_reopen ________________
+backend\tests\test_r27.py:117: in test_only_one_repair_across_stages_and_reopen
+    with pytest.raises(ValueError, match="REPAIR_EXHAUSTED"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+=========================== short test summary info ===========================
+FAILED backend/tests/test_r27.py::test_only_one_repair_across_stages_and_reopen
+1 failed, 40 deselected in 2.40s

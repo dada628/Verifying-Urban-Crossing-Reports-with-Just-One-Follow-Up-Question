@@ -108,6 +108,18 @@ def test_no_borrow(tmp_path):
     b.reserve(C,"Main",B,"T01")
 
 
+def test_only_one_repair_across_stages_and_reopen(tmp_path):
+    path = tmp_path / "cross-stage"
+    ledger = Budget(path, 50, 500, 10)
+    for rid, stage, outcome in [(A, "T01", "FORMAT"), (B, "T01", "OK"), (C, "T02", "FORMAT")]:
+        ledger.reserve(rid, "Main", E, stage)
+        ledger.finish(rid, outcome, 1)
+    with pytest.raises(ValueError, match="REPAIR_EXHAUSTED"):
+        Budget(path, 50, 500, 10).reserve(D, "Main", E, "T02")
+    # Another arm has a separate repair allowance.
+    ledger.reserve(D, "B1", E, "T01")
+
+
 @pytest.mark.parametrize("semantic,reason",[("MATCHED","MATCHED"),("PARTIAL","WEAK_EVIDENCE"),
                          ("UNRELATED","SEMANTIC_MISMATCH"),("CONFLICT","CONFLICT"),("","UNDETERMINED")])
 def test_all_five(semantic,reason):
