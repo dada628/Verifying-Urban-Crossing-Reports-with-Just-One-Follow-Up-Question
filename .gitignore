@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+artifacts/
+/fixtures/holdout_fresh/
+/fixtures/.r26-private/
+.env
+.env.*
+!.env.example
+.venv/
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+*.sqlite3
+*.sqlite3-*
+.playwright-mcp/
