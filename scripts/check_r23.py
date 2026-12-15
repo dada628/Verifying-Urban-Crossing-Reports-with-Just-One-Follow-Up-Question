@@ -83,6 +83,12 @@ def check(out):
             for href in re.findall(r"\]\(([^)]+)\)", text):
                 if href.startswith(("https://", "http://")):
                     continue
+                if href.startswith("#"):
+                    titles = re.findall(r"^#{1,6} +(.+)$", text, re.M)
+                    if href[1:] not in [t.strip().lower().replace(" ", "-") for t in titles]:
+                        bad.append(["broken_anchor", name, href])
+                    counts["anchors"] += 1
+                    continue
                 path = (ROOT/name).parent/href
                 rel = path.resolve().relative_to(ROOT).as_posix()
                 if not (rel in tracked or rel+"/" in tracked):
