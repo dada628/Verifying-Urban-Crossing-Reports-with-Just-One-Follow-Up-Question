@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sqlite3
 import time
-from urllib.request import Request,urlopen
+
 
 from r20 import services,sync_playwright,URL,expect
 from check_r17 import verify
@@ -66,6 +66,9 @@ def exercise(browser,width,out,db,live,photo):
         with closing(sqlite3.connect(db.with_name(db.name+".custom.sqlite3"))) as con:
             actual=con.execute("select receipt from custom_runs where id=?",(run,)).fetchone()[0]
             assert json.loads(actual)==last["receipt"] and s["segments"][0]["text"] not in actual
+        signed=dict(result,T04={key:last[key] for key in ("zh","en")})
+        canonical=json.dumps(signed,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
+        assert "sha256:"+hashlib.sha256(canonical).hexdigest()==last["receipt"]["digest"]
         assert p.locator("article").get_attribute("data-fingerprint")==s["input_fingerprint"]
         assert p.locator(".source-live blockquote").text_content()==s["segments"][0]["text"]
         assert p.locator(".live-draft [data-action]").evaluate_all("els=>els.map(e=>e.dataset.action)")==r["actions"]
@@ -96,7 +99,7 @@ def exercise(browser,width,out,db,live,photo):
         p.locator('.survey[data-source="grid"][data-map="ready"]').wait_for()
     try:
         if not live:
-            p.route(TILES,lambda route:route.abort())
+            p.route("**/*",lambda r:r.continue_() if r.request.url.startswith(("http://127.0.0.1:","data:","blob:")) else r.abort())
         p.goto(URL)
         ready()
         assert not tiles and not p.locator(".extension-ring").count()
@@ -214,6 +217,16 @@ def exercise(browser,width,out,db,live,photo):
         p.locator(".pair input").last.fill("121")
         click("开始核验")
         expect(p.locator(".custom-scene aside")).to_be_visible()
+        expect(p.locator(".custom-scene [role=alert]")).to_have_count(0)
+        assert delayed
+        with p.expect_response(lambda response:response.request.method=="DELETE" and "/api/custom/" in response.url) as removal:
+            click("取消核验")
+        assert removal.value.ok
+        expect(p.locator(".custom-scene [role=alert]")).to_contain_text("已取消")
+        delayed.pop().abort()
+        p.route("**/api/custom/review",lambda r:delayed.append(r),times=1)
+        with p.expect_request("**/api/custom/review"):
+            click("重试核验")
         pick_case("CN-02")
         expect(p.locator("article")).to_have_attribute("data-note-id","CN-02")
         assert delayed
@@ -233,6 +246,7 @@ def exercise(browser,width,out,db,live,photo):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--out",type=Path,required=True)
+    parser.add_argument("--history",action="store_true")
     parser.add_argument("--live-osm",action="store_true")
     parser.add_argument("--photo",type=Path)
     parser.add_argument("--width",type=int,choices=[1440,1280,390])
@@ -249,6 +263,12 @@ def main():
             folder=arg.out/str(w)
             folder.mkdir()
             exercise(browser,w,folder,db,arg.live_osm and w==1440,arg.photo)
+        if arg.history:
+            from verify_r17 import exercise as historical
+            legacy=arg.out/"history"
+            legacy.mkdir()
+            for width in (1440,1280,390):
+                historical(browser,width,legacy)
         browser.close()
 
 
