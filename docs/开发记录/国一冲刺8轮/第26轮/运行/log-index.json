@@ -1,0 +1,70 @@
+{
+  "base.txt": {
+    "raw_digest": "661716d59877196be8e7666b9a35aa4aadb067025172924c36b5f1462ccd887b",
+    "filtered": false
+  },
+  "check1.txt": {
+    "raw_digest": "feeb853e8dddf8c08bd4b8f050429fd64a3085ae187f256ba440a74f32e0d3e6",
+    "filtered": false
+  },
+  "collect.txt": {
+    "raw_digest": "0efc53b6bfabed5eb802ac6c953f012fd27dbd417fff4747bf0bb97fbf5fb43d",
+    "filtered": false
+  },
+  "contracts.txt": {
+    "raw_digest": "7244e0a89498a1f28b15058205627638607c7cec98ee638bafa2c648dd2eddc6",
+    "filtered": false
+  },
+  "export.txt": {
+    "raw_digest": "69817f084c1d82c7df00caadb7516f1e747cbd5993e5c9bc360f994bf04b39c1",
+    "filtered": false
+  },
+  "full1.txt": {
+    "raw_digest": "6926e9b26968a224369954c1dc95d08a9a767ea999c95d6717b2d4cb96432d5a",
+    "filtered": false
+  },
+  "ide1.txt": {
+    "raw_digest": "2a40d4406be17e8d8adef6d3e7323a65e655330485a7a054e2a6b987c055408b",
+    "filtered": true
+  },
+  "ide2.txt": {
+    "raw_digest": "1625d8776ca44e96c8fcf59405b8e6173e14eb77df611593f52186e44ee84825",
+    "filtered": false
+  },
+  "r25.txt": {
+    "raw_digest": "f347d5d130fd72a233df12b2ee5af0d17af5ac9cf2d84335d6477675e9d4f624",
+    "filtered": true
+  },
+  "replay.txt": {
+    "raw_digest": "aba1e5d817f581e5ee3aa21701ed1e7490c00d9d75d0bb7a24077e5d36ab8781",
+    "filtered": false
+  },
+  "reuse.txt": {
+    "raw_digest": "971dd2c5260bb7df4cd9f26d213cf2dfd04369a35732cd865e5e7ea78bc7a77b",
+    "filtered": false
+  },
+  "runner.txt": {
+    "raw_digest": "0debd29a47148efa165372877540f5e6b537257596124bb2b837b42c28c2cb94",
+    "filtered": false
+  },
+  "test1.txt": {
+    "raw_digest": "edef55d0b2727c4c6e95fa46522ff150b1aa406b58a915f28ebc7d95eee5e90e",
+    "filtered": true
+  },
+  "test2.txt": {
+    "raw_digest": "29a7b96803b2fb964363448b2aeedef5e18d159fe30f25977a00097bb4313757",
+    "filtered": true
+  },
+  "test3.txt": {
+    "raw_digest": "57047f8bb2c727c392dc27a53668d5be1537f5b685ed72f566333f661eb7c445",
+    "filtered": false
+  },
+  "typecheck.txt": {
+    "raw_digest": "e5046545a3a9fcc0cf6950c9402c78a2b227f07a6a658d2a0c1fbc5f4a194da0",
+    "filtered": false
+  },
+  "verify.txt": {
+    "raw_digest": "c2cf5b4b7df69db9ba91798c49ecff35d81e82ddbfc4d6c2c49fa2f02539dd83",
+    "filtered": false
+  }
+}

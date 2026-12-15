@@ -1,0 +1,26 @@
+..........................F
+================================== FAILURES ===================================
+________________________ test_seal_and_tamper[future] _________________________
+backend\tests\test_r26.py:158: in test_seal_and_tamper
+    assert v.verify(tmp_path,out,True)==0
+E   AssertionError: assert 2 == 0
+E    +  where 2 = <function verify at 0x00000220AC47FD80>(WindowsPath('<test-temp>'), WindowsPath('<test-temp>'), True)
+E    +    where <function verify at 0x00000220AC47FD80> = v.verify
+---------------------------- Captured stdout call -----------------------------
+Manchester 200 25 OK
+Birmingham 200 0 OK
+Edinburgh 200 0 OK
+Bristol 200 0 OK
+Leeds 200 0 OK
+Glasgow 200 0 OK
+Liverpool 200 0 OK
+Sheffield 200 0 OK
+Newcastle 200 0 OK
+Nottingham 200 0 OK
+Cardiff 200 0 OK
+Belfast 200 0 OK
+{"status": "BLOCKED", "blockers": ["KeyError"]}
+=========================== short test summary info ===========================
+FAILED backend/tests/test_r26.py::test_seal_and_tamper[future] - AssertionErr...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 26 passed in 1.29s

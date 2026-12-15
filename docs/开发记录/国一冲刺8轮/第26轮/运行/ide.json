@@ -1,0 +1,244 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "proof-0",
+   "metadata": {},
+   "source": [
+    "# 只补问一句　 /　第 26 轮　·　未见样本够不够？\n",
+    "#### JupyterLab　｜　Codex 运行本机离线复核　·　只显示汇总\n",
+    "展示已完成的首次采集回执。现场重跑校验和合成测试，不重复访问 OSM。"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "proof-1",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "934 passed in 174.55s (0:02:54)\n",
+      "PASS 7 cases, 2 cutoffs, offline only; B kept outside public API\n"
+     ]
+    }
+   ],
+   "source": [
+    "from pathlib import Path\n",
+    "import json, subprocess\n",
+    "root=Path.cwd().parents[3]\n",
+    "logs=root/'artifacts/r26'\n",
+    "def tail(name):\n",
+    "    print((logs/name).read_text('utf-8-sig').strip().splitlines()[-1])\n",
+    "tail('base.txt')\n",
+    "tail('replay.txt')"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "proof-2",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "\n",
+      "PASS Fig.5 {'len4_valid': 48, 'len5_valid': 480, 'omissions_rejected': 127} independent full matrix comparisons 528\n",
+      "PASS T02 and ranker both rejected 3 x 127 masks\n",
+      "PASS six T02 permutations ['q_crossing_coverage', 'q_works_scope', 'q_location'] one unsent draft, c\n"
+     ]
+    }
+   ],
+   "source": [
+    "def run(*args):\n",
+    "    r=subprocess.run([root/'backend/.venv/Scripts/python.exe','-X','utf8',*args],\n",
+    "        cwd=root,capture_output=True,encoding='utf8')\n",
+    "    print('退出码',r.returncode)\n",
+    "    return r.stdout\n",
+    "print((logs/'r25.txt').read_text('utf8').split('RUN r25')[-1][:265])"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "id": "proof-3",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Manchester 200 4 STALE_SOURCE\n",
+      "Birmingham 200 0 OK\n",
+      "Edinburgh 200 0 OK\n",
+      "Bristol 200 6 OK\n",
+      "Leeds 200 0 OK\n",
+      "Glasgow 200 1 OK\n",
+      "Liverpool 200 2 BAD_OPENING\n",
+      "Sheffield 200 1 OK\n",
+      "Newcastle 200 0 OK\n",
+      "Nottingham 200 0 OK\n",
+      "Cardiff 200 1 OK\n",
+      "Belfast 200 0 OK\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 真实只读请求回执。仅显示城市、响应码、数量和拦截原因\n",
+    "print('\\n'.join((logs/'collect.txt').read_text('utf8').splitlines()[:12]))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "id": "proof-4",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "1 failed, 26 passed in 1.29s\n",
+      "1 failed, 26 passed in 1.54s\n",
+      "34 passed in 4.05s\n",
+      "边界修复：剩余候选数应包括当前位置\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 误判配额缺失的原始失败\n",
+    "for name in ['test1.txt','test2.txt','test3.txt']:\n",
+    "    tail(name)\n",
+    "print('边界修复：剩余候选数应包括当前位置')"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "id": "proof-5",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "    def search(i, n, counts):\n",
+      "        if any(a>b for a,b in zip(counts,HIGH)) or len(bits)-i < ./n",
+      "            return None\n",
+      "        if any(a+min(n,b)<c for a,b,c in zip(counts,suffix[len(bits)-i],LOW)):\n",
+      "            return None\n",
+      "        if not ./n",
+      "            return ()\n",
+      "        left = search(i+1,n-1,tuple(x+y for x,y in zip(counts,bits[i])))\n",
+      "        return (i,)+left if left is not None else search(i+1,n,counts)\n",
+      "\n"
+     ]
+    }
+   ],
+   "source": [
+    "code=(root/'scripts/fresh_sampling.py').read_text('utf8')\n",
+    "print(code[code.index('    def search'):code.index('    for n in range(25,31)')])"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "id": "proof-6",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "退出码 2\n",
+      "windows 12\n",
+      "raw 15\n",
+      "parsed 9\n",
+      "quarantined 6\n",
+      "pair_checks 2529\n",
+      "internal_pairs 36\n",
+      "detected_edges 0\n"
+     ]
+    }
+   ],
+   "source": [
+    "proof=json.loads(run('scripts/check_fresh_capture.py'))\n",
+    "for key in ['windows','raw','parsed','quarantined','pair_checks','internal_pairs','detected_edges']:\n",
+    "    print(key,proof[key])"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "id": "proof-7",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "退出码 2\n",
+      "['INCOMPLETE_SOURCE', 'INSUFFICIENT_CANDIDATES', 'STRATA']\n",
+      "差额 {'site': 8, 'photo': 6, 'weak': 6, 'direct': 4, 'reply': 5}\n",
+      "正式样本 0 BLOCKED\n"
+     ]
+    }
+   ],
+   "source": [
+    "gate=json.loads(run('scripts/verify_holdout_fresh.py'))\n",
+    "print(gate['blockers'])\n",
+    "print('差额',gate['shortfall'])\n",
+    "print('正式样本',gate['selected'],gate['status'])"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "id": "proof-8",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "退出码 0\n",
+      "..................................                                       [100%]\n",
+      "34 passed in 5.47s\n",
+      "\n",
+      "968 passed in 157.91s (0:02:37)\n"
+     ]
+    }
+   ],
+   "source": [
+    "assert gate['status']=='BLOCKED'\n",
+    "print(run('-m','pytest','-q','backend/tests/test_r26.py','--tb=short'))\n",
+    "tail('full1.txt')"
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.12.6"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}

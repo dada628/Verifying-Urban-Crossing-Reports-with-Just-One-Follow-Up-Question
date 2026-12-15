@@ -1,0 +1,15 @@
+Manchester 200 4 STALE_SOURCE
+Birmingham 200 0 OK
+Edinburgh 200 0 OK
+Bristol 200 6 OK
+Leeds 200 0 OK
+Glasgow 200 1 OK
+Liverpool 200 2 BAD_OPENING
+Sheffield 200 1 OK
+Newcastle 200 0 OK
+Nottingham 200 0 OK
+Cardiff 200 1 OK
+Belfast 200 0 OK
+CAPTURE ONLY False {'PENDING_REVIEW': 2, 'PRIVATE': 4, 'NO_INITIAL_CROSSING': 1, 'NO_SITE_SIGNAL': 2}
+{"status": "BLOCKED", "protocol": "7b5120f7a00c51d6e6aedd5f0d5a46aa27cdd91e7194ca2e13506b4fe83000b4", "cutoff": "2026-12-15T04:20:38Z", "complete": false, "requests": 12, "raw": 15, "parsed": 9, "pending": 2, "groups": 9, "breakdown": {"NO_INITIAL_CROSSING": 1, "NO_SITE_SIGNAL": 2, "PENDING_REVIEW": 2, "PRIVATE": 4}, "edge_counts": {}, "checked_old_pool": 160, "old_groups": 142, "old_benchmarks": 5, "legacy_rows": 111, "reviewed": 0, "selected": 0, "blockers": ["INCOMPLETE_SOURCE", "INSUFFICIENT_CANDIDATES", "REVIEW_PENDING", "STRATA"], "reviewed_slices": {"site": 0, "photo": 0, "weak": 0, "direct": 0, "reply": 0}, "shortfall": {"site": 8, "photo": 6, "weak": 6, "direct": 5, "reply": 5}}
+exit=2

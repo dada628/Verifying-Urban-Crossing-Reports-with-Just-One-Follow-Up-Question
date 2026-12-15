@@ -1,0 +1,9 @@
+start 9.8
+0 13.05
+failed 17.72
+cells 8 dialogs 0
+Traceback (most recent call last):
+  File "<project>\artifacts\r26\record.py", line 80, in <module>
+    if n==1:assert '934 passed' in result
+                   ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
