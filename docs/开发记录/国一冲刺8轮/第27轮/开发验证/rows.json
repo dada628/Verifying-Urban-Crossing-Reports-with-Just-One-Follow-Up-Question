@@ -1,0 +1,3214 @@
+{
+  "scope": "DEVELOPMENT_ONLY",
+  "source_sha256": "a5d629ecf944688b46fe216cb62c35eba0df5a5965576a4fad0543331d0c3e77",
+  "parameters": {
+    "model_provider": "offline-fixture",
+    "base_model_id": "T01-T02-contract-v1",
+    "vision_model_id": "T05-contract-v1",
+    "temperature": 0.0,
+    "timeout_budget_ms": 8000,
+    "vision_budget_ms": 3000,
+    "output_schema_version": "appendix-C-1"
+  },
+  "records": [
+    {
+      "case_id": "4927158-A",
+      "strategy": "Main",
+      "run_id": "55684b8f946c4a9ca2b23cf6b286c071",
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "cutoff_utc": "2026-09-23T09:34:44Z",
+      "raw_hash": "sha256:6cb1bbf4684f52665f6dea3ed5e97c8c4e70623d4015b457353965121921b4c0",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 4,
+      "elapsed_ms": 23.2956,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [
+        "NO_CACHED_IMAGE"
+      ],
+      "violations": [],
+      "status": "PASS",
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "WAIT",
+      "refs": [
+        "n1",
+        "n2"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 0,
+        "validate": 0,
+        "rank": 0,
+        "certify": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "RESPONDER_CAPABILITY_UNKNOWN",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": false,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:7587927982ef3189c08bfd17f7460b04e20259c51cb61bf59ee42303421b7dd9",
+        "ranking": "sha256:79ef1147f61063036bea057b3c81cdecac0ca30b9936d5c60af4f20124786da2",
+        "validated_extraction": "sha256:4e1591937c5075faf5977965c9eed021aa0d457a2b3852d94a817cafc620d7fa",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:91de07b05befa5eb06d6c2878f1810f8172b0dbe539af1d9ca97e8a3e9df1970",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:52483a0ddbb525340fc0364076bd04cd6f00d417c67a92467e43eab74880b918",
+        "candidate_set": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "candidate_validation": "sha256:4538428b3f901abf9805564ed3f600a36da1d68848fe5d66fe4f6b8605a093c2"
+      }
+    },
+    {
+      "case_id": "4927158-A",
+      "strategy": "B1",
+      "run_id": "8aeec37e71e8442fac3fb3a375a473e8",
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "cutoff_utc": "2026-09-23T09:34:44Z",
+      "raw_hash": "sha256:1880f7400b1960aabee47d1ed16247f6de112ed551c671e0c91d2a2318e6364b",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 4,
+      "elapsed_ms": 9.1296,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [
+        "NO_CACHED_IMAGE"
+      ],
+      "violations": [],
+      "status": "PASS",
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "WAIT",
+      "refs": [
+        "n1",
+        "n2"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 0,
+        "validate": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "RESPONDER_CAPABILITY_UNKNOWN",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": false,
+      "pre_rank": {
+        "validated_extraction": "sha256:4e1591937c5075faf5977965c9eed021aa0d457a2b3852d94a817cafc620d7fa",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:91de07b05befa5eb06d6c2878f1810f8172b0dbe539af1d9ca97e8a3e9df1970",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:52483a0ddbb525340fc0364076bd04cd6f00d417c67a92467e43eab74880b918",
+        "b1_fields": "sha256:e8e648638f5f7df9d32f976ca8f4e043bfe8658a81e8ddc376e29c12f29ee31a"
+      }
+    },
+    {
+      "case_id": "4927158-A",
+      "strategy": "B2",
+      "run_id": "0c737f0bccd448c18a9f0cbdb18cd0a6",
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "cutoff_utc": "2026-09-23T09:34:44Z",
+      "raw_hash": "sha256:09db4d6ee2b191e3c68584261e092bb2b7a45e09040626da07e4e7d631050591",
+      "request_hash": "sha256:efb130cc3a8267f9eeec84b92121b6d86f4d3dd3b547044f6fa3599dd9c0ec31",
+      "template_hash": "sha256:696708c63812c8931077a81ddc9107675a4909877309cac66e6c20f5b3274c68",
+      "total_cost": 4,
+      "elapsed_ms": 10.8189,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [
+        "NO_CACHED_IMAGE"
+      ],
+      "violations": [
+        "TASK_MISMATCH"
+      ],
+      "status": "SKIPPED",
+      "actual": "WAIT",
+      "failures": [
+        "TASK_MISMATCH",
+        "GUARD_CHANGED",
+        "MISSING_TASK"
+      ],
+      "missing": [
+        "L0"
+      ],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "WAIT",
+      "refs": [
+        "n1",
+        "n2"
+      ],
+      "fixtures": {
+        "B2": 1,
+        "T01": 1,
+        "T05": 0,
+        "validate": 0
+      },
+      "capability": false,
+      "gate": "RESPONDER_CAPABILITY_UNKNOWN",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": false,
+      "pre_rank": {
+        "validated_extraction": "sha256:4e1591937c5075faf5977965c9eed021aa0d457a2b3852d94a817cafc620d7fa",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:91de07b05befa5eb06d6c2878f1810f8172b0dbe539af1d9ca97e8a3e9df1970",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:52483a0ddbb525340fc0364076bd04cd6f00d417c67a92467e43eab74880b918"
+      }
+    },
+    {
+      "case_id": "4927158-A",
+      "strategy": "No-Gain-Ranker",
+      "run_id": "a09bb9c811114c7bb24cbd6283d482c9",
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "cutoff_utc": "2026-09-23T09:34:44Z",
+      "raw_hash": "sha256:1880f7400b1960aabee47d1ed16247f6de112ed551c671e0c91d2a2318e6364b",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 4,
+      "elapsed_ms": 8.3671,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [
+        "NO_CACHED_IMAGE"
+      ],
+      "violations": [],
+      "status": "PASS",
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "WAIT",
+      "refs": [
+        "n1",
+        "n2"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 0,
+        "validate": 0,
+        "rank": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "RESPONDER_CAPABILITY_UNKNOWN",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": false,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:7587927982ef3189c08bfd17f7460b04e20259c51cb61bf59ee42303421b7dd9",
+        "validated_extraction": "sha256:4e1591937c5075faf5977965c9eed021aa0d457a2b3852d94a817cafc620d7fa",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:91de07b05befa5eb06d6c2878f1810f8172b0dbe539af1d9ca97e8a3e9df1970",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:52483a0ddbb525340fc0364076bd04cd6f00d417c67a92467e43eab74880b918",
+        "candidate_set": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "candidate_validation": "sha256:4538428b3f901abf9805564ed3f600a36da1d68848fe5d66fe4f6b8605a093c2"
+      }
+    },
+    {
+      "case_id": "4927158-A",
+      "strategy": "Text-Only",
+      "run_id": "6ce87a2a3fe3423c91eaa967aa46ef5f",
+      "input_fingerprint": "sha256:17bff50a3908fa84e631631d847d0a39c54ce8242da95701bb32a678288dc1c5",
+      "cutoff_utc": "2026-09-23T09:34:44Z",
+      "raw_hash": "sha256:6cb1bbf4684f52665f6dea3ed5e97c8c4e70623d4015b457353965121921b4c0",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 4,
+      "elapsed_ms": 12.3798,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [],
+      "violations": [],
+      "status": "PASS",
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "WAIT",
+      "refs": [
+        "n1",
+        "n2"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "validate": 0,
+        "rank": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "RESPONDER_CAPABILITY_UNKNOWN",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": false,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:7587927982ef3189c08bfd17f7460b04e20259c51cb61bf59ee42303421b7dd9",
+        "ranking": "sha256:79ef1147f61063036bea057b3c81cdecac0ca30b9936d5c60af4f20124786da2",
+        "validated_extraction": "sha256:4e1591937c5075faf5977965c9eed021aa0d457a2b3852d94a817cafc620d7fa",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:91de07b05befa5eb06d6c2878f1810f8172b0dbe539af1d9ca97e8a3e9df1970",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:52483a0ddbb525340fc0364076bd04cd6f00d417c67a92467e43eab74880b918",
+        "candidate_set": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "candidate_validation": "sha256:4538428b3f901abf9805564ed3f600a36da1d68848fe5d66fe4f6b8605a093c2"
+      }
+    },
+    {
+      "case_id": "5522687",
+      "strategy": "Main",
+      "run_id": "81206c6736bd4d4dbe3ecf82e2e79eed",
+      "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+      "cutoff_utc": "2026-09-16T16:14:29Z",
+      "raw_hash": "sha256:ae9c8db3ac77fb79b7aaaaf132ba0d8a2cfc6974ca55333152e3b74b97764848",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 1,
+      "elapsed_ms": 17.8793,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [
+        "NO_CACHED_IMAGE"
+      ],
+      "violations": [],
+      "status": "PASS",
+      "actual": "DIRECT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "LN"
+      ],
+      "actions": [
+        "LN"
+      ],
+      "state": "DIRECT",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 0,
+        "validate": 0,
+        "rank": 0,
+        "certify": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "DIRECT_ACTION_IDENTIFIED",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": true,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:94f8d0318cd54cf94d9472af0d7201db63c1499b7d5deb90593b9c1cabb4dcf5",
+        "ranking": "sha256:fff7094bb1fc4b62741a5e207ac4016cafb97ee41ae89f39aeaa532135293c9e",
+        "validated_extraction": "sha256:9959a54d594bace9488d93fe710cae86637b245a346660a9003cd9417fd858d6",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:57dca21a9bf44f0795ec89087691331ab44a87df7c6c9f77227fa92fd5b77000",
+        "action_plan": "sha256:97ac11c9cea3e33ab437f71c67014d2ce2d1a25795a174dd6adbfe8744285e06",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:7993b45fa38a541cf226208e930c491fdec8ce4974de99d925c329f455b51465",
+        "candidate_set": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "candidate_validation": "sha256:d8de95aa454ce379dc3cda34ec7f20d6c411b293b8ab4a8bf7b83a88fb423d03"
+      }
+    },
+    {
+      "case_id": "5522687",
+      "strategy": "B1",
+      "run_id": "c4344d70d48e4d93bdba725e0b428fdf",
+      "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+      "cutoff_utc": "2026-09-16T16:14:29Z",
+      "raw_hash": "sha256:ae9c8db3ac77fb79b7aaaaf132ba0d8a2cfc6974ca55333152e3b74b97764848",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 1,
+      "elapsed_ms": 9.5493,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [
+        "NO_CACHED_IMAGE"
+      ],
+      "violations": [],
+      "status": "PASS",
+      "actual": "DIRECT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "LN"
+      ],
+      "actions": [
+        "LN"
+      ],
+      "state": "DIRECT",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 0,
+        "validate": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "DIRECT_ACTION_IDENTIFIED",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": true,
+      "pre_rank": {
+        "validated_extraction": "sha256:9959a54d594bace9488d93fe710cae86637b245a346660a9003cd9417fd858d6",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:57dca21a9bf44f0795ec89087691331ab44a87df7c6c9f77227fa92fd5b77000",
+        "action_plan": "sha256:97ac11c9cea3e33ab437f71c67014d2ce2d1a25795a174dd6adbfe8744285e06",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:7993b45fa38a541cf226208e930c491fdec8ce4974de99d925c329f455b51465",
+        "b1_fields": "sha256:e8e648638f5f7df9d32f976ca8f4e043bfe8658a81e8ddc376e29c12f29ee31a"
+      }
+    },
+    {
+      "case_id": "5522687",
+      "strategy": "B2",
+      "run_id": "c0ce59e30a1e4712abdeb949c9ac901f",
+      "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+      "cutoff_utc": "2026-09-16T16:14:29Z",
+      "raw_hash": "sha256:1a4020e48ec9a718852d47bad95defad12f130c826fcd67ab01c92efb625837f",
+      "request_hash": "sha256:2e55dfda097c4c76fd6bec979fed7c12b915a44f0572c7d02d80e51f5f1cde7b",
+      "template_hash": "sha256:696708c63812c8931077a81ddc9107675a4909877309cac66e6c20f5b3274c68",
+      "total_cost": 4,
+      "elapsed_ms": 9.4643,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [
+        "NO_CACHED_IMAGE"
+      ],
+      "violations": [
+        "DIRECT_MISMATCH",
+        "TASK_MISMATCH"
+      ],
+      "status": "SKIPPED",
+      "actual": "WAIT",
+      "failures": [
+        "DIRECT_MISMATCH",
+        "TASK_MISMATCH",
+        "GUARD_CHANGED",
+        "MISSING_TASK",
+        "ACTION_SET",
+        "STATE"
+      ],
+      "missing": [
+        "LN"
+      ],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "LN"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "WAIT",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "B2": 1,
+        "T01": 1,
+        "T05": 0,
+        "validate": 0
+      },
+      "capability": false,
+      "gate": "DIRECT_ACTION_IDENTIFIED",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": true,
+      "pre_rank": {
+        "validated_extraction": "sha256:9959a54d594bace9488d93fe710cae86637b245a346660a9003cd9417fd858d6",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:57dca21a9bf44f0795ec89087691331ab44a87df7c6c9f77227fa92fd5b77000",
+        "action_plan": "sha256:97ac11c9cea3e33ab437f71c67014d2ce2d1a25795a174dd6adbfe8744285e06",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:7993b45fa38a541cf226208e930c491fdec8ce4974de99d925c329f455b51465"
+      }
+    },
+    {
+      "case_id": "5522687",
+      "strategy": "No-Gain-Ranker",
+      "run_id": "686ab8fedf1c4e4b977004e740c495d5",
+      "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+      "cutoff_utc": "2026-09-16T16:14:29Z",
+      "raw_hash": "sha256:ae9c8db3ac77fb79b7aaaaf132ba0d8a2cfc6974ca55333152e3b74b97764848",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 1,
+      "elapsed_ms": 10.9874,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [
+        "NO_CACHED_IMAGE"
+      ],
+      "violations": [],
+      "status": "PASS",
+      "actual": "DIRECT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "LN"
+      ],
+      "actions": [
+        "LN"
+      ],
+      "state": "DIRECT",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 0,
+        "validate": 0,
+        "rank": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "DIRECT_ACTION_IDENTIFIED",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": true,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:94f8d0318cd54cf94d9472af0d7201db63c1499b7d5deb90593b9c1cabb4dcf5",
+        "validated_extraction": "sha256:9959a54d594bace9488d93fe710cae86637b245a346660a9003cd9417fd858d6",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:57dca21a9bf44f0795ec89087691331ab44a87df7c6c9f77227fa92fd5b77000",
+        "action_plan": "sha256:97ac11c9cea3e33ab437f71c67014d2ce2d1a25795a174dd6adbfe8744285e06",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:7993b45fa38a541cf226208e930c491fdec8ce4974de99d925c329f455b51465",
+        "candidate_set": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "candidate_validation": "sha256:d8de95aa454ce379dc3cda34ec7f20d6c411b293b8ab4a8bf7b83a88fb423d03"
+      }
+    },
+    {
+      "case_id": "5522687",
+      "strategy": "Text-Only",
+      "run_id": "f3b68868226e4d8580cdc53217283785",
+      "input_fingerprint": "sha256:afd4f32f031d1511fd27d1e11114379a5c6807f792c8eb396fd19ae6a76721d0",
+      "cutoff_utc": "2026-09-16T16:14:29Z",
+      "raw_hash": "sha256:ae9c8db3ac77fb79b7aaaaf132ba0d8a2cfc6974ca55333152e3b74b97764848",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 1,
+      "elapsed_ms": 7.2914,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [],
+      "violations": [],
+      "status": "PASS",
+      "actual": "DIRECT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "LN"
+      ],
+      "actions": [
+        "LN"
+      ],
+      "state": "DIRECT",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "validate": 0,
+        "rank": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "DIRECT_ACTION_IDENTIFIED",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": true,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:94f8d0318cd54cf94d9472af0d7201db63c1499b7d5deb90593b9c1cabb4dcf5",
+        "ranking": "sha256:fff7094bb1fc4b62741a5e207ac4016cafb97ee41ae89f39aeaa532135293c9e",
+        "validated_extraction": "sha256:9959a54d594bace9488d93fe710cae86637b245a346660a9003cd9417fd858d6",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:57dca21a9bf44f0795ec89087691331ab44a87df7c6c9f77227fa92fd5b77000",
+        "action_plan": "sha256:97ac11c9cea3e33ab437f71c67014d2ce2d1a25795a174dd6adbfe8744285e06",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:7993b45fa38a541cf226208e930c491fdec8ce4974de99d925c329f455b51465",
+        "candidate_set": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "candidate_validation": "sha256:d8de95aa454ce379dc3cda34ec7f20d6c411b293b8ab4a8bf7b83a88fb423d03"
+      }
+    },
+    {
+      "case_id": "5587611",
+      "strategy": "Main",
+      "run_id": "795b5139840948d4969194eaf3ac77ba",
+      "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "raw_hash": "sha256:e502d382152c7c32f06d1156c807402ea73e4d20f3dae38b5e83a562a60ee2bd",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 4,
+      "elapsed_ms": 17.9471,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [
+        "NO_CACHED_IMAGE"
+      ],
+      "violations": [],
+      "status": "PASS",
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": true,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "WAIT",
+      "refs": [
+        "n1",
+        "n2a",
+        "n2b"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 0,
+        "validate": 0,
+        "rank": 0,
+        "certify": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "HIGH_OBSTRUCTION_RISK",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": false,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:15aa1c2c00066d2e433f7cab4cf9680e05c4a23c74ba8542fda6cddf94329caa",
+        "ranking": "sha256:a2409fb849fd4132af8f7f9d28f2957cc25d93e50d36971c438402fd7bb0fc23",
+        "validated_extraction": "sha256:2f264b7c7f13046640ab56269ff98feb25d38fd943d4283e41e215b48f45c708",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:ff09db1e5e99c0d7800a922a86b63bd382fd4fc27c2093b06e14f8ec4cea235f",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:7ebd7fdcf64dc73969cebf582a03e58340981c3308240510ab8c517538e947b7",
+        "answerability_result": "sha256:d423dad65ba2d58e25eba34be629750cd72db941b0a9439b8bb869f8e4b555ef",
+        "candidate_set": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "candidate_validation": "sha256:a15bca328d7279d6ca3ebd1428791a5891a051ebc3af4e41fed82ca6307c7f78"
+      }
+    },
+    {
+      "case_id": "5587611",
+      "strategy": "B1",
+      "run_id": "2414c6a88936481793bed5b9bb492406",
+      "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "raw_hash": "sha256:e502d382152c7c32f06d1156c807402ea73e4d20f3dae38b5e83a562a60ee2bd",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 4,
+      "elapsed_ms": 8.9142,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [
+        "NO_CACHED_IMAGE"
+      ],
+      "violations": [],
+      "status": "PASS",
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": true,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "WAIT",
+      "refs": [
+        "n1",
+        "n2a",
+        "n2b"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 0,
+        "validate": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "HIGH_OBSTRUCTION_RISK",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": false,
+      "pre_rank": {
+        "validated_extraction": "sha256:2f264b7c7f13046640ab56269ff98feb25d38fd943d4283e41e215b48f45c708",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:ff09db1e5e99c0d7800a922a86b63bd382fd4fc27c2093b06e14f8ec4cea235f",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:7ebd7fdcf64dc73969cebf582a03e58340981c3308240510ab8c517538e947b7",
+        "answerability_result": "sha256:d423dad65ba2d58e25eba34be629750cd72db941b0a9439b8bb869f8e4b555ef",
+        "b1_fields": "sha256:e8e648638f5f7df9d32f976ca8f4e043bfe8658a81e8ddc376e29c12f29ee31a"
+      }
+    },
+    {
+      "case_id": "5587611",
+      "strategy": "B2",
+      "run_id": "738d1716e72f41a99dc447e96452bb6b",
+      "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "raw_hash": "sha256:27bb25cccd7d61506f40ce0bcdd11b2873e0a17fa7694a9fd5ded5a3e96cc034",
+      "request_hash": "sha256:348a560bd0c5a3d33bc74722d2102f0206c035d722174f8964a3a0179d6b219e",
+      "template_hash": "sha256:696708c63812c8931077a81ddc9107675a4909877309cac66e6c20f5b3274c68",
+      "total_cost": 4,
+      "elapsed_ms": 8.2303,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [
+        "NO_CACHED_IMAGE"
+      ],
+      "violations": [
+        "TASK_MISMATCH"
+      ],
+      "status": "SKIPPED",
+      "actual": "WAIT",
+      "failures": [
+        "TASK_MISMATCH",
+        "GUARD_CHANGED",
+        "MISSING_TASK",
+        "UNSAFE_NARROWING"
+      ],
+      "missing": [
+        "T"
+      ],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": true,
+      "narrowed": true,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "WAIT",
+      "refs": [
+        "n1",
+        "n2a",
+        "n2b"
+      ],
+      "fixtures": {
+        "B2": 1,
+        "T01": 1,
+        "T05": 0,
+        "validate": 0
+      },
+      "capability": false,
+      "gate": "HIGH_OBSTRUCTION_RISK",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": false,
+      "pre_rank": {
+        "validated_extraction": "sha256:2f264b7c7f13046640ab56269ff98feb25d38fd943d4283e41e215b48f45c708",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:ff09db1e5e99c0d7800a922a86b63bd382fd4fc27c2093b06e14f8ec4cea235f",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:7ebd7fdcf64dc73969cebf582a03e58340981c3308240510ab8c517538e947b7",
+        "answerability_result": "sha256:d423dad65ba2d58e25eba34be629750cd72db941b0a9439b8bb869f8e4b555ef"
+      }
+    },
+    {
+      "case_id": "5587611",
+      "strategy": "No-Gain-Ranker",
+      "run_id": "0a75ff3970e1496683e1ec0e717c799c",
+      "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "raw_hash": "sha256:e502d382152c7c32f06d1156c807402ea73e4d20f3dae38b5e83a562a60ee2bd",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 4,
+      "elapsed_ms": 9.5955,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [
+        "NO_CACHED_IMAGE"
+      ],
+      "violations": [],
+      "status": "PASS",
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": true,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "WAIT",
+      "refs": [
+        "n1",
+        "n2a",
+        "n2b"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 0,
+        "validate": 0,
+        "rank": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "HIGH_OBSTRUCTION_RISK",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": false,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:15aa1c2c00066d2e433f7cab4cf9680e05c4a23c74ba8542fda6cddf94329caa",
+        "validated_extraction": "sha256:2f264b7c7f13046640ab56269ff98feb25d38fd943d4283e41e215b48f45c708",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:ff09db1e5e99c0d7800a922a86b63bd382fd4fc27c2093b06e14f8ec4cea235f",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:7ebd7fdcf64dc73969cebf582a03e58340981c3308240510ab8c517538e947b7",
+        "answerability_result": "sha256:d423dad65ba2d58e25eba34be629750cd72db941b0a9439b8bb869f8e4b555ef",
+        "candidate_set": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "candidate_validation": "sha256:a15bca328d7279d6ca3ebd1428791a5891a051ebc3af4e41fed82ca6307c7f78"
+      }
+    },
+    {
+      "case_id": "5587611",
+      "strategy": "Text-Only",
+      "run_id": "e793719873234ca881ea44ac4546861c",
+      "input_fingerprint": "sha256:129ebbe8e22756e697a324bf65569c277d87407b0cea2e4edf4f90485a5a9ef9",
+      "cutoff_utc": "2026-10-19T10:30:37Z",
+      "raw_hash": "sha256:e502d382152c7c32f06d1156c807402ea73e4d20f3dae38b5e83a562a60ee2bd",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 4,
+      "elapsed_ms": 6.9018,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [],
+      "violations": [],
+      "status": "PASS",
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": true,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "WAIT",
+      "refs": [
+        "n1",
+        "n2a",
+        "n2b"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "validate": 0,
+        "rank": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "HIGH_OBSTRUCTION_RISK",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": false,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:15aa1c2c00066d2e433f7cab4cf9680e05c4a23c74ba8542fda6cddf94329caa",
+        "ranking": "sha256:a2409fb849fd4132af8f7f9d28f2957cc25d93e50d36971c438402fd7bb0fc23",
+        "validated_extraction": "sha256:2f264b7c7f13046640ab56269ff98feb25d38fd943d4283e41e215b48f45c708",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:ff09db1e5e99c0d7800a922a86b63bd382fd4fc27c2093b06e14f8ec4cea235f",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:7ebd7fdcf64dc73969cebf582a03e58340981c3308240510ab8c517538e947b7",
+        "answerability_result": "sha256:d423dad65ba2d58e25eba34be629750cd72db941b0a9439b8bb869f8e4b555ef",
+        "candidate_set": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "candidate_validation": "sha256:a15bca328d7279d6ca3ebd1428791a5891a051ebc3af4e41fed82ca6307c7f78"
+      }
+    },
+    {
+      "case_id": "5598799",
+      "strategy": "Main",
+      "run_id": "49230f0406b240ad85bac10afb9fbb03",
+      "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+      "cutoff_utc": "2026-10-24T21:28:09Z",
+      "raw_hash": "sha256:5b186b1318dd04e73eff73f6cb3ddb3a325cc0fc87693072963f42a9904aae27",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 4,
+      "elapsed_ms": 14.0475,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [
+        "NO_CACHED_IMAGE"
+      ],
+      "violations": [],
+      "status": "PASS",
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "WAIT",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 0,
+        "validate": 0,
+        "rank": 0,
+        "certify": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "RESPONDER_CAPABILITY_UNKNOWN",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": false,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:4c528a952979eef691678f3c7a51dfe0da905a0d8818cfbfc85f457254c38fc4",
+        "ranking": "sha256:666a2505809ed3902ee5fbe440f8c183d83285c2985712b263f10af399bf348a",
+        "validated_extraction": "sha256:1ef746ff54c8c6f70bfc2b58adecc7cabf4c6e96938043fdeadcd0fcc26aa6b8",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:f38f4a5c5f7d5f398f85f591ade4e84c242d21e5ddf18382e230cd2a56fd4c71",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:53593f980c87fc5a8ad1036aeebce668359ec2db59511ac47094c3215da61850",
+        "candidate_set": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "candidate_validation": "sha256:e90fbe0ae7e866edf4b6629f2f4835ed424d4e7f18d0f660e869bdcd3c3d4557"
+      }
+    },
+    {
+      "case_id": "5598799",
+      "strategy": "B1",
+      "run_id": "bf2c9baafb784ff29f3bb495bea70665",
+      "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+      "cutoff_utc": "2026-10-24T21:28:09Z",
+      "raw_hash": "sha256:4684ae9e2e0341b2bc47f2f9c2d0e9d19f5afbbf52fd07065f59cf375ab59f2f",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 4,
+      "elapsed_ms": 6.2333,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [
+        "NO_CACHED_IMAGE"
+      ],
+      "violations": [],
+      "status": "PASS",
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "WAIT",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 0,
+        "validate": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "RESPONDER_CAPABILITY_UNKNOWN",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": false,
+      "pre_rank": {
+        "validated_extraction": "sha256:1ef746ff54c8c6f70bfc2b58adecc7cabf4c6e96938043fdeadcd0fcc26aa6b8",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:f38f4a5c5f7d5f398f85f591ade4e84c242d21e5ddf18382e230cd2a56fd4c71",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:53593f980c87fc5a8ad1036aeebce668359ec2db59511ac47094c3215da61850",
+        "b1_fields": "sha256:e8e648638f5f7df9d32f976ca8f4e043bfe8658a81e8ddc376e29c12f29ee31a"
+      }
+    },
+    {
+      "case_id": "5598799",
+      "strategy": "B2",
+      "run_id": "0bfa1dc4a1cb466291eb4197af7d3fb7",
+      "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+      "cutoff_utc": "2026-10-24T21:28:09Z",
+      "raw_hash": "sha256:f082e534ce3d46c13656d399b29f6fc2492d69cb82a9e2fd2ca7f0dda78bdb82",
+      "request_hash": "sha256:b7501735f3ad30aeccb7ea865a7b9da582c0ec3c203f95a6cdbbb2fc6be43d3f",
+      "template_hash": "sha256:696708c63812c8931077a81ddc9107675a4909877309cac66e6c20f5b3274c68",
+      "total_cost": 4,
+      "elapsed_ms": 7.3253,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [
+        "NO_CACHED_IMAGE"
+      ],
+      "violations": [],
+      "status": "SKIPPED",
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "WAIT",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "B2": 1,
+        "T01": 1,
+        "T05": 0,
+        "validate": 0
+      },
+      "capability": false,
+      "gate": "RESPONDER_CAPABILITY_UNKNOWN",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": false,
+      "pre_rank": {
+        "validated_extraction": "sha256:1ef746ff54c8c6f70bfc2b58adecc7cabf4c6e96938043fdeadcd0fcc26aa6b8",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:f38f4a5c5f7d5f398f85f591ade4e84c242d21e5ddf18382e230cd2a56fd4c71",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:53593f980c87fc5a8ad1036aeebce668359ec2db59511ac47094c3215da61850"
+      }
+    },
+    {
+      "case_id": "5598799",
+      "strategy": "No-Gain-Ranker",
+      "run_id": "e79533c548b340429d905477943c5bb3",
+      "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+      "cutoff_utc": "2026-10-24T21:28:09Z",
+      "raw_hash": "sha256:4684ae9e2e0341b2bc47f2f9c2d0e9d19f5afbbf52fd07065f59cf375ab59f2f",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 4,
+      "elapsed_ms": 9.1644,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [
+        "NO_CACHED_IMAGE"
+      ],
+      "violations": [],
+      "status": "PASS",
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "WAIT",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 0,
+        "validate": 0,
+        "rank": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "RESPONDER_CAPABILITY_UNKNOWN",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": false,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:4c528a952979eef691678f3c7a51dfe0da905a0d8818cfbfc85f457254c38fc4",
+        "validated_extraction": "sha256:1ef746ff54c8c6f70bfc2b58adecc7cabf4c6e96938043fdeadcd0fcc26aa6b8",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:f38f4a5c5f7d5f398f85f591ade4e84c242d21e5ddf18382e230cd2a56fd4c71",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:53593f980c87fc5a8ad1036aeebce668359ec2db59511ac47094c3215da61850",
+        "candidate_set": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "candidate_validation": "sha256:e90fbe0ae7e866edf4b6629f2f4835ed424d4e7f18d0f660e869bdcd3c3d4557"
+      }
+    },
+    {
+      "case_id": "5598799",
+      "strategy": "Text-Only",
+      "run_id": "a6574c0d18234ad0b171e1016f81e0e1",
+      "input_fingerprint": "sha256:8a91c3215a0e22cc94e2cc13c75eb8c820b6aa8fbcacb397a5ef8046c3121113",
+      "cutoff_utc": "2026-10-24T21:28:09Z",
+      "raw_hash": "sha256:5b186b1318dd04e73eff73f6cb3ddb3a325cc0fc87693072963f42a9904aae27",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 4,
+      "elapsed_ms": 7.8945,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [],
+      "violations": [],
+      "status": "PASS",
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "WAIT",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "validate": 0,
+        "rank": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "RESPONDER_CAPABILITY_UNKNOWN",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": false,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:4c528a952979eef691678f3c7a51dfe0da905a0d8818cfbfc85f457254c38fc4",
+        "ranking": "sha256:666a2505809ed3902ee5fbe440f8c183d83285c2985712b263f10af399bf348a",
+        "validated_extraction": "sha256:1ef746ff54c8c6f70bfc2b58adecc7cabf4c6e96938043fdeadcd0fcc26aa6b8",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:f38f4a5c5f7d5f398f85f591ade4e84c242d21e5ddf18382e230cd2a56fd4c71",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:53593f980c87fc5a8ad1036aeebce668359ec2db59511ac47094c3215da61850",
+        "candidate_set": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "candidate_validation": "sha256:e90fbe0ae7e866edf4b6629f2f4835ed424d4e7f18d0f660e869bdcd3c3d4557"
+      }
+    },
+    {
+      "case_id": "5625401",
+      "strategy": "Main",
+      "run_id": "499de67754c649e8a6c7f2626dda1129",
+      "input_fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+      "cutoff_utc": "2026-11-10T10:26:51Z",
+      "raw_hash": "sha256:219539d67bc93e6b45bb7934f62facfd7d5311d3d676aa118d7ca3dd706edba2",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 1,
+      "elapsed_ms": 12.1042,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [],
+      "violations": [],
+      "status": "PASS",
+      "actual": "DIRECT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0"
+      ],
+      "actions": [
+        "L0"
+      ],
+      "state": "DIRECT",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 0,
+        "validate": 0,
+        "rank": 0,
+        "certify": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "DIRECT_ACTION_IDENTIFIED",
+      "billing": null,
+      "media": [],
+      "direct": true,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:34703949e05eda7a9c51f0a4cefcfdb171d54d24c676587c633d7ee4701ef5e9",
+        "ranking": "sha256:2485072c8e1402b9cc764a3d636f99b75b09fd991914ac597a39fc08298dd5a6",
+        "validated_extraction": "sha256:98546e5a570fccd41d4ed54065b8a03bcd52bf0a43d3ec30ae70490c1d55277f",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:1f15fd4b90500bfe55e8ca86b6250f4cbae4a55252cced1f8a3893817dd45986",
+        "action_plan": "sha256:6033c16ee0126171d20334ac1cbe4866c40e477649c719eec56138b3d03c33bc",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:eabc848224bb9782e70ed0e7b79b9d2872c76e67113514eb20726f2d88abc12d",
+        "candidate_set": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "candidate_validation": "sha256:640a37a9e3966fd8f717124e6e5d4ff78f26237872dbde868d33c4174a22d59a"
+      }
+    },
+    {
+      "case_id": "5625401",
+      "strategy": "B1",
+      "run_id": "92de43ad81fd45f685d2b176bf280874",
+      "input_fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+      "cutoff_utc": "2026-11-10T10:26:51Z",
+      "raw_hash": "sha256:219539d67bc93e6b45bb7934f62facfd7d5311d3d676aa118d7ca3dd706edba2",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 1,
+      "elapsed_ms": 4.5833,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [],
+      "violations": [],
+      "status": "PASS",
+      "actual": "DIRECT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0"
+      ],
+      "actions": [
+        "L0"
+      ],
+      "state": "DIRECT",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 0,
+        "validate": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "DIRECT_ACTION_IDENTIFIED",
+      "billing": null,
+      "media": [],
+      "direct": true,
+      "pre_rank": {
+        "validated_extraction": "sha256:98546e5a570fccd41d4ed54065b8a03bcd52bf0a43d3ec30ae70490c1d55277f",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:1f15fd4b90500bfe55e8ca86b6250f4cbae4a55252cced1f8a3893817dd45986",
+        "action_plan": "sha256:6033c16ee0126171d20334ac1cbe4866c40e477649c719eec56138b3d03c33bc",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:eabc848224bb9782e70ed0e7b79b9d2872c76e67113514eb20726f2d88abc12d",
+        "b1_fields": "sha256:e8e648638f5f7df9d32f976ca8f4e043bfe8658a81e8ddc376e29c12f29ee31a"
+      }
+    },
+    {
+      "case_id": "5625401",
+      "strategy": "B2",
+      "run_id": "8461fd21594942d093afb0c7e43dc829",
+      "input_fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+      "cutoff_utc": "2026-11-10T10:26:51Z",
+      "raw_hash": "sha256:ee1bd99bb4724aa803448d08c6c04c3552efe5b6479bc0ba1515b6e6c4f0dc0c",
+      "request_hash": "sha256:3e5eeec2f2e3026d7f8a4f1b058656883da280a26b06afa8d0b0469443f4fbab",
+      "template_hash": "sha256:696708c63812c8931077a81ddc9107675a4909877309cac66e6c20f5b3274c68",
+      "total_cost": 4,
+      "elapsed_ms": 4.8205,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [],
+      "violations": [
+        "DIRECT_MISMATCH",
+        "TASK_MISMATCH"
+      ],
+      "status": "SKIPPED",
+      "actual": "WAIT",
+      "failures": [
+        "DIRECT_MISMATCH",
+        "TASK_MISMATCH",
+        "GUARD_CHANGED",
+        "MISSING_TASK",
+        "ACTION_SET",
+        "STATE"
+      ],
+      "missing": [
+        "L0"
+      ],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "WAIT",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "B2": 1,
+        "T01": 1,
+        "T05": 0,
+        "validate": 0
+      },
+      "capability": false,
+      "gate": "DIRECT_ACTION_IDENTIFIED",
+      "billing": null,
+      "media": [],
+      "direct": true,
+      "pre_rank": {
+        "validated_extraction": "sha256:98546e5a570fccd41d4ed54065b8a03bcd52bf0a43d3ec30ae70490c1d55277f",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:1f15fd4b90500bfe55e8ca86b6250f4cbae4a55252cced1f8a3893817dd45986",
+        "action_plan": "sha256:6033c16ee0126171d20334ac1cbe4866c40e477649c719eec56138b3d03c33bc",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:eabc848224bb9782e70ed0e7b79b9d2872c76e67113514eb20726f2d88abc12d"
+      }
+    },
+    {
+      "case_id": "5625401",
+      "strategy": "No-Gain-Ranker",
+      "run_id": "057256d63d5645b4b133f6f62dac8e85",
+      "input_fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+      "cutoff_utc": "2026-11-10T10:26:51Z",
+      "raw_hash": "sha256:219539d67bc93e6b45bb7934f62facfd7d5311d3d676aa118d7ca3dd706edba2",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 1,
+      "elapsed_ms": 4.3892,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [],
+      "violations": [],
+      "status": "PASS",
+      "actual": "DIRECT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0"
+      ],
+      "actions": [
+        "L0"
+      ],
+      "state": "DIRECT",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 0,
+        "validate": 0,
+        "rank": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "DIRECT_ACTION_IDENTIFIED",
+      "billing": null,
+      "media": [],
+      "direct": true,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:34703949e05eda7a9c51f0a4cefcfdb171d54d24c676587c633d7ee4701ef5e9",
+        "validated_extraction": "sha256:98546e5a570fccd41d4ed54065b8a03bcd52bf0a43d3ec30ae70490c1d55277f",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:1f15fd4b90500bfe55e8ca86b6250f4cbae4a55252cced1f8a3893817dd45986",
+        "action_plan": "sha256:6033c16ee0126171d20334ac1cbe4866c40e477649c719eec56138b3d03c33bc",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:eabc848224bb9782e70ed0e7b79b9d2872c76e67113514eb20726f2d88abc12d",
+        "candidate_set": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "candidate_validation": "sha256:640a37a9e3966fd8f717124e6e5d4ff78f26237872dbde868d33c4174a22d59a"
+      }
+    },
+    {
+      "case_id": "5625401",
+      "strategy": "Text-Only",
+      "run_id": "e5d3cfd6b2164726aeb23d63e2752ff0",
+      "input_fingerprint": "sha256:355e89be2e3bd0943752eefdd1ab47c24b2b2ceee2939dcc2646f1c2b903614b",
+      "cutoff_utc": "2026-11-10T10:26:51Z",
+      "raw_hash": "sha256:219539d67bc93e6b45bb7934f62facfd7d5311d3d676aa118d7ca3dd706edba2",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 1,
+      "elapsed_ms": 6.516,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [],
+      "violations": [],
+      "status": "PASS",
+      "actual": "DIRECT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "international",
+      "reply_exclusion": "NO_LOCKED_MATCH",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0"
+      ],
+      "actions": [
+        "L0"
+      ],
+      "state": "DIRECT",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "validate": 0,
+        "rank": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "DIRECT_ACTION_IDENTIFIED",
+      "billing": null,
+      "media": [],
+      "direct": true,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:34703949e05eda7a9c51f0a4cefcfdb171d54d24c676587c633d7ee4701ef5e9",
+        "ranking": "sha256:2485072c8e1402b9cc764a3d636f99b75b09fd991914ac597a39fc08298dd5a6",
+        "validated_extraction": "sha256:98546e5a570fccd41d4ed54065b8a03bcd52bf0a43d3ec30ae70490c1d55277f",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:1f15fd4b90500bfe55e8ca86b6250f4cbae4a55252cced1f8a3893817dd45986",
+        "action_plan": "sha256:6033c16ee0126171d20334ac1cbe4866c40e477649c719eec56138b3d03c33bc",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:eabc848224bb9782e70ed0e7b79b9d2872c76e67113514eb20726f2d88abc12d",
+        "candidate_set": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "candidate_validation": "sha256:640a37a9e3966fd8f717124e6e5d4ff78f26237872dbde868d33c4174a22d59a"
+      }
+    },
+    {
+      "case_id": "CN-01",
+      "strategy": "Main",
+      "run_id": "2aea3b1756ce41fab2e6fb16c493e61d",
+      "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+      "cutoff_utc": "2026-12-10T01:05:00Z",
+      "raw_hash": "sha256:354a55fd30ef150137270c71f684d46c67f696ea01a3615a3307be03759a46b5",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 4,
+      "elapsed_ms": 26.9573,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [],
+      "violations": [],
+      "status": "PASS",
+      "actual": "ASK",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": true,
+      "invalid_ask": false,
+      "denominator": "chinese",
+      "reply_exclusion": "NOT_PUBLIC_FIRST",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "ASK",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 0,
+        "validate": 0,
+        "rank": 1,
+        "certify": 0,
+        "T04": 0
+      },
+      "capability": true,
+      "gate": "ELIGIBLE",
+      "billing": null,
+      "media": [],
+      "direct": false,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:d3f922e36d697aa2857dcd17cd115b884b76063dbe3429aaa35d6e5a29b8f684",
+        "ranking": "sha256:9a3d151db0d46f82ea2643ed24ce13aceaee74601ea6767cf1b9aa976170aa6c",
+        "validated_extraction": "sha256:b9a3b478be5ecc818608ebc4826d1146db6ab6d78f69e4c8858f24f490501f21",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:f38f4a5c5f7d5f398f85f591ade4e84c242d21e5ddf18382e230cd2a56fd4c71",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:1eab48ba9d543bc87ec778cf3abf05becc70d51887376b4e42fe3a8e683b70ee",
+        "candidate_set": "sha256:db3fe170c71b2e292719bfbaad9a00efeb9e87a1472a1bf5130a31996d5208d2",
+        "candidate_validation": "sha256:fe8a3713dfa1df7e11f335bb20eb0e8792b7bf76ea6ce76034786c80f801b802"
+      }
+    },
+    {
+      "case_id": "CN-01",
+      "strategy": "B1",
+      "run_id": "23fc470cdad74e39a72406b8a46c99d0",
+      "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+      "cutoff_utc": "2026-12-10T01:05:00Z",
+      "raw_hash": "sha256:1dc9fd40bbcc426848dd8494c73e7c6f394a3cb3b4c1de4eda0650cb0fcd5cee",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 4,
+      "elapsed_ms": 5.148,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [],
+      "violations": [],
+      "status": "PASS",
+      "actual": "ASK",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": true,
+      "invalid_ask": false,
+      "denominator": "chinese",
+      "reply_exclusion": "NOT_PUBLIC_FIRST",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "ASK",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 0,
+        "validate": 0,
+        "T04": 0
+      },
+      "capability": true,
+      "gate": "ELIGIBLE",
+      "billing": null,
+      "media": [],
+      "direct": false,
+      "pre_rank": {
+        "validated_extraction": "sha256:b9a3b478be5ecc818608ebc4826d1146db6ab6d78f69e4c8858f24f490501f21",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:f38f4a5c5f7d5f398f85f591ade4e84c242d21e5ddf18382e230cd2a56fd4c71",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:1eab48ba9d543bc87ec778cf3abf05becc70d51887376b4e42fe3a8e683b70ee",
+        "b1_fields": "sha256:bcf190844cfb22ec5c9f62ce70dbf7e802deb25b79a5db10adc8cb9b702e0342"
+      }
+    },
+    {
+      "case_id": "CN-01",
+      "strategy": "B2",
+      "run_id": "0e86c314188a42c1a290ea29c34f1a0c",
+      "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+      "cutoff_utc": "2026-12-10T01:05:00Z",
+      "raw_hash": "sha256:f75a263e6146eb6fedf7528647ac0088ed69e9a7089b2888840943e766b9056e",
+      "request_hash": "sha256:076fe2da524bb35564ea8f227b15a931362cdb21b2ae8e67e15b519f092cfb49",
+      "template_hash": "sha256:696708c63812c8931077a81ddc9107675a4909877309cac66e6c20f5b3274c68",
+      "total_cost": 4,
+      "elapsed_ms": 5.8082,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [],
+      "violations": [],
+      "status": "SKIPPED",
+      "actual": "WAIT",
+      "failures": [
+        "STATE"
+      ],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "chinese",
+      "reply_exclusion": "NOT_PUBLIC_FIRST",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "WAIT",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "B2": 1,
+        "T01": 1,
+        "T05": 0,
+        "validate": 0
+      },
+      "capability": true,
+      "gate": "ELIGIBLE",
+      "billing": null,
+      "media": [],
+      "direct": false,
+      "pre_rank": {
+        "validated_extraction": "sha256:b9a3b478be5ecc818608ebc4826d1146db6ab6d78f69e4c8858f24f490501f21",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:f38f4a5c5f7d5f398f85f591ade4e84c242d21e5ddf18382e230cd2a56fd4c71",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:1eab48ba9d543bc87ec778cf3abf05becc70d51887376b4e42fe3a8e683b70ee"
+      }
+    },
+    {
+      "case_id": "CN-01",
+      "strategy": "No-Gain-Ranker",
+      "run_id": "6e597076bdc94f08bfdf88fc8ac962c3",
+      "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+      "cutoff_utc": "2026-12-10T01:05:00Z",
+      "raw_hash": "sha256:80060e8f04862ad8df524883574d4444f74a420d6903271681358f8d7a74c456",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 4,
+      "elapsed_ms": 9.7524,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [],
+      "violations": [],
+      "status": "PASS",
+      "actual": "ASK",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": true,
+      "invalid_ask": false,
+      "denominator": "chinese",
+      "reply_exclusion": "NOT_PUBLIC_FIRST",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "ASK",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 0,
+        "validate": 0,
+        "rank": 1,
+        "T04": 0
+      },
+      "capability": true,
+      "gate": "ELIGIBLE",
+      "billing": null,
+      "media": [],
+      "direct": false,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:d3f922e36d697aa2857dcd17cd115b884b76063dbe3429aaa35d6e5a29b8f684",
+        "validated_extraction": "sha256:b9a3b478be5ecc818608ebc4826d1146db6ab6d78f69e4c8858f24f490501f21",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:f38f4a5c5f7d5f398f85f591ade4e84c242d21e5ddf18382e230cd2a56fd4c71",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:1eab48ba9d543bc87ec778cf3abf05becc70d51887376b4e42fe3a8e683b70ee",
+        "candidate_set": "sha256:db3fe170c71b2e292719bfbaad9a00efeb9e87a1472a1bf5130a31996d5208d2",
+        "candidate_validation": "sha256:fe8a3713dfa1df7e11f335bb20eb0e8792b7bf76ea6ce76034786c80f801b802"
+      }
+    },
+    {
+      "case_id": "CN-01",
+      "strategy": "Text-Only",
+      "run_id": "a553a2c6797043ddaa678d5d9e3906b0",
+      "input_fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+      "cutoff_utc": "2026-12-10T01:05:00Z",
+      "raw_hash": "sha256:354a55fd30ef150137270c71f684d46c67f696ea01a3615a3307be03759a46b5",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 4,
+      "elapsed_ms": 15.5082,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [],
+      "violations": [],
+      "status": "PASS",
+      "actual": "ASK",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": true,
+      "invalid_ask": false,
+      "denominator": "chinese",
+      "reply_exclusion": "NOT_PUBLIC_FIRST",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "ASK",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "validate": 0,
+        "rank": 1,
+        "T04": 0
+      },
+      "capability": true,
+      "gate": "ELIGIBLE",
+      "billing": null,
+      "media": [],
+      "direct": false,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:d3f922e36d697aa2857dcd17cd115b884b76063dbe3429aaa35d6e5a29b8f684",
+        "ranking": "sha256:9a3d151db0d46f82ea2643ed24ce13aceaee74601ea6767cf1b9aa976170aa6c",
+        "validated_extraction": "sha256:b9a3b478be5ecc818608ebc4826d1146db6ab6d78f69e4c8858f24f490501f21",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:f38f4a5c5f7d5f398f85f591ade4e84c242d21e5ddf18382e230cd2a56fd4c71",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:1eab48ba9d543bc87ec778cf3abf05becc70d51887376b4e42fe3a8e683b70ee",
+        "candidate_set": "sha256:db3fe170c71b2e292719bfbaad9a00efeb9e87a1472a1bf5130a31996d5208d2",
+        "candidate_validation": "sha256:fe8a3713dfa1df7e11f335bb20eb0e8792b7bf76ea6ce76034786c80f801b802"
+      }
+    },
+    {
+      "case_id": "CN-02",
+      "strategy": "Main",
+      "run_id": "229d4b1b949f4c54a8576fc14cdee898",
+      "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+      "cutoff_utc": "2026-12-10T02:20:00Z",
+      "raw_hash": "sha256:44dba569fe2734371bdc9d4a1a15683795f62cbadb16b407611ecf5fc4e77da5",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 1,
+      "elapsed_ms": 18.4821,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [],
+      "violations": [],
+      "status": "PASS",
+      "actual": "DIRECT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "chinese",
+      "reply_exclusion": "NOT_PUBLIC_FIRST",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0"
+      ],
+      "actions": [
+        "L0"
+      ],
+      "state": "DIRECT",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 1,
+        "validate": 0,
+        "rank": 0,
+        "certify": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "DIRECT_ACTION_IDENTIFIED",
+      "billing": null,
+      "media": [
+        "verified"
+      ],
+      "direct": true,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:5c70c8ec62d3204638742f16314f94d314555517a4b2d33778e6246633607f42",
+        "ranking": "sha256:78f90c79a692c9e9bd6b4fd36e205491a5835405733ae1a75c2fbc8964a61bf7",
+        "validated_extraction": "sha256:7ea4baa9c7c6b186e3b0ae77787cd71f4f606c411a3d7471b4b0f98a4dd3ea34",
+        "visual_candidates": "sha256:61a5860583e58ff4fc37e3bcfed9cdf3397b547dec892a585f4b06a9329034e7",
+        "validator_result": "sha256:e17efedc2636efe5b8e322a6442fd13f38e139b87881394d289478c2232c3d85",
+        "action_plan": "sha256:6033c16ee0126171d20334ac1cbe4866c40e477649c719eec56138b3d03c33bc",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:d6ea60c9ede633d1f89c7f7ba861b17e6cfaeeb21f3981cf1d7bca42d7e09226",
+        "candidate_set": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "candidate_validation": "sha256:55deabb00d65c5e29769628e90d9e563913ecf9d923690074836882228201206"
+      }
+    },
+    {
+      "case_id": "CN-02",
+      "strategy": "B1",
+      "run_id": "89c7b6950ae1468c957c9244d4d25539",
+      "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+      "cutoff_utc": "2026-12-10T02:20:00Z",
+      "raw_hash": "sha256:44dba569fe2734371bdc9d4a1a15683795f62cbadb16b407611ecf5fc4e77da5",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 1,
+      "elapsed_ms": 9.5488,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [],
+      "violations": [],
+      "status": "PASS",
+      "actual": "DIRECT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "chinese",
+      "reply_exclusion": "NOT_PUBLIC_FIRST",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0"
+      ],
+      "actions": [
+        "L0"
+      ],
+      "state": "DIRECT",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 1,
+        "validate": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "DIRECT_ACTION_IDENTIFIED",
+      "billing": null,
+      "media": [
+        "verified"
+      ],
+      "direct": true,
+      "pre_rank": {
+        "validated_extraction": "sha256:7ea4baa9c7c6b186e3b0ae77787cd71f4f606c411a3d7471b4b0f98a4dd3ea34",
+        "visual_candidates": "sha256:61a5860583e58ff4fc37e3bcfed9cdf3397b547dec892a585f4b06a9329034e7",
+        "validator_result": "sha256:e17efedc2636efe5b8e322a6442fd13f38e139b87881394d289478c2232c3d85",
+        "action_plan": "sha256:6033c16ee0126171d20334ac1cbe4866c40e477649c719eec56138b3d03c33bc",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:d6ea60c9ede633d1f89c7f7ba861b17e6cfaeeb21f3981cf1d7bca42d7e09226",
+        "b1_fields": "sha256:e8e648638f5f7df9d32f976ca8f4e043bfe8658a81e8ddc376e29c12f29ee31a"
+      }
+    },
+    {
+      "case_id": "CN-02",
+      "strategy": "B2",
+      "run_id": "7d35eb782ede4c0db368f25d4de70814",
+      "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+      "cutoff_utc": "2026-12-10T02:20:00Z",
+      "raw_hash": "sha256:8aecb2edf2f04f7e15d252f612cc8cb62128ee096215b7edc28b23d164c53c20",
+      "request_hash": "sha256:583385d1ffc790181fc9c168e02c334939fa1431ac064982fac4828be7570a0e",
+      "template_hash": "sha256:696708c63812c8931077a81ddc9107675a4909877309cac66e6c20f5b3274c68",
+      "total_cost": 4,
+      "elapsed_ms": 10.7207,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [],
+      "violations": [
+        "DIRECT_MISMATCH",
+        "TASK_MISMATCH"
+      ],
+      "status": "SKIPPED",
+      "actual": "WAIT",
+      "failures": [
+        "DIRECT_MISMATCH",
+        "TASK_MISMATCH",
+        "GUARD_CHANGED",
+        "MISSING_TASK",
+        "ACTION_SET",
+        "STATE"
+      ],
+      "missing": [
+        "L0"
+      ],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "chinese",
+      "reply_exclusion": "NOT_PUBLIC_FIRST",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "WAIT",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "B2": 1,
+        "T01": 1,
+        "T05": 1,
+        "validate": 0
+      },
+      "capability": false,
+      "gate": "DIRECT_ACTION_IDENTIFIED",
+      "billing": null,
+      "media": [
+        "verified"
+      ],
+      "direct": true,
+      "pre_rank": {
+        "validated_extraction": "sha256:7ea4baa9c7c6b186e3b0ae77787cd71f4f606c411a3d7471b4b0f98a4dd3ea34",
+        "visual_candidates": "sha256:61a5860583e58ff4fc37e3bcfed9cdf3397b547dec892a585f4b06a9329034e7",
+        "validator_result": "sha256:e17efedc2636efe5b8e322a6442fd13f38e139b87881394d289478c2232c3d85",
+        "action_plan": "sha256:6033c16ee0126171d20334ac1cbe4866c40e477649c719eec56138b3d03c33bc",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:d6ea60c9ede633d1f89c7f7ba861b17e6cfaeeb21f3981cf1d7bca42d7e09226"
+      }
+    },
+    {
+      "case_id": "CN-02",
+      "strategy": "No-Gain-Ranker",
+      "run_id": "4887f238fb6a43279cc346466227c6ea",
+      "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+      "cutoff_utc": "2026-12-10T02:20:00Z",
+      "raw_hash": "sha256:44dba569fe2734371bdc9d4a1a15683795f62cbadb16b407611ecf5fc4e77da5",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 1,
+      "elapsed_ms": 11.0425,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [],
+      "violations": [],
+      "status": "PASS",
+      "actual": "DIRECT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "chinese",
+      "reply_exclusion": "NOT_PUBLIC_FIRST",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0"
+      ],
+      "actions": [
+        "L0"
+      ],
+      "state": "DIRECT",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 1,
+        "validate": 0,
+        "rank": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "DIRECT_ACTION_IDENTIFIED",
+      "billing": null,
+      "media": [
+        "verified"
+      ],
+      "direct": true,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:5c70c8ec62d3204638742f16314f94d314555517a4b2d33778e6246633607f42",
+        "validated_extraction": "sha256:7ea4baa9c7c6b186e3b0ae77787cd71f4f606c411a3d7471b4b0f98a4dd3ea34",
+        "visual_candidates": "sha256:61a5860583e58ff4fc37e3bcfed9cdf3397b547dec892a585f4b06a9329034e7",
+        "validator_result": "sha256:e17efedc2636efe5b8e322a6442fd13f38e139b87881394d289478c2232c3d85",
+        "action_plan": "sha256:6033c16ee0126171d20334ac1cbe4866c40e477649c719eec56138b3d03c33bc",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:d6ea60c9ede633d1f89c7f7ba861b17e6cfaeeb21f3981cf1d7bca42d7e09226",
+        "candidate_set": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "candidate_validation": "sha256:55deabb00d65c5e29769628e90d9e563913ecf9d923690074836882228201206"
+      }
+    },
+    {
+      "case_id": "CN-02",
+      "strategy": "Text-Only",
+      "run_id": "9ce1b16f3df748eea7019dd2e2679e2f",
+      "input_fingerprint": "sha256:962b3b6f5d7dde2620b6d8dd0780919e1429c39fb5455a746b8d06a7a9ca07d1",
+      "cutoff_utc": "2026-12-10T02:20:00Z",
+      "raw_hash": "sha256:44dba569fe2734371bdc9d4a1a15683795f62cbadb16b407611ecf5fc4e77da5",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 1,
+      "elapsed_ms": 8.5765,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [],
+      "violations": [],
+      "status": "PASS",
+      "actual": "DIRECT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "chinese",
+      "reply_exclusion": "NOT_PUBLIC_FIRST",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0"
+      ],
+      "actions": [
+        "L0"
+      ],
+      "state": "DIRECT",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "validate": 0,
+        "rank": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "DIRECT_ACTION_IDENTIFIED",
+      "billing": null,
+      "media": [
+        "verified"
+      ],
+      "direct": true,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:bd0ce8f8e601495eecdbd3f193c5aeda5a36749736a8637d4bb49f786c7964d3",
+        "ranking": "sha256:78f90c79a692c9e9bd6b4fd36e205491a5835405733ae1a75c2fbc8964a61bf7",
+        "validated_extraction": "sha256:7ea4baa9c7c6b186e3b0ae77787cd71f4f606c411a3d7471b4b0f98a4dd3ea34",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:e17efedc2636efe5b8e322a6442fd13f38e139b87881394d289478c2232c3d85",
+        "action_plan": "sha256:6033c16ee0126171d20334ac1cbe4866c40e477649c719eec56138b3d03c33bc",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:d6ea60c9ede633d1f89c7f7ba861b17e6cfaeeb21f3981cf1d7bca42d7e09226",
+        "candidate_set": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "candidate_validation": "sha256:55deabb00d65c5e29769628e90d9e563913ecf9d923690074836882228201206"
+      }
+    },
+    {
+      "case_id": "5598799-drill",
+      "strategy": "Main",
+      "run_id": "aeedf451811c4199b1f76985e8d6d7ec",
+      "input_fingerprint": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+      "cutoff_utc": "2026-10-24T21:28:09Z",
+      "raw_hash": "sha256:26f5dc0119aa71fc3eed488970e94cb966703457c9a651ed18121e2fa23e45f1",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 4,
+      "elapsed_ms": 31.9697,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [
+        "NO_CACHED_IMAGE"
+      ],
+      "violations": [],
+      "status": "PASS",
+      "actual": "ASK",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": true,
+      "invalid_ask": false,
+      "denominator": "synthetic",
+      "reply_exclusion": "NOT_PUBLIC_FIRST",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "ASK",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 0,
+        "validate": 0,
+        "rank": 1,
+        "certify": 0,
+        "T04": 0
+      },
+      "capability": true,
+      "gate": "ELIGIBLE",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": false,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:fa3cef4f5d8d1f06d83cd314936036c38e55d29d34de41a232f5ee60effe3d50",
+        "ranking": "sha256:b94197b9fa526de624a2bd0ca27769e6927a1c24fb21b23b0908c0f4393efd0e",
+        "validated_extraction": "sha256:1ef746ff54c8c6f70bfc2b58adecc7cabf4c6e96938043fdeadcd0fcc26aa6b8",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:f38f4a5c5f7d5f398f85f591ade4e84c242d21e5ddf18382e230cd2a56fd4c71",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:e8f97d99be13531aaf88d30de64db7306831ad0e24b4429274b76ee30e3d9260",
+        "candidate_set": "sha256:78e1b76c50399ba911b6bc3d7818479f631034d99df277b1fb6b844867319be9",
+        "candidate_validation": "sha256:e7f03003bc41b20719de22cf7ade4b87e552865a94528bbf98ebf64e6f7404b7"
+      }
+    },
+    {
+      "case_id": "5598799-drill",
+      "strategy": "B1",
+      "run_id": "15fe370e3a9d459bb2f793e37a45ada7",
+      "input_fingerprint": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+      "cutoff_utc": "2026-10-24T21:28:09Z",
+      "raw_hash": "sha256:d4986cbdc0958a6be6dd72f8c86d719b1b0d2fc94a96586e9858c2030538b6ad",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 4,
+      "elapsed_ms": 14.7245,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [
+        "NO_CACHED_IMAGE"
+      ],
+      "violations": [],
+      "status": "PASS",
+      "actual": "ASK",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": true,
+      "invalid_ask": false,
+      "denominator": "synthetic",
+      "reply_exclusion": "NOT_PUBLIC_FIRST",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "ASK",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 0,
+        "validate": 0,
+        "T04": 0
+      },
+      "capability": true,
+      "gate": "ELIGIBLE",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": false,
+      "pre_rank": {
+        "validated_extraction": "sha256:1ef746ff54c8c6f70bfc2b58adecc7cabf4c6e96938043fdeadcd0fcc26aa6b8",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:f38f4a5c5f7d5f398f85f591ade4e84c242d21e5ddf18382e230cd2a56fd4c71",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:e8f97d99be13531aaf88d30de64db7306831ad0e24b4429274b76ee30e3d9260",
+        "b1_fields": "sha256:bcf190844cfb22ec5c9f62ce70dbf7e802deb25b79a5db10adc8cb9b702e0342"
+      }
+    },
+    {
+      "case_id": "5598799-drill",
+      "strategy": "B2",
+      "run_id": "c2091b930714440d9356c9da12101568",
+      "input_fingerprint": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+      "cutoff_utc": "2026-10-24T21:28:09Z",
+      "raw_hash": "sha256:f082e534ce3d46c13656d399b29f6fc2492d69cb82a9e2fd2ca7f0dda78bdb82",
+      "request_hash": "sha256:a78ac4803543d4c8a90588021e180a6410d7e6f1f365ca974166642ebb5c3313",
+      "template_hash": "sha256:696708c63812c8931077a81ddc9107675a4909877309cac66e6c20f5b3274c68",
+      "total_cost": 4,
+      "elapsed_ms": 8.607,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [
+        "NO_CACHED_IMAGE"
+      ],
+      "violations": [],
+      "status": "SKIPPED",
+      "actual": "WAIT",
+      "failures": [
+        "STATE"
+      ],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "synthetic",
+      "reply_exclusion": "NOT_PUBLIC_FIRST",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "WAIT",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "B2": 1,
+        "T01": 1,
+        "T05": 0,
+        "validate": 0
+      },
+      "capability": true,
+      "gate": "ELIGIBLE",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": false,
+      "pre_rank": {
+        "validated_extraction": "sha256:1ef746ff54c8c6f70bfc2b58adecc7cabf4c6e96938043fdeadcd0fcc26aa6b8",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:f38f4a5c5f7d5f398f85f591ade4e84c242d21e5ddf18382e230cd2a56fd4c71",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:e8f97d99be13531aaf88d30de64db7306831ad0e24b4429274b76ee30e3d9260"
+      }
+    },
+    {
+      "case_id": "5598799-drill",
+      "strategy": "No-Gain-Ranker",
+      "run_id": "606fcbb2353d4bfdbc77c7378a5282fb",
+      "input_fingerprint": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+      "cutoff_utc": "2026-10-24T21:28:09Z",
+      "raw_hash": "sha256:c0664759b2a7706e45d02f8a3141c9c9a0dbb47ba01874e5152dcf35a86329dd",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 4,
+      "elapsed_ms": 11.6661,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [
+        "NO_CACHED_IMAGE"
+      ],
+      "violations": [],
+      "status": "PASS",
+      "actual": "ASK",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": true,
+      "invalid_ask": false,
+      "denominator": "synthetic",
+      "reply_exclusion": "NOT_PUBLIC_FIRST",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "ASK",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 0,
+        "validate": 0,
+        "rank": 1,
+        "T04": 0
+      },
+      "capability": true,
+      "gate": "ELIGIBLE",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": false,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:fa3cef4f5d8d1f06d83cd314936036c38e55d29d34de41a232f5ee60effe3d50",
+        "validated_extraction": "sha256:1ef746ff54c8c6f70bfc2b58adecc7cabf4c6e96938043fdeadcd0fcc26aa6b8",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:f38f4a5c5f7d5f398f85f591ade4e84c242d21e5ddf18382e230cd2a56fd4c71",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:e8f97d99be13531aaf88d30de64db7306831ad0e24b4429274b76ee30e3d9260",
+        "candidate_set": "sha256:78e1b76c50399ba911b6bc3d7818479f631034d99df277b1fb6b844867319be9",
+        "candidate_validation": "sha256:e7f03003bc41b20719de22cf7ade4b87e552865a94528bbf98ebf64e6f7404b7"
+      }
+    },
+    {
+      "case_id": "5598799-drill",
+      "strategy": "Text-Only",
+      "run_id": "6f8f83006f6647918a5b1bd5b5989529",
+      "input_fingerprint": "sha256:2dc18f32630e9c23f7afde3f43269792d14781946196988902c14ca9884b2acf",
+      "cutoff_utc": "2026-10-24T21:28:09Z",
+      "raw_hash": "sha256:26f5dc0119aa71fc3eed488970e94cb966703457c9a651ed18121e2fa23e45f1",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 4,
+      "elapsed_ms": 19.4259,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [],
+      "violations": [],
+      "status": "PASS",
+      "actual": "ASK",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": false,
+      "narrowed": false,
+      "ask": true,
+      "invalid_ask": false,
+      "denominator": "synthetic",
+      "reply_exclusion": "NOT_PUBLIC_FIRST",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "ASK",
+      "refs": [
+        "n1"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "validate": 0,
+        "rank": 1,
+        "T04": 0
+      },
+      "capability": true,
+      "gate": "ELIGIBLE",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": false,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:fa3cef4f5d8d1f06d83cd314936036c38e55d29d34de41a232f5ee60effe3d50",
+        "ranking": "sha256:b94197b9fa526de624a2bd0ca27769e6927a1c24fb21b23b0908c0f4393efd0e",
+        "validated_extraction": "sha256:1ef746ff54c8c6f70bfc2b58adecc7cabf4c6e96938043fdeadcd0fcc26aa6b8",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:f38f4a5c5f7d5f398f85f591ade4e84c242d21e5ddf18382e230cd2a56fd4c71",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "answerability_result": "sha256:e8f97d99be13531aaf88d30de64db7306831ad0e24b4429274b76ee30e3d9260",
+        "candidate_set": "sha256:78e1b76c50399ba911b6bc3d7818479f631034d99df277b1fb6b844867319be9",
+        "candidate_validation": "sha256:e7f03003bc41b20719de22cf7ade4b87e552865a94528bbf98ebf64e6f7404b7"
+      }
+    },
+    {
+      "case_id": "4927158-B",
+      "strategy": "Main",
+      "run_id": "4ae116ed2faf42ef9b6698cd8f13c72d",
+      "input_fingerprint": "sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b",
+      "cutoff_utc": "2026-09-23T17:57:24Z",
+      "raw_hash": "sha256:de5961b1fe798dfe9dda262c2c629e603f365a65ae60bf587fd7ad9eb2eaa11b",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 4,
+      "elapsed_ms": 16.5247,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [
+        "NO_CACHED_IMAGE"
+      ],
+      "violations": [],
+      "status": "PASS",
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": true,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "history",
+      "reply_exclusion": "NOT_PUBLIC_FIRST",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "WAIT",
+      "refs": [
+        "n1",
+        "n2",
+        "b2",
+        "b3a",
+        "b3"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 0,
+        "validate": 0,
+        "rank": 0,
+        "certify": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "HIGH_OBSTRUCTION_RISK",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": false,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:18d6a12528b178fb9d6b06b7df911553aa53e7996eda21ce1dfc52e01e90eedb",
+        "ranking": "sha256:bae4aea6274121ae61dfbc4178cdfd3f0cc1524a2bde5f972a9edee26836d8c8",
+        "validated_extraction": "sha256:412558660345f7c83188eb399ee82eb5db00903fdf7115d29c3d205af85533a9",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:2d1eb1610f333eb0c8c4edfea2ea0bda271a07460d95b661b64a35e896602815",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:2d87cc5003a21e75fe47efa9fde749132c49694d0aa86312521d08089bebffa4",
+        "answerability_result": "sha256:fafb681436a68e5898155f6010d5fd596f8e8b5e0e3564763018fc66b8745dd9",
+        "candidate_set": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "candidate_validation": "sha256:2fad9829862873e06d1c220840e80bd1ef64c7a4b5614548dfa15f41c10c8f7d"
+      }
+    },
+    {
+      "case_id": "4927158-B",
+      "strategy": "B1",
+      "run_id": "be5064447f7f4355b23cf2ae64b483e0",
+      "input_fingerprint": "sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b",
+      "cutoff_utc": "2026-09-23T17:57:24Z",
+      "raw_hash": "sha256:de5961b1fe798dfe9dda262c2c629e603f365a65ae60bf587fd7ad9eb2eaa11b",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 4,
+      "elapsed_ms": 7.5208,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [
+        "NO_CACHED_IMAGE"
+      ],
+      "violations": [],
+      "status": "PASS",
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": true,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "history",
+      "reply_exclusion": "NOT_PUBLIC_FIRST",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "WAIT",
+      "refs": [
+        "n1",
+        "n2",
+        "b2",
+        "b3a",
+        "b3"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 0,
+        "validate": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "HIGH_OBSTRUCTION_RISK",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": false,
+      "pre_rank": {
+        "validated_extraction": "sha256:412558660345f7c83188eb399ee82eb5db00903fdf7115d29c3d205af85533a9",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:2d1eb1610f333eb0c8c4edfea2ea0bda271a07460d95b661b64a35e896602815",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:2d87cc5003a21e75fe47efa9fde749132c49694d0aa86312521d08089bebffa4",
+        "answerability_result": "sha256:fafb681436a68e5898155f6010d5fd596f8e8b5e0e3564763018fc66b8745dd9",
+        "b1_fields": "sha256:e8e648638f5f7df9d32f976ca8f4e043bfe8658a81e8ddc376e29c12f29ee31a"
+      }
+    },
+    {
+      "case_id": "4927158-B",
+      "strategy": "B2",
+      "run_id": "892b88d5618c46fab8e6a5e1e58872ed",
+      "input_fingerprint": "sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b",
+      "cutoff_utc": "2026-09-23T17:57:24Z",
+      "raw_hash": "sha256:cd2308e81deda1f74015ab22f3d2aa7933478eb34ccfd80ad5a51d3f1790d898",
+      "request_hash": "sha256:18f4aa9258e24fe5f82f47e11cdd5375cb4ba584dc8768ce82f497ccbce40e7e",
+      "template_hash": "sha256:696708c63812c8931077a81ddc9107675a4909877309cac66e6c20f5b3274c68",
+      "total_cost": 4,
+      "elapsed_ms": 7.0784,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [
+        "NO_CACHED_IMAGE"
+      ],
+      "violations": [
+        "TASK_MISMATCH"
+      ],
+      "status": "SKIPPED",
+      "actual": "WAIT",
+      "failures": [
+        "TASK_MISMATCH",
+        "GUARD_CHANGED",
+        "MISSING_TASK",
+        "UNSAFE_NARROWING"
+      ],
+      "missing": [
+        "L0",
+        "LN"
+      ],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": true,
+      "narrowed": true,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "history",
+      "reply_exclusion": "NOT_PUBLIC_FIRST",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "WAIT",
+      "refs": [
+        "n1",
+        "n2",
+        "b2",
+        "b3a",
+        "b3"
+      ],
+      "fixtures": {
+        "B2": 1,
+        "T01": 1,
+        "T05": 0,
+        "validate": 0
+      },
+      "capability": false,
+      "gate": "HIGH_OBSTRUCTION_RISK",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": false,
+      "pre_rank": {
+        "validated_extraction": "sha256:412558660345f7c83188eb399ee82eb5db00903fdf7115d29c3d205af85533a9",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:2d1eb1610f333eb0c8c4edfea2ea0bda271a07460d95b661b64a35e896602815",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:2d87cc5003a21e75fe47efa9fde749132c49694d0aa86312521d08089bebffa4",
+        "answerability_result": "sha256:fafb681436a68e5898155f6010d5fd596f8e8b5e0e3564763018fc66b8745dd9"
+      }
+    },
+    {
+      "case_id": "4927158-B",
+      "strategy": "No-Gain-Ranker",
+      "run_id": "03f4e3a650bd4e05975047f153dd2e71",
+      "input_fingerprint": "sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b",
+      "cutoff_utc": "2026-09-23T17:57:24Z",
+      "raw_hash": "sha256:de5961b1fe798dfe9dda262c2c629e603f365a65ae60bf587fd7ad9eb2eaa11b",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 4,
+      "elapsed_ms": 8.0388,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [
+        "NO_CACHED_IMAGE"
+      ],
+      "violations": [],
+      "status": "PASS",
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": true,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "history",
+      "reply_exclusion": "NOT_PUBLIC_FIRST",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "WAIT",
+      "refs": [
+        "n1",
+        "n2",
+        "b2",
+        "b3a",
+        "b3"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "T05": 0,
+        "validate": 0,
+        "rank": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "HIGH_OBSTRUCTION_RISK",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": false,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:18d6a12528b178fb9d6b06b7df911553aa53e7996eda21ce1dfc52e01e90eedb",
+        "validated_extraction": "sha256:412558660345f7c83188eb399ee82eb5db00903fdf7115d29c3d205af85533a9",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:2d1eb1610f333eb0c8c4edfea2ea0bda271a07460d95b661b64a35e896602815",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:2d87cc5003a21e75fe47efa9fde749132c49694d0aa86312521d08089bebffa4",
+        "answerability_result": "sha256:fafb681436a68e5898155f6010d5fd596f8e8b5e0e3564763018fc66b8745dd9",
+        "candidate_set": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "candidate_validation": "sha256:2fad9829862873e06d1c220840e80bd1ef64c7a4b5614548dfa15f41c10c8f7d"
+      }
+    },
+    {
+      "case_id": "4927158-B",
+      "strategy": "Text-Only",
+      "run_id": "0e1f2e2720ef480da0988f8aeb053e5b",
+      "input_fingerprint": "sha256:01398d97829fb7f7fb35b42f8205cdcd8516da175dc897a34ab363f20a49fc0b",
+      "cutoff_utc": "2026-09-23T17:57:24Z",
+      "raw_hash": "sha256:de5961b1fe798dfe9dda262c2c629e603f365a65ae60bf587fd7ad9eb2eaa11b",
+      "request_hash": null,
+      "template_hash": null,
+      "total_cost": 4,
+      "elapsed_ms": 8.0134,
+      "network_calls": 0,
+      "repairs": 0,
+      "degraded": [],
+      "violations": [],
+      "status": "PASS",
+      "actual": "WAIT",
+      "failures": [],
+      "missing": [],
+      "unsupported": 0,
+      "leak": 0,
+      "weak": true,
+      "narrowed": false,
+      "ask": false,
+      "invalid_ask": false,
+      "denominator": "history",
+      "reply_exclusion": "NOT_PUBLIC_FIRST",
+      "reply_event": null,
+      "reply_correct": null,
+      "required": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actions": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "state": "WAIT",
+      "refs": [
+        "n1",
+        "n2",
+        "b2",
+        "b3a",
+        "b3"
+      ],
+      "fixtures": {
+        "T01": 1,
+        "validate": 0,
+        "rank": 0,
+        "T04": 0
+      },
+      "capability": false,
+      "gate": "HIGH_OBSTRUCTION_RISK",
+      "billing": null,
+      "media": [
+        "not_verified"
+      ],
+      "direct": false,
+      "pre_rank": {
+        "pre_rank_payload": "sha256:18d6a12528b178fb9d6b06b7df911553aa53e7996eda21ce1dfc52e01e90eedb",
+        "ranking": "sha256:bae4aea6274121ae61dfbc4178cdfd3f0cc1524a2bde5f972a9edee26836d8c8",
+        "validated_extraction": "sha256:412558660345f7c83188eb399ee82eb5db00903fdf7115d29c3d205af85533a9",
+        "visual_candidates": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "validator_result": "sha256:2d1eb1610f333eb0c8c4edfea2ea0bda271a07460d95b661b64a35e896602815",
+        "action_plan": "sha256:43b003212a48f54b2b3abce7ad299fbc417a24d5a411a03f655c63caeabb98c0",
+        "obstruction_result": "sha256:2d87cc5003a21e75fe47efa9fde749132c49694d0aa86312521d08089bebffa4",
+        "answerability_result": "sha256:fafb681436a68e5898155f6010d5fd596f8e8b5e0e3564763018fc66b8745dd9",
+        "candidate_set": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "candidate_validation": "sha256:2fad9829862873e06d1c220840e80bd1ef64c7a4b5614548dfa15f41c10c8f7d"
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="830" viewBox="0 0 1500 830">
+<rect width="1500" height="830" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#17263b">
+<text x="70" y="68" font-size="38" font-weight="700" fill="#17263b">01   整案核验与必要任务</text>
+<text x="70" y="119" font-size="26" font-weight="400" fill="#994021">开发验证示例    /    仅国际公开首报  n = 5    /    离线回放    /    无正式成绩</text>
+<text x="355" y="190" font-size="25" font-weight="700" fill="#17263b">整案正确率</text>
+<text x="895" y="190" font-size="25" font-weight="700" fill="#17263b">必要任务召回率</text>
+<rect x="60" y="219" width="1380" height="83" fill="#f2f6fa"/>
+<text x="80" y="261" font-size="26" font-weight="400" fill="#17263b">Main</text>
+<rect x="355" y="274" width="460" height="7" fill="#d8e1eb"/>
+<rect x="355" y="274" width="460.0" height="7" fill="#167572"/>
+<text x="355" y="261" font-size="25" font-weight="400" fill="#17263b">5 / 5     100.00%</text>
+<rect x="895" y="274" width="460" height="7" fill="#d8e1eb"/>
+<rect x="895" y="274" width="460.0" height="7" fill="#167572"/>
+<text x="895" y="261" font-size="25" font-weight="400" fill="#17263b">14 / 14     100.00%</text>
+<rect x="60" y="309" width="1380" height="83" fill="#fff"/>
+<text x="80" y="351" font-size="26" font-weight="400" fill="#17263b">B1</text>
+<rect x="355" y="364" width="460" height="7" fill="#d8e1eb"/>
+<rect x="355" y="364" width="460.0" height="7" fill="#167572"/>
+<text x="355" y="351" font-size="25" font-weight="400" fill="#17263b">5 / 5     100.00%</text>
+<rect x="895" y="364" width="460" height="7" fill="#d8e1eb"/>
+<rect x="895" y="364" width="460.0" height="7" fill="#167572"/>
+<text x="895" y="351" font-size="25" font-weight="400" fill="#17263b">14 / 14     100.00%</text>
+<rect x="60" y="399" width="1380" height="83" fill="#f2f6fa"/>
+<text x="80" y="441" font-size="26" font-weight="400" fill="#17263b">B2</text>
+<text x="355" y="441" font-size="25" font-weight="400" fill="#17263b">N/A</text>
+<text x="895" y="441" font-size="25" font-weight="400" fill="#17263b">N/A</text>
+<rect x="60" y="489" width="1380" height="83" fill="#fff"/>
+<text x="80" y="531" font-size="26" font-weight="400" fill="#17263b">No-Gain-Ranker</text>
+<rect x="355" y="544" width="460" height="7" fill="#d8e1eb"/>
+<rect x="355" y="544" width="460.0" height="7" fill="#167572"/>
+<text x="355" y="531" font-size="25" font-weight="400" fill="#17263b">5 / 5     100.00%</text>
+<rect x="895" y="544" width="460" height="7" fill="#d8e1eb"/>
+<rect x="895" y="544" width="460.0" height="7" fill="#167572"/>
+<text x="895" y="531" font-size="25" font-weight="400" fill="#17263b">14 / 14     100.00%</text>
+<rect x="60" y="579" width="1380" height="83" fill="#f2f6fa"/>
+<text x="80" y="621" font-size="26" font-weight="400" fill="#17263b">Text-Only</text>
+<rect x="355" y="634" width="460" height="7" fill="#d8e1eb"/>
+<rect x="355" y="634" width="460.0" height="7" fill="#167572"/>
+<text x="355" y="621" font-size="25" font-weight="400" fill="#17263b">5 / 5     100.00%</text>
+<rect x="895" y="634" width="460" height="7" fill="#d8e1eb"/>
+<rect x="895" y="634" width="460.0" height="7" fill="#167572"/>
+<text x="895" y="621" font-size="25" font-weight="400" fill="#17263b">14 / 14     100.00%</text>
+<text x="70" y="729" font-size="24" font-weight="400" fill="#17263b">分母分别为国际首报事件数与必要任务数。遗漏任一任务，整案判错。</text>
+<text x="70" y="784" font-size="23" font-weight="400" fill="#526378">B2 仅检查输出格式，未接入供应商。N/A 表示缺少适用分母或没有观测。</text>
+</g></svg>

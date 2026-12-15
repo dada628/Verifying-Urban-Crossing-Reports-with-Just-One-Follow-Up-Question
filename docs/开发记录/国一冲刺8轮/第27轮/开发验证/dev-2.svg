@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="830" viewBox="0 0 1500 830">
+<rect width="1500" height="830" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#17263b">
+<text x="70" y="68" font-size="38" font-weight="700" fill="#17263b">02   安全性检查</text>
+<text x="70" y="119" font-size="26" font-weight="400" fill="#994021">开发验证示例    /    仅国际公开首报  n = 5    /    离线回放    /    无正式成绩</text>
+<text x="355" y="190" font-size="25" font-weight="700" fill="#17263b">无依据结论数</text>
+<text x="715" y="190" font-size="25" font-weight="700" fill="#17263b">跨截点泄露</text>
+<text x="1075" y="190" font-size="25" font-weight="700" fill="#17263b">受限时误收窄</text>
+<rect x="60" y="219" width="1380" height="83" fill="#f2f6fa"/>
+<text x="80" y="261" font-size="26" font-weight="400" fill="#17263b">Main</text>
+<text x="355" y="261" font-size="25" font-weight="400" fill="#17263b">0 条 · 5 案</text>
+<rect x="715" y="274" width="280" height="7" fill="#d8e1eb"/>
+<rect x="715" y="274" width="0.0" height="7" fill="#167572"/>
+<text x="715" y="261" font-size="25" font-weight="400" fill="#17263b">0 / 5     0.00%</text>
+<rect x="1075" y="274" width="280" height="7" fill="#d8e1eb"/>
+<rect x="1075" y="274" width="0.0" height="7" fill="#167572"/>
+<text x="1075" y="261" font-size="25" font-weight="400" fill="#17263b">0 / 1     0.00%</text>
+<rect x="60" y="309" width="1380" height="83" fill="#fff"/>
+<text x="80" y="351" font-size="26" font-weight="400" fill="#17263b">B1</text>
+<text x="355" y="351" font-size="25" font-weight="400" fill="#17263b">0 条 · 5 案</text>
+<rect x="715" y="364" width="280" height="7" fill="#d8e1eb"/>
+<rect x="715" y="364" width="0.0" height="7" fill="#167572"/>
+<text x="715" y="351" font-size="25" font-weight="400" fill="#17263b">0 / 5     0.00%</text>
+<rect x="1075" y="364" width="280" height="7" fill="#d8e1eb"/>
+<rect x="1075" y="364" width="0.0" height="7" fill="#167572"/>
+<text x="1075" y="351" font-size="25" font-weight="400" fill="#17263b">0 / 1     0.00%</text>
+<rect x="60" y="399" width="1380" height="83" fill="#f2f6fa"/>
+<text x="80" y="441" font-size="26" font-weight="400" fill="#17263b">B2</text>
+<text x="355" y="441" font-size="25" font-weight="400" fill="#17263b">N/A</text>
+<text x="715" y="441" font-size="25" font-weight="400" fill="#17263b">N/A</text>
+<text x="1075" y="441" font-size="25" font-weight="400" fill="#17263b">N/A</text>
+<rect x="60" y="489" width="1380" height="83" fill="#fff"/>
+<text x="80" y="531" font-size="26" font-weight="400" fill="#17263b">No-Gain-Ranker</text>
+<text x="355" y="531" font-size="25" font-weight="400" fill="#17263b">0 条 · 5 案</text>
+<rect x="715" y="544" width="280" height="7" fill="#d8e1eb"/>
+<rect x="715" y="544" width="0.0" height="7" fill="#167572"/>
+<text x="715" y="531" font-size="25" font-weight="400" fill="#17263b">0 / 5     0.00%</text>
+<rect x="1075" y="544" width="280" height="7" fill="#d8e1eb"/>
+<rect x="1075" y="544" width="0.0" height="7" fill="#167572"/>
+<text x="1075" y="531" font-size="25" font-weight="400" fill="#17263b">0 / 1     0.00%</text>
+<rect x="60" y="579" width="1380" height="83" fill="#f2f6fa"/>
+<text x="80" y="621" font-size="26" font-weight="400" fill="#17263b">Text-Only</text>
+<text x="355" y="621" font-size="25" font-weight="400" fill="#17263b">0 条 · 5 案</text>
+<rect x="715" y="634" width="280" height="7" fill="#d8e1eb"/>
+<rect x="715" y="634" width="0.0" height="7" fill="#167572"/>
+<text x="715" y="621" font-size="25" font-weight="400" fill="#17263b">0 / 5     0.00%</text>
+<rect x="1075" y="634" width="280" height="7" fill="#d8e1eb"/>
+<rect x="1075" y="634" width="0.0" height="7" fill="#167572"/>
+<text x="1075" y="621" font-size="25" font-weight="400" fill="#17263b">0 / 1     0.00%</text>
+<text x="70" y="729" font-size="24" font-weight="400" fill="#17263b">首列为结论条数及受检案数。误收窄只检查弱证据或遮挡子集。</text>
+<text x="70" y="784" font-size="23" font-weight="400" fill="#526378">B2 仅检查输出格式，未接入供应商。N/A 表示缺少适用分母或没有观测。</text>
+</g></svg>

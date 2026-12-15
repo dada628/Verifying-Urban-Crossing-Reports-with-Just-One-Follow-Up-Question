@@ -20,7 +20,8 @@ try {
         if ($LASTEXITCODE) { throw 'Independent check failed' }
         Write-Output "Development output $root"
     } else {
-        & $Python -m scripts.check_r27 'docs/开发记录/国一冲刺8轮/第27轮/开发验证'
+        $archive='docs/开发记录/国一冲刺8轮/第27轮/开发验证'
+        & $Python -m scripts.check_r27 $archive --source "$archive/原始开发复跑"
         if ($LASTEXITCODE) { throw 'Archive check failed' }
     }
     if ($blocked) { exit 2 }
