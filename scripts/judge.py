@@ -76,9 +76,10 @@ def dependencies(py, lock, args):
         if target.exists():
             raise RuntimeError("虚拟环境不完整，请换干净目录 " + str(target))
         run(sys.executable, "-m", "venv", target)
-        source = ["--no-index", "--find-links", args.wheels] if args.wheels else []
-        run(py, "-m", "pip", "install", "--disable-pip-version-check", "--only-binary=:all:",
-            "--timeout", "12", "--retries", "1", *source, "-r", lock)
+    # scripts/dev creates a runtime-only environment. Reconcile test pins even then.
+    source = ["--no-index", "--find-links", args.wheels] if args.wheels else []
+    run(py, "-m", "pip", "install", "--disable-pip-version-check", "--only-binary=:all:",
+        "--timeout", "12", "--retries", "1", *source, "-r", lock)
     run(py, "-m", "pip", "check", "--disable-pip-version-check")
     run(py, "-c", """from importlib.metadata import version
 from pathlib import Path
