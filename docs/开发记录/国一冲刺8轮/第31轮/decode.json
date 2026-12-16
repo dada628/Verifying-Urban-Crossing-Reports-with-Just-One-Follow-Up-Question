@@ -1,0 +1,101 @@
+{
+  "movie": {
+    "sha256": "facbe7e014fbb7a721d7258c00837b956f0ba01d84f94eeaa99fad6600d7c65b",
+    "seconds": 390.0,
+    "streams": [
+      "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt470bg/unknown/unknown, progressive), 1920x1080, 1139 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+      "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 138 kb/s (default)"
+    ]
+  },
+  "master": {
+    "sha256": "7d9f0b228d19b909258d3990863eb68af6532d6cf96def2b28ee11d68a4e494c",
+    "seconds": 390.0,
+    "streams": [
+      "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt470bg/unknown/unknown, progressive), 1920x1080, 1579 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+      "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 138 kb/s (default)"
+    ]
+  },
+  "frames": 11700,
+  "audio_blocks": 18282,
+  "vsteps": {
+    "512": 11699
+  },
+  "asteps": {
+    "1024": 18281
+  },
+  "black": [],
+  "peaks": "\n\n  Integrated loudness:\n    I:         -18.9 LUFS\n    Threshold: -29.3 LUFS\n\n  Loudness range:\n    LRA:         3.1 LU\n    Threshold: -39.6 LUFS\n    LRA low:   -21.1 LUFS\n    LRA high:  -18.0 LUFS\n\n  True peak:\n    Peak:       -1.8 dBFS\n[out#0/null @ 0000023ab75cdb80] video:15KiB audio:36562KiB subtitle:0KiB other streams:0KiB global hea",
+  "scene_times": [
+    "28",
+    "35.666667",
+    "37",
+    "46",
+    "55",
+    "57.066667",
+    "60.8",
+    "63.133333",
+    "64.533333",
+    "68.2",
+    "71",
+    "98.233333",
+    "106",
+    "106.133333",
+    "117.866667",
+    "122",
+    "128.766667",
+    "132.233333",
+    "137.966667",
+    "144",
+    "145.066667",
+    "157.033333",
+    "161.5",
+    "166",
+    "175",
+    "177.7",
+    "183.866667",
+    "191.066667",
+    "195",
+    "201",
+    "245",
+    "250",
+    "272",
+    "368",
+    "368.233333",
+    "376",
+    "384"
+  ],
+  "still": [
+    "freeze_start: 10.466667",
+    "freeze_duration: 3.6",
+    "freeze_end: 14.066667",
+    "freeze_start: 37",
+    "freeze_duration: 9",
+    "freeze_end: 46",
+    "freeze_start: 46",
+    "freeze_duration: 9",
+    "freeze_end: 55",
+    "freeze_start: 167.8",
+    "freeze_duration: 3.466667",
+    "freeze_end: 171.266667",
+    "freeze_start: 340",
+    "freeze_duration: 9",
+    "freeze_end: 349",
+    "freeze_start: 349",
+    "freeze_duration: 8",
+    "freeze_end: 357",
+    "freeze_start: 357",
+    "freeze_duration: 11",
+    "freeze_end: 368",
+    "freeze_start: 376",
+    "freeze_duration: 8",
+    "freeze_end: 384"
+  ],
+  "silences": [
+    "silence_duration: 1.576521",
+    "silence_duration: 1.997854",
+    "silence_duration: 1.712604",
+    "silence_duration: 2.087604",
+    "silence_duration: 1.185854",
+    "silence_duration: 1.471708"
+  ]
+}
