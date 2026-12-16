@@ -1,0 +1,152 @@
+# 只补问一句 · 城市过街设施报错高可信核验工作台
+
+## 当前版本 · 第 15 轮
+
+实现 7229172，证据归档 c4a0cdd。[下一轮开发提示词](开发记录/24轮/第15轮/第16轮提示词.md)
+
+[工作台](../frontend/app/disclosure.tsx)按需提交首判、锁判及揭晓请求。[服务端事务](../backend/app/disclosure/__init__.py)以浏览器会话凭据的散列与案例划分版本，锁判前核验输入、程序交接、备注与首份审计，先验证当前回执再进入[历史投影与差异计算](../backend/app/disclosure/history.py)。两次读取均经 SnapshotBuilder 和既有离线校验链。只在附录 A 具备冻结后续的案例开放工作台对照。
+
+[迁移 010](../backend/migrations/disclosure/010_assessment.sql)单独放在 disclosure 子目录，由服务端在第 009 版后显式执行。第 14 轮历史验证器仍按当时的 001 至 009 迁移独立创建十五表临时库。升级库另有四张表，原锁判夹具、回复演练锁与连续演练全部保留。
+
+[本轮开发与验收](开发记录/24轮/第15轮/验收与开发记录.md)
+
+## 第 14 轮
+
+实现 c242d3e，实测与归档 f886623。[原始命令与输出](开发记录/24轮/第14轮/运行证据.json) · [截图与工作流指纹核对](开发记录/24轮/第14轮/归档检查.txt)
+
+[连续演练](../frontend/app/workflow.tsx)复用未发送的问句锁。POST /api/cases/{case_id}/workflow 只接收事件命令，GET /api/cases/{case_id}/workflow/{workflow_id} 只读重建。前端只在 sessionStorage 保留当前输入指纹对应的流程 ID，读回应答时校验请求、预算、证据链、版本、摘要与动作成本。
+
+[事务适配器](../backend/app/workflow/__init__.py)连接第 13 轮十表与[新增三表](../backend/migrations/009_workflow.sql)。先检查作用域和事件幂等，再校验父记录、版本与时序。只对合法新答复执行 T03 离线解析。[纯状态转移](../backend/app/workflow/machine.py)依据冻结成本、分支矩阵与原文返回状态、撤回记录和交接条目。读回从 M3 审计重新生成初始状态并重放每个事件，逐条比对草稿、差异和摘要。[复跑与范围](开发记录/24轮/第14轮/验收与开发记录.md)
+
+## 第 13 轮
+
+工作台通过 POST /api/cases/{case_id}/reply-lock 显式申请演练凭据，通过 POST /api/cases/{case_id}/reply 提交独立试算。[来源与绑定](../backend/app/t03/binding.py)复核已审计 M3 快照与胜者，[T03](../backend/app/t03/__init__.py) 只读取锁定问句、已验证前序观察和本轮片段。[规则层](../backend/app/t03/guard.py)独立确认时间、对象、范围及引文，返回证据分级和正式分母排除原因。[数据库迁移](../backend/migrations/008_t03.sql)新增三张表，保留原七表。[工作台](../frontend/app/reply-panel.tsx)只展示假设影响。详见[本轮开发记录](开发记录/24轮/第13轮/验收与开发记录.md)。
+
+## 第 12 轮
+
+[MatrixRow](../backend/app/schemas/decision.py) 由服务端按[冻结条件](../rules/branch_matrix.json)生成。Ranking.scores 保存全部生产矩阵，diagnostic 独立保存日期对照，Decision.branch_matrix 和排名第一的矩阵逐字段一致。旧版紧凑结构仅用于历史兼容，当前写入必须通过 [check_plan](../backend/app/routing.py) 重算。Handoff 只接收唯一胜者。SQLite 沿用七表同事务 JSON，无需改写旧记录。
+
+[前端](../frontend/app/ranking.ts) 核对版本、条件、策略、证据和成本，再[渲染服务端行](../frontend/app/rank-panel.tsx)。[独立复算](../scripts/check_m3.py) 使用标准库与附录手算表。详见 [M3](里程碑/M3.md)。
+
+## 第 11 轮
+
+[SingleQuestionRanker](../backend/app/ranker.py) 复核前置分流和 T02，依据[版本化排序规则](../rules/ranking.json)核对成本与目录指纹、双集分支、可解最小收益和全量回退。按收益、难度、编号选择唯一胜者。结果位于 ActionPlan.ranking，Decision.branch_matrix 仅投影胜者的假设分支，当前动作保持不变。独立日期诊断只出现在合成资格演练。
+
+[ranking_runs](../backend/migrations/007_ranking.sql) 随其余六表提交。工作台[核对矩阵](../frontend/app/ranking.ts)后按服务端结果展示。[断网验收](../scripts/verify_r11.py)交叉检查[标准库独立复算](../scripts/reprice_r11.py)。详见[本轮记录](开发记录/24轮/第11轮/验收与开发记录.md)。
+
+## 第 10 轮
+
+[AnswerabilityGate](../backend/app/t02/gate.py) 接在前置分流之后。只有 CONTINUE 才能核对独立的观察凭据与累计预算。凭据按首报指纹寻址，保留原声明；两个凭据均是演练设定。原案和合成演练分开加载。服务端对可生成输入再次检查 T01 字段、摘要与引文。
+
+[T02](../backend/app/t02/__init__.py) 复用本次运行的剩余时限。资格通过后才生成一次，用[句对与目录校验器](../backend/app/t02/validation.py)复核。路由、交接校验、写库重验都复用同一份回执。仅单候选沿用第 2 轮 ASK 草稿契约，不发送、扣次或销减动作。受控句对与[双集目录](../rules/branch_catalogs.json)同步到 TypeScript。
+
+[t02_runs](../backend/migrations/006_t02.sql) 与其余五张运行表同事务，保存带运行 ID 的完整回执。浏览器只接收稳定字段。详见[适用范围与故障记录](开发记录/24轮/第10轮/验收与开发记录.md)。
+
+## 第 09 轮
+
+[动作配置](../rules/action_costs.json) 采用 crossing-rule-1.1。[成本模块](../backend/app/action_costs.py) 在载入和写入前按审核过的 SHA-256 校验文件。半径、单价及版本由同一配置生成前端常量。上轮锁判夹具继续按历史版本验证。
+
+[前置分流](../backend/app/routing.py) 从当前截点已通过 T01、T05 校验的观察、引文上下文及候选中推导风险和动作。证据冲突或失效优先，其次是文本明确的 DIRECT，再由高遮挡风险拦截补问，剩余输入沿用既有资格与 Q1 逻辑。CONTINUE 是内部步骤，最终状态仍只有 DIRECT、ASK、WAIT。案号用于选择快照和已有页面、交接文案，决策函数不查案号表。
+
+服务端重算动作计划，约束其与 Decision、Proof、Handoff 一致。[action_runs](../backend/migrations/005_actions.sql) 与原有四表在同一事务落库。前端按配置和证据回执再次核对编号、费用、风险引用、状态与截点。详见[成本复算](开发记录/24轮/第09轮/成本复算表.md)。
+
+## 第 08 轮
+
+[Validator](../backend/app/validator.py) 将模型输出限制为当前截点的观察。输入绑定至可信快照，对已有 OSM 节点额外复核冻结坐标与 30 米邻域。T01 原始输出保存在 wire_output 与 wire_locations，附录 G 投影保存在 output 与 locations，历史事件不进入现场主证据。T05 只产生分栏候选。图文冲突转 WAIT。
+
+[离线编排](../backend/app/offline.py) 对文本格式最多修复一次，文本与视觉共用 8 秒，视觉上限 3 秒。不可用的文本仅允许从可信快照重建人工草稿。交付前依据[服务端策略](../backend/app/policy.py)校验状态、动作、风险、问句、交接字段和有序证据链。写入前比对 run_id、note_id、cutoff_utc、input_fingerprint 与来源。新增 [evidence_runs](../backend/migrations/004_evidence.sql) 与文本、视觉及运行记录同事务提交，附带决策和草稿。
+
+前端读取时按独立获取的快照复核每个引用的逐字内容、可见时间与投影顺序。细节见 [M2](里程碑/M2.md)。
+
+## 第 07 轮
+
+文本抽取先完成并独立校验。[T05 适配器](../backend/app/t05/__init__.py) 只接收同一 ReviewInput 和 T01 类型摘要。每份当前冻结输入至多一个附件。[附件绑定](../backend/app/t05/assets.py) 复查来源、截点、父片段和本地图像字节。B 沿用 A 的链接只在冻结指纹和共享前缀相符时成立。T05 不解锁历史。原始快照状态由第 03 轮维护，运行时不可用状态保存在 vision.status，原始输入和指纹不被改写。显式在线公开图片成功时仅在本次合并副本上标记图片字节已核并重算指纹，保留最初输入指纹供对照。
+
+1. #CN-02 为 DOMAIN_EXTENSION_DEMO，使用已核 SVG 的离线 PNG。#5587611 原案无本地照片，独立只读入口 5587611-drill 以 SYNTHETIC_DRILL、不同输入指纹和原创演练图重跑，不增加国际案例数。演练时间取首报时刻作为模拟值。两张图片和对应固定输出位于 [fixtures/t05](../fixtures/t05/)。预览按案例和摘要核对，不能跨案引用。
+2. [视觉校验器](../backend/app/t05/validation.py) 执行强类型、来源、图像绑定、盲区、枚举与受控摘要检查。合并后遮挡信号为文本提示与视觉信号的逻辑或。视觉仅能补充风险及现场注意事项，不生成直接动作。判定仍遵循冲突、直接交接、高风险、单句选问的既有顺序。历史文本与视觉候选分开投影。
+3. 视觉预算覆盖图像准备和模型请求，最多等候 3 秒，零重试。迟到结果不可写回。底层工作线程可能稍后才退出。模型接口仅供显式命令行验证，浏览器无凭据也无外部图像加载。公开照片读取限冻结 StreetComplete JPG，禁止重定向且限制体积。本轮未发出外部请求。
+4. [SQLite 迁移](../backend/migrations/003_t05.sql) 通过运行编号关联 t05_runs、t01_runs 与 review_runs。视觉审计记录图片散列、提示词散列、原因码和候选，省略图片字节与密钥。命令行验证和工作台审计分别持久化到 JSON 和 SQLite。
+
+## 第 06 轮
+
+[T01 服务](../backend/app/t01/__init__.py) 从 SnapshotBuilder 的同一份 ReviewInput 序列化 note_id、cutoff_utc、coordinates、object_refs、allowed_segments 与仅含 status 的 attachment_refs。完整快照指纹仍绑定决策、首判回执和缓存，模型输入单独留散列。无 responder_context、asked_count、来源标签、完整链接、历史档案或提示样例注入用户消息。
+
+- [八份开发夹具](../fixtures/t01/) 绑定编号、截点及有序片段指纹。附件降级不改写正文。显式在线单案走 HTTPS 兼容接口，一次请求，连接和读取超时参数为 8 秒，格式不符直接拒收。后续统一适配层另行实现全程熔断。浏览器入口始终离线。
+- [校验器](../backend/app/t01/validation.py) 拒绝额外字段、重复键、越时和非逐字引用，并检查来源、摘要、问句和指令边界、遮挡信号与未知项。受控词表按当前中英文开发样本编制。仅空正文 closed/reopened 可引用空串。缺少独立文本认证时，VERIFIED_MATERIAL 不可用。历史事件与地图操作可回看，均不支持决策。T05 尚未接入。
+- [工作台](../frontend/app/workbench.tsx) 从现有 handoff 接口读取 TextExtraction 并按片段回跳。首判沿用人工编排的动作、接手人和中文未知项，抽取面板展示 T01 字段级未知项。审计表 t01_runs 保存抽取结果、定位和散列，通过 run_id 联接 review_runs。拒收时留错误码，不生成草稿。命令行复核单独以 JSON 留存。
+
+## 第 05 轮
+
+首判仍走 M1 的三个只读接口。[SnapshotBuilder](../backend/app/snapshot_builder.py) 把来源历史投影为第 02 轮 ReviewInput。事件发生时间、公开可见时间和采集时间分开。没有更早观测时刻的 OSM 记录按发布事件处理，附件沿用其所属评论的链接公开时刻。模型预备输入只序列化白名单，私有历史、最后状态、编辑版本、抓取时间及待核原因不进入公开 JSON。
+
+- [适配器](../backend/app/archives.py) 分为首判切片和完整档案两条输入路径。首判仅使用受清单保护的初始字段与已复核节点版本，不读取后续正文。离线复验从原评论按字符位置投影片段，独立对照五个国际首判。两份中文演示以首轮快照为源。A/B 同案不跨组。
+- [读取器](../backend/app/snapshots.py) 固定 r03.1 清单的字节摘要。更换数据版本时须核对清单、原文位置、节点有效版本与复验指纹。新基准与对照审核通过后再更新信任摘要。当前本地回执比对会先重算 A 草稿与版本，服务端会话授权仍在后续轮次。
+- 缓存键由 Note 编号、截点、模型模式、输入指纹的有序数组算出 SHA-256。快照和交接接口返回同一键。前端切案时核对该键，沿用 no-store，未启用结果持久缓存。第 06 轮模型输入从同一快照再投影为六字段。
+
+## M1 基线
+
+第 04 轮已经替换第 01 轮前端静态导入。下方各轮记录保留当时的实现背景。入口为 [scripts/dev](../scripts/dev)，Windows 可双击 [dev.cmd](../dev.cmd)。
+
+- [FastAPI](../backend/main.py) 的 GET /api/cases 只返回目录信息，GET /api/cases/{case_id}/snapshot 和 GET /api/cases/{case_id}/handoff 只接受首轮白名单。目录每项和两类内容响应都标记 mode 和 source_tag。
+- [离线示例](../backend/app/offline.py) 将人工编排的案例目标、动作和规则信号交给第 02 轮决策及 ReviewPacket 校验，草稿只投影当时可见的证据。本轮不生成新回复或锁判。
+- [启动迁移](../backend/migrations/001_workbench.sql) 保留 audit_events，创建 review_runs 与 lock_receipts。每次读取草稿记录独立运行编号和版本指纹，不把运行时间与随机标识混入响应。锁判表留待服务端锁判功能使用。
+- [动态首页](../frontend/app/page.tsx) 从本地 API 请求目录和默认 A。浏览器切案走同源代理，取消前案请求并清空旧草稿。[读取层](../frontend/app/read.ts) 在展示前核对编号、时间、来源、模式、输入指纹和证据编号。失败时仍可选案或重试。
+
+首版只处理人行过街设施的位置、存在性、影响判断的施工及遮挡。过街岛在影响核验范围时纳入。道路限行、通行方向、无障碍属性和标签争议属于范围外任务。核验交接由人工确认。
+
+## 目录职责
+
+| 路径 | 责任 | 第 01 轮已接入 |
+| --- | --- | --- |
+| `frontend/` | Next.js App Router、React、TypeScript、Tailwind CSS、Leaflet | 三栏工作台，五案切换，坐标环带与逐字证据 |
+| `backend/` | Python 3.11+、FastAPI、Pydantic v2、SQLite | 单文件审计库、启动事件、只读健康探针 |
+| `fixtures/replay/` | 离线核验输入 | 五条 OSM 开发案例，每案一份首轮输入 |
+| `scripts/` | 启动、复跑、评测的脚本入口 | `verify_r01.py` 实测两个独立服务 |
+| `archive/road-notes/` | 早期道路任务页面、脚本、数据及独立测试 | 保留可回放版本及工作区已有的规则修订 |
+| `docs/必读/`、`docs/开发记录/24轮/` | 最终版手册、逐轮 Prompt 与实测证据 | 按版本和轮次归档 |
+
+## 数据与运行边界
+
+本轮前端直接导入允许展示的五份 JSON，默认 #4927158 A，坐标图使用离线示意网格。只有冻结输入和当前可见时间进入浏览区。附件链接未查验，页面不请求现场照片。后端独立运行，启动时写入 `backend/audit.sqlite3`，健康检查读取审计表，读取失败返回 503。首次安装需要软件源或本机缓存。运行本地服务无需密钥、外部数据库或地图瓦片。
+
+旧版来源为 `data/crossing/round-03/review/`，五份输入按原始字节复制到新目录。#4927158 只复制 A，四个对照为 #5598799、#5522687、#5587611、#5625401。快照数据 © OpenStreetMap contributors，按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 署名。[数据来源与署名](https://www.openstreetmap.org/copyright)
+
+中文迁移演练 #CN-01、#CN-02 预留独立入口，第 03 轮再冻结案例，来源标签为 `DOMAIN_EXTENSION_DEMO`，独立于国际公开评测。第 02 轮按手册补强图文契约和三层决策。服务端快照、锁判授权、SSE、模型与交接生成按后续轮次接入。当前前端仅用于浏览。
+
+归档原型涉及道路入口和通行判断，旧策略只作演进对照。已有 `tools/freeze_notes.py` 保留在原位供历史过街点采集工具复用脱敏方法。原 20 轮的本地记录、契约和评测结果按各自版本保留。
+
+## 版本与交接
+
+前端用 `npm ci` 读取 `frontend/package-lock.json`。后端直接依赖列于 `backend/requirements.in`，安装时以 `backend/requirements.lock` 的全量精确版本为准。变更依赖须复验锁文件、构建和服务启动。运行命令见 [项目入口](../README.md)。提交格式、轮次记录与里程碑遵循 [项目协作说明](../AGENTS.md)。
+
+## 第 02 轮契约
+
+- [后端契约](../backend/app/schemas/__init__.py) 使用严格类型并拒绝额外字段。时间统一为 UTC 整秒加 Z。引用、观察、决策和交接草稿通过同一 `ReviewPacket` 交叉校验。T01 使用 `obstruction_hint`，合并后的 Extraction 使用 `obstruction_signal`。T05 只能提交候选线索，使用前须匹配当前快照已核验的附件。
+- [同步脚本](../scripts/sync_contracts.py) 根据 Pydantic JSON Schema 生成 [前端类型](../frontend/src/types/contracts.ts)。范围、逐字引用、时序和分支一致性由后端运行时验证。测试依赖单独锁在 `backend/requirements-test.lock`。
+- 输入指纹按附录 A2 递归排序对象键、保留数组顺序、紧凑 UTF-8 编码。公开基准的默认来源沿用附录 A 隐式编码。其他来源把标签计入指纹。新输入必填来源，只有本地旧基准读取器补标签。草稿指纹覆盖整份 Handoff，包括视觉投影与问句。
+- 第 02 轮验证手册样例下的门控、分支收益与回退契约。每次验证使用程序提供的规则信号。分支目录的生产配置、模型接入、真实回复解析及锁判授权各在对应轮次接入。
+
+## 第 03 轮快照与数据分区
+
+1. [Snapshots.initial](../backend/app/snapshots.py) 仅按七案白名单读取首轮输入。五案沿用 fixtures/replay 原文件，中文两案来自 [domain_extensions](../fixtures/cases/domain_extensions/)。每份输入单独校验文件字节与第 02 轮契约指纹。图片不可用会生成带新指纹的派生输入，禁止写回冻结件。
+2. [dev_benchmarks](../fixtures/cases/dev_benchmarks/) 存放公开原文时间线、两个节点的历史投影和单独的 B。历史关闭、后续地图操作与图片链接均不能替代现场核验。after_lock 在读 B 前核对本地回执与草稿，仅用于离线夹具。服务端会话授权另行实现。第 01 轮页面仍只导入五案首轮输入。
+3. [holdout_pool](../fixtures/cases/holdout_pool/) 只存筛选索引和排除记录。索引采用脱敏特征，排除作者、正文和答案。图中以 Note、50 米内、显式 OSM 对象、互链线程或相同变更集连边，含既有道路原型开发事件。连通分量整体隔离，近邻仅表示重叠风险。正式留出集需另行独立取样封存。
+4. [采集包投影](../scripts/import_osm.py) 需要仓库外的原响应和原 20 轮本地资料。供维护者核验已有采集包使用。[离线验收](../scripts/verify_r03.py) 直接使用 Git 内数据。清单固定 UTF-8、LF 下的字节 SHA-256，输入使用第 02 轮 canonical JSON，原始响应另存来源散列。三种指纹分别核对。
+
+## 第 16 轮 · 本地交接
+
+[交接模块](../backend/app/t04/)读取已校验决策，按首判锁、已揭晓扩展稿或演练当前状态重建来源。独立索引保留同片段的所有观察，视觉候选与回复演练均独立呈现。T04 的 13 个输出字段逐个比对，受控双语展示共用动作、问题与证据。数据库以来源与版本区分未确认、已确认和可导出记录。正式业务改稿仍由第 15 轮处理。
+
+[界面](../frontend/app/transfer.tsx)只传作用域、已知版本和受控措辞选择。确认后按当前语言复制或下载，任何来源失效都要求重新读取。[M4 验收](里程碑/M4.md)
+
+## 第 17 轮 · 地图联动
+
+[范围计算](../frontend/app/geography.ts)只读取批准坐标和冻结动作半径。[地图组件](../frontend/app/coordinate-map.tsx)共用同一几何绘制 Leaflet 与本地 SVG。默认坐标网格，双截点案例只在授权揭晓后提供可选在线底图。街道瓦片不进入快照或模型输入。
+
+[工作台联动](../frontend/app/evidence-desk.tsx)消费已验证的当前演练、首判和揭晓状态。点击引文切换当前来源、标签及焦点，回看 A 不覆盖 B 原件，演练撤回时移除地图优先点。[验收脚本](../scripts/verify_r17.py)
+
+## 第 18 轮 · 运行事件与审计
+
+[逐步计算](../backend/app/offline.py)同时供离线重放与 [SSE](../backend/app/streaming.py) 消费。GET /api/cases/{id}/stream-assess 固定初始业务截点，每个阶段一条开始和一条结果。T04 投影、七表和 assessment_streams 成功提交后才发送完成帧。GET handoff 携带 X-Review-Run 时复用对应运行，另有逐帧摘要用于和浏览器收到的原始数据行交叉核对。
+
+[客户端](../frontend/app/stage-stream.ts)按 UTF-8 分块读取，验证作用域、顺序和终态。[看板](../frontend/app/pipeline.tsx)只在对齐草稿后启用证据链接。[回复沙箱](../frontend/app/workflow.tsx)从已模拟发送的流程按范围加载[样例](../backend/app/workflow/examples.py)，通过原有 Command 走 T03 和状态机。详见[验收记录](开发记录/24轮/第18轮/验收与开发记录.md)。
