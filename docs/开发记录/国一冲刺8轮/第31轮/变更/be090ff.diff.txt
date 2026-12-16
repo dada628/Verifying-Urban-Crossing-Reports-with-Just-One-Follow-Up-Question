@@ -1,0 +1,30 @@
+diff --git a/frontend/app/coordinate-map.tsx b/frontend/app/coordinate-map.tsx
+index 0649a7a..2597f24 100644
+--- a/frontend/app/coordinate-map.tsx
++++ b/frontend/app/coordinate-map.tsx
+@@ -71,5 +71,6 @@ export default function CoordinateMap(p:Props){
+     if(camera.current?.key!==key)camera.current=null;
++    let unsubscribe: (()=>void)|undefined;
+     const close=()=>{
+       dead=true;clearTimeout(timer);observer?.disconnect();
+-      map?.remove();reset.current=()=>{};
++      unsubscribe?.();map?.remove();reset.current=()=>{};
+     };
+@@ -85,3 +86,3 @@ export default function CoordinateMap(p:Props){
+     const timeout=()=>failed("加载超时");
+-    let timer=setTimeout(timeout,1550);
++    let timer=setTimeout(timeout,1450);
+     const disconnect=()=>{if(street)failed("网络断开");};
+@@ -104,2 +105,3 @@ export default function CoordinateMap(p:Props){
+       const remember=()=>{
++        if(dead)return;
+         const pos=m.getCenter();
+@@ -109,2 +111,3 @@ export default function CoordinateMap(p:Props){
+       m.on("moveend zoomend",remember);
++      unsubscribe=()=>{m.off("moveend zoomend",remember);};
+       m.on("click",e=>picker.current?.({lat:+e.latlng.lat.toFixed(7),lon:+e.latlng.wrap().lng.toFixed(7)}));
+@@ -119,3 +122,3 @@ export default function CoordinateMap(p:Props){
+       let initial=true;
+-      tile.on("loading",()=>{if(!initial&&!dead){clearTimeout(timer);timer=setTimeout(timeout,1550);}});
++      tile.on("loading",()=>{if(!initial&&!dead){clearTimeout(timer);timer=setTimeout(timeout,1450);}});
+       tile.on("load",()=>{if(!dead){initial=false;clearTimeout(timer);setStatus("ready");}});

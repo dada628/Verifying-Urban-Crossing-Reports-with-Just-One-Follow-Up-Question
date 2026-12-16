@@ -1,0 +1,291 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "id": "proof-0",
+      "metadata": {},
+      "source": [
+        "## 只补问一句　／　独立逐行复核　·　Codex 自动操作 JupyterLab"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 1,
+      "id": "proof-1",
+      "metadata": {},
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "候选指纹 6812f294911d7adeb5dbdb0ba927\n"
+          ]
+        }
+      ],
+      "source": [
+        "from pathlib import Path\n",
+        "import json\n",
+        "from collections import Counter\n",
+        "read = lambda file: json.loads(Path(file + '.json').read_bytes())\n",
+        "before, after = map(read, ['ide-before', 'ide-after'])\n",
+        "print('候选指纹', before['candidate_sha256'][:28])"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 2,
+      "id": "proof-2",
+      "metadata": {},
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "同一输入、同一候选，逐行配对 528\n"
+          ]
+        }
+      ],
+      "source": [
+        "for key in ['input_fingerprint', 'candidate_sha256']:\n",
+        "    assert before[key] == after[key]\n",
+        "old, new = before['rows'], after['rows']\n",
+        "assert [r[:2] for r in old] == [r[:2] for r in new]\n",
+        "print('同一输入、同一候选，逐行配对', len(old))"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 3,
+      "id": "proof-3",
+      "metadata": {},
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "四项各一次 Counter({'MatrixRow': 46, 'valid': 2})\n",
+            "多一次重复 Counter({'MatrixRow': 460, 'valid': 20})\n",
+            "修复前 Counter({'MatrixRow': 506, 'valid': 22})\n"
+          ]
+        }
+      ],
+      "source": [
+        "count = lambda rows: Counter(row[2] for row in rows)\n",
+        "print('四项各一次', count([r for r in old if len(r[0]) == 4]))\n",
+        "print('多一次重复', count([r for r in old if len(r[0]) == 5]))\n",
+        "print('修复前', count(old))"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 4,
+      "id": "proof-4",
+      "metadata": {},
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "原始 ['R', 'T', 'LN', 'L0', 'T']\n",
+            "去重 ['R', 'T', 'LN', 'L0']\n",
+            "旧矩阵 ['MatrixRow', 'MatrixRow']\n"
+          ]
+        }
+      ],
+      "source": [
+        "sample = 'R T LN L0 T'.split()\n",
+        "first = list(dict.fromkeys(sample))\n",
+        "print('原始', sample)\n",
+        "print('去重', first)\n",
+        "print('旧矩阵', [out for seq, q, out in old if seq == sample])"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 5,
+      "id": "proof-5",
+      "metadata": {},
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "计费表顺序 ['L0', 'LN', 'T', 'R']\n",
+            "首次出现 ['R', 'T', 'LN', 'L0']\n",
+            "首次出现与规则相同吗？ False\n"
+          ]
+        }
+      ],
+      "source": [
+        "order = [a['id'] for a in read('costs')['actions']]\n",
+        "print('计费表顺序', order)\n",
+        "print('首次出现', first)\n",
+        "print('首次出现与规则相同吗？', first == order)"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 6,
+      "id": "proof-6",
+      "metadata": {},
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "输入仍在 ['R', 'T', 'LN', 'L0', 'T']\n",
+            "规范结果 ['L0', 'LN', 'T', 'R']\n"
+          ]
+        }
+      ],
+      "source": [
+        "normalize = lambda seq: [a for a in order if a in seq]\n",
+        "assert all(set(seq) == set(order) for seq, q, result in old)\n",
+        "print('输入仍在', sample)\n",
+        "print('规范结果', normalize(sample))"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 7,
+      "id": "proof-7",
+      "metadata": {},
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "逐行解释拒收 506\n"
+          ]
+        }
+      ],
+      "source": [
+        "mismatch = [r for r in old if list(dict.fromkeys(r[0])) != order]\n",
+        "assert all(r[2] == 'MatrixRow' for r in mismatch)\n",
+        "assert len(mismatch) == count(old)['MatrixRow']\n",
+        "print('逐行解释拒收', len(mismatch))"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 8,
+      "id": "proof-8",
+      "metadata": {},
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "缺少 LN 拒收\n",
+            "完整 ['L0', 'LN', 'T', 'R']\n"
+          ]
+        }
+      ],
+      "source": [
+        "def checked(seq):\n",
+        "    if set(seq) != set(order):\n",
+        "        return '拒收'\n",
+        "    return normalize(seq)\n",
+        "print('缺少 LN', checked(['L0','T','R']))\n",
+        "print('完整', checked(sample))"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 9,
+      "id": "proof-9",
+      "metadata": {},
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "修复后 Counter({'valid': 528})\n",
+            "该反例 ['valid', 'valid']\n"
+          ]
+        }
+      ],
+      "source": [
+        "assert all(checked(seq) == order for seq, q, out in new)\n",
+        "print('修复后', count(new))\n",
+        "print('该反例', [out for seq, q, out in new if seq == sample])\n",
+        "assert count(new) == {'valid': len(old)}"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 10,
+      "id": "proof-10",
+      "metadata": {},
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "每一族的缺项组合\n",
+            "('q_works_scope', 127) / ('q_crossing_coverage', 127) / ('q_location', 127)\n"
+          ]
+        }
+      ],
+      "source": [
+        "bad = read('rejections')\n",
+        "pairs = {(r['id'], r['mask']) for r in bad}\n",
+        "assert len(pairs) == len(bad)\n",
+        "print('每一族的缺项组合')\n",
+        "print(*Counter(q for q, mask in pairs).items(), sep=' / ')"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 11,
+      "id": "proof-11",
+      "metadata": {},
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "生成与排序均拒收 381\n"
+          ]
+        }
+      ],
+      "source": [
+        "missing = 'MISSING_REQUIRED_BRANCH'\n",
+        "assert all(r['t02'] == missing for r in bad)\n",
+        "assert all(r['ranking'].startswith(missing) for r in bad)\n",
+        "print('生成与排序均拒收', len(pairs))"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 12,
+      "id": "proof-12",
+      "metadata": {},
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "胜者频次 Counter({'q_crossing_coverage': 6})\n"
+          ]
+        }
+      ],
+      "source": [
+        "from itertools import permutations\n",
+        "runs = read('orders')\n",
+        "actual = {tuple(r['input']) for r in runs}\n",
+        "assert actual == set(permutations(runs[0]['input']))\n",
+        "print('胜者频次', Counter(r['winner'] for r in runs))"
+      ]
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3",
+      "language": "python"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}

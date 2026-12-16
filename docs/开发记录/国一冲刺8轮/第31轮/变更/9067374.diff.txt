@@ -1,0 +1,43 @@
+diff --git a/frontend/app/custom-desk.tsx b/frontend/app/custom-desk.tsx
+index b07d308..ec7bc84 100644
+--- a/frontend/app/custom-desk.tsx
++++ b/frontend/app/custom-desk.tsx
+@@ -107,3 +107,3 @@ export function CustomDesk({form,edit,clear}:{form:Intake;edit:()=>void;clear:()
+   const [retry,again]=useState(0),[jump,focus]=useState("");
+-  const active=useRef<AbortController|null>(null);
++  const active=useRef<(()=>void)|null>(null);
+   const started=useRef("");
+@@ -111,7 +111,8 @@ export function CustomDesk({form,edit,clear}:{form:Intake;edit:()=>void;clear:()
+     const control=new AbortController(),run=crypto.randomUUID().replaceAll("-","");
+-    active.current=control;started.current=run;
++    started.current=run;
+     set(null);progress([]);keep(null);fail("");select("");focus("");
+     const purge=()=>{control.abort();void fetch("/api/custom/"+run,{method:"DELETE",keepalive:true}).catch(()=>{});};
++    active.current=purge;
+     addEventListener("pagehide",purge);
+-    const timeout=setTimeout(()=>{control.abort();fail("响应超时，保留可见首报供人工核验。");},12000);
++    const timeout=setTimeout(()=>{purge();fail("响应超时，保留可见首报供人工核验。");},12000);
+     void review(run,form,control.signal,(row,s)=>{
+@@ -166,3 +167,3 @@ export function CustomDesk({form,edit,clear}:{form:Intake;edit:()=>void;clear:()
+         <button onClick={()=>again(retry+1)}>重试核验</button></div>:
+-      !result?<div className="edit-live"><button onClick={()=>{active.current?.abort();fail("已取消本轮核验。");}}>取消核验</button></div>:
++      !result?<div className="edit-live"><button onClick={()=>{active.current?.();fail("已取消本轮核验。");}}>取消核验</button></div>:
+       <section className="live-draft">
+diff --git a/frontend/app/workbench.tsx b/frontend/app/workbench.tsx
+index 79f8bd9..417b9bf 100644
+--- a/frontend/app/workbench.tsx
++++ b/frontend/app/workbench.tsx
+@@ -298,2 +298,3 @@ export default function Workbench({entries,initial,issue}:{entries:Entry[];initi
+   const [drawer,open]=useState(false);
++  const [submission,advance]=useState(0);
+   const [custom,loadCustom]=useState<Intake|null>(null);
+@@ -323,3 +324,3 @@ export default function Workbench({entries,initial,issue}:{entries:Entry[];initi
+       request.current?.abort();progress([]);preserve(null);setView(null);setError("");setEntry(undefined);
+-      loadCustom(data);open(false);window.scrollTo(0,0);
++      advance(n=>n+1);loadCustom(data);open(false);window.scrollTo(0,0);
+     }}/>}
+@@ -349,3 +350,3 @@ export default function Workbench({entries,initial,issue}:{entries:Entry[];initi
+       </nav>
+-      {custom?<CustomDesk form={custom} edit={()=>open(true)} clear={()=>{if(entries.length)void select(entries[0]);else location.reload();}}/>:entry && view ? <Detail key={routeId(entry)} entry={entry} view={view} toggle={()=>{
++      {custom?<CustomDesk key={submission} form={custom} edit={()=>open(true)} clear={()=>{if(entries.length)void select(entries[0]);else location.reload();}}/>:entry && view ? <Detail key={routeId(entry)} entry={entry} view={view} toggle={()=>{
+         const original=entries.find(x=>x.case_id===entry.case_id)!;

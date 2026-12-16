@@ -1,0 +1,29 @@
+diff --git a/backend/app/archives.py b/backend/app/archives.py
+index 2eb3939..8092269 100644
+--- a/backend/app/archives.py
++++ b/backend/app/archives.py
+@@ -21,3 +21,3 @@ def stamp(review, when, captured):
+     # Public event timestamps are publication times. No earlier field observation time is inferred.
+-    return dict(note_id=review.note_id, source_tag=review.source_tag,
++    return dict(note_id=review.note_id, source_tag=review.source_tag, publication_floor_utc=when,
+                 occurred_at_utc=when, visible_at_utc=when, captured_at_utc=captured)
+diff --git a/backend/app/snapshot_builder.py b/backend/app/snapshot_builder.py
+index ada1e57..3fc2306 100644
+--- a/backend/app/snapshot_builder.py
++++ b/backend/app/snapshot_builder.py
+@@ -17,3 +17,5 @@ class Stamp(Contract):
+     visible_at_utc: Utc | None
+-    captured_at_utc: Utc
++    captured_at_utc: Utc | None
++    # Lower bound copied from the digest-checked publication, before any time normalization.
++    publication_floor_utc: Utc | None = None
+
+@@ -82,5 +84,7 @@ class SnapshotBuilder:
+             return False
+-        if row.visible_at_utc is None or row.occurred_at_utc is None:
++        if row.visible_at_utc is None or row.occurred_at_utc is None or row.captured_at_utc is None:
+             self.pending[key] = "TIME_UNKNOWN"
+             return False
++        if row.publication_floor_utc is not None and row.visible_at_utc < row.publication_floor_utc:
++            raise ValueError("SOURCE_TIME_MISMATCH")
+         if not row.occurred_at_utc <= row.visible_at_utc <= row.captured_at_utc:

@@ -1,0 +1,53 @@
+diff --git a/backend/app/disclosure/__init__.py b/backend/app/disclosure/__init__.py
+index 2549fdb..a3e2956 100644
+--- a/backend/app/disclosure/__init__.py
++++ b/backend/app/disclosure/__init__.py
+@@ -3,3 +3,2 @@ from contextlib import closing
+ from datetime import datetime,timezone
+-import json
+ import sqlite3
+@@ -65,2 +64,5 @@ def current(db,scope,review):
+     validate(a,review)
++    registered=db.execute("""SELECT operation,result_hash FROM disclosure_audit
++        WHERE session_id=? AND note=? AND revision=? AND outcome='OK' ORDER BY id""",(*scope,rev)).fetchall()
++    check(registered and registered[0]==("assess",digest(view(a,None))),"REVISION_UNREGISTERED")
+     row=db.execute("SELECT lock_id,receipt,digest FROM assessment_locks WHERE session_id=? AND note=? AND revision=?",
+@@ -68,2 +70,3 @@ def current(db,scope,review):
+     if not row:
++        check(not any(op=='lock' for op,_ in registered),'LOCK_INVALID')
+         return a,None
+@@ -72,2 +75,3 @@ def current(db,scope,review):
+     check(digest(r)==seal and r.lock_id==lock_id and r==receipt(a,scope[0],lock_id,r.locked_utc),"LOCK_INVALID")
++    check(('lock',digest(view(a,r))) in registered,'LOCK_UNREGISTERED')
+     return a,r
+@@ -91,2 +95,6 @@ def disclose(db,store,a,r):
+     cached=db.execute("SELECT document,digest FROM disclosures WHERE lock_id=?",(r.lock_id,)).fetchone()
++    logged=db.execute("""SELECT result_hash FROM disclosure_audit WHERE session_id=? AND note=? AND
++         revision=? AND operation='reveal' AND outcome='OK' ORDER BY id LIMIT 1""",
++         (r.session_id,str(r.note_id),r.revision)).fetchone()
++    check((cached is None and logged is None) or (cached and logged==(cached[1],)),"HISTORY_UNREGISTERED")
+     if cached:
+@@ -114,3 +122,3 @@ def execute(db,scope,op,body,eid,request_hash):
+     a,r=current(db,scope,review)
+-    prior=db.execute("""SELECT session_id,note,operation,request_hash,revision FROM disclosure_audit
++    prior=db.execute("""SELECT session_id,note,operation,request_hash,revision,result_hash FROM disclosure_audit
+                         WHERE event_id=? AND outcome='OK'""",(eid,)).fetchone()
+@@ -137,3 +145,4 @@ def execute(db,scope,op,body,eid,request_hash):
+         if op=="assess" and prior:
+-            return view(a,None),False
++            original=view(a,None)
++            return (original if digest(original)==prior[5] else view(a,r)),False
+         check(req.expected_revision==a.revision,"STALE_REVISION")
+@@ -141,3 +150,3 @@ def execute(db,scope,op,body,eid,request_hash):
+             if req.reviewer_note==a.draft.reviewer_note:
+-                return view(a,r),False
++                return view(a,r),True
+             draft=AssessmentDraft(handoff=a.packet.handoff,reviewer_note=req.reviewer_note)
+diff --git a/frontend/app/globals.css b/frontend/app/globals.css
+index c391fad..1939357 100644
+--- a/frontend/app/globals.css
++++ b/frontend/app/globals.css
+@@ -218,2 +218,3 @@ footer{padding-bottom:20px;flex-wrap:wrap}
+
++.disclosure:before{display:none}
+ .disclosure{width:min(1140px,95%);margin:22px auto;padding:24px;border:1px solid #d1e0de;border-radius:15px;background:white;line-height:1.65;overflow-wrap:anywhere}
