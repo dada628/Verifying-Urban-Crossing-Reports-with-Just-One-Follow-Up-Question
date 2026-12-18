@@ -56,9 +56,17 @@ DEV35 = {
 }
 
 
+# Successor pins for development only. Never substitute these in an actual seal.
+DEV36 = {
+    "backend/app/obstruction.py": "b22e21b7533ababf4b526c6be3a7824263f45564c5f615e5c1189c1f721802b2",
+    "backend/app/t02/gate.py": "98b10b7ecf774ad5ee4591df010b3ba7789f8633902ccd4e9184571676d4468f",
+    "backend/app/t04/store.py": "c43a935996213106f3d1a2ed991f8e177466dcf74bab346fec34f7c9486f8193"
+}
+
+
 def pin_check(*, development=False):
     require(digest(CONFIG.read_bytes()) == PIN, "PROTOCOL_CHANGED")
-    pins = P["sha256"] | DEV35 if development else P["sha256"]
+    pins = P["sha256"] | DEV35 | DEV36 if development else P["sha256"]
     for name, pin in pins.items():
         data = (ROOT / name).read_bytes()
         if name.endswith((".py", ".txt", ".js")):

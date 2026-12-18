@@ -60,27 +60,42 @@ def make_sheet(snapshot, plan, language, model=None, cues=()):
     """T04 controlled action vocabulary, evidence as a quoted code block, no auto-send."""
     en = int(language=="en")
     tasks = [dict(action=r.action,cost=r.cost,text=STEPS[r.action][en]) for r in plan.lines]
-    lines = ["# " + ("Field verification draft" if en else "现场核验交接草稿"),
-             SOURCE+" · "+snapshot["kind"]+" · "+str(snapshot["note_id"]), snapshot["cutoff_utc"],
-             str(snapshot["pin"]["lat"])+", "+str(snapshot["pin"]["lon"]),
-             snapshot["input_fingerprint"],plan.state+" · "+plan.reason+" · "+str(plan.total_cost),
-             "Manual review · unsent" if en else "人工复核 · 未发送"]
+    def label(zh, english):
+        return english if en else zh
+    why = {
+        "DIRECT": label("报错里已经有明确的核验地点，直接交接。", "Hand off the specified location for a field check."),
+        "OBSTRUCTION": label("有遮挡风险，未看清的路段仍要查。", "Visibility may be limited. Recheck unseen areas."),
+        "EVIDENCE": label("材料不足或有矛盾，请人工核对原文。", "Review the original report for gaps or conflicts."),
+        "CONTINUE": label("暂时无法核实报料人的观察范围，保留现场检查。", "The reporter’s coverage is unverified. Keep the field checks."),
+    }[plan.gate]
+    lines = ["# " + label("现场核验交接草稿", "Field verification draft"), "",
+             label("交给地图志愿者 · 未发送", "For the mapping volunteer · unsent"), "",
+             label("报错点  ", "Report pin  ") + str(snapshot["pin"]["lat"])+", "+str(snapshot["pin"]["lon"]),
+             "", why, "", "## " + label("现场要查什么", "Field checks"), ""]
+    lines.extend(f"{i}. {task['text']}" for i,task in enumerate(tasks, 1))
+    lines += ["", "## " + label("现场记录与复查", "What to record and recheck"), "", CHECK[en],
+              "", REOPEN[0][en], "", "## " + label("报错原文", "Original report")]
+    if snapshot["observed"]:
+        lines += ["",label("填报观察日期 ", "Reported observation date ")+snapshot["observed"]]
+    for s in snapshot["segments"]:
+        lines += [""]
+        lines.extend("    "+v for v in s["text"].splitlines())
+    if snapshot["photo"]:
+        lines += ["",label("照片待人工复核", "Unverified photo · human review only")]
+    for cue in cues:
+        lines.append("VISUAL_CANDIDATE · "+(cue["finding_kind"] if en else cue["summary"]))
+    lines += ["","## "+label("核验依据与版本", "Source and version"), "",
+              SOURCE+" · "+snapshot["kind"]+" · "+str(snapshot["note_id"]),snapshot["cutoff_utc"],
+              snapshot["input_fingerprint"],plan.state+" · "+plan.reason+" · "+str(plan.total_cost),
+              label("人工复核 · 未发送", "Manual review · unsent")]
+    lines += [t["action"]+" × "+str(t["cost"]) for t in tasks]
+    lines += [s["segment_id"]+" · "+s["visible_at_utc"] for s in snapshot["segments"]]
     if model:
         lines.append(model["mode"]+" · "+model["reason"])
     if snapshot["kind"]=="OSM_NOTE":
         lines.append("© OpenStreetMap contributors · https://www.openstreetmap.org/note/"+str(snapshot["note_id"]))
-    if snapshot["observed"]:
-        lines.append(("Observation date " if en else "填报观察日期 ")+snapshot["observed"])
-    for s in snapshot["segments"]:
-        lines.extend(["",s["segment_id"]+" · "+s["visible_at_utc"],""])
-        lines.extend("    "+v for v in s["text"].splitlines())
     if snapshot["photo"]:
-        lines.extend(["",("Unverified photo · human review only" if en else "照片待人工复核"),
-                      snapshot["photo"]["taken"],snapshot["photo"]["sha256"]])
-    for cue in cues:
-        lines.append("VISUAL_CANDIDATE · "+(cue["finding_kind"] if en else cue["summary"]))
-    lines.extend([""]+["- "+t["action"]+" × "+str(t["cost"])+"  "+t["text"] for t in tasks])
-    lines.extend(["",CHECK[en],"",REOPEN[0][en]])
+        lines.append(snapshot["photo"]["taken"]+" · "+snapshot["photo"]["sha256"])
     return dict(language=language,tasks=tasks,markdown="\n".join(lines)+"\n")
 
 
@@ -206,19 +221,31 @@ async def stream(form, database):
 def router(database: Callable[[],Path]):
     api=APIRouter(prefix="/api/custom")
 
-    @api.post("/review")
-    async def start(request:Request):
+    async def read_form(request:Request,limit:int):
         if request.headers.get("content-type","").split(";")[0]!="application/json":
             raise HTTPException(415,"JSON_ONLY")
         body=bytearray()
         async for chunk in request.stream():
-            if len(body)+len(chunk)>LIMIT:
+            if len(body)+len(chunk)>limit:
                 raise HTTPException(413,"PHOTO_TYPE_OR_SIZE")
             body.extend(chunk)
         try:
             form=Form.model_validate_json(body)
         except ValidationError:
             raise HTTPException(422,"INPUT_INVALID") from None
+        return form
+
+    @api.post("/site-draft")
+    async def site(request:Request):
+        from .site_check import recheck
+        from fastapi.responses import JSONResponse
+        form=await read_form(request,32768)
+        result=await asyncio.to_thread(recheck,form,database())
+        return JSONResponse(result,headers={"Cache-Control":"no-store"})
+
+    @api.post("/review")
+    async def start(request:Request):
+        form=await read_form(request,LIMIT)
         return StreamingResponse(stream(form,database),media_type="text/event-stream",
                                  headers={"Cache-Control":"no-store,no-transform","X-Accel-Buffering":"no"})
 

@@ -1,4 +1,5 @@
 """Only server-pinned, time-visible attestations can qualify an observer."""
+from contextvars import ContextVar
 from hashlib import sha256
 import re
 from pathlib import Path
@@ -65,6 +66,11 @@ class Qualification(SnapshotKey):
     remaining: Literal[0, 1]
 
 
+# A second offline pass can carry one operator-checked receipt. It cannot replace
+# any frozen attestation. The scope is reset in a finally block, even on errors.
+_field_receipt: ContextVar[Attestation | None] = ContextVar("crossing_field_receipt", default=None)
+
+
 def load_proof(identity):
     pin = PINS.get(identity)
     if pin:
@@ -75,6 +81,8 @@ def load_proof(identity):
                 return Attestation.model_validate_json(data)
         except (ValueError, OSError):
             pass
+    elif (local := _field_receipt.get()) is not None and local.input_fingerprint == identity:
+        return Attestation.model_validate(local)
     return None
 
 
@@ -101,7 +109,7 @@ def safe_projection(r, facts):
         return False
     # The general projection can include merged timeline observations. A site-authorized
     # location request must also pass the original wire checks before any adapter runs.
-    if r.input_fingerprint in PINS:
+    if r.input_fingerprint in PINS or _field_receipt.get() is not None:
         raw = facts.model_dump(exclude={"visual_cues", "obstruction_signal"})
         try:
             text_input(r, canonical_json(dict(raw, obstruction_hint=facts.obstruction_signal)))
