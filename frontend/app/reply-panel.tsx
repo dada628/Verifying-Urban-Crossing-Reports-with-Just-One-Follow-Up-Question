@@ -106,7 +106,7 @@ export default function ReplyPanel({view,route,en,setEn}:{view:View;route:string
     <div hidden={en}><p>{q.zh}</p>{q.input_hints_zh.map(t=><p className="hint" key={t}>{t}</p>)}</div>
     <details open={en} onToggle={e=>setEn(e.currentTarget.open)}><summary>{en?"切换中文":"English · 英文问句与填答提示"}</summary>
       <p lang="en">{q.en}</p>{q.input_hints_en.map(t=><p className="hint" lang="en" key={t}>{t}</p>)}</details>
-    {q.question_id!=="q_location" ? <p className="hint">此类答复交由人工核验，保留全部待核任务。</p> : <div className="reply-lab">
+    {q.question_id!=="q_location" ? <p className="hint">此类答复交由人工核验，保留全部待核任务。</p> : audit&&<div className="reply-lab">
       {error && <p role="alert">{error}</p>}
       {!lock?<button disabled={busy} onClick={()=>submit("open")}>{error?"重新锁定演练问句":"锁定问句并演练回复"}</button>:
         <div data-lock={lock.lock_id}>

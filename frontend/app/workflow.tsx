@@ -1,4 +1,5 @@
 import {useMode, timeLabel, taskLabel} from "./presentation";
+import {createPortal} from "react-dom";
 import Transfer from "./transfer";
 import {useEffect,useRef,useState} from "react";
 import type {Language} from "./reply-panel";
@@ -81,7 +82,7 @@ function Choices({url,fingerprint,id,fill,disabled}:{url:string;fingerprint:stri
     <small>{error?"样例暂不可用，仍可手动输入":"读取演练样例…"}</small>}</div>;
 }
 
-export default function Workflow({view,route,onFlow,language}:{language:Language;view:View;route:string;onFlow:(v:WorkflowView|null)=>void}) {
+export default function Workflow({view,route,onFlow,language,slot}:{slot:HTMLDivElement|null;language:Language;view:View;route:string;onFlow:(v:WorkflowView|null)=>void}) {
   const {audit}=useMode();
   const root="/api/cases/"+encodeURIComponent(route);
   const storage="r14-"+view.snapshot.input_fingerprint;
@@ -91,10 +92,11 @@ export default function Workflow({view,route,onFlow,language}:{language:Language
   const [text,setText]=useState("");
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState("");
+  const [hint,stage]=useState("");
   const ctl=useRef<AbortController|null>(null);
   const latest=flow?.steps[flow.steps.length-1], s=latest?.state;
   useEffect(()=>{setSaved(sessionStorage.getItem(storage)??"");return ()=>ctl.current?.abort();},[storage]);
-  async function submit(action:Command["action"]|"READ"|"RETRY") {
+  async function submit(action:Command["action"]|"READ"|"RETRY",scene?:"locate"|"blocked"|"reverse"|"custom") {
     if (ctl.current) return;
     const controller=new AbortController();
     ctl.current=controller; setBusy(true); setError("");
@@ -102,37 +104,86 @@ export default function Workflow({view,route,onFlow,language}:{language:Language
     async function call(path:string,body?:unknown) {
       const res=await fetch(root+path,{method:body?"POST":"GET",signal:controller.signal,cache:"no-store",
         headers:{"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
+      controller.signal.throwIfAborted();
       if(!res.ok) throw Error((await res.json()).detail);
       return res.json();
     }
     try {
-      let id=saved, req:Command|undefined;
-      if(action==="RETRY") req=latest!.event.command;
-      else if(action!=="READ") {
-        const lock:LockedQuestion=action==="LOCK"?await call("/reply-lock",{
-          input_fingerprint:view.snapshot.input_fingerprint,draft_fingerprint:view.draft_fingerprint}):latest!.event.command.lock;
+      let id=saved, current=flow;
+      const post=async(kind:Command["action"],answer?:string)=>{
+        const lock:LockedQuestion=kind==="LOCK"?await call("/reply-lock",{
+          input_fingerprint:view.snapshot.input_fingerprint,draft_fingerprint:view.draft_fingerprint}):current!.steps[0].event.command.lock;
+        controller.signal.throwIfAborted();
         if(!equal(lock.question,view.handoff.question) || lock.input_fingerprint!==view.snapshot.input_fingerprint ||
            lock.source!=="INTERACTIVE_DRILL_REPLY" || lock.sent || lock.asked_count) throw Error();
         id=lock.lock_id;
-        const time=clock(lock,action);
-        req={lock,workflow_id:id,event_id:crypto.randomUUID(),expected_version:action==="LOCK"?0:s!.version,
-          occurred_at_utc:time,visible_at_utc:time,object_refs:view.snapshot.object_refs,action,
-          text:action==="ANSWER" || action==="SUPPLEMENT"?text:null};
-        if(action==="LOCK"){sessionStorage.setItem(storage,id);setSaved(id);}
-      }
-      const next:WorkflowView=await call(req?"/workflow":"/workflow/"+encodeURIComponent(id),req);
-      if(!await valid(next,view,id,req)) throw Error();
-      if(!controller.signal.aborted) {setFlow(next);setText("");}
-    } catch(err) {
+        const time=clock(lock,kind);
+        const req:Command={lock,workflow_id:id,event_id:crypto.randomUUID(),expected_version:kind==="LOCK"?0:current!.steps.length,
+          occurred_at_utc:time,visible_at_utc:time,object_refs:view.snapshot.object_refs,action:kind,
+          text:kind==="ANSWER"||kind==="SUPPLEMENT"?answer??text:null};
+        if(kind==="LOCK"){sessionStorage.setItem(storage,id);setSaved(id);}
+        const next:WorkflowView=await call("/workflow",req);
+        if(!await valid(next,view,id,req)|| (kind!=="LOCK"&&!equal(current!.steps,next.steps.slice(0,-1))))throw Error();
+        controller.signal.throwIfAborted();
+        current=next;setFlow(next);
+        return next.steps[next.steps.length-1].state;
+      };
+      if(scene){
+        stage("正在锁定问句");
+        await post("LOCK");
+        stage("模拟发问一次");
+        await post("SIMULATE_SEND");
+        let reply=text, correction="";
+        if(scene!=="custom"){
+          const sample:SampleSet=await call("/workflow/"+encodeURIComponent(id)+"/samples");
+          controller.signal.throwIfAborted();
+          if(sample.workflow_id!==id||sample.input_fingerprint!==view.snapshot.input_fingerprint||
+            ![5,6].includes(sample.texts.length)||!sample.texts.every(t=>typeof t==="string"&&!!t.trim()&&t.length<=1200))throw Error();
+          reply=scene==="blocked"?sample.texts[2].replace("脚手架","围挡"):sample.texts[0];
+          correction=sample.texts[3];
+        }
+        stage("正在核对答复");
+        const answer=await post("ANSWER",reply);
+        if(scene==="reverse"&&answer.phase==="PRIORITIZED"){
+          stage("已暂缓周边搜寻，即将追加更正");
+          await new Promise<void>(resolve=>setTimeout(resolve,1200));
+          controller.signal.throwIfAborted();
+          await post("SUPPLEMENT",correction);
+        }
+      }else if(action==="RETRY"||action==="READ"){
+        const req=action==="RETRY"?latest!.event.command:undefined;
+        const next:WorkflowView=await call(req?"/workflow":"/workflow/"+encodeURIComponent(id),req);
+        if(!await valid(next,view,id,req))throw Error();
+        controller.signal.throwIfAborted();
+        setFlow(next);
+      }else await post(action);
+      setText("");
+    }catch(err){
       setFlow(null);
       setError(err instanceof Error && err.message==="VERSION_CONFLICT"?"版本已更新，请读取最新记录。":
-        "记录未通过核对或请求中断。请重新读取，原始草稿已保留。");
-    } finally {clearTimeout(timer);ctl.current=null;setBusy(false);}
+        "演练已停止。保留最后核对过的记录，请先读取进度。");
+    }finally{clearTimeout(timer);ctl.current=null;setBusy(false);stage("");}
   }
   const supplemental=s?.phase==="PRIORITIZED";
   return <div className="flow" aria-busy={busy} data-phase={s?.phase} data-version={s?.version}>
+    {slot&&!audit&&createPortal(<section className="try-reply" aria-label="一键演练" aria-busy={busy}>
+      <div><b>模拟对方回复，看任务清单怎么变</b><small>仅本地演练</small></div>
+      <div className="scenes">
+        {([["locate","准确定位","报出准确位置"],["blocked","围挡遮挡","只能看清一部分"],["reverse","先定位后认错","追加反证，恢复排查"]] as const).map(([key,title,detail])=>
+          <button key={key} data-scene={key} disabled={busy} onClick={e=>{if(e.detail<2)void submit("LOCK",key)}}>
+          <b>{title}</b><small>{detail}</small></button>)}
+      </div>
+      <div aria-live="polite"><span>{busy?hint||"核对中…":error||(!s?"每次选择都会开启独立演练":phases[s.phase]+" · 本次已问 "+s.asked_count+" 次")}</span>
+        {busy?<button onClick={()=>ctl.current?.abort()}>停止</button>:saved&&<button onClick={()=>submit("READ")}>读取演练记录</button>}</div>
+      {!busy&&latest?.event.command.text&&<blockquote>{latest.event.command.text}</blockquote>}
+      {!busy&&<details><summary>自定义回复</summary>
+        <textarea rows={2} aria-label="自定义回复" maxLength={1200} placeholder="写下观察日期、位置和看到的情形" value={text} onChange={e=>setText(e.target.value)}/>
+        <button disabled={!text.trim()} onClick={()=>submit("LOCK","custom")}>用这条回复新建演练</button>
+        {supplemental&&<button disabled={!text.trim()} onClick={()=>submit("SUPPLEMENT")}>在本次演练追加反证</button>}
+      </details>}
+    </section>,slot)}
     <div className="flow-title"><b>{audit?"连续核验演练 · 回复沙箱":"连续演练 · 查看任务变化"}</b><small>本地模拟 · 无外发</small></div>
-    {!s && <p>从上方未发送的问句建立独立时间线。单条试算不会写入此流程。</p>}
+    {audit&&!s && <p>从上方未发送的问句建立独立时间线。单条试算不会写入此流程。</p>}
     {error && <p role="alert">{error}</p>}
     {flow && latest && s && <>
       <div className="flow-stats"><b>{phases[s.phase]}</b><span>已用 {s.asked_count} / 1 次</span></div>
@@ -155,7 +206,7 @@ export default function Workflow({view,route,onFlow,language}:{language:Language
         {t.event.reply && <>{audit&&<code>{t.state.reason}</code>}<blockquote id={"ev-"+t.event.reply.result.reply_id} tabIndex={-1}>
           {t.event.command.text??"模拟截止时间内未获答复"}</blockquote></>}
       </div>)}</div>
-      {(s.phase==="AWAITING_REPLY" || supplemental) && <>
+      {((s.phase==="AWAITING_REPLY"&&(audit||!busy)) || (audit&&supplemental)) && <>
         <p>{supplemental?"同一流程追加反证 · 不再发问":"演练回复 · 不计入实答"}</p>
         <Choices key={s.workflow_id} id={s.workflow_id} url={root+"/workflow"} fingerprint={s.input_fingerprint} fill={setText} disabled={busy}/>
         <textarea aria-label="流程证据" disabled={busy}
@@ -165,7 +216,7 @@ export default function Workflow({view,route,onFlow,language}:{language:Language
       {s.phase==="AWAITING_REPLY" && <>
         <button disabled={busy||!text.trim()} onClick={()=>submit("ANSWER")}>接收流程答复</button>
         <button className="quiet" disabled={busy} onClick={()=>submit("TIMEOUT")}>记录模拟超时</button></>}
-      {supplemental && <button disabled={busy||!text.trim()} onClick={()=>submit("SUPPLEMENT")}>追加复核证据</button>}
+      {audit&&supplemental && <button disabled={busy||!text.trim()} onClick={()=>submit("SUPPLEMENT")}>追加复核证据</button>}
       <details><summary>演练交接清单{audit?" · v"+s.version:""}</summary>
         {audit&&<>{latest.draft.map((d,i)=><p key={i}>{d}</p>)}
         <small>{s.workflow_id} · {s.rule_version}</small></>}{!audit&&s.pending_actions.map(a=><p key={a}>{taskLabel[a]}</p>)}
@@ -176,7 +227,7 @@ export default function Workflow({view,route,onFlow,language}:{language:Language
     {!busy && latest&&s&&(s.phase==="WAIT"||s.phase==="PRIORITIZED")&&<Transfer key={latest.state_hash} route={route}
       context={{scope:"flow",workflow_id:s.workflow_id,state_hash:latest.state_hash}} fingerprint={s.input_fingerprint}/>}
     {busy && <p role="status">正在核对版本和原文…</p>}
-    {(!s || s.phase==="WAIT" || supplemental) && <button disabled={busy} onClick={()=>submit("LOCK")}>新建演练并锁定</button>}
-    {saved && <button className="quiet" disabled={busy} onClick={()=>submit("READ")}>读取演练记录</button>}
+    {audit&&(!s || s.phase==="WAIT" || supplemental) && <button disabled={busy} onClick={()=>submit("LOCK")}>新建演练并锁定</button>}
+    {audit&&saved && <button className="quiet" disabled={busy} onClick={()=>submit("READ")}>读取演练记录</button>}
   </div>;
 }

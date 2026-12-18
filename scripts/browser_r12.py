@@ -16,7 +16,7 @@ def run(shots):
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.on("request", lambda req: errors.append(req.url) if not req.url.startswith(URL) else None)
         offline_audit(page)
-        page.goto(URL, wait_until="networkidle")
+        page.goto(URL+"?case=4927158", wait_until="networkidle")
         cn = page.locator('button[data-id="CN-01"]')
         switch = page.get_by_label("切换案例")
         cn.click()

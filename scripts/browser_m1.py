@@ -36,7 +36,7 @@ def run(playwright, shots, exported):
     page.on("pageerror", lambda e: errors.append(e.stack or str(e)))
     page.on("request", lambda r: external.append(r.url) if not r.url.startswith(URL) else None)
     offline_audit(page)
-    page.goto(URL, wait_until="networkidle")
+    page.goto(URL+"?case=4927158", wait_until="networkidle")
     entries = {x["case_id"]: x for x in get("")}
     assert set(entries) == set(EXPECTED)
     initial = list(responses)

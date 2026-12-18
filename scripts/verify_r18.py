@@ -164,7 +164,7 @@ def ui(browser,width,folder):
         print("PASS",width,state["note_id"],kind,state["total_cost"],state["withdrawn_action_ids"])
     try:
         offline_audit(p)
-        p.goto(URL,wait_until="networkidle")
+        p.goto(URL+"?case=4927158",wait_until="networkidle")
         assert not any("samples" in x or "reveal" in x for x in recent)
         expect(pipe.locator("[data-step]")).to_have_count(6)
         for case in ["5598799","CN-01"]:

@@ -5,7 +5,7 @@
 .survey:has(.map-mode) .recenter{top:61px;right:10px}
 .survey:has(.map-mode) .north{top:105px;right:10px}
 .map-caution{top:auto;right:auto;bottom:34px;left:10px;font-size:12px;color:#803705;background:#fff4db;border-color:#dfaf64;padding:4px 8px;font-weight:650}
-.survey[data-task=L0] .pin-ring,.survey[data-task=LN] .nearby-ring,.survey[data-task=T] :is(.extension-ring,.nearby-ring),.survey[data-task=R] :is(.pin-ring,.nearby-ring){stroke:#c05400;stroke-width:3.5;fill:#ffbe53;fill-opacity:.35}
+[data-view-mode=audit] .survey:is([data-task=L0],[data-task=R]) .pin-ring,[data-view-mode=audit] .survey[data-task=LN] .nearby-ring,[data-view-mode=audit] .survey[data-task=T] :is(.extension-ring,.nearby-ring){stroke:#c05400;stroke-width:3.5;fill:#ffbe53;fill-opacity:.35}
 .survey[data-task=T] .map-caution{background:#803705;color:white}
 .ledger button.unit,.current-plan button{width:100%;text-align:left;min-height:44px}
 .ledger button.unit:is(:hover,[aria-pressed=true]),.current-plan button:is(:hover,[aria-pressed=true]){background:#fff4df;box-shadow:inset 3px 0 #c05400}

@@ -17,7 +17,7 @@ def run(shots):
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("request", lambda r: requests.append(r.url))
         offline_audit(page)
-        page.goto(URL, wait_until="networkidle")
+        page.goto(URL+"?case=4927158", wait_until="networkidle")
         for key in EXPECTED:
             if key != "4927158":
                 page.locator(f'button[data-id="{key}"]').click()

@@ -53,8 +53,8 @@ const cards:Record<string,[string,string,string,string]>={
   T:["排查施工遮挡","记下围挡、脚手架和看不清的区域。","视线","M2 6h20v9H2zM5 15v5m14-5v5M3 14l6-8m0 9 7-9m0 9 6-7"],
   R:["核对历史变更","对照旧记录，分清临时改道与永久拆除。","时间","M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v6l4 2"],
 };
-type Tasks={actions:readonly string[];paused?:boolean;restored?:boolean;focus?:string;choose:(id:string)=>void;east?:boolean};
-export function Tasks({actions,paused,restored,focus,choose,east}:Tasks){
+type Tasks={actions:readonly string[];paused?:boolean;restored?:boolean;focus?:string;preview?:(id:string)=>void;choose:(id:string)=>void;east?:boolean};
+export function Tasks({actions,paused,restored,focus,choose,east,preview}:Tasks){
   return <section className="patrol" aria-label="现场巡检任务">
     <h2>现场巡检任务 <small aria-live="polite">{actions.length} 项待核</small></h2>
     {actionRules.actions.map(unit=>{
@@ -62,7 +62,9 @@ export function Tasks({actions,paused,restored,focus,choose,east}:Tasks){
       if(!hold&&!actions.includes(id))return null;
       const [title,body,tag,path]=cards[id];
       return <button key={id} data-action={id} data-change={hold?"paused":back?"restored":"active"}
-        aria-pressed={id===focus} disabled={hold} onClick={()=>choose(id)}>
+        onMouseEnter={()=>!hold&&preview?.(id)} onMouseLeave={()=>preview?.("")}
+          onFocus={()=>preview?.(id)} onBlur={()=>preview?.("")}
+          aria-pressed={id===focus} disabled={hold} onClick={()=>choose(id)}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d={path}/></svg>
         <span><b>{title}{"max_m" in unit?" "+unit.max_m+" 米":""}</b>
           <small>{back?"证据失效 · 已恢复排查":hold?"暂时省去，出现反证时恢复":id==="LN"&&east?"只在标注点以东查找同一处过街设施。":body}</small>

@@ -20,7 +20,7 @@ function save(result:Result,lang:"zh"|"en",kind:"json"|"md"){
   link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
 }
 
-export function IntakeDrawer({close,start}:{close:()=>void;start:(v:Intake)=>void}){
+export function IntakeDrawer({close,start,previous}:{previous?:Intake|null;close:()=>void;start:(v:Intake)=>void}){
   const {audit}=useMode();
   const modal=useRef<HTMLDialogElement>(null);
   const [osm,switchTo]=useState(false), [note,setNote]=useState("");
@@ -58,6 +58,15 @@ export function IntakeDrawer({close,start}:{close:()=>void;start:(v:Intake)=>voi
     };
     reader.readAsDataURL(f);
   }
+  function fill(form:Intake){
+    choose();allow(false);
+    switchTo(form.kind==="OSM_NOTE");
+    setNote(form.kind==="OSM_NOTE"?form.note:"");
+    if(form.kind==="MANUAL"){
+      setText(form.text);date(form.observed);pick(form);
+      setPhoto(form.photo);setTaken(form.taken);consent(form.permission);
+    }
+  }
   function submit(e:FormEvent){
     e.preventDefault();
     if(osm){if(note.trim())start({kind:"OSM_NOTE",note:note.trim()});return;}
@@ -69,6 +78,11 @@ export function IntakeDrawer({close,start}:{close:()=>void;start:(v:Intake)=>voi
       <div className="intake-head"><div><small>独立核验 · 不计入评测</small><h2 id="intake-title">新建／导入报错</h2></div>
         <button type="button" aria-label="关闭录入" onClick={close}>×</button></div>
       <div className="intake-body">
+        {!audit&&<div className="example-fill"><b>填入示例 · 可修改后核验</b>
+          <button type="button" data-example="works" onClick={()=>fill({kind:"MANUAL",text:"地铁口施工，围挡挡住了原来的斑马线，临时通道通往路口东侧。请核对过街点是否移位。",observed:"2026-12-10",lat:31.23456,lon:121.45676,photo:"",taken:"",permission:false})}>中文施工围挡</button>
+          <button type="button" data-example="note" onClick={()=>fill({kind:"OSM_NOTE",note:"5522687"})}>公开报错 #5522687</button>
+          {previous&&<button type="button" data-example="last" onClick={()=>fill(previous)}>继续编辑上一条</button>}
+        </div>}
         <div className="switch-kind">{["手动填写",audit?"导入 OSM Note":"导入公开报错"].map((s,i)=>
           <button type="button" key={s} aria-pressed={osm===!!i} onClick={()=>switchTo(!!i)}>{s}</button>)}</div>
         {osm?<><label>公开报错编号或链接<input required maxLength={180} value={note} onChange={e=>setNote(e.target.value)} placeholder="例如 5522687"/></label>
@@ -106,6 +120,7 @@ export function CustomDesk({form,edit,clear}:{form:Intake;edit:()=>void;clear:()
   const {audit}=useMode();
   const [result,set]=useState<Result|null>(null),[error,fail]=useState("");
   const [rows,progress]=useState<Progress[]>([]),[snapshot,keep]=useState<Snapshot|null>(null);
+  const [hover,preview]=useState("");
   const [task,select]=useState(""),[lang,language]=useState<"zh"|"en">("zh");
   const [retry,again]=useState(0),[jump,focus]=useState("");
   const active=useRef<(()=>void)|null>(null);
@@ -138,7 +153,7 @@ export function CustomDesk({form,edit,clear}:{form:Intake;edit:()=>void;clear:()
         <div className="location"><h2>报错点<small>{s.pin.lat}, {s.pin.lon}</small></h2>
           <CoordinateMap pin={s.pin} pending={result?.rank.actions??[]} expanded={false} east={false} priority={null}
             withdrawn={false} streets preferGrid={form.kind==="MANUAL"} scope={s.input_fingerprint}
-            risk={!!result?.gate.risks.length} image={false} active={jump} task={task} onPin={pinBack}/>
+            risk={!!result?.gate.risks.length} image={false} active={jump} task={hover||task} onTask={select} onPin={pinBack}/>
           {form.kind==="MANUAL"&&<small>手动位置默认不联网。切换街道底图会向 OpenStreetMap 请求当前区域地图。</small>}
         </div>
         <section className="source-live" tabIndex={-1} id="custom-original">
@@ -183,7 +198,7 @@ export function CustomDesk({form,edit,clear}:{form:Intake;edit:()=>void;clear:()
         <p>{audit?"到场资格未知 · 已发问 0 / 1 · 未发送":"尚未确认报料人是否到场，未发问。"}</p>
         {audit&&<small>{result.gate.reason} · {result.T05.reason}</small>}
         <div className="switch-kind">{(["zh","en"] as const).map(k=><button key={k} aria-pressed={lang===k} onClick={()=>language(k)}>{k==="zh"?"中文":"English"}</button>)}</div>
-        {!audit&&lang==="zh"?<Tasks actions={result.rank.actions} focus={task} choose={id=>{
+        {!audit&&lang==="zh"?<Tasks actions={result.rank.actions} focus={hover||task} preview={preview} choose={id=>{
           select(id);document.querySelector(".survey")?.scrollIntoView({block:"center"});
         }}/>:<>
         <h2>{lang==="zh"?"待核任务":"Field checks"}<small>× {result.rank.total_cost}</small></h2>

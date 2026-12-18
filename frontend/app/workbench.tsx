@@ -11,6 +11,7 @@ import Workflow from "./workflow";
 import ReplyPanel from "./reply-panel";
 import { RankPanel } from "./rank-panel";
 import CoordinateMap from "./coordinate-map";
+import Guide from "./guide";
 import {IntakeDrawer,CustomDesk} from "./custom-desk";
 import type {Intake} from "./custom-stream";
 import { read, routeId, message, type Entry, type View } from "./read";
@@ -177,14 +178,16 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
   const {audit,change}=useMode();
   const [en,setEn]=useState(false);
   const desk=useDesk(view);
+  const [slot,mount]=useState<HTMLDivElement|null>(null);
+  const [hover,preview]=useState("");
   const [highlight,mark]=useState("");
   const pointTo=(id:string)=>{
     mark(id);
     document.querySelector(".survey")?.scrollIntoView({block:"center"});
   };
   const {snapshot:s,handoff:h,plan,actions,b,status,last}=desk;
-  const focus=actions.some(x=>x===highlight)?highlight:"";
-  useEffect(()=>mark(""),[s.input_fingerprint,status,desk.selected]);
+  const focus=actions.some(x=>x===(hover||highlight))?hover||highlight:"";
+  useEffect(()=>{mark("");preview("")},[s.input_fingerprint,status,desk.selected]);
   const {lat,lon}=s.coordinates;
   const phase=status?.phase??h.state;
   const dual=entry.checkpoint==="A";
@@ -227,13 +230,13 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
     </div>
     <article data-note-id={entry.case_id}>
       <div className="case-meta"><b>{caseLabel(entry.case_id,audit)}</b><span>{audit?entry.source_tag:sourceLabel[entry.source_tag]}</span></div>
-      <h1>{entry.title}</h1>{b&&<div className="revealed-target">{h.target}</div>}
+      <h1>{entry.title}</h1>{b&&<div className="revealed-target">{!audit&&expanded&&<b>新增东北侧排查范围 · </b>}{h.target}</div>}
       {audit&&<div className="cut"><Icon name="clock"/>截点 {b?"B":entry.checkpoint}<Time utc={s.cutoff_utc}/></div>}
       {opened&&!b&&!status&&view.t02.candidates.length>1&&<RankPanel view={view}/>}
       <div className="location">
         <h2><Icon name="pin"/>{s.source_tag==="DOMAIN_EXTENSION_DEMO"?"模拟坐标":"报错坐标"}<small>{lat}, {lon}</small></h2>
         <CoordinateMap key={String(!!b)} pin={s.coordinates} scope={s.input_fingerprint}
-          task={focus} onPin={()=>{desk.showPhoto(false);requestAnimationFrame(()=>document.querySelector<HTMLElement>("article blockquote")?.scrollIntoView({block:"center"}));}}
+          onTask={mark} task={focus} onPin={()=>{desk.showPhoto(false);requestAnimationFrame(()=>document.querySelector<HTMLElement>("article blockquote")?.scrollIntoView({block:"center"}));}}
           pending={actions} east={view.t02.gate.sector==="east"} expanded={expanded} priority={desk.priority}
           withdrawn={!!last?.withdrawal} streets={s.source_tag==="OSM_BENCHMARK"&&(!dual||!!b)}
           active={desk.selected} risk={plan.high_obstruction_risk} image={!!view.vision.output}/>
@@ -250,10 +253,11 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
     <aside id="task-desk" tabIndex={-1} data-state={phase}>
       <div className="state"><div>{audit&&<b>{phase}</b>}<strong>{audit?title:humanTitle}</strong><small>{price} 项待核</small></div>
         <p>{audit?auditReason:plainReason}</p></div>
-      {dual&&<a className="review-entry" href="#review-lock">{b?"查看首判与历史对照":desk.seal.stage+" · 进入审阅"} <Icon name="arrow"/></a>}
+      <div ref={mount} className="quick-slot"/>
+      {dual&&audit&&<a className="review-entry" href="#review-lock">{b?"查看首判与历史对照":desk.seal.stage+" · 进入审阅"} <Icon name="arrow"/></a>}
       {!audit&&<>
         {!b&&!status&&<Steps view={view} reason={reason}/>}
-        <Tasks actions={actions} east={view.t02.gate.sector==="east"} focus={focus} choose={pointTo}
+        <Tasks actions={actions} east={view.t02.gate.sector==="east"} focus={focus} preview={preview} choose={pointTo}
           paused={status?.discharged_actions.includes("LN")} restored={last?.restored_action_ids.includes("LN")}/>
         <button className="audit-link" onClick={()=>change(true)}>查看规则依据与指纹（技术审计）</button>
       </>}
@@ -296,7 +300,7 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
           {view.vision.image_sha256 && <code>{view.vision.image_sha256}</code>}
         </details>}
       </div>}
-    {h.question?.question_id==="q_location" && <Workflow language={{en,setEn}} view={view} route={routeId(entry)} onFlow={desk.setFlow}/>}
+    {h.question?.question_id==="q_location" && <Workflow slot={slot} language={{en,setEn}} view={view} route={routeId(entry)} onFlow={desk.setFlow}/>}
       {audit&&opened&&!b&&!status&&view.sheets&&<details className="trace" data-sheets>
         <summary>本次核验交接 · 中文 / English</summary>
         {view.sheets.map(z=><section key={z.language} lang={z.language}>
@@ -319,19 +323,19 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
           actions,withdrawn_action_ids:status?.withdrawn_action_ids},null,2)}</pre></details>
       </section>}
     </aside>
-    {dual&&<Disclosure view={view} update={desk.setSeal}/>}
+    {dual&&<Disclosure slot={slot} view={view} update={desk.setSeal}/>}
   </div>;
 }
 
 const competition:Entry={case_id:"CN-25",checkpoint:"T0",title:"三类补问如何取舍",
   mode:"offline_replay",source_tag:"SYNTHETIC_DRILL"};
 
-export default function Workbench({entries,initial,issue}:{entries:Entry[];initial:View|null;issue:string}) {
+export default function Workbench({entries,first,initial,issue}:{first?:Entry;entries:Entry[];initial:View|null;issue:string}) {
   const {audit}=useMode();
   const [drawer,open]=useState(false);
   const [submission,advance]=useState(0);
   const [custom,loadCustom]=useState<Intake|null>(null);
-  const [entry,setEntry]=useState<Entry|undefined>(entries[0]);
+  const [entry,setEntry]=useState<Entry|undefined>(first);
   const [view,setView]=useState(initial);
   const [error,setError]=useState(issue);
   const [rows,progress]=useState<StageEvent[]>([]);
@@ -353,29 +357,36 @@ export default function Workbench({entries,initial,issue}:{entries:Entry[];initi
   }
   const mode=(view?.trace??rows)[0]?.adapter;
   return <>
-    {drawer&&<IntakeDrawer close={()=>open(false)} start={data=>{
+    {drawer&&<IntakeDrawer previous={custom} close={()=>open(false)} start={data=>{
       request.current?.abort();progress([]);preserve(null);setView(null);setError("");setEntry(undefined);
       advance(n=>n+1);loadCustom(data);open(false);window.scrollTo(0,0);
     }}/>}
     <a className="skip" href="#task-desk">跳至核验操作</a><header><div className="brand"><span className="crosswalk"/><strong>只补问一句</strong>
       <span className="subtitle">过街设施核验工作台</span>
       <span className="offline">{custom?"本地规则 · 人工核验":mode==="local"?"本机兼容模型":mode==="online"?"在线模型":mode?(audit?"离线确定性回放":"离线回放"):"核验准备中"} <small>{mode==="missing_key"?"缺少密钥":mode==="offline"?(audit?"免 Key":"本地"):view?.proof.manual?"转人工":""}</small></span><Switch/></div></header>
+    {!audit&&<Guide current={custom?"new":entry?.case_id} go={id=>{
+      if(id==="new"){open(true);return;}
+      const target=[...entries,competition].find(x=>x.case_id===id);
+      if(!target)return;
+      if(!view||target.case_id!==entry?.case_id)void select(target);
+      else document.querySelector(".quick-slot button,.comparison button")?.scrollIntoView({block:"nearest"});
+    }}/>}
     <main>
       <nav aria-label="案例列表">
         <h2><Icon name="queue"/>核验案例<small>{entries.length} 例</small></h2>
-        <button className="intake-open" onClick={()=>open(true)} aria-haspopup="dialog">＋ 新建／导入报错</button>
+        <button className="intake-open" onClick={()=>open(true)} aria-haspopup="dialog">{audit?"＋ 新建／导入报错":"＋ 试一条新报错"}</button>
         <select aria-label="切换案例" value={entry?.case_id??""} onChange={e=>select([...entries,competition].find(x=>x.case_id===e.target.value)!)}>
           {custom&&<option value="" disabled>当前自主录入</option>}
           {entries.map(x=><option key={x.case_id} value={x.case_id}>{caseLabel(x.case_id,audit)}　{x.title}</option>)}
           <option value={competition.case_id}>合成演练 · {competition.title}</option>
         </select>
-        {["OSM_BENCHMARK","DOMAIN_EXTENSION_DEMO"].map(tag=>
-          <div className="group" key={tag}><h3>{audit?(tag==="OSM_BENCHMARK"?"国际公开基准":"中文迁移演示"):(tag==="OSM_BENCHMARK"?"真实路网案例":"国内城市场景")}</h3>
+        {(audit?["OSM_BENCHMARK","DOMAIN_EXTENSION_DEMO"]:["DOMAIN_EXTENSION_DEMO","OSM_BENCHMARK"]).map(tag=>
+          <div className="group" key={tag}><h3>{audit?(tag==="OSM_BENCHMARK"?"国际公开基准":"中文迁移演示"):(tag==="OSM_BENCHMARK"?"真实国际路网":"中文城市场景 · 推荐")}</h3>
           {entries.filter(x=>x.source_tag===tag).map(x=>
             <button key={x.case_id} data-id={x.case_id} aria-current={x.case_id===entry?.case_id?"true":undefined} onClick={()=>select(x)}>
               <span>{caseLabel(x.case_id,audit)} <em>{tag==="OSM_BENCHMARK"?(audit?"OSM":"公开"):"演示"}</em></span><strong>{x.title}</strong><Icon name="arrow"/>
             </button>)}</div>)}
-        <div className="group"><h3>独立演练 · 不计入评测</h3>
+        <div className="group"><h3>{audit?"独立演练 · 不计入评测":"多问句比较 · 独立演练"}</h3>
           <button data-id={competition.case_id} aria-current={entry?.case_id===competition.case_id?"true":undefined}
             onClick={()=>select(competition)}><span>{caseLabel(competition.case_id,audit)} <em>合成</em></span>
             <strong>{competition.title}</strong><Icon name="arrow"/></button>

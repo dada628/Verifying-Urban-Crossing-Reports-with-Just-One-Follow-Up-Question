@@ -18,7 +18,7 @@ def run(shots, exported):
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("request", lambda r: requests.append(r.url))
         offline_audit(page)
-        page.goto(URL, wait_until="networkidle")
+        page.goto(URL+"?case=4927158", wait_until="networkidle")
         assert not any(x in page.content() for x in FORBIDDEN)
         assert not any("visual-preview" in url for url in requests)
         print("Chromium", browser.version, "A no prefetch or later evidence")

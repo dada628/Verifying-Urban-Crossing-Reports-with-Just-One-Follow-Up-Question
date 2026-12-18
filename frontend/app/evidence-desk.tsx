@@ -97,7 +97,7 @@ export function useDesk(view:View){
   }
   const toolbar=<>
     <div className="evidence-tabs" role="tablist" aria-label="现场依据" ref={tabs} onKeyDown={keys}>
-      {["原文时间线","图像证据"].map((title,i)=><button key={i} id={"tab-"+i} role="tab"
+      {(audit?["原文时间线","图像证据"]:["现场原话","现场照片"]).map((title,i)=><button key={i} id={"tab-"+i} role="tab"
         tabIndex={i===Number(photo)?0:-1} aria-controls={"panel-"+i} aria-selected={i===Number(photo)}
         onClick={()=>choose(!!i)}>{title} <small>{i?view.vision.output?.visual_cues.length??0:showing.allowed_segments.length}</small></button>)}
       {validJump&&<button className="go-back" onClick={back}>↩ 返回草稿</button>}

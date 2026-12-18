@@ -241,7 +241,7 @@ def browser_run(browser,db,mode,cases,width,out,cfg):
     try:
         opened=time.perf_counter()
         page.add_init_script("localStorage.setItem('crossing.view','audit')")
-        page.goto(URL,wait_until="domcontentloaded",timeout=30000)
+        page.goto(URL+"?case=4927158",wait_until="domcontentloaded",timeout=30000)
         first_ms=round((time.perf_counter()-opened)*1000,2)
         for case in cases:
             work=folder/case

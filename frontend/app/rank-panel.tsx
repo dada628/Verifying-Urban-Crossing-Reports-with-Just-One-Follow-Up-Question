@@ -19,9 +19,18 @@ function Comparison({view}:{view:View}) {
   const tie=first.min_informative_gain!==second.min_informative_gain?"最低收益更高":
     first.difficulty!==second.difficulty?"同等收益下，可答难度更低":"收益与难度均相同，按问句编号字典序优先";
   return <section className="comparison" aria-label="生产候选对照">
-    <h2>只选一句 <small>内部比较 · 未发送</small></h2>
+    <h2>{audit?"只选一句":"为什么只选这一句"} <small>内部比较 · 未发送</small></h2>
     <p>当前保留 {rank.total_cost} 项任务。{audit?"下表仅展示收到可解答复后的变化。":"下表比较收到清楚答复后，至少可以暂缓几项。"}</p>
-    <table aria-label="排序依据">
+    {!audit?<div className="compare-paths">{rows.map(s=>{
+      const solved=s.branch_matrix.filter(b=>b.tier==="INFORMATIVE");
+      const saved=rank.full_actions.filter(k=>solved.every(b=>!b.remaining_actions.includes(k)));
+      return <button type="button" key={s.question_id} data-candidate={s.question_id} data-winner={rank.winner===s.question_id}
+        aria-pressed={s.question_id===score.question_id} onClick={()=>select(s.question_id)}>
+        <small>{rank.winner===s.question_id?"✓ 唯一入选":"备选"}</small><b>{labels[s.missing_fact]}</b>
+        <strong>至少省 {s.min_informative_gain} 项</strong><span>暂缓{saved.map(k=>taskLabel[k]).join("、")||"项随答复而定"}</span>
+        <span>难度 {s.difficulty} · {s.difficulty_features.map(k=>features[k]).join("、")}</span>
+      </button>
+    })}</div>:<table aria-label="排序依据">
       <thead><tr><th>候选</th><th>可暂缓</th><th>{audit?"最低收益":"至少省几项"}</th><th>难度</th><th>结果</th></tr></thead>
       <tbody>{rows.map(s=>{
         const solved=s.branch_matrix.filter(b=>b.tier==="INFORMATIVE");
@@ -32,10 +41,10 @@ function Comparison({view}:{view:View}) {
           <td>{s.min_informative_gain}</td><td>{s.difficulty}</td>
           <td>{rank.winner===s.question_id?"入选":"未选"}</td></tr>;
       })}</tbody>
-    </table>
+    </table>}
     <p><b>{labels[first.missing_fact]}</b>入选。与次选相比，{tie}。</p>
     <div className="comparison-detail" aria-live="polite">
-      <small>点击候选名称切换试算 · 草稿保持不变</small>
+      <small>点击候选切换试算 · 草稿保持不变</small>
       <p>{q.zh}</p>
       <details><summary>查看中英文问句与填答提示</summary>
         {q.input_hints_zh.map(h=><p key={h}>{h}</p>)}

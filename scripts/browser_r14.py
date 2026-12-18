@@ -28,7 +28,7 @@ def run(folder):
                     p.locator('button[data-id="'+case+'"]').click()
             offline_audit(p)
             def start():
-                p.goto(URL,wait_until="networkidle")
+                p.goto(URL+"?case=4927158",wait_until="networkidle")
                 switch("5598799")
                 p.get_by_text("查看合格观察者演练",exact=True).click()
                 expect(panel).to_be_visible()

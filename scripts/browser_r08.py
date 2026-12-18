@@ -17,7 +17,7 @@ def run(shots, exported):
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("request", lambda r: requests.append(r.url))
         offline_audit(page)
-        page.goto(URL, wait_until="networkidle")
+        page.goto(URL+"?case=4927158", wait_until="networkidle")
         assert not any(x in page.content() for x in FORBIDDEN)
         assert not any("visual-preview" in u or "4927158-B" in u for u in requests)
         assert page.request.get(URL+"api/cases/4927158-B/handoff").status == 404

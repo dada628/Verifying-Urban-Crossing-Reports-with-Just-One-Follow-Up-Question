@@ -19,7 +19,7 @@ def check(browser, db, out, width):
     page.set_default_timeout(8000)
     try:
         page.add_init_script("localStorage.setItem('crossing.view','audit')")
-        page.goto("http://127.0.0.1:3000/", wait_until="networkidle")
+        page.goto("http://127.0.0.1:3000/?case=4927158", wait_until="networkidle")
         page.locator("button.copy").wait_for()
         assert not any("CN-25" in u for u in urls)
         def choose(note):

@@ -17,7 +17,7 @@ def run(shots):
         page.on("pageerror",lambda e: errors.append(str(e)))
         page.on("request",lambda r: requests.append(r.url))
         offline_audit(page)
-        page.goto(URL,wait_until="networkidle")
+        page.goto(URL+"?case=4927158",wait_until="networkidle")
         print("Chromium",browser.version)
         assert not any("drill" in url or "-B/" in url for url in requests)
         for key in ("4927158","5598799","5598799-drill","5598799","CN-01","5587611","5522687","5625401","CN-02"):

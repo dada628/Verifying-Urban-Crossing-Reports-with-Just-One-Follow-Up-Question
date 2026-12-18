@@ -29,7 +29,7 @@ def run(shots):
         page.on("pageerror",lambda e: errors.append(str(e)))
         page.on("request",lambda r: requests.append(r.url))
         offline_audit(page)
-        page.goto(URL,wait_until="networkidle")
+        page.goto(URL+"?case=4927158",wait_until="networkidle")
         print("Chromium",browser.version)
         assert not any("4927158-B" in url for url in requests)
         for key, (gate,state,direct,high) in CASES.items():

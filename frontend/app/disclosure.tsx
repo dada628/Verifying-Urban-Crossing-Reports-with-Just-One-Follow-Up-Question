@@ -1,4 +1,5 @@
 import {useMode, timeLabel, verdict, taskLabel} from "./presentation";
+import {createPortal} from "react-dom";
 import Transfer from "./transfer";
 import {useEffect,useRef,useState} from "react";
 import type {Assessment,AssessmentView,RevealResult} from "../src/types/contracts";
@@ -74,7 +75,7 @@ function Comparison({result,only,setOnly}:{result:RevealResult;only:boolean;setO
   </div>;
 }
 
-export default function Disclosure({view,update}:{view:View;update:(s:{later:Assessment|null;stage:string})=>void}){
+export default function Disclosure({view,update,slot}:{slot:HTMLDivElement|null;view:View;update:(s:{later:Assessment|null;stage:string})=>void}){
   const {audit}=useMode();
   const [only,setOnly]=useState(false);
   const [session,setSession]=useState<AssessmentView|null>(null);
@@ -96,41 +97,51 @@ export default function Disclosure({view,update}:{view:View;update:(s:{later:Ass
     update({later:only?null:result?.later??null,
       stage:dirty?"修改待保存":result&&!only?"历史已揭晓":r?"首判已锁定":a?"等待锁定":"首判未锁定"});
   },[dirty,result,only,r,a,update]);
+  const gap=result?Math.floor((Date.parse(result.later.packet.review.cutoff_utc)-Date.parse(view.snapshot.cutoff_utc))/60000):0;
   const path="/api/cases/"+view.snapshot.note_id+"/";
   useEffect(()=>()=>pending.current?.abort(),[]);
-  async function send(action:"read"|"assess"|"lock"|"reveal"){
+  async function send(action:"read"|"assess"|"lock"|"reveal",quick=false){
     if(pending.current)return;
     const ctl=new AbortController();pending.current=ctl;
     restore.current=!!document.activeElement?.closest(".seal-actions");
     setBusy(true);setError("");setResult(null);
     const timer=setTimeout(()=>ctl.abort(),12000);
     try {
-      const base={event_id:crypto.randomUUID(),input_fingerprint:view.snapshot.input_fingerprint,expected_revision:a?.revision};
-      const body=action==="read"?{}:action==="assess"?{...base,reviewer_note:note}:
-        {...base,draft:a?.draft,receipt:action==="reveal"?r:undefined};
-      const res=await fetch(path+(action==="read"?"assess":action),{method:"POST",cache:"no-store",
-        headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:ctl.signal});
-      if(!res.ok)throw Error(String(res.status));
-      if(action==="reveal"){
-        const data:RevealResult=await res.json();
-        const {digest:hash,...rest}=data;
-        const {original,later,diff}=data,first=original.packet.review,second=later.packet.review;
-        if(!eq(data.receipt,r)||!eq(original,a)||hash!==await digest(rest)||!await valid(later)||
-          !eq(first.coordinates,second.coordinates)||first.source_tag!==second.source_tag||first.note_id!==second.note_id||first.cutoff_utc>=second.cutoff_utc||
-          !eq(second.allowed_segments.slice(0,first.allowed_segments.length),first.allowed_segments)||
-          diff.before_cost!==original.plan.total_cost||diff.after_cost!==later.plan.total_cost||
-          diff.cost_delta!==diff.after_cost-diff.before_cost||!eq(diff.drafts,[original.draft_fingerprint,later.draft_fingerprint])||
-          !eq(diff.inputs,[first.input_fingerprint,second.input_fingerprint]))throw Error();
-        if(!ctl.signal.aborted){setOnly(false);setResult(data);}
-      }else{
-        const v:AssessmentView=await res.json(),cur=v.current,lock=v.receipt;
-        if(!eq(cur.packet.review,view.snapshot)||!eq(cur.draft.handoff,view.handoff)||!await valid(cur)||
-           v.digest!==await digest([cur,lock])||(action==="lock"&&(!lock||!eq(a,cur)))||
-           (action==="assess"&&(lock||cur.draft.reviewer_note!==note||cur.revision!==a!.revision+1))||
-           (lock&&(lock.record_hash!==await digest(cur)||lock.draft_fingerprint!==cur.draft_fingerprint||
-             lock.input_fingerprint!==view.snapshot.input_fingerprint||lock.revision!==cur.revision||
-             lock.rule_version!==cur.rule_version||lock.prompt_version!==cur.prompt_version)))throw Error();
-        if(!ctl.signal.aborted){setSession(v);setNote(cur.draft.reviewer_note);}
+      let current=a;
+      // Only a fresh, unannotated assessment can be locked in the same interaction.
+      for(let step=0;step<2;step++){
+        const base={event_id:crypto.randomUUID(),input_fingerprint:view.snapshot.input_fingerprint,expected_revision:current?.revision};
+        const body=action==="read"?{}:action==="assess"?{...base,reviewer_note:note}:
+          {...base,draft:current?.draft,receipt:action==="reveal"?r:undefined};
+        const res=await fetch(path+(action==="read"?"assess":action),{method:"POST",cache:"no-store",
+          headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:ctl.signal});
+        if(!res.ok)throw Error(String(res.status));
+        if(action==="reveal"){
+          const data:RevealResult=await res.json();
+          const {digest:hash,...rest}=data;
+          const {original,later,diff}=data,first=original.packet.review,second=later.packet.review;
+          if(!eq(data.receipt,r)||!eq(original,a)||hash!==await digest(rest)||!await valid(later)||
+            !eq(first.coordinates,second.coordinates)||first.source_tag!==second.source_tag||first.note_id!==second.note_id||first.cutoff_utc>=second.cutoff_utc||
+            !eq(second.allowed_segments.slice(0,first.allowed_segments.length),first.allowed_segments)||
+            diff.before_cost!==original.plan.total_cost||diff.after_cost!==later.plan.total_cost||
+            diff.cost_delta!==diff.after_cost-diff.before_cost||!eq(diff.drafts,[original.draft_fingerprint,later.draft_fingerprint])||
+            !eq(diff.inputs,[first.input_fingerprint,second.input_fingerprint]))throw Error();
+          if(!ctl.signal.aborted){setOnly(false);setResult(data);}
+        }else{
+          const v:AssessmentView=await res.json(),cur=v.current,lock=v.receipt;
+          if(!eq(cur.packet.review,view.snapshot)||!eq(cur.draft.handoff,view.handoff)||!await valid(cur)||
+             v.digest!==await digest([cur,lock])||(action==="lock"&&(!lock||!eq(current,cur)))||
+             (action==="assess"&&(lock||cur.draft.reviewer_note!==note||cur.revision!==a!.revision+1))||
+             (lock&&(lock.record_hash!==await digest(cur)||lock.draft_fingerprint!==cur.draft_fingerprint||
+               lock.input_fingerprint!==view.snapshot.input_fingerprint||lock.revision!==cur.revision||
+               lock.rule_version!==cur.rule_version||lock.prompt_version!==cur.prompt_version)))throw Error();
+          ctl.signal.throwIfAborted();
+          setSession(v);setNote(cur.draft.reviewer_note);
+          if(quick&&action==="read"&&!lock&&!cur.draft.reviewer_note){
+            current=cur;action="lock";continue;
+          }
+        }
+        break;
       }
     }catch(err){
       setSession(null);
@@ -139,6 +150,16 @@ export default function Disclosure({view,update}:{view:View;update:(s:{later:Ass
     }finally{clearTimeout(timer);pending.current=null;setBusy(false);}
   }
   return <section id="review-lock" tabIndex={-1} className="disclosure" aria-busy={busy}>
+    {!audit&&slot&&createPortal(<section className="capsule" aria-label="时间胶囊">
+      <b>时间胶囊 · {result&&!only?"已揭晓":r&&!dirty?"第 2 步":"第 1 步"}</b>
+      <p>{result&&!only?timeLabel(result.later.packet.review.cutoff_utc):timeLabel(view.snapshot.cutoff_utc)} · {r&&!dirty?"首判已锁定":"先保存当时能做的判断"}</p>
+      {result&&!only?<a href="#review-lock">相隔 {Math.floor(gap/60)} 小时 {gap%60} 分钟 · 查看原话与首判对照 ↓</a>:
+        <button disabled={busy} onClick={e=>{if(e.detail<2)void send(!a?"read":dirty?"assess":r?"reveal":"lock",true)}}>
+          {busy?"正在核对…":dirty?"保存修改":r?"揭晓后续记录":"锁定 "+view.snapshot.cutoff_utc.slice(11,16)+" 的判断"}</button>}
+      {!r&&a&&note&&<p>请先核对已保存的备注</p>}
+      {error&&<p>{error}</p>}
+      {!result&&<a href="#review-lock">审阅首判与备注 ↓</a>}
+    </section>,slot)}
     <div className="seal-line"><h2>{audit?"首判与历史对照":"先记录判断，再看后续"}</h2><small>{a?"版本 "+a.revision:"独立审阅"}{audit?" · 本地审计":" · 仅保存在本地"}</small></div>
     {!a&&<p>先审阅当时的判断。锁定后才可读取后续记录。</p>}
     {a&&<><p><b>{dirty?"有未保存的修改":r?"首判已锁定":"等待锁定"}</b>　{a.draft.handoff.target}</p>

@@ -22,7 +22,7 @@ def run(shots):
             page.on("request",lambda req:urls.append(req.url))
             page.on("pageerror",lambda exc:errors.append(str(exc)))
             offline_audit(page)
-            page.goto(URL,wait_until="networkidle")
+            page.goto(URL+"?case=4927158",wait_until="networkidle")
             assert not any("reply" in u or "drill" in u for u in urls)
 
             def choose(case):

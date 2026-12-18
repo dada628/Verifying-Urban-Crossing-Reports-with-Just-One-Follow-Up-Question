@@ -30,7 +30,7 @@ def run(out):
             p.on("response",lambda response:traffic.append(response))
             p.set_default_timeout(10000)
             offline_audit(p)
-            p.goto(URL,wait_until="networkidle")
+            p.goto(URL+"?case=4927158",wait_until="networkidle")
             panel=p.locator(".disclosure")
             def click(label):
                 panel.get_by_text(label,exact=True).click()

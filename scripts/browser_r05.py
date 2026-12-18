@@ -20,7 +20,7 @@ def run(shots):
         page.on("request", lambda r: requests.append(r.url))
         page.on("response", lambda r: responses.append(r))
         offline_audit(page)
-        page.goto(URL, wait_until="networkidle")
+        page.goto(URL+"?case=4927158", wait_until="networkidle")
         for r in responses:
             if r.request.resource_type in ("document", "script", "fetch", "xhr"):
                 assert not any(x.encode() in r.body() for x in FORBIDDEN)

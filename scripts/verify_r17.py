@@ -119,7 +119,7 @@ def exercise(browser,width,folder):
         click(p,"↩ 返回草稿")
         expect(source).to_be_focused()
     p.add_init_script("localStorage.setItem('crossing.view','audit')")
-    p.goto(URL,wait_until="networkidle")
+    p.goto(URL+"?case=4927158",wait_until="networkidle")
     ready()
     safe("A")
     shot("01-initial")
