@@ -41,11 +41,15 @@ class Attempt(Contract):
 
 
 class ModelAdapter:
-    def __init__(self, route="", clock=monotonic):
+    def __init__(self, route="", clock=monotonic, *, reserve=None, max_tokens=None):
         self.route, self.clock = route, clock
+        self.reserve, self.max_tokens = reserve, max_tokens
+        self.usage = []
         self.capabilities = Capabilities.configured()
         self.timer = perf_counter if clock is monotonic else clock
         self.requested = os.getenv("CROSSING_MODEL_MODE") == "online"
+        if os.getenv("CROSSING_CUSTOM_ONLY") == "YES" and route != "custom":
+            self.requested = False
         self.missing = self.requested and not os.getenv("OPENAI_API_KEY", "").strip()
         self.live = self.requested and not self.missing
         self.scope = self.start = self.connection = None
@@ -130,9 +134,14 @@ class ModelAdapter:
         while True:
             self.check(until)
             body = dict(model=model, messages=prompt, temperature=0)
+            if self.max_tokens is not None:
+                body["max_tokens"] = self.max_tokens
             if self.capabilities.json_object:
                 body["response_format"] = {"type": "json_object"}
             log.update(provider_host=ep.hostname, request_hash=sha256_json(body))
+            if self.reserve:
+                self.reserve(self.check(until))
+                self.check(until)
             transport = HTTPConnection if ep.scheme == "http" else tls
             conn = transport(ep.hostname, ep.port, timeout=self.check(until) if bound else timeout)
             started = self.timer()
@@ -143,6 +152,7 @@ class ModelAdapter:
                 self.check(until)
                 self.connection = conn
                 self.calls.append(record)
+                self.usage.append(None)
                 log.update(transport_attempted=True, requests=log.get("requests", 0)+1)
             try:
                 conn.request("POST", ep.path.rstrip("/") + "/chat/completions",
@@ -156,6 +166,11 @@ class ModelAdapter:
                 raw = response.read(65537)
                 self.check(until)
                 reply = strict_object(raw.decode())
+                usage = reply.get("usage")
+                if isinstance(usage, dict):
+                    count = usage.get("total_tokens")
+                    if type(count) is int and 0 <= count <= 10**8:
+                        self.usage[-1] = count
                 choice = reply["choices"][0]
                 if choice.get("finish_reason") != "stop":
                     raise ValueError("INCOMPLETE_RESPONSE")

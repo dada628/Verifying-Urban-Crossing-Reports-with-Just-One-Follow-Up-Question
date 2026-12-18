@@ -2,7 +2,7 @@
 import {useMode, timeLabel, verdict, Tasks} from "./presentation";
 import {useEffect,useRef,useState,type FormEvent} from "react";
 import CoordinateMap from "./coordinate-map";
-import {names,review,type Intake,type Pin,type Snapshot,type Progress,type Result} from "./custom-stream";
+import {modeLabel,names,review,type Intake,type Pin,type Snapshot,type Progress,type Result} from "./custom-stream";
 
 const stages=["冻结首报与截点","回查文本原句","检查照片来源","核对风险与观察资格","核对补问条件","生成双语交接"];
 const reasons:Record<string,string>={
@@ -10,6 +10,12 @@ const reasons:Record<string,string>={
   DIRECT_ACTION_IDENTIFIED:"已明确现场位置，直接交接核验",
   RESPONDER_CAPABILITY_UNKNOWN:"缺少到场凭据，暂不补问",
   EVIDENCE_BLOCKED:"证据不足，保留原文转人工",
+};
+const feedback:Record<string,string>={
+  MODEL_KEY_MISSING:"未配置密钥，已按本地规则核验。",NOT_AUTHORIZED:"服务端未授权在线调用，已使用本地规则。",
+  MODEL_TIMEOUT:"辅助请求超时，已保留原文和待核任务。",MODEL_INVALID_OUTPUT_EXHAUSTED:"格式修复未成功，请按首报核验。",
+  BUDGET_EXHAUSTED:"调用额度已用完，请按现有证据核验。",PHOTO_LOW_QUALITY:"照片细节不足，请人工核实。",
+  NO_CACHED_IMAGE:"外部照片未读取，请人工核实。"
 };
 const today=()=>new Date().toISOString().slice(0,10);
 function save(result:Result,lang:"zh"|"en",kind:"json"|"md"){
@@ -28,6 +34,7 @@ export function IntakeDrawer({close,start,previous}:{previous?:Intake|null;close
   const [lat,y]=useState(""),[lon,x]=useState("");
   const [photo,setPhoto]=useState(""),[taken,setTaken]=useState("");
   const [permission,consent]=useState(false),[busy,reading]=useState(false),[warning,warn]=useState("");
+  const [permit,authorize]=useState(false);
   const [online,allow]=useState(false);
   const serial=useRef(0);
   useEffect(()=>{
@@ -59,7 +66,7 @@ export function IntakeDrawer({close,start,previous}:{previous?:Intake|null;close
     reader.readAsDataURL(f);
   }
   function fill(form:Intake){
-    choose();allow(false);
+    choose();allow(false);authorize(false);
     switchTo(form.kind==="OSM_NOTE");
     setNote(form.kind==="OSM_NOTE"?form.note:"");
     if(form.kind==="MANUAL"){
@@ -69,9 +76,9 @@ export function IntakeDrawer({close,start,previous}:{previous?:Intake|null;close
   }
   function submit(e:FormEvent){
     e.preventDefault();
-    if(osm){if(note.trim())start({kind:"OSM_NOTE",note:note.trim()});return;}
+    if(osm){if(note.trim())start({allow_model:permit,kind:"OSM_NOTE",note:note.trim()});return;}
     if(!text.trim()||!valid||warning||busy)return;
-    start({kind:"MANUAL",text,observed,...pin,photo,taken,permission});
+    start({allow_model:permit,kind:"MANUAL",text,observed,...pin,photo,taken,permission});
   }
   return <dialog className="intake" ref={modal} aria-labelledby="intake-title" onCancel={close}>
     <form onSubmit={submit}>
@@ -84,7 +91,7 @@ export function IntakeDrawer({close,start,previous}:{previous?:Intake|null;close
           {previous&&<button type="button" data-example="last" onClick={()=>fill(previous)}>继续编辑上一条</button>}
         </div>}
         <div className="switch-kind">{["手动填写",audit?"导入 OSM Note":"导入公开报错"].map((s,i)=>
-          <button type="button" key={s} aria-pressed={osm===!!i} onClick={()=>switchTo(!!i)}>{s}</button>)}</div>
+          <button type="button" key={s} aria-pressed={osm===!!i} onClick={()=>{authorize(false);switchTo(!!i);}}>{s}</button>)}</div>
         {osm?<><label>公开报错编号或链接<input required maxLength={180} value={note} onChange={e=>setNote(e.target.value)} placeholder="例如 5522687"/></label>
           <p>只读取 OpenStreetMap 的首条公开报错。后续评论、关单记录和外部附件不进入首判。</p></>:
         <>
@@ -100,7 +107,7 @@ export function IntakeDrawer({close,start,previous}:{previous?:Intake|null;close
           <CoordinateMap key={String(online)} pin={pin} pending={valid?["L0","LN"]:[]} expanded={false} east={false}
             risk={false} image={false} priority={null} withdrawn={false} streets={online} onPick={pick} scope="editor" active={valid?"已选点":"示例"}/>
           <label>{photo?"替换照片":"现场照片（选填）"}<input type="file" accept="image/jpeg,image/png" onChange={e=>{choose(e.target.files?.[0]);e.target.value="";}}/></label>
-          <small>{audit?"限一张 JPEG 或 PNG，最多 4 MB。":"限一张 .jpg 或 .png 图片，最大 4 兆。"}请先移除定位、遮挡人脸与车牌。照片仅在本地解码，不发给模型。</small>
+          <small>{audit?"限一张 JPEG 或 PNG，最多 4 MB。":"限一张 .jpg 或 .png 图片，最大 4 兆。"}请先移除定位、遮挡人脸与车牌。默认仅在本地处理。</small>
           {warning&&<p role="alert">{warning} <button type="button" onClick={()=>choose()}>取消附件</button></p>}
           {photo&&<div className="photo-fields">
             <img src={photo} alt="所选现场照片预览"/>
@@ -109,6 +116,9 @@ export function IntakeDrawer({close,start,previous}:{previous?:Intake|null;close
             <label className="agree"><input type="checkbox" required checked={permission} onChange={e=>consent(e.target.checked)}/>我有权使用该照片，已核对隐私及日期。</label>
           </div>}
         </>}
+        <label className="agree model-consent"><input data-consent="model" type="checkbox" checked={permit}
+          onChange={e=>authorize(e.target.checked)}/>允许本次将首报、位置及所选照片的脱敏副本交给已配置的模型辅助核验，可能产生费用。</label>
+        <small>默认使用本地规则。未授权或配置不完整时不会调用模型。请先遮挡人脸和车牌。</small>
       </div>
       <div className="intake-foot"><button type="button" onClick={close}>取消</button>
         <button className="primary-live" type="submit" disabled={osm?!note.trim():busy||!!warning||!valid||!text.trim()}>{busy&&!osm?"读取照片中…":"开始核验"}</button></div>
@@ -116,7 +126,7 @@ export function IntakeDrawer({close,start,previous}:{previous?:Intake|null;close
   </dialog>;
 }
 
-export function CustomDesk({form,edit,clear}:{form:Intake;edit:()=>void;clear:()=>void}){
+export function CustomDesk({form,edit,clear,status}:{form:Intake;status:(value:string)=>void;edit:()=>void;clear:()=>void}){
   const {audit}=useMode();
   const [result,set]=useState<Result|null>(null),[error,fail]=useState("");
   const [rows,progress]=useState<Progress[]>([]),[snapshot,keep]=useState<Snapshot|null>(null);
@@ -128,18 +138,19 @@ export function CustomDesk({form,edit,clear}:{form:Intake;edit:()=>void;clear:()
   useEffect(()=>{
     const control=new AbortController(),run=crypto.randomUUID().replaceAll("-","");
     started.current=run;
-    set(null);progress([]);keep(null);fail("");select("");focus("");
+    status("核验准备中");set(null);progress([]);keep(null);fail("");select("");focus("");
     const purge=()=>{control.abort();void fetch("/api/custom/"+run,{method:"DELETE",keepalive:true}).catch(()=>{});};
     active.current=purge;
     addEventListener("pagehide",purge);
-    const timeout=setTimeout(()=>{purge();fail("响应超时，保留可见首报供人工核验。");},12000);
+    const timeout=setTimeout(()=>{purge();fail("响应超时，保留可见首报供人工核验。");},18000);
     void review(run,form,control.signal,(row,s)=>{
       if(!control.signal.aborted){progress(old=>[...old,row]);if(s)keep(s);}
-    }).then(r=>{if(!control.signal.aborted)set(r);}).catch(e=>{
+    }).then(r=>{if(!control.signal.aborted){set(r);status(modeLabel(r.T05.model));}}).catch(e=>{
       if(!control.signal.aborted)fail(e instanceof TypeError?"连接中断，请检查本地服务。":e.message);
     }).finally(()=>clearTimeout(timeout));
     return ()=>{clearTimeout(timeout);removeEventListener("pagehide",purge);purge();};
-  },[form,retry]);
+  },[form,retry,status]);
+  useEffect(()=>{if(error)status("核验中断");},[error,status]);
   const s=snapshot;
   const pinBack=()=>{focus("report");document.getElementById("custom-original")?.focus();};
   return <div className="scene custom-scene">
@@ -165,7 +176,7 @@ export function CustomDesk({form,edit,clear}:{form:Intake;edit:()=>void;clear:()
         </section>
         {s.photo&&form.kind==="MANUAL"&&<figure className="live-preview">
           <img src={form.photo} alt="本地上传照片，内容待人工核验"/>
-          <figcaption>人工核图 · {s.photo.taken} · {s.photo.width} × {s.photo.height}　未调用视觉模型，未生成图像结论。</figcaption>
+          <figcaption>人工核图 · {s.photo.taken} · {s.photo.width} × {s.photo.height}　{result?.T05.model_calls?"图像线索须人工复核。":"暂无模型图像线索。"}</figcaption>
         </figure>}
       </>}
       {!s&&!error&&<div className="waiting" role="status">正在读取首报…</div>}
@@ -174,7 +185,17 @@ export function CustomDesk({form,edit,clear}:{form:Intake;edit:()=>void;clear:()
     <aside id="task-desk" tabIndex={-1} data-state={result?.rank.state}>
       <div className="state"><div>{audit&&<b>{result?.rank.state??(error?"中断":"核验中")}</b>}
         <strong>{result?(audit?"人工核验草稿":verdict[result.rank.state]):"独立核验"}</strong><small>{result&&result.rank.total_cost+" 项待核"}</small></div>
-        <p>{result?reasons[result.gate.reason]:"本地规则 · 无模型调用"}</p></div>
+        <p>{result?reasons[result.gate.reason]:"正在核对运行状态"}</p></div>
+      {result&&<section className="model-record" data-mode={result.T05.model.mode} role="status">
+        <b>{modeLabel(result.T05.model)}</b>
+        <small>文本请求 {result.T05.model.attempts.length-result.T05.model_calls} 次 · 视觉请求 {result.T05.model_calls} 次</small>
+        {result.T05.candidates.map(c=><p key={c.cue_id}>待核图像线索 · {c.summary}。请现场确认。</p>)}
+        {!(["OK","LOCAL_ONLY","OFFLINE_SELECTED"].includes(result.T05.model.reason))&&<>
+          <p>{feedback[result.T05.model.reason]??"辅助核验未通过，已保留可信首报及人工任务。"}</p>
+          <button onClick={()=>document.getElementById("manual-draft")?.focus()}>查看人工核验草稿</button>
+        </>}
+        {audit&&<code>{result.T05.model.reason}</code>}
+      </section>}
       {!audit&&result?<section className="plain-steps">
         <ol>
           <li><b>读到了什么</b><p><a href="#custom-original">{result.snapshot.segments[0].text}</a></p></li>
@@ -183,7 +204,7 @@ export function CustomDesk({form,edit,clear}:{form:Intake;edit:()=>void;clear:()
         </ol>
         <details><summary>查看核验过程</summary>
           <ul>{stages.map((title,i)=><li key={title}>{title}<span>{rows[i]?.ms} 毫秒</span></li>)}</ul>
-          <p>仅检查报错文字，照片请人工确认。</p>
+          <p>照片仅供核验参考，不能单独定案。</p>
         </details>
       </section>:<section className="live-flow" aria-live="polite">
         <h2>执行进度 <small>累计耗时</small></h2>
@@ -194,7 +215,7 @@ export function CustomDesk({form,edit,clear}:{form:Intake;edit:()=>void;clear:()
         <p>不采纳未完成的判定。人工核对原位、邻近范围、施工遮挡和历史变化。</p>
         <button onClick={()=>again(retry+1)}>重试核验</button></div>:
       !result?<div className="edit-live"><button onClick={()=>{active.current?.();fail("已取消本轮核验。");}}>取消核验</button></div>:
-      <section className="live-draft">
+      <section id="manual-draft" tabIndex={-1} className="live-draft">
         <p>{audit?"到场资格未知 · 已发问 0 / 1 · 未发送":"尚未确认报料人是否到场，未发问。"}</p>
         {audit&&<small>{result.gate.reason} · {result.T05.reason}</small>}
         <div className="switch-kind">{(["zh","en"] as const).map(k=><button key={k} aria-pressed={lang===k} onClick={()=>language(k)}>{k==="zh"?"中文":"English"}</button>)}</div>

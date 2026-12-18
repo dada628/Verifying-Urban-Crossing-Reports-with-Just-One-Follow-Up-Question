@@ -100,7 +100,7 @@ def summarize(rows):
 
 
 def export(source, target):
-    pin_check()
+    pin_check(development=True)
     validate(source)
     raw = source / "dev/report.json"
     report = load(raw)

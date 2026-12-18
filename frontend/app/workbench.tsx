@@ -334,6 +334,7 @@ export default function Workbench({entries,first,initial,issue}:{first?:Entry;en
   const {audit}=useMode();
   const [drawer,open]=useState(false);
   const [submission,advance]=useState(0);
+  const [customMode,setCustomMode]=useState("核验准备中");
   const [custom,loadCustom]=useState<Intake|null>(null);
   const [entry,setEntry]=useState<Entry|undefined>(first);
   const [view,setView]=useState(initial);
@@ -359,11 +360,11 @@ export default function Workbench({entries,first,initial,issue}:{first?:Entry;en
   return <>
     {drawer&&<IntakeDrawer previous={custom} close={()=>open(false)} start={data=>{
       request.current?.abort();progress([]);preserve(null);setView(null);setError("");setEntry(undefined);
-      advance(n=>n+1);loadCustom(data);open(false);window.scrollTo(0,0);
+      advance(n=>n+1);setCustomMode("核验准备中");loadCustom(data);open(false);window.scrollTo(0,0);
     }}/>}
     <a className="skip" href="#task-desk">跳至核验操作</a><header><div className="brand"><span className="crosswalk"/><strong>只补问一句</strong>
       <span className="subtitle">过街设施核验工作台</span>
-      <span className="offline">{custom?"本地规则 · 人工核验":mode==="local"?"本机兼容模型":mode==="online"?"在线模型":mode?(audit?"离线确定性回放":"离线回放"):"核验准备中"} <small>{mode==="missing_key"?"缺少密钥":mode==="offline"?(audit?"免 Key":"本地"):view?.proof.manual?"转人工":""}</small></span><Switch/></div></header>
+      <span className="offline">{custom?customMode:mode==="local"?"本机兼容模型":mode==="online"?"在线模型":mode?(audit?"离线确定性回放":"离线回放"):"核验准备中"} <small>{mode==="missing_key"?"缺少密钥":mode==="offline"?(audit?"免 Key":"本地"):view?.proof.manual?"转人工":""}</small></span><Switch/></div></header>
     {!audit&&<Guide current={custom?"new":entry?.case_id} go={id=>{
       if(id==="new"){open(true);return;}
       const target=[...entries,competition].find(x=>x.case_id===id);
@@ -392,7 +393,7 @@ export default function Workbench({entries,first,initial,issue}:{first?:Entry;en
             <strong>{competition.title}</strong><Icon name="arrow"/></button>
         </div>
       </nav>
-      {custom?<CustomDesk key={submission} form={custom} edit={()=>open(true)} clear={()=>{if(entries.length)void select(entries[0]);else location.reload();}}/>:entry && view ? <Detail key={routeId(entry)} entry={entry} view={view} toggle={()=>{
+      {custom?<CustomDesk status={setCustomMode} key={submission} form={custom} edit={()=>open(true)} clear={()=>{if(entries.length)void select(entries[0]);else location.reload();}}/>:entry && view ? <Detail key={routeId(entry)} entry={entry} view={view} toggle={()=>{
         const original=entries.find(x=>x.case_id===entry.case_id)!;
         select(entry.source_tag==="SYNTHETIC_DRILL" ? original :
           {...original,source_tag:"SYNTHETIC_DRILL",title:entry.case_id==="5598799"?"观察资格 · 合成演练":"施工遮挡 · 独立演练"});

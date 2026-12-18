@@ -1,7 +1,15 @@
 import {actionRules} from "../src/types/contracts";
 
 export type Pin={lat:number;lon:number};
-export type Intake={kind:"OSM_NOTE";note:string}|{kind:"MANUAL";text:string;observed:string;photo:string;taken:string;permission:boolean}&Pin;
+export type Intake=({kind:"OSM_NOTE";note:string}|{kind:"MANUAL";text:string;observed:string;photo:string;taken:string;permission:boolean}&Pin)&{allow_model?:boolean};
+export const modes={offline:"离线免 Key 规则核验",online:"真实在线模型核验",local:"本机模拟核验",
+  manual:"模型降级至人工核验",text_only:"视觉不可用，仅核验文本"};
+type Model={mode:keyof typeof modes;reason:string;transport:"online"|"local"|"none";
+  attempts:{task:"T01"|"T05";repair:boolean;start_ms:number;end_ms:number;remaining_ms:number;outcome:string}[];
+  tokens:(number|null)[];billing:null};
+export function modeLabel(m:Model){
+  return (m.transport==="local"&&m.mode!=="local"?"本机模拟 · ":"")+modes[m.mode];
+}
 export type Snapshot={source_tag:"CUSTOM_LIVE_INPUT";kind:Intake["kind"];note_id:string|number;cutoff_utc:string;
   pin:Pin;input_fingerprint:string;observed:string|null;segments:{segment_id:string;visible_at_utc:string;text:string}[];
   photo:{width:number;height:number;taken:string;sha256:string}|null;external_media:boolean;unverified_objects:string[]};
@@ -9,9 +17,9 @@ type Sheet={language:"zh"|"en";markdown:string;tasks:{action:string;cost:number;
 type Rank={state:"WAIT"|"DIRECT";total_cost:number;actions:string[];reason:string;calls:number;candidates:unknown[];matrix:unknown[]};
 export type Result={
   snapshot:Snapshot;T01:{manual:boolean;observations:{id:string;refs:{segment_id:string;quote:string}[]}[]};
-  T05:{reason:string;candidate_count:number;model_calls:number};
+  T05:{reason:string;candidate_count:number;model_calls:number;model:Model;candidates:{cue_id:string;source_level:string;summary:string;obstruction_detected:boolean}[]};
   gate:{reason:string;risks:{reason:string}[];asked_count:number};rank:Rank;
-  T04:{zh:Sheet;en:Sheet;receipt:Rank&{run:string;source_tag:string;cutoff_utc:string;input_fingerprint:string;digest:string}};
+  T04:{zh:Sheet;en:Sheet;receipt:Rank&{model:Model;run:string;source_tag:string;cutoff_utc:string;input_fingerprint:string;digest:string}};
 };
 export const names=["start","snapshot","T01","T05","gate","rank","T04"] as const;
 export type Progress={stage:typeof names[number];ms:number};
@@ -37,7 +45,21 @@ function verify(result:Result,run:string,form:Intake){
   if(form.kind==="MANUAL")requireValid(s.pin.lat===form.lat&&s.pin.lon===form.lon&&s.segments[0].text===form.text&&!!s.photo===!!form.photo);
   else requireValid(String(s.note_id)===form.note.trim().match(/(?:^|\/note\/)(\d+)/)?.[1]);
   requireValid(text.observations.every(o=>o.refs.length&&o.refs.every(ref=>ref.segment_id===s.segments[0].segment_id&&s.segments[0].text.includes(ref.quote))));
-  requireValid(!vision.candidate_count&&!vision.model_calls&&g.asked_count===0&&g.reason!=="ELIGIBLE"&&
+  const m=vision.model, calls=m.attempts;
+  requireValid(Object.hasOwn(modes,m.mode)&&JSON.stringify(m)===JSON.stringify(receipt.model)&&
+    calls.length<=3&&m.tokens.length===calls.length&&m.billing===null&&
+    calls.filter(c=>c.repair).length<=1&&calls.every((c,i)=>
+      (c.task==="T01"||c.task==="T05"&&i>0&&!!s.photo)&&
+      c.start_ms>=(i?calls[i-1].end_ms:0)&&c.end_ms>=c.start_ms&&
+      c.remaining_ms>=0&&c.remaining_ms<=(c.task==="T01"?8000:3000)&&
+      (!c.repair||i>0&&calls[i-1].task===c.task&&calls[i-1].outcome==="FORMAT_ERROR"))&&
+    (calls.length?form.allow_model&&m.mode!=="offline"&&["local","online"].includes(m.transport):m.transport==="none")&&
+    (!["local","online"].includes(m.mode)||m.mode===m.transport&&m.reason==="OK"&&calls.at(-1)?.outcome==="RECEIVED")&&
+    (m.mode!=="text_only"||calls.some(c=>c.task==="T01"&&c.outcome==="RECEIVED"))&&
+    vision.model_calls===calls.filter(c=>c.task==="T05").length&&vision.candidate_count===vision.candidates.length&&
+    (!vision.candidate_count||m.reason==="OK"&&vision.model_calls>0&&vision.reason==="VISUAL_CANDIDATE")&&
+    vision.candidates.every((c,i)=>c.source_level==="VISUAL_CANDIDATE"&&c.cue_id==="v"+(i+1)));
+  requireValid(g.asked_count===0&&g.reason!=="ELIGIBLE"&&
     !r.calls&&!r.matrix.length&&!r.candidates.length&&receipt.state===r.state&&receipt.reason===r.reason&&
     receipt.actions.join()===r.actions.join()&&receipt.total_cost===r.total_cost);
   const catalog=actionRules.actions;

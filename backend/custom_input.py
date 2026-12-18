@@ -9,7 +9,7 @@ from datetime import date, datetime, timezone
 from http.client import HTTPSConnection
 from typing import Literal
 
-from PIL import Image
+from PIL import Image, ImageOps
 from pydantic import BaseModel, ConfigDict, Field
 from backend.app.snapshot_builder import History, SnapshotBuilder
 from backend.app.schemas import sha256_json
@@ -37,6 +37,7 @@ class Form(BaseModel):
     photo: str = ""
     taken: str = Field(default="", max_length=10)
     permission: bool = False
+    allow_model: bool = False
 
 
 def day(value, now):
@@ -87,6 +88,24 @@ def photo(form, now):
         raise Invalid("PHOTO_DECODE") from None
     return dict(sha256=hashlib.sha256(raw).hexdigest(), width=w, height=h, taken=taken,
                 permission_confirmed=True, origin="LOCAL_UPLOAD", status="UNVERIFIED")
+
+
+def clean_jpeg(form, meta):
+    """Only called after freeze. Rebind the bytes and discard every metadata block."""
+    raw = base64.b64decode(form.photo.partition(",")[2], validate=True)
+    if (not form.allow_model or not form.permission or meta["taken"] != form.taken
+            or hashlib.sha256(raw).hexdigest() != meta["sha256"]):
+        raise Invalid("PHOTO_BINDING")
+    with Image.open(io.BytesIO(raw)) as source:
+        im = ImageOps.exif_transpose(source).convert("RGB")
+        im.thumbnail((1024, 1024), Image.Resampling.LANCZOS)
+        if min(im.size) < 64 or max(b-a for a,b in im.getextrema()) < 8:
+            raise Invalid("PHOTO_LOW_QUALITY")
+        clean = Image.new("RGB", im.size)
+        clean.paste(im)
+        out = io.BytesIO()
+        clean.save(out, format="JPEG", quality=82)
+        return out.getvalue()
 
 
 def parse_id(value):

@@ -111,7 +111,7 @@ def exercise(browser,width,out,db,live,photo):
             for idx,value in enumerate(("5522687",NOTE)):
                 open_drawer()
                 click("导入 OSM Note")
-                p.locator("dialog input").fill(value)
+                p.locator("dialog input[maxlength='180']").fill(value)
                 started=time.perf_counter()
                 click("开始核验")
                 result=check("DIRECT","number" if not idx else "url")
@@ -162,7 +162,7 @@ def exercise(browser,width,out,db,live,photo):
             grid()
         open_drawer()
         click("导入 OSM Note")
-        p.locator("dialog input").fill("https://example.invalid/note/10")
+        p.locator("dialog input[maxlength='180']").fill("https://example.invalid/note/10")
         click("开始核验")
         expect(p.locator(".custom-scene [role=alert]")).to_contain_text("标准")
         assert not p.locator(".live-draft").count()

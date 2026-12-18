@@ -183,7 +183,11 @@ def material(private):
 def verify(private=PRIVATE, final=FINAL, seal=False, report=None):
     stats={"status":"BLOCKED","blockers":["NO_CAPTURE"]}
     try:
-        pin_check()
+        # Only isolated fixture roots use development code. No formal manifest
+        # can be produced with these pins in the registered private or final tree.
+        isolated = all(not path.resolve().is_relative_to(root.resolve())
+                       for path in (private, final) for root in (PRIVATE, FINAL))
+        pin_check(development=isolated)
         stats,files=material(private)
         anchor=private/"seal.json"
         if files:
@@ -204,6 +208,8 @@ def verify(private=PRIVATE, final=FINAL, seal=False, report=None):
                 require(read(anchor)["sha256"]==digest(files["manifest.json"]), "MANIFEST")
                 require(hashes(final)=={k:digest(v) for k,v in files.items()},"SEALED_DATA_CHANGED")
                 stats.update(status="PASS",manifest=read(anchor)["sha256"])
+            if isolated:
+                stats["protocol"]="DEVELOPMENT_ONLY"
         elif final.exists():
             stats["blockers"].append("UNEXPECTED_SEAL")
     except Exception as error:

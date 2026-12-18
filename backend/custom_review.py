@@ -13,6 +13,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from pydantic import ValidationError
 
+from backend.custom_model import Session, claim
 from backend.custom_input import Form, Invalid, freeze, SOURCE
 from backend.app.schemas import canonical_json, sha256_json
 from backend.app.validator import text_input, manual_text
@@ -55,7 +56,7 @@ def extract(review):
         return merge(manual_text(review)), True
 
 
-def make_sheet(snapshot, plan, language):
+def make_sheet(snapshot, plan, language, model=None, cues=()):
     """T04 controlled action vocabulary, evidence as a quoted code block, no auto-send."""
     en = int(language=="en")
     tasks = [dict(action=r.action,cost=r.cost,text=STEPS[r.action][en]) for r in plan.lines]
@@ -64,6 +65,8 @@ def make_sheet(snapshot, plan, language):
              str(snapshot["pin"]["lat"])+", "+str(snapshot["pin"]["lon"]),
              snapshot["input_fingerprint"],plan.state+" · "+plan.reason+" · "+str(plan.total_cost),
              "Manual review · unsent" if en else "人工复核 · 未发送"]
+    if model:
+        lines.append(model["mode"]+" · "+model["reason"])
     if snapshot["kind"]=="OSM_NOTE":
         lines.append("© OpenStreetMap contributors · https://www.openstreetmap.org/note/"+str(snapshot["note_id"]))
     if snapshot["observed"]:
@@ -72,16 +75,18 @@ def make_sheet(snapshot, plan, language):
         lines.extend(["",s["segment_id"]+" · "+s["visible_at_utc"],""])
         lines.extend("    "+v for v in s["text"].splitlines())
     if snapshot["photo"]:
-        lines.extend(["",("Unverified photo · human review only" if en else "照片仅供人工复核，未作视觉推断"),
+        lines.extend(["",("Unverified photo · human review only" if en else "照片待人工复核"),
                       snapshot["photo"]["taken"],snapshot["photo"]["sha256"]])
+    for cue in cues:
+        lines.append("VISUAL_CANDIDATE · "+(cue["finding_kind"] if en else cue["summary"]))
     lines.extend([""]+["- "+t["action"]+" × "+str(t["cost"])+"  "+t["text"] for t in tasks])
     lines.extend(["",CHECK[en],"",REOPEN[0][en]])
     return dict(language=language,tasks=tasks,markdown="\n".join(lines)+"\n")
 
 
-def stages(review, snapshot, run):
+def stages(review, snapshot, run, *, initial=None, session=None):
     yield "snapshot", snapshot
-    facts, degraded = extract(review)
+    facts, degraded = initial or extract(review)
     yield "T01", dict(manual=degraded, observations=[x.model_dump() for x in facts.observations])
     available = snapshot["photo"] is not None
     report = VisualReport(note_id=review.note_id,cutoff_utc=review.cutoff_utc,
@@ -92,7 +97,15 @@ def stages(review, snapshot, run):
                           reason="VISUAL_DEGRADED_TEXT_ONLY" if available else (
                               "NO_CACHED_IMAGE" if snapshot["external_media"] else "NO_IMAGE"))
     _, facts = combine(review, facts, report)
-    yield "T05", dict(reason=report.reason, candidate_count=0, model_calls=0)
+    vision = dict(reason=report.reason, candidate_count=0, model_calls=0)
+    model, cues = None, []
+    if session:
+        model, cues = session.report(), session.cues
+        vision.update(model=model, candidates=cues, candidate_count=len(cues),
+                      model_calls=sum(c["task"]=="T05" for c in model["attempts"]))
+        if cues:
+            vision["reason"]="VISUAL_CANDIDATE"
+    yield "T05", vision
     _, stage, _, risks = preflight(review,facts,degraded=degraded)
     gate = AnswerabilityGate.check(review,facts,stage)
     if gate.verified or gate.reason=="ELIGIBLE":
@@ -105,10 +118,10 @@ def stages(review, snapshot, run):
         raise Invalid("UNSAFE_ROUTE")
     yield "rank", dict(state=plan.state, reason=plan.reason, actions=[r.action for r in plan.lines],
                        total_cost=plan.total_cost, matrix=[], candidates=[], calls=0, rule=plan.rule_version)
-    yield "T04", {lang:make_sheet(snapshot, plan, lang) for lang in ("zh","en")}
+    yield "T04", {lang:make_sheet(snapshot, plan, lang, model, cues) for lang in ("zh","en")}
 
 
-def audit(database, run, result=None):
+def audit(database, run, result=None, *, start=False):
     """Separate, expiring digest log. A cancellation tombstone also covers late completion."""
     path = database.with_name(database.name+".custom.sqlite3")
     with closing(sqlite3.connect(path,timeout=2)) as db, db:
@@ -116,14 +129,22 @@ def audit(database, run, result=None):
         db.execute("""CREATE TABLE IF NOT EXISTS custom_runs (
             id TEXT PRIMARY KEY, created INTEGER NOT NULL, status TEXT, receipt TEXT)""")
         db.execute("DELETE FROM custom_runs WHERE created < unixepoch()-?",(TTL,))
+        if start:
+            if db.execute("SELECT 1 FROM custom_runs WHERE id=?", (run,)).fetchone():
+                raise sqlite3.IntegrityError
+            claim(db,run)
+            return
         if result is None:
             db.execute("INSERT OR REPLACE INTO custom_runs VALUES (?,unixepoch(),'cancelled',NULL)",(run,))
             return
         safe = dict(run=run,source_tag=SOURCE,kind=result["snapshot"]["kind"],
                     cutoff_utc=result["snapshot"]["cutoff_utc"],input_fingerprint=result["snapshot"]["input_fingerprint"],
-                    **result["rank"], gate=result["gate"]["reason"], digest=sha256_json(result))
+                    **result["rank"], model=result["T05"].get("model"), gate=result["gate"]["reason"], digest=sha256_json(result))
         db.execute("INSERT INTO custom_runs VALUES (?,unixepoch(),'finished',?)",(run,canonical_json(safe)))
         return safe
+
+
+ACTIVE = {}
 
 
 async def stream(form, database):
@@ -131,17 +152,40 @@ async def stream(form, database):
     def frame(seq, stage, data):
         return "data: "+canonical_json(dict(seq=seq,run=run,stage=stage,data=data,
                                              ms=round(1000*(perf_counter()-started),2)))+"\n\n"
-    yield frame(0,"start",{"mode":"LOCAL_RULES_MANUAL","source_tag":SOURCE})
+    session = None
+    yield frame(0,"start",{"mode":"PENDING","source_tag":SOURCE})
     try:
         review,snapshot = await asyncio.wait_for(asyncio.to_thread(
             freeze,form,datetime.now(timezone.utc)),timeout=7)
         result = {}
-        for i,(name,value) in enumerate(stages(review,snapshot,run),1):
+        session = Session(form,review,snapshot,database())
+        facts, degraded = extract(review)
+        if session.enabled and degraded:
+            session.enabled, session.reason = False, "UNTRUSTED_INPUT"
+        if session.enabled:
+            audit(database(),run,start=True)
+            ACTIVE[run] = session.adapter
+        yield frame(1,"snapshot",snapshot)
+        result["snapshot"]=snapshot
+        if session.enabled:
+            facts = await session.step("T01",facts) or facts
+        steps = stages(review,snapshot,run,initial=(facts,degraded),session=session)
+        next(steps)
+        for i,(name,value) in enumerate(steps,2):
+            session.adapter.guard(run,review)
             result[name]=value
             if name=="T04":
                 result["receipt"]=audit(database(),run,result)
                 value=dict(value,receipt=result["receipt"])
             yield frame(i,name,value)
+            if name=="T01" and session.mode in ("online","local"):
+                if snapshot["photo"]:
+                    visual=await session.step("T05",facts)
+                    if visual:
+                        # The upload is unverified. No visual promotion into the text evidence chain.
+                        session.cues=[c.model_dump(mode="json") for c in visual.visual_cues]
+                elif snapshot["external_media"]:
+                    session.mode,session.reason="text_only","NO_CACHED_IMAGE"
             await asyncio.sleep(0)
         return
     except Invalid as e:
@@ -152,6 +196,10 @@ async def stream(form, database):
         code="STALE_RUN"
     except Exception:
         code="MANUAL_REVIEW_REQUIRED"
+    finally:
+        if session and ACTIVE.get(run) is session.adapter:
+            ACTIVE.pop(run)
+            session.adapter.cancel()
     yield frame(-1,"error",{"code":code})
 
 
@@ -178,6 +226,8 @@ def router(database: Callable[[],Path]):
     def clear(run:str):
         if not re.fullmatch("[0-9a-f]{32}",run):
             raise HTTPException(422,"RUN_ID")
+        if adapter:=ACTIVE.get(run):
+            adapter.cancel()
         audit(database(),run)
         return {"cleared": True}
 

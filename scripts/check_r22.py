@@ -35,6 +35,15 @@ def validate(out):
         print("R22 historical preflight: checking 5 superseded blobs against original pins")
     else:
         assert "backend/evaluation/inputs-r25.jsonl" in gate["pins"]
+    archived27 = sha256((out/"preflight.json").read_bytes()).hexdigest() == (
+        "82a56a15587600913dad526ed39f5301bc2cf4ad52be7ebc3f458d8a85772f83")
+    if archived27:
+        assert sha256((out/"dev/report.json").read_bytes()).hexdigest() == (
+            "a5d629ecf944688b46fe216cb62c35eba0df5a5965576a4fad0543331d0c3e77")
+    if archived27 or frozen:
+        previous = read(ROOT/"backend/evaluation/history/pre35.json")
+        assert set(previous) == {"backend/app/model_adapter.py","backend/evaluation/strategies.py"}
+        frozen.update(previous)
     assert gate["version"]=="r22.dev.2"
     assert gate["t01_checkout_hashes"]==[
         "63d4f8ccfcf59596cd3b4ba9ccfc3e1ab9d518a5340c9609fb603086159713e1",

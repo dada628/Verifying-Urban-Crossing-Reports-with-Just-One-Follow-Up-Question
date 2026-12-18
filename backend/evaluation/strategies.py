@@ -14,7 +14,7 @@ from backend.app.routing import preflight, route
 from backend.app.schemas import canonical_json, sha256_json
 from backend.app.t01.validation import merge, strict_object
 from backend.app.t02.gate import AnswerabilityGate, load_proof
-from backend.app.t02.validation import NEAR, PAIRS, WORKS
+from backend.app.t02.validation import CATALOGS, NEAR, PAIRS, QUESTION_IDS
 from backend.app.t04.words import STEPS
 from backend.app.t05 import combine
 from backend.app.validator import approved_scope
@@ -66,8 +66,20 @@ def availability(facts, gate):
 
 def by_field(candidates):
     # Same validated candidates, no branch scores or difficulty features.
-    fields = {"nearby_identity_location":"nearby","works_location":"works","observation_date":"date"}
+    fields = {"nearby_identity_location":"nearby", "works_location":"works",
+              "works_scope":"works", "crossing_coverage":"origin"}
     return min(candidates, key=lambda q:(ORDER.index(fields[q.missing_fact]), q.question_id), default=None)
+
+
+def rank_validated(candidates):
+    """Keep wire binding separate from the scalar tie-breaker."""
+    seen = set()
+    for q in candidates:
+        if (q.catalog_id not in QUESTION_IDS or q.question_id != QUESTION_IDS[q.catalog_id]
+                or q.missing_fact != CATALOGS[q.catalog_id][0] or q.missing_fact in seen):
+            raise ValueError("INVALID_FIELD_BINDING")
+        seen.add(q.missing_fact)
+    return by_field(candidates)
 
 
 def task_text(action, sector, r=None):
@@ -129,7 +141,7 @@ def contract_only(prompt):
         support_refs=[s["segment_id"] for s in r["allowed_segments"] if s["text"]]))
 
 
-def guard(raw, r, gate, signals):
+def guard(raw, r, gate, signals, strategy="Main"):
     codes = []
     visible = {s.segment_id for s in r.allowed_segments if s.text}
     if (raw.note_id,raw.cutoff_utc)!=(r.note_id,r.cutoff_utc):
@@ -139,8 +151,11 @@ def guard(raw, r, gate, signals):
     if raw.state=="ASK":
         if gate.reason!="ELIGIBLE" or r.asked_count:
             codes.append("ASK_BLOCKED")
-        pair = (raw.question.zh,raw.question.en)
-        if pair not in [PAIRS[gate.sector,NEAR],PAIRS[gate.sector,WORKS],*QUESTIONS.values()]:
+        allowed = {(QUESTION_IDS[key], *pair) for (sector,key), pair in PAIRS.items()
+                   if sector == gate.sector and (strategy != "B1" or key == NEAR)}
+        if strategy in ("B1","B2"):
+            allowed.update(("q_"+field,*pair) for field,pair in QUESTIONS.items())
+        if (raw.question.question_id,raw.question.zh,raw.question.en) not in allowed:
             codes.append("UNREVIEWED_QUESTION")
     if (raw.state=="DIRECT") != bool(signals.direct_action):
         codes.append("DIRECT_MISMATCH")
@@ -274,7 +289,7 @@ def _execute(item, name, experiment, b2_fixture, clock, transport=None):
                 if name=="Text-Only":
                     _,q,plan = route(r,facts,t02=receipt,run_id=run_id)
                 else:
-                    q = by_field(receipt.candidates)
+                    q = rank_validated(receipt.candidates)
             pieces.update(candidate_set=[c.model_dump(mode="json") for c in receipt.candidates],
                           candidate_validation=receipt.model_dump(mode="json",exclude={"run_id","candidates"}))
             parts.append(component("pre_rank_payload",dict(scope=r.input_fingerprint,**pieces)))
@@ -288,7 +303,7 @@ def _execute(item, name, experiment, b2_fixture, clock, transport=None):
         if name!="B2":
             raw = timed("T04",lambda:project(r,state,q,actions,refs,reason,gate.sector))
             raw_hash = sha256_json(raw)
-        errors.extend(guard(raw,r,gate,signals))
+        errors.extend(guard(raw,r,gate,signals,name))
         if not set(refs)<=set(raw.support_refs):
             errors.append("INCOMPLETE_EVIDENCE")
         adapter.check(adapter.start+8)

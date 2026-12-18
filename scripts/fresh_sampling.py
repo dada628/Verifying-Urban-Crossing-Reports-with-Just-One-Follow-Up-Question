@@ -47,9 +47,19 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def pin_check():
+# Only for the offline development exporter and an isolated synthetic filesystem.
+# Actual capture, production seal, and the M5/formal gates still require R26 pins.
+DEV35 = {
+    "backend/app/model_adapter.py": "372206f16f95d8e580179831bf10fcb4c481a0451362432ccb60bfcfcc9a34a5",
+    "backend/evaluation/strategies.py": "0686dbe0f04478c90aa130be5c0334d5fcd2fc14f0a4b8ce5d5cc4d09898454a",
+    "scripts/check_r22.py": "263c9ca98170be3878e2cce1b1cb192786403457ff50f0684c778b86c908225e"
+}
+
+
+def pin_check(*, development=False):
     require(digest(CONFIG.read_bytes()) == PIN, "PROTOCOL_CHANGED")
-    for name, pin in P["sha256"].items():
+    pins = P["sha256"] | DEV35 if development else P["sha256"]
+    for name, pin in pins.items():
         data = (ROOT / name).read_bytes()
         if name.endswith((".py", ".txt", ".js")):
             data = data.replace(b"\r\n", b"\n")

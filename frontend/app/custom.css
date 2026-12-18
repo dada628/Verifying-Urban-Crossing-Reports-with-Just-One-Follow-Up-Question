@@ -67,3 +67,10 @@ body:has(.intake[open]){overflow:hidden}
  @keyframes slide-in{from{transform:translateX(36px);opacity:.5}}
  @keyframes pulse-live{to{background:#e2eff5}}
 }
+
+.model-consent{border-top:1px solid #d7e4e5;padding-top:12px;margin-top:14px}
+.model-record{padding:14px 18px;background:#edf6f4;color:#164c49;overflow-wrap:anywhere}
+.model-record[data-mode=manual],.model-record[data-mode=text_only]{background:#fff5df;color:#67460c}
+.model-record small,.model-record code{display:block;margin-top:5px}
+.model-record button{padding:9px 12px;border:1px solid currentColor;border-radius:8px;background:white;color:inherit}
+#manual-draft:focus{outline:2px solid #006856;outline-offset:-3px}
