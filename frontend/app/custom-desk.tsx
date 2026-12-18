@@ -1,6 +1,7 @@
 "use client";
 import {useMode, timeLabel, verdict, Tasks} from "./presentation";
 import {useEffect,useRef,useState,type FormEvent} from "react";
+import {SiteCheck} from "./site-check";
 import CoordinateMap from "./coordinate-map";
 import {modeLabel,names,review,type Intake,type Pin,type Snapshot,type Progress,type Result} from "./custom-stream";
 
@@ -85,6 +86,9 @@ export function IntakeDrawer({close,start,previous}:{previous?:Intake|null;close
       <div className="intake-head"><div><small>独立核验 · 不计入评测</small><h2 id="intake-title">新建／导入报错</h2></div>
         <button type="button" aria-label="关闭录入" onClick={close}>×</button></div>
       <div className="intake-body">
+        {!audit&&<div className="intake-tip"><b>给下一位志愿者留一张核验单</b>
+          <p>填入原话和报错点，就能整理出到现场要做的事。单凭留言无法确认谁看过现场，默认不追问。</p>
+        </div>}
         {!audit&&<div className="example-fill"><b>填入示例 · 可修改后核验</b>
           <button type="button" data-example="works" onClick={()=>fill({kind:"MANUAL",text:"地铁口施工，围挡挡住了原来的斑马线，临时通道通往路口东侧。请核对过街点是否移位。",observed:"2026-12-10",lat:31.23456,lon:121.45676,photo:"",taken:"",permission:false})}>中文施工围挡</button>
           <button type="button" data-example="note" onClick={()=>fill({kind:"OSM_NOTE",note:"5522687"})}>公开报错 #5522687</button>
@@ -126,8 +130,32 @@ export function IntakeDrawer({close,start,previous}:{previous?:Intake|null;close
   </dialog>;
 }
 
+function SheetPreview({data,lang,close}:{data:Result;lang:"zh"|"en";close:()=>void}){
+  const sheet=useRef<HTMLDialogElement>(null);
+  useEffect(()=>{
+    const dialog=sheet.current!;
+    dialog.showModal();
+    return ()=>dialog.close();
+  },[]);
+  // Render the exact downloaded text, without treating any report as markup or HTML.
+  const parts=data.T04[lang].markdown.split("\n");
+  return <dialog className="sheet-preview" ref={sheet} aria-label="现场核验单预览" onCancel={close}>
+    <div className="sheet-tools"><strong>交接预览</strong>
+      <button className="primary-live" onClick={()=>save(data,lang,"md")}>保存当前核验单</button>
+      <button aria-label="关闭预览" onClick={close}>关闭</button>
+    </div>
+    <div className="sheet-copy" lang={lang}>
+      {parts.map((line,i)=>line.startsWith("# ")?<h2 key={i}>{line.slice(2)}</h2>:
+        line.startsWith("## ")?<h3 key={i}>{line.slice(3)}</h3>:
+        line.startsWith("    ")?<blockquote key={i}>{line.slice(4)}</blockquote>:
+        line?<p key={i} className={/^\d+\. /.test(line)?"sheet-task":undefined}>{line}</p>:null)}
+    </div>
+  </dialog>;
+}
+
 export function CustomDesk({form,edit,clear,status}:{form:Intake;status:(value:string)=>void;edit:()=>void;clear:()=>void}){
   const {audit}=useMode();
+  const [showSheet,show]=useState(false);
   const [result,set]=useState<Result|null>(null),[error,fail]=useState("");
   const [rows,progress]=useState<Progress[]>([]),[snapshot,keep]=useState<Snapshot|null>(null);
   const [hover,preview]=useState("");
@@ -186,6 +214,12 @@ export function CustomDesk({form,edit,clear,status}:{form:Intake;status:(value:s
       <div className="state"><div>{audit&&<b>{result?.rank.state??(error?"中断":"核验中")}</b>}
         <strong>{result?(audit?"人工核验草稿":verdict[result.rank.state]):"独立核验"}</strong><small>{result&&result.rank.total_cost+" 项待核"}</small></div>
         <p>{result?reasons[result.gate.reason]:"正在核对运行状态"}</p></div>
+      {result&&<div className="save-first">
+        <button onClick={()=>show(true)} className="primary-live">查看现场核验单 <span aria-hidden="true">↗</span></button>
+        <small>可导出给同伴 · {lang==="zh"?"中文":"English"}</small>
+        {showSheet&&<SheetPreview data={result} lang={lang} close={()=>show(false)}/>}
+      </div>}
+      {result&&<SiteCheck form={form} result={result} audit={audit} key={result.T04.receipt.run}/>}
       {result&&<section className="model-record" data-mode={result.T05.model.mode} role="status">
         <b>{modeLabel(result.T05.model)}</b>
         <small>文本请求 {result.T05.model.attempts.length-result.T05.model_calls} 次 · 视觉请求 {result.T05.model_calls} 次</small>
@@ -216,7 +250,7 @@ export function CustomDesk({form,edit,clear,status}:{form:Intake;status:(value:s
         <button onClick={()=>again(retry+1)}>重试核验</button></div>:
       !result?<div className="edit-live"><button onClick={()=>{active.current?.();fail("已取消本轮核验。");}}>取消核验</button></div>:
       <section id="manual-draft" tabIndex={-1} className="live-draft">
-        <p>{audit?"到场资格未知 · 已发问 0 / 1 · 未发送":"尚未确认报料人是否到场，未发问。"}</p>
+        <p>{audit?"到场资格未知 · 已发问 0 / 1 · 未发送":"核验单留在本机，未向报料人发送消息。"}</p>
         {audit&&<small>{result.gate.reason} · {result.T05.reason}</small>}
         <div className="switch-kind">{(["zh","en"] as const).map(k=><button key={k} aria-pressed={lang===k} onClick={()=>language(k)}>{k==="zh"?"中文":"English"}</button>)}</div>
         {!audit&&lang==="zh"?<Tasks actions={result.rank.actions} focus={hover||task} preview={preview} choose={id=>{

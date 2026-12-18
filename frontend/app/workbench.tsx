@@ -1,5 +1,5 @@
 "use client";
-import {useMode, Steps, Tasks, Switch, sourceLabel, timeLabel, verdict} from "./presentation";
+import {useMode, Steps, Tasks, Switch, Incoming, sourceLabel, timeLabel, verdict} from "./presentation";
 
 import { useEffect, useRef, useState } from "react";
 import {Pipeline} from "./pipeline";
@@ -9,7 +9,7 @@ import Disclosure from "./disclosure";
 import Transfer from "./transfer";
 import Workflow from "./workflow";
 import ReplyPanel from "./reply-panel";
-import { RankPanel } from "./rank-panel";
+import { RankPanel, LocationCheck } from "./rank-panel";
 import CoordinateMap from "./coordinate-map";
 import Guide from "./guide";
 import {IntakeDrawer,CustomDesk} from "./custom-desk";
@@ -183,7 +183,10 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
   const [highlight,mark]=useState("");
   const pointTo=(id:string)=>{
     mark(id);
-    document.querySelector(".survey")?.scrollIntoView({block:"center"});
+    preview("");
+    const map=document.querySelector(".survey");
+    const rect=map?.getBoundingClientRect();
+    if(rect&&(rect.top<0||rect.bottom>window.innerHeight))map?.scrollIntoView({block:"center"});
   };
   const {snapshot:s,handoff:h,plan,actions,b,status,last}=desk;
   const focus=actions.some(x=>x===(hover||highlight))?hover||highlight:"";
@@ -200,7 +203,7 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
     causes[h.reason_codes[0]]??"请按清单到现场核对。";
   const auditReason=status?(last?.withdrawal?"已撤回旧依据，恢复完整核验。":status.reason):causes[h.reason_codes[0]];
   const plainReason=!status?h.question?.zh??h.target:
-    last?.withdrawal?"原来的位置依据已失效，恢复周边搜寻。":
+    last?.withdrawal?(status.reason==="WRONG_OBJECT"?"对方认错了路口。撤回旧定位，恢复周边搜寻。":"原来的位置依据已失效，恢复周边搜寻。"):
     status.phase==="PRIORITIZED"?"先按回复核查，周边搜寻暂缓。":
     status.phase==="WAIT"?"回答不足以缩小范围，按完整清单核查。":"仅作演练，收到答复前保留所有任务。";
   const [copied,setCopied]=useState("");
@@ -227,11 +230,15 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
       <strong>{caseLabel(entry.case_id,audit)}</strong><span>{!audit?sourceLabel[s.source_tag]:s.source_tag==="OSM_BENCHMARK"?"国际公开基准":s.source_tag==="SYNTHETIC_DRILL"?"独立合成演练":"中文迁移演示"}</span>
       <span><Icon name="clock"/> {audit?(b?"B":entry.checkpoint)+" · "+s.cutoff_utc:(b?"后续记录":"当时记录")+" · "+timeLabel(s.cutoff_utc)}</span>
       <b>{audit?title:humanTitle}</b><span>{dual?desk.seal.stage:view.sheets?"模型辅助 · 人工复核":"本地回放"}</span>
+      {!audit&&<Incoming snapshot={s} actions={actions} east={view.t02.gate.sector==="east"} later={!!b} expanded={expanded}
+        reply={status?.reason} withdrawn={!!last?.withdrawal} located={!!desk.priority}
+        question={!!h.question} risk={plan.gate==="OBSTRUCTION"} manual={view.proof.manual}/>}
     </div>
     <article data-note-id={entry.case_id}>
       <div className="case-meta"><b>{caseLabel(entry.case_id,audit)}</b><span>{audit?entry.source_tag:sourceLabel[entry.source_tag]}</span></div>
-      <h1>{entry.title}</h1>{b&&<div className="revealed-target">{!audit&&expanded&&<b>新增东北侧排查范围 · </b>}{h.target}</div>}
+      <h1>{!audit&&entry.title==="地铁口过街改道"?"地铁口的斑马线去哪了？":entry.title}</h1>{b&&<div className="revealed-target">{!audit&&expanded&&<b>新增东北侧排查范围 · </b>}{h.target}</div>}
       {audit&&<div className="cut"><Icon name="clock"/>截点 {b?"B":entry.checkpoint}<Time utc={s.cutoff_utc}/></div>}
+      {opened&&!audit&&!b&&!status&&<LocationCheck view={view}/>}
       {opened&&!b&&!status&&view.t02.candidates.length>1&&<RankPanel view={view}/>}
       <div className="location">
         <h2><Icon name="pin"/>{s.source_tag==="DOMAIN_EXTENSION_DEMO"?"模拟坐标":"报错坐标"}<small>{lat}, {lon}</small></h2>
@@ -256,9 +263,9 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
       <div ref={mount} className="quick-slot"/>
       {dual&&audit&&<a className="review-entry" href="#review-lock">{b?"查看首判与历史对照":desk.seal.stage+" · 进入审阅"} <Icon name="arrow"/></a>}
       {!audit&&<>
-        {!b&&!status&&<Steps view={view} reason={reason}/>}
         <Tasks actions={actions} east={view.t02.gate.sector==="east"} focus={focus} preview={preview} choose={pointTo}
           paused={status?.discharged_actions.includes("LN")} restored={last?.restored_action_ids.includes("LN")}/>
+        {!b&&!status&&<Steps view={view} reason={reason}/>}
         <button className="audit-link" onClick={()=>change(true)}>查看规则依据与指纹（技术审计）</button>
       </>}
       {audit&&!b&&!status&&<Pipeline rows={view.trace} view={view}/>}
@@ -363,7 +370,7 @@ export default function Workbench({entries,first,initial,issue}:{first?:Entry;en
       advance(n=>n+1);setCustomMode("核验准备中");loadCustom(data);open(false);window.scrollTo(0,0);
     }}/>}
     <a className="skip" href="#task-desk">跳至核验操作</a><header><div className="brand"><span className="crosswalk"/><strong>只补问一句</strong>
-      <span className="subtitle">过街设施核验工作台</span>
+      <span className="subtitle">{audit?"过街设施核验工作台":"给地图志愿者的过街报错核验助手"}</span>
       <span className="offline">{custom?customMode:mode==="local"?"本机兼容模型":mode==="online"?"在线模型":mode?(audit?"离线确定性回放":"离线回放"):"核验准备中"} <small>{mode==="missing_key"?"缺少密钥":mode==="offline"?(audit?"免 Key":"本地"):view?.proof.manual?"转人工":""}</small></span><Switch/></div></header>
     {!audit&&<Guide current={custom?"new":entry?.case_id} go={id=>{
       if(id==="new"){open(true);return;}
@@ -375,7 +382,7 @@ export default function Workbench({entries,first,initial,issue}:{first?:Entry;en
     <main>
       <nav aria-label="案例列表">
         <h2><Icon name="queue"/>核验案例<small>{entries.length} 例</small></h2>
-        <button className="intake-open" onClick={()=>open(true)} aria-haspopup="dialog">{audit?"＋ 新建／导入报错":"＋ 试一条新报错"}</button>
+        <button className="intake-open" onClick={()=>open(true)} aria-haspopup="dialog">{audit?"＋ 新建／导入报错":"＋ 新建报错"}</button>
         <select aria-label="切换案例" value={entry?.case_id??""} onChange={e=>select([...entries,competition].find(x=>x.case_id===e.target.value)!)}>
           {custom&&<option value="" disabled>当前自主录入</option>}
           {entries.map(x=><option key={x.case_id} value={x.case_id}>{caseLabel(x.case_id,audit)}　{x.title}</option>)}

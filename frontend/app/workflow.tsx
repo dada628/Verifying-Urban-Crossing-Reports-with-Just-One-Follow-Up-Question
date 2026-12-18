@@ -96,7 +96,7 @@ export default function Workflow({view,route,onFlow,language,slot}:{slot:HTMLDiv
   const ctl=useRef<AbortController|null>(null);
   const latest=flow?.steps[flow.steps.length-1], s=latest?.state;
   useEffect(()=>{setSaved(sessionStorage.getItem(storage)??"");return ()=>ctl.current?.abort();},[storage]);
-  async function submit(action:Command["action"]|"READ"|"RETRY",scene?:"locate"|"blocked"|"reverse"|"custom") {
+  async function submit(action:Command["action"]|"READ"|"RETRY",scene?:"locate"|"blocked"|"reverse"|"custom"|"correct") {
     if (ctl.current) return;
     const controller=new AbortController();
     ctl.current=controller; setBusy(true); setError("");
@@ -128,25 +128,50 @@ export default function Workflow({view,route,onFlow,language,slot}:{slot:HTMLDiv
         current=next;setFlow(next);
         return next.steps[next.steps.length-1].state;
       };
-      if(scene){
+      const samples=async()=>{
+        const sample:SampleSet=await call("/workflow/"+encodeURIComponent(id)+"/samples");
+        controller.signal.throwIfAborted();
+        if(sample.workflow_id!==id||sample.input_fingerprint!==view.snapshot.input_fingerprint||
+          ![5,6].includes(sample.texts.length)||!sample.texts.every(t=>typeof t==="string"&&!!t.trim()&&t.length<=1200))throw Error();
+        return sample.texts;
+      };
+      if(scene==="correct"){
+        if(action!=="SUPPLEMENT"||s?.phase!=="PRIORITIZED"||!flow||id!==flow.steps[0].event.command.workflow_id)throw Error();
+        stage("正在核对本次演练的更正");
+        await post("SUPPLEMENT",(await samples())[3]);
+      }else if(scene){
         stage("正在锁定问句");
         await post("LOCK");
         stage("模拟发问一次");
         await post("SIMULATE_SEND");
         let reply=text, correction="";
         if(scene!=="custom"){
-          const sample:SampleSet=await call("/workflow/"+encodeURIComponent(id)+"/samples");
-          controller.signal.throwIfAborted();
-          if(sample.workflow_id!==id||sample.input_fingerprint!==view.snapshot.input_fingerprint||
-            ![5,6].includes(sample.texts.length)||!sample.texts.every(t=>typeof t==="string"&&!!t.trim()&&t.length<=1200))throw Error();
-          reply=scene==="blocked"?sample.texts[2].replace("脚手架","围挡"):sample.texts[0];
-          correction=sample.texts[3];
+          const texts=await samples();
+          reply=scene==="blocked"?texts[2].replace("脚手架","围挡"):texts[0];
+          correction=texts[3];
         }
         stage("正在核对答复");
         const answer=await post("ANSWER",reply);
         if(scene==="reverse"&&answer.phase==="PRIORITIZED"){
           stage("已暂缓周边搜寻，即将追加更正");
-          await new Promise<void>(resolve=>setTimeout(resolve,1200));
+          // Count the reading time after the changed task list reaches the screen.
+          // Network completion precedes the parent view's update and its first paint.
+          await new Promise<void>((resolve,reject)=>{
+            const signal=controller.signal;
+            let timer=0, frame=0;
+            const stop=()=>{clearTimeout(timer);cancelAnimationFrame(frame);reject(signal.reason)};
+            signal.addEventListener("abort",stop,{once:true});
+            const visible=()=>{
+              if(signal.aborted)return stop();
+              const updated=document.querySelector('.patrol [data-change="paused"]')||
+                document.querySelector('.flow[data-phase="PRIORITIZED"] .flow-bill');
+              if(!updated){frame=requestAnimationFrame(visible);return;}
+              frame=requestAnimationFrame(()=>{
+                timer=window.setTimeout(()=>{signal.removeEventListener("abort",stop);resolve()},1300);
+              });
+            };
+            frame=requestAnimationFrame(visible);
+          });
           controller.signal.throwIfAborted();
           await post("SUPPLEMENT",correction);
         }
@@ -167,7 +192,7 @@ export default function Workflow({view,route,onFlow,language,slot}:{slot:HTMLDiv
   const supplemental=s?.phase==="PRIORITIZED";
   return <div className="flow" aria-busy={busy} data-phase={s?.phase} data-version={s?.version}>
     {slot&&!audit&&createPortal(<section className="try-reply" aria-label="一键演练" aria-busy={busy}>
-      <div><b>模拟对方回复，看任务清单怎么变</b><small>仅本地演练</small></div>
+      <div><b>{s?"换个答复，另开一次演练":"模拟一次回复，看清单怎么变"}</b><small>仅本地演练</small></div>
       <div className="scenes">
         {([["locate","准确定位","报出准确位置"],["blocked","围挡遮挡","只能看清一部分"],["reverse","先定位后认错","追加反证，恢复排查"]] as const).map(([key,title,detail])=>
           <button key={key} data-scene={key} disabled={busy} onClick={e=>{if(e.detail<2)void submit("LOCK",key)}}>
@@ -176,6 +201,9 @@ export default function Workflow({view,route,onFlow,language,slot}:{slot:HTMLDiv
       <div aria-live="polite"><span>{busy?hint||"核对中…":error||(!s?"每次选择都会开启独立演练":phases[s.phase]+" · 本次已问 "+s.asked_count+" 次")}</span>
         {busy?<button onClick={()=>ctl.current?.abort()}>停止</button>:saved&&<button onClick={()=>submit("READ")}>读取演练记录</button>}</div>
       {!busy&&latest?.event.command.text&&<blockquote>{latest.event.command.text}</blockquote>}
+      {!busy&&supplemental&&<button type="button" className="correct-reply" onClick={e=>{if(e.detail<2)void submit("SUPPLEMENT","correct")}}>
+        对方更正了路口 <span>追加到本次演练 →</span>
+      </button>}
       {!busy&&<details><summary>自定义回复</summary>
         <textarea rows={2} aria-label="自定义回复" maxLength={1200} placeholder="写下观察日期、位置和看到的情形" value={text} onChange={e=>setText(e.target.value)}/>
         <button disabled={!text.trim()} onClick={()=>submit("LOCK","custom")}>用这条回复新建演练</button>

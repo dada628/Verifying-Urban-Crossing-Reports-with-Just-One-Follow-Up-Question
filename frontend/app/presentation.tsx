@@ -29,7 +29,7 @@ export function Switch() {
   </div>;
 }
 
-export const verdict={WAIT:"先不打扰，现场核查",ASK:"只需补问 1 句",DIRECT:"位置明确，直接交接"};
+export const verdict={WAIT:"先不打扰，现场核查",ASK:"建议补问 1 句 · 未发送",DIRECT:"线索明确，直接交接"};
 export const sourceLabel={OSM_HOLDOUT:"独立留出案例",OSM_BENCHMARK:"真实路网案例",DOMAIN_EXTENSION_DEMO:"国内城市场景 · 模拟",SYNTHETIC_DRILL:"互动演练示例"};
 export const timeLabel=(utc:string)=>utc.slice(0,16).replace("T"," ")+" 世界时";
 export const taskLabel:Record<string,string>={L0:"原点核查",LN:"周边搜寻",T:"施工排查",R:"历史核对"};
@@ -47,6 +47,37 @@ const translations=new Map([
 ]);
 export const translated=(text:string)=>translations.get(text);
 
+// Project only the visible record and the live action list. Notes do not establish ground truth.
+export function Incoming({snapshot,actions,east,later,expanded,reply,withdrawn,located,question,risk,manual}:{
+  snapshot:View["snapshot"];actions:readonly string[];east:boolean;later:boolean;expanded:boolean;
+  reply?:string;withdrawn:boolean;located:boolean;question:boolean;risk:boolean;manual:boolean;
+}){
+  const source=snapshot.allowed_segments.find(item=>item.text);
+  if(!source)return null;
+  const reading=translated(source.text);
+  const around=east?"沿东侧 30 米找同一处设施":"在周边 30 米内找同一处设施";
+  const first=expanded?"先查原点，再查路口东北侧":located?"先去回复给出的点位核对":
+    actions.includes("L0")?"先检查原标注点 5 米内":actions.includes("LN")?around:
+    actions.includes("T")?"先到现场核对施工遮挡":"先核对历史记录";
+  const next=withdrawn?"旧定位已撤回，恢复搜寻。":
+    reply==="BOUNDED_NEGATIVE"?"查过的范围暂缓搜寻，记录当时未见。":
+    located?"暂缓沿街搜寻，其他核验照常。":
+    reply==="PARTIAL"?"只看清了一部分，查找范围不变。":
+    reply==="WRONG_OBJECT"||reply==="CONFLICT"?"这条回复不能缩小查找范围。":
+    expanded?"后续有人提到这个方向，位置仍待核实。":
+    manual?"请按原文逐项人工核对。":
+    risk?"留意被挡住的地方，未看清的路段仍要查。":
+    question?"本次演练已确认目击者能核查"+(east?"东侧":"周边")+"。":
+    actions.length===1?"位置线索足够交接，现场仍需确认。":"到场情况还不清楚，先按原文查。";
+  return <div className="incoming">
+    <div><a href={(later?"#B-":"#ref-")+source.segment_id}>{reading?"报错原文 · 译文":"报错原文"} ↗</a>
+      <p>{reading||source.text}</p></div>
+    <div aria-live="polite"><strong>{first}</strong>
+      <p>{!located&&actions.includes("L0")&&actions.includes("LN")&&!expanded?"再"+around+"。":""}{next}</p>
+    </div>
+  </div>;
+}
+
 const cards:Record<string,[string,string,string,string]>={
   L0:["核查原点","查看标注点是否还有斑马线或安全岛。","原位","M12 22S4 15 4 9a8 8 0 0 1 16 0c0 6-8 13-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0"],
   LN:["搜寻周边","沿相邻路段找一找，过街点是否移了位置。","沿街","M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6"],
@@ -62,7 +93,7 @@ export function Tasks({actions,paused,restored,focus,choose,east,preview}:Tasks)
       if(!hold&&!actions.includes(id))return null;
       const [title,body,tag,path]=cards[id];
       return <button key={id} data-action={id} data-change={hold?"paused":back?"restored":"active"}
-        onMouseEnter={()=>!hold&&preview?.(id)} onMouseLeave={()=>preview?.("")}
+        onPointerMove={e=>{if(!hold&&e.pointerType==="mouse")preview?.(id)}} onMouseLeave={()=>preview?.("")}
           onFocus={()=>preview?.(id)} onBlur={()=>preview?.("")}
           aria-pressed={id===focus} disabled={hold} onClick={()=>choose(id)}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d={path}/></svg>
@@ -80,7 +111,7 @@ export function Steps({view,reason}:{view:View;reason:string}){
   const source=a.find(s=>s.text);
   const first=source?.text??"仅有事件记录，需人工核查。";
   const lines=[
-    ["读到了什么",translated(first)??first],
+    ["报错人怎么说",translated(first)??first],
     ["为何这样决定",reason],
     ["给现场的建议",view.proof.manual?"原文已保留，请人工核对所有任务。":view.handoff.question?"答复能明确位置或观察范围后，再调整清单。":
       view.plan.gate==="OBSTRUCTION"?"先查看围挡和视线盲区，记录查不到的位置。":view.handoff.next_actions[0]??view.handoff.target],

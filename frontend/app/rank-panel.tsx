@@ -8,6 +8,25 @@ const features:Record<string,string>={date:"日期",identify_same_crossing:"辨�
 const labels:Record<string,string>={nearby_identity_location:"同一设施定位",crossing_coverage:"原位覆盖",
   works_scope:"施工范围",works_location:"施工定位",observation_date:"仅问日期"};
 
+export function LocationCheck({view}:{view:View}){
+  const rank=view.plan.ranking;
+  const picked=rank?.scores.find(s=>s.question_id===rank.winner);
+  const date=rank?.diagnostic.find(s=>s.missing_fact==="observation_date");
+  if(!rank||!date||!picked||picked.missing_fact!=="nearby_identity_location")return null;
+  const branches=picked.branch_matrix.filter(row=>row.tier==="INFORMATIVE");
+  const fallback=picked.branch_matrix.filter(row=>row.tier==="DEGRADED_FALLBACK");
+  const spared=rank.full_actions.filter(id=>branches.every(row=>!row.remaining_actions.includes(id)));
+  return <div className="location-check" aria-label="为什么问位置">
+    <div><b>同一条报错，为什么问位置？</b><small>演练对照</small></div>
+    {[date,picked].map(s=><div className="location-variant" data-picked={s===picked} key={s.question_id}>
+      <div><b>{s===picked?"核对同一处设施的位置":"只问日期"}</b>
+        <small>{s===picked?"位置或覆盖范围明确，暂缓"+spared.map(id=>taskLabel[id]).join("、"):"仅供比较，仍不知道该去哪里找"}</small></div>
+      <strong>少查 {s.min_informative_gain} 项</strong>
+    </div>)}
+    <p>上面比较的是答复充分时的结果。日期仍要记。{fallback.every(row=>row.gain===0)&&"答复不完整或有冲突，仍保留全部 "+rank.full_actions.length+" 项。"}</p>
+  </div>;
+}
+
 function Comparison({view}:{view:View}) {
   const {audit}=useMode();
   const rank=view.plan.ranking!;
