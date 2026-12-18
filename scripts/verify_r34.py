@@ -103,8 +103,20 @@ def check(browser, db, folder, width, live):
         state(4)
         record("initial",(start,0),0)
         snap("home")
+        # Timestamp the visible states at paint frequency. The locator's default
+        # polling can skip several hundred ms of a correctly rendered pause.
+        p.evaluate("""() => {
+          window.paintTimes={};
+          function tick(t) {
+            const row=document.querySelector('.patrol [data-change="paused"],.patrol [data-change="restored"]');
+            if (row?.getBoundingClientRect().height) window.paintTimes[row.dataset.change] ??= t;
+            if (!window.paintTimes.restored) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }""")
         t = now()
         L('[data-scene=reverse]').click()
+        p.wait_for_function("() => !!window.paintTimes.paused")
         L('[data-change=paused]').wait_for()
         paused = time.perf_counter()
         state(3)
@@ -112,8 +124,11 @@ def check(browser, db, folder, width, live):
         L('[data-change=restored]').wait_for()
         ms = round(1000*(time.perf_counter()-paused))
         state(4)
-        record("reverse",t,1,hold_ms=ms)
+        p.wait_for_function("() => !!window.paintTimes.restored")
+        paint=p.evaluate("Math.round(window.paintTimes.restored-window.paintTimes.paused)")
+        record("reverse",t,1,hold_ms=ms,rendered_ms=paint)
         assert ms >= 1050 and len(flows)==4
+        assert paint >= 1200
         verify_flow(["LOCATED","WRONG_OBJECT"],4)
         snap("restored")
         snap("restored-full",True)
