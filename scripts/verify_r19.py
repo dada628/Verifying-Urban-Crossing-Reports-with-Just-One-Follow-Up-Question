@@ -38,6 +38,7 @@ def exercise(browser, out, mode, width):
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
         p.screenshot(path=out/f"{name}-{label}.png")
     try:
+        p.add_init_script("localStorage.setItem('crossing.view','audit')")
         p.goto(URL,wait_until="domcontentloaded")
         expect(p.locator(".offline")).to_contain_text("缺少密钥" if mode=="missing" else "本机兼容模型")
         expect(p.locator("article")).to_have_attribute("data-note-id","4927158")

@@ -4,7 +4,7 @@ from hashlib import sha256
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
-from browser_m1 import URL, FORBIDDEN, get
+from browser_m1 import offline_audit, URL, FORBIDDEN, get
 
 
 def run(shots, exported):
@@ -17,6 +17,7 @@ def run(shots, exported):
         errors, requests = [], []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("request", lambda r: requests.append(r.url))
+        offline_audit(page)
         page.goto(URL, wait_until="networkidle")
         assert not any(x in page.content() for x in FORBIDDEN)
         assert not any("visual-preview" in url for url in requests)

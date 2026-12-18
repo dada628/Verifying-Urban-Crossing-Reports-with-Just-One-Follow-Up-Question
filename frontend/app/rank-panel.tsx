@@ -1,3 +1,4 @@
+import {useMode, taskLabel} from "./presentation";
 import type {View} from "./read";
 import type {Score} from "../src/types/contracts";
 
@@ -8,6 +9,7 @@ const labels:Record<string,string>={nearby_identity_location:"同一设施定位
   works_scope:"施工范围",works_location:"施工定位",observation_date:"仅问日期"};
 
 function Comparison({view}:{view:View}) {
+  const {audit}=useMode();
   const rank=view.plan.ranking!;
   const rows=rank.order.map(id=>rank.scores.find(s=>s.question_id===id)!);
   const [focus,select]=useState(rank.winner);
@@ -18,15 +20,15 @@ function Comparison({view}:{view:View}) {
     first.difficulty!==second.difficulty?"同等收益下，可答难度更低":"收益与难度均相同，按问句编号字典序优先";
   return <section className="comparison" aria-label="生产候选对照">
     <h2>只选一句 <small>内部比较 · 未发送</small></h2>
-    <p>当前保留 {rank.total_cost} 项任务。下表仅展示收到可解答复后的变化。</p>
+    <p>当前保留 {rank.total_cost} 项任务。{audit?"下表仅展示收到可解答复后的变化。":"下表比较收到清楚答复后，至少可以暂缓几项。"}</p>
     <table aria-label="排序依据">
-      <thead><tr><th>候选</th><th>可暂缓</th><th>最低收益</th><th>难度</th><th>结果</th></tr></thead>
+      <thead><tr><th>候选</th><th>可暂缓</th><th>{audit?"最低收益":"至少省几项"}</th><th>难度</th><th>结果</th></tr></thead>
       <tbody>{rows.map(s=>{
         const solved=s.branch_matrix.filter(b=>b.tier==="INFORMATIVE");
         const saved=rank.full_actions.filter(k=>solved.every(b=>!b.remaining_actions.includes(k)));
         return <tr key={s.question_id} data-candidate={s.question_id} data-winner={rank.winner===s.question_id}>
           <th><button aria-pressed={s.question_id===score.question_id} onClick={()=>select(s.question_id)}>
-            {labels[s.missing_fact]}</button></th><td>{saved.join(" · ")}</td>
+            {labels[s.missing_fact]}</button></th><td>{saved.map(k=>audit?k:taskLabel[k]).join(" · ")}</td>
           <td>{s.min_informative_gain}</td><td>{s.difficulty}</td>
           <td>{rank.winner===s.question_id?"入选":"未选"}</td></tr>;
       })}</tbody>
@@ -40,9 +42,9 @@ function Comparison({view}:{view:View}) {
         <p lang="en">{q.en}</p>
         {q.input_hints_en.map(h=><p lang="en" key={h}>{h}</p>)}
       </details>
-      <Matrix key={q.question_id} s={score} view={view} control={false}/>
+      {audit&&<Matrix key={q.question_id} s={score} view={view} control={false}/>}
     </div>
-    <small>受限答复均保留全部动作，收益为 0。规则 {rank.rule_version}</small>
+    <small>{audit?"受限答复均保留全部动作，收益为 0。规则 "+rank.rule_version:"看不清或答非所问时，仍须完成全部任务。"}</small>
   </section>;
 }
 

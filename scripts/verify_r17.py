@@ -118,6 +118,7 @@ def exercise(browser,width,folder):
         expect(dest).to_be_in_viewport()
         click(p,"↩ 返回草稿")
         expect(source).to_be_focused()
+    p.add_init_script("localStorage.setItem('crossing.view','audit')")
     p.goto(URL,wait_until="networkidle")
     ready()
     safe("A")

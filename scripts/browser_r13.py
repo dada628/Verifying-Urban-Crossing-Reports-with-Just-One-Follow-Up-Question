@@ -3,7 +3,7 @@ from argparse import ArgumentParser
 from pathlib import Path
 import json
 from playwright.sync_api import sync_playwright, expect
-from browser_m1 import URL
+from browser_m1 import offline_audit, URL
 
 samples=json.loads((Path(__file__).resolve().parents[1]/"fixtures/t03/samples.json").read_bytes())
 kinds=["LOCATED","BOUNDED_NEGATIVE","PARTIAL","WEAK_NEGATIVE","WRONG_OBJECT","DATE_ONLY","NO_REPLY"]
@@ -21,6 +21,7 @@ def run(shots):
             urls=[]
             page.on("request",lambda req:urls.append(req.url))
             page.on("pageerror",lambda exc:errors.append(str(exc)))
+            offline_audit(page)
             page.goto(URL,wait_until="networkidle")
             assert not any("reply" in u or "drill" in u for u in urls)
 

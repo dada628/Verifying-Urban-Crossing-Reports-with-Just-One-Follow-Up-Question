@@ -4,7 +4,7 @@ from copy import deepcopy
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
-from browser_m1 import URL, FORBIDDEN, get
+from browser_m1 import offline_audit, URL, FORBIDDEN, get
 
 CASES = {
     "4927158": ("CONTINUE", "WAIT", None, False),
@@ -28,6 +28,7 @@ def run(shots):
         errors, requests = [], []
         page.on("pageerror",lambda e: errors.append(str(e)))
         page.on("request",lambda r: requests.append(r.url))
+        offline_audit(page)
         page.goto(URL,wait_until="networkidle")
         print("Chromium",browser.version)
         assert not any("4927158-B" in url for url in requests)

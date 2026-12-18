@@ -10,7 +10,7 @@ from urllib.error import HTTPError
 from uuid import uuid4
 
 from verify_r17 import local_server, ROOT, URL, expect, sync_playwright, FORBIDDEN
-from browser_m1 import EXPECTED
+from browser_m1 import EXPECTED, offline_audit
 
 CASES = dict(EXPECTED, **{"5598799-drill":"ASK", "5587611-drill":"WAIT"})
 TABLES = ["review_runs","evidence_runs","action_runs","ranking_runs","t01_runs","t02_runs","t05_runs","assessment_streams"]
@@ -163,6 +163,7 @@ def ui(browser,width,folder):
                           pending=state["pending_actions"],used=state["asked_count"],hash=t["state_hash"]))
         print("PASS",width,state["note_id"],kind,state["total_cost"],state["withdrawn_action_ids"])
     try:
+        offline_audit(p)
         p.goto(URL,wait_until="networkidle")
         assert not any("samples" in x or "reveal" in x for x in recent)
         expect(pipe.locator("[data-step]")).to_have_count(6)

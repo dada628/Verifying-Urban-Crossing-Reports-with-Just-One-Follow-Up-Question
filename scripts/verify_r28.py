@@ -100,6 +100,7 @@ def exercise(browser,width,out,db,live,photo):
     try:
         if not live:
             p.route("**/*",lambda r:r.continue_() if r.request.url.startswith(("http://127.0.0.1:","data:","blob:")) else r.abort())
+        p.add_init_script("localStorage.setItem('crossing.view','audit')")
         p.goto(URL)
         ready()
         assert not tiles and not p.locator(".extension-ring").count()

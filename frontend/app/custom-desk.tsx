@@ -1,4 +1,5 @@
 "use client";
+import {useMode, timeLabel, verdict, Tasks} from "./presentation";
 import {useEffect,useRef,useState,type FormEvent} from "react";
 import CoordinateMap from "./coordinate-map";
 import {names,review,type Intake,type Pin,type Snapshot,type Progress,type Result} from "./custom-stream";
@@ -20,6 +21,7 @@ function save(result:Result,lang:"zh"|"en",kind:"json"|"md"){
 }
 
 export function IntakeDrawer({close,start}:{close:()=>void;start:(v:Intake)=>void}){
+  const {audit}=useMode();
   const modal=useRef<HTMLDialogElement>(null);
   const [osm,switchTo]=useState(false), [note,setNote]=useState("");
   const [text,setText]=useState(""), [observed,date]=useState("");
@@ -67,9 +69,9 @@ export function IntakeDrawer({close,start}:{close:()=>void;start:(v:Intake)=>voi
       <div className="intake-head"><div><small>独立核验 · 不计入评测</small><h2 id="intake-title">新建／导入报错</h2></div>
         <button type="button" aria-label="关闭录入" onClick={close}>×</button></div>
       <div className="intake-body">
-        <div className="switch-kind">{["手动填写","导入 OSM Note"].map((s,i)=>
+        <div className="switch-kind">{["手动填写",audit?"导入 OSM Note":"导入公开报错"].map((s,i)=>
           <button type="button" key={s} aria-pressed={osm===!!i} onClick={()=>switchTo(!!i)}>{s}</button>)}</div>
-        {osm?<><label>公开 Note 编号或链接<input required maxLength={180} value={note} onChange={e=>setNote(e.target.value)} placeholder="例如 5522687"/></label>
+        {osm?<><label>公开报错编号或链接<input required maxLength={180} value={note} onChange={e=>setNote(e.target.value)} placeholder="例如 5522687"/></label>
           <p>只读取 OpenStreetMap 的首条公开报错。后续评论、关单记录和外部附件不进入首判。</p></>:
         <>
           <label>现场描述<textarea required maxLength={4000} rows={3} value={text} onChange={e=>setText(e.target.value)}
@@ -80,11 +82,11 @@ export function IntakeDrawer({close,start}:{close:()=>void;start:(v:Intake)=>voi
             <label>经度<input type="number" required step="any" min="-180" max="180" value={lon} onChange={e=>x(e.target.value)} placeholder="−180 至 180"/></label>
           </div>
           <p>{valid?"点击地图调整报错点。":"先填写坐标或点选地图。初始视图为上海示例，尚未选点。"}</p>
-          <label className="agree"><input type="checkbox" checked={online} onChange={e=>allow(e.target.checked)}/>使用街道底图，向 OSM 请求当前区域瓦片</label>
+          <label className="agree"><input type="checkbox" checked={online} onChange={e=>allow(e.target.checked)}/>使用街道底图，向 OpenStreetMap 请求当前区域地图</label>
           <CoordinateMap key={String(online)} pin={pin} pending={valid?["L0","LN"]:[]} expanded={false} east={false}
             risk={false} image={false} priority={null} withdrawn={false} streets={online} onPick={pick} scope="editor" active={valid?"已选点":"示例"}/>
           <label>{photo?"替换照片":"现场照片（选填）"}<input type="file" accept="image/jpeg,image/png" onChange={e=>{choose(e.target.files?.[0]);e.target.value="";}}/></label>
-          <small>限一张 JPEG 或 PNG，最多 4 MB。请先移除定位、遮挡人脸与车牌。照片仅在本地解码，不发给模型。</small>
+          <small>{audit?"限一张 JPEG 或 PNG，最多 4 MB。":"限一张 .jpg 或 .png 图片，最大 4 兆。"}请先移除定位、遮挡人脸与车牌。照片仅在本地解码，不发给模型。</small>
           {warning&&<p role="alert">{warning} <button type="button" onClick={()=>choose()}>取消附件</button></p>}
           {photo&&<div className="photo-fields">
             <img src={photo} alt="所选现场照片预览"/>
@@ -101,6 +103,7 @@ export function IntakeDrawer({close,start}:{close:()=>void;start:(v:Intake)=>voi
 }
 
 export function CustomDesk({form,edit,clear}:{form:Intake;edit:()=>void;clear:()=>void}){
+  const {audit}=useMode();
   const [result,set]=useState<Result|null>(null),[error,fail]=useState("");
   const [rows,progress]=useState<Progress[]>([]),[snapshot,keep]=useState<Snapshot|null>(null);
   const [task,select]=useState(""),[lang,language]=useState<"zh"|"en">("zh");
@@ -125,25 +128,25 @@ export function CustomDesk({form,edit,clear}:{form:Intake;edit:()=>void;clear:()
   const s=snapshot;
   const pinBack=()=>{focus("report");document.getElementById("custom-original")?.focus();};
   return <div className="scene custom-scene">
-    <div className="context"><strong>自主录入</strong><span>CUSTOM_LIVE_INPUT</span><span>{form.kind==="MANUAL"?"中文手动报错":"公开 Note 首报"}</span>
+    <div className="context"><strong>自主录入</strong><span>{audit?"CUSTOM_LIVE_INPUT":"独立核验"}</span><span>{form.kind==="MANUAL"?"中文手动报错":"公开报错首报"}</span>
       <button onClick={clear}>清除并返回</button></div>
     <article data-run={started.current} data-fingerprint={s?.input_fingerprint}>
       <div className="case-meta"><b>独立工作区</b><span>不计入基准或实答评测</span></div>
       <h1>{form.kind==="MANUAL"?"现场报错核验":"公开报错核验"+(s?" #"+s.note_id:"")}</h1>
       {s&&<>
-        <div className="cut">首报截点 <time>{s.cutoff_utc}</time></div>
+        <div className="cut">{audit?"首报截点":"首报时间"} <time>{audit?s.cutoff_utc:timeLabel(s.cutoff_utc)}</time></div>
         <div className="location"><h2>报错点<small>{s.pin.lat}, {s.pin.lon}</small></h2>
           <CoordinateMap pin={s.pin} pending={result?.rank.actions??[]} expanded={false} east={false} priority={null}
             withdrawn={false} streets preferGrid={form.kind==="MANUAL"} scope={s.input_fingerprint}
             risk={!!result?.gate.risks.length} image={false} active={jump} task={task} onPin={pinBack}/>
-          {form.kind==="MANUAL"&&<small>手动位置默认不联网。切换街道底图会向 OSM 请求当前区域瓦片。</small>}
+          {form.kind==="MANUAL"&&<small>手动位置默认不联网。切换街道底图会向 OpenStreetMap 请求当前区域地图。</small>}
         </div>
         <section className="source-live" tabIndex={-1} id="custom-original">
-          <h2>首报原文 <small>report · {s.observed??s.cutoff_utc}</small></h2>
+          <h2>首报原文 <small>{audit?"report · ":""}{s.observed??timeLabel(s.cutoff_utc)}</small></h2>
           <blockquote>{s.segments[0].text}</blockquote>
           {s.external_media&&<small>原文链接未访问，附件内容待核实。</small>}
           {s.unverified_objects.length>0&&<p>待核对象　{s.unverified_objects.join("、")}</p>}
-          {result?.T01.observations.map(o=><button key={o.id} onClick={()=>{focus(o.id);document.querySelector(".survey")?.scrollIntoView({block:"center"});}}>{o.id} · {o.refs[0]?.quote} ↗</button>)}
+          {result?.T01.observations.map(o=><button key={o.id} onClick={()=>{focus(o.id);document.querySelector(".survey")?.scrollIntoView({block:"center"});}}>{audit?o.id+" · ":""}{o.refs[0]?.quote} ↗</button>)}
         </section>
         {s.photo&&form.kind==="MANUAL"&&<figure className="live-preview">
           <img src={form.photo} alt="本地上传照片，内容待人工核验"/>
@@ -154,30 +157,43 @@ export function CustomDesk({form,edit,clear}:{form:Intake;edit:()=>void;clear:()
       <div className="edit-live"><button onClick={edit}>新建另一条</button></div>
     </article>
     <aside id="task-desk" tabIndex={-1} data-state={result?.rank.state}>
-      <div className="state"><div><b>{result?.rank.state??(error?"中断":"核验中")}</b>
-        <strong>{result?"人工核验草稿":"独立核验"}</strong><small>{result&&result.rank.total_cost+" 项待核"}</small></div>
+      <div className="state"><div>{audit&&<b>{result?.rank.state??(error?"中断":"核验中")}</b>}
+        <strong>{result?(audit?"人工核验草稿":verdict[result.rank.state]):"独立核验"}</strong><small>{result&&result.rank.total_cost+" 项待核"}</small></div>
         <p>{result?reasons[result.gate.reason]:"本地规则 · 无模型调用"}</p></div>
-      <section className="live-flow" aria-live="polite">
+      {!audit&&result?<section className="plain-steps">
+        <ol>
+          <li><b>读到了什么</b><p><a href="#custom-original">{result.snapshot.segments[0].text}</a></p></li>
+          <li><b>为何这样决定</b><p>{reasons[result.gate.reason]}</p></li>
+          <li><b>给现场的建议</b><p>{result.T04.zh.tasks[0]?.text}</p></li>
+        </ol>
+        <details><summary>查看核验过程</summary>
+          <ul>{stages.map((title,i)=><li key={title}>{title}<span>{rows[i]?.ms} 毫秒</span></li>)}</ul>
+          <p>仅检查报错文字，照片请人工确认。</p>
+        </details>
+      </section>:<section className="live-flow" aria-live="polite">
         <h2>执行进度 <small>累计耗时</small></h2>
         {stages.map((title,i)=><div key={title} data-done={!!rows[i]}><span>{rows[i]?"✓":i+1}　{title}</span>
           <small>{rows[i]?rows[i].ms+" ms":"…"}</small></div>)}
-      </section>
+      </section>}
       {error?<div className="edit-live" role="alert"><p>{error}</p>
         <p>不采纳未完成的判定。人工核对原位、邻近范围、施工遮挡和历史变化。</p>
         <button onClick={()=>again(retry+1)}>重试核验</button></div>:
       !result?<div className="edit-live"><button onClick={()=>{active.current?.();fail("已取消本轮核验。");}}>取消核验</button></div>:
       <section className="live-draft">
-        <p>到场资格未知 · 已发问 0 / 1 · 未发送</p>
-        <small>{result.gate.reason} · {result.T05.reason}</small>
+        <p>{audit?"到场资格未知 · 已发问 0 / 1 · 未发送":"尚未确认报料人是否到场，未发问。"}</p>
+        {audit&&<small>{result.gate.reason} · {result.T05.reason}</small>}
         <div className="switch-kind">{(["zh","en"] as const).map(k=><button key={k} aria-pressed={lang===k} onClick={()=>language(k)}>{k==="zh"?"中文":"English"}</button>)}</div>
+        {!audit&&lang==="zh"?<Tasks actions={result.rank.actions} focus={task} choose={id=>{
+          select(id);document.querySelector(".survey")?.scrollIntoView({block:"center"});
+        }}/>:<>
         <h2>{lang==="zh"?"待核任务":"Field checks"}<small>× {result.rank.total_cost}</small></h2>
         {result.T04[lang].tasks.map(t=><button data-action={t.action} aria-pressed={task===t.action} key={t.action}
           onClick={()=>{select(t.action);document.querySelector(".survey")?.scrollIntoView({block:"center"});}}>
-          <b>{t.action}</b><span>{t.text}</span></button>)}
-        <button className="source-link" onClick={pinBack}>返回原文 report ↗</button>
+          {audit&&<b>{t.action}</b>}<span>{t.text}</span></button>)}</>}
+        <button className="source-link" onClick={pinBack}>返回原文{audit?" report":""} ↗</button>
         <div className="live-save"><button className="primary-live" onClick={()=>save(result,lang,"md")}>导出 Markdown</button>
-          <button onClick={()=>save(result,lang,"json")}>JSON</button></div>
-        <details><summary>查看核验回执</summary><code>{result.T04.receipt.run}</code><code>{result.T04.receipt.input_fingerprint}</code></details>
+          <button onClick={()=>save(result,lang,"json")}>{audit?"JSON":"导出数据"}</button></div>
+        {audit&&<details><summary>查看核验回执</summary><code>{result.T04.receipt.run}</code><code>{result.T04.receipt.input_fingerprint}</code></details>}
       </section>}
     </aside>
   </div>;

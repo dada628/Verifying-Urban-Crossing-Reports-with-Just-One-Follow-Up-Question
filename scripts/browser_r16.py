@@ -2,6 +2,7 @@
 from argparse import ArgumentParser
 from pathlib import Path
 import json
+from browser_m1 import offline_audit
 from playwright.sync_api import sync_playwright,expect
 from browser_r13 import URL,samples
 
@@ -19,6 +20,7 @@ def run(folder):
             p.on("request",lambda req:urls.append(req.url))
             p.on("download",lambda f:downloads.append(f.suggested_filename))
             p.set_default_timeout(10000)
+            offline_audit(p)
             p.goto(URL,wait_until="networkidle")
             disc=p.locator(".disclosure")
             def click(panel,text):

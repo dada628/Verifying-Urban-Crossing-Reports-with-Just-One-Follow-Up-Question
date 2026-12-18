@@ -13,6 +13,12 @@ EXPECTED = {"4927158": "WAIT", "CN-01": "ASK", "5522687": "DIRECT", "5587611": "
             "5598799": "WAIT", "5625401": "DIRECT", "CN-02": "DIRECT"}
 
 
+def offline_audit(page):
+    """Earlier suites require zero external requests, including street tiles introduced in R28."""
+    page.add_init_script("""localStorage.setItem('crossing.view','audit');
+        Object.defineProperty(navigator,'onLine',{get:()=>false, configurable:true});""")
+
+
 def get(route):
     with urlopen(URL + "api/cases" + route, timeout=8) as result:
         return json.load(result)
@@ -29,6 +35,7 @@ def run(playwright, shots, exported):
     page.on("response", lambda r: responses.append(r))
     page.on("pageerror", lambda e: errors.append(e.stack or str(e)))
     page.on("request", lambda r: external.append(r.url) if not r.url.startswith(URL) else None)
+    offline_audit(page)
     page.goto(URL, wait_until="networkidle")
     entries = {x["case_id"]: x for x in get("")}
     assert set(entries) == set(EXPECTED)
@@ -67,6 +74,10 @@ def run(playwright, shots, exported):
             expect(page.locator("aside")).to_contain_text(t)
         if h["question"]:
             expect(page.locator(".question")).to_contain_text(h["question"]["zh"])
+        # In offline mode public street maps offer a local Leaflet grid after fallback.
+        grid = article.get_by_role("button", name="离线方位网格", exact=True)
+        if grid.count():
+            grid.click()
         expect(page.locator(".leaflet-container")).to_be_visible()
         assert not any(m in page.content() for m in FORBIDDEN)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

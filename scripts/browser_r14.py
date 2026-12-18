@@ -3,6 +3,7 @@ from argparse import ArgumentParser
 from copy import deepcopy
 from datetime import datetime,timedelta
 from pathlib import Path
+from browser_m1 import offline_audit
 from playwright.sync_api import sync_playwright,expect
 from browser_r13 import URL,samples
 
@@ -25,6 +26,7 @@ def run(folder):
                     p.get_by_label("切换案例").select_option(case)
                 else:
                     p.locator('button[data-id="'+case+'"]').click()
+            offline_audit(p)
             def start():
                 p.goto(URL,wait_until="networkidle")
                 switch("5598799")

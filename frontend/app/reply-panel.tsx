@@ -1,3 +1,4 @@
+import {useMode, timeLabel, taskLabel} from "./presentation";
 import {useRef, useState, useEffect} from "react";
 import type {LockedQuestion, ReplyView, Submission, Span} from "../src/types/contracts";
 import type {View} from "./read";
@@ -33,33 +34,35 @@ const fields:Record<string,string>={date:"日期",direction:"方位",coordinates
   wrong_object:"对象不符",conflict:"冲突",position:"定位",manual_review:"人工核验"};
 
 function Result({data,view}:{data:ReplyView;view:View}) {
+  const {audit}=useMode();
   const [focus,setFocus]=useState<Span|null>(null);
   const {result:r,envelope:e}=data;
   const seg=e.segments[0], chars=[...(seg?.text??"")];
   const branch=view.plan.ranking?.scores.find(s=>s.question_id===e.question_id)?.branch_matrix
     .find(b=>b.branch_id===r.kind);
   return <section className="reply-result" data-kind={r.kind} aria-live="polite">
-    <strong>{names[r.kind]}</strong> <code>{r.kind}</code>
+    <strong>{names[r.kind]}</strong> {audit&&<><code>{r.kind}</code>
     <p>候选 {r.candidate?.kind??"无"} · {r.reason}</p>
     <p>语义回应 {r.semantic_matches_question?"是":"否"} · 正式实答排除</p>
-    <small>{e.source} · {r.exclusion}</small>
+    <small>{e.source} · {r.exclusion}</small></>}
     {seg && <>
       <blockquote id="reply-source" tabIndex={-1}>{focus?
         <>{chars.slice(0,focus.start).join("")}<mark>{focus.quote}</mark>{chars.slice(focus.end).join("")}</>:seg.text}
       </blockquote>
-      <small>演练可见时间 {seg.visible_at_utc}</small>
+      <small>演练可见时间 {audit?seg.visible_at_utc:timeLabel(seg.visible_at_utc)}</small>
       <div className="reply-spans">{r.spans.map((s,i)=>
-        <a key={i} href="#reply-source" onClick={()=>setFocus(s)}>{fields[s.attribute]??s.attribute} · {s.quote}</a>)}</div>
+        <a key={i} href="#reply-source" onClick={()=>setFocus(s)}>{fields[s.attribute]??(audit?s.attribute:"答复线索")} · {s.quote}</a>)}</div>
       {r.prior_conflict_refs.flatMap(o=>o.refs.map(ref=>
         <a key={o.id+ref.segment_id} href={"#ref-"+ref.segment_id}>前序证据 · {ref.quote}</a>))}
-      {!!r.unknowns.length && <p>未核实　{r.unknowns.map(k=>fields[k]??k).join("、")}</p>}
+      {!!r.unknowns.length && <p>未核实　{r.unknowns.map(k=>fields[k]??(audit?k:"其他情况")).join("、")}</p>}
     </>}
-    <p className="forecast">{branch?"假设该分支成立，剩余 "+branch.remaining_actions.join(" / ")+"，成本 "+branch.remaining_cost:"未命中可解分支，交人工核验"}。当前仍待核 {view.plan.total_cost} 项。</p>
+    <p className="forecast">{branch?"按这条答复试算，剩余 "+branch.remaining_actions.map(k=>audit?k:taskLabel[k]).join(" / ")+"，共 "+branch.remaining_cost+" 项":"答复不足以缩小排查范围，请人工核验"}。当前仍待核 {view.plan.total_cost} 项。</p>
   </section>;
 }
 
 export type Language={en:boolean;setEn:(value:boolean)=>void};
 export default function ReplyPanel({view,route,en,setEn}:{view:View;route:string}&Language) {
+  const {audit}=useMode();
   const q=view.handoff.question!;
 
   const [lock,setLock]=useState<LockedQuestion|null>(null);
@@ -107,7 +110,7 @@ export default function ReplyPanel({view,route,en,setEn}:{view:View;route:string
       {error && <p role="alert">{error}</p>}
       {!lock?<button disabled={busy} onClick={()=>submit("open")}>{error?"重新锁定演练问句":"锁定问句并演练回复"}</button>:
         <div data-lock={lock.lock_id}>
-          <b>回复演练</b> · {q.question_id} · 不计入实答
+          <b>回复演练</b>{audit?" · "+q.question_id:""} · 不计入实答
           <p>每次独立试算，使用模拟时间。仅输入演练资料。</p>
           <textarea aria-label="演练回复" disabled={busy} value={text} rows={4} maxLength={1200}
             placeholder="输入观察时间、查找位置和可见范围" onChange={e=>{setText(e.target.value);setData(null);}}/>

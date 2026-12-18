@@ -2,7 +2,7 @@
 from argparse import ArgumentParser
 from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
-from browser_m1 import URL, get
+from browser_m1 import offline_audit, URL, get
 from browser_r11 import run as regress
 
 
@@ -15,6 +15,7 @@ def run(shots):
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.on("request", lambda req: errors.append(req.url) if not req.url.startswith(URL) else None)
+        offline_audit(page)
         page.goto(URL, wait_until="networkidle")
         cn = page.locator('button[data-id="CN-01"]')
         switch = page.get_by_label("切换案例")

@@ -4,7 +4,7 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright, expect
 
-from browser_m1 import URL, EXPECTED, FORBIDDEN, get
+from browser_m1 import offline_audit, URL, EXPECTED, FORBIDDEN, get
 
 
 def run(shots):
@@ -16,6 +16,7 @@ def run(shots):
         errors, requests = [], []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("request", lambda r: requests.append(r.url))
+        offline_audit(page)
         page.goto(URL, wait_until="networkidle")
         for key in EXPECTED:
             if key != "4927158":

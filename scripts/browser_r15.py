@@ -5,7 +5,7 @@ from copy import deepcopy
 import json
 from uuid import uuid4
 from playwright.sync_api import sync_playwright,expect
-from browser_m1 import URL,FORBIDDEN
+from browser_m1 import offline_audit, URL,FORBIDDEN
 
 
 def form(v):
@@ -29,6 +29,7 @@ def run(out):
             p.on("pageerror",lambda e:errors.append(str(e)))
             p.on("response",lambda response:traffic.append(response))
             p.set_default_timeout(10000)
+            offline_audit(p)
             p.goto(URL,wait_until="networkidle")
             panel=p.locator(".disclosure")
             def click(label):

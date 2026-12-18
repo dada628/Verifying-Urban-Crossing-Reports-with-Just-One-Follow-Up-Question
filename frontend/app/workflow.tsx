@@ -1,3 +1,4 @@
+import {useMode, timeLabel, taskLabel} from "./presentation";
 import Transfer from "./transfer";
 import {useEffect,useRef,useState} from "react";
 import type {Language} from "./reply-panel";
@@ -60,6 +61,7 @@ async function valid(w:WorkflowView,view:View,id:string,posted?:Command) {
 }
 
 function Choices({url,fingerprint,id,fill,disabled}:{url:string;fingerprint:string;id:string;fill:(text:string)=>void;disabled:boolean}){
+  const {audit}=useMode();
   const [sample,set]=useState<SampleSet|null>(null);
   const [error,fail]=useState(false);
   useEffect(()=>{
@@ -73,13 +75,14 @@ function Choices({url,fingerprint,id,fill,disabled}:{url:string;fingerprint:stri
     return ()=>ctrl.abort();
   },[url,id,fingerprint]);
   const labels=["准确定位","完整覆盖未见",sample?.texts.length===6?"围挡部分观察":"脚手架遮挡","错对象","与首报冲突","脚手架遮挡"];
-  return <div>{sample?<><small>{sample.source} · 仅填入，可改写后提交</small>
+  return <div>{sample?<><small>{audit?sample.source:"模拟回答"} · 仅填入，可改写后提交</small>
     <div className="choices">{sample.texts.map((t,i)=>
       <button key={i} disabled={disabled} onClick={()=>fill(t)}>{labels[i]}</button>)}</div></>:
     <small>{error?"样例暂不可用，仍可手动输入":"读取演练样例…"}</small>}</div>;
 }
 
 export default function Workflow({view,route,onFlow,language}:{language:Language;view:View;route:string;onFlow:(v:WorkflowView|null)=>void}) {
+  const {audit}=useMode();
   const root="/api/cases/"+encodeURIComponent(route);
   const storage="r14-"+view.snapshot.input_fingerprint;
   const [flow,setFlow]=useState<WorkflowView|null>(null);
@@ -128,28 +131,28 @@ export default function Workflow({view,route,onFlow,language}:{language:Language
   }
   const supplemental=s?.phase==="PRIORITIZED";
   return <div className="flow" aria-busy={busy} data-phase={s?.phase} data-version={s?.version}>
-    <div className="flow-title"><b>连续核验演练 · 回复沙箱</b><small>本地模拟 · 无外发</small></div>
+    <div className="flow-title"><b>{audit?"连续核验演练 · 回复沙箱":"连续演练 · 查看任务变化"}</b><small>本地模拟 · 无外发</small></div>
     {!s && <p>从上方未发送的问句建立独立时间线。单条试算不会写入此流程。</p>}
     {error && <p role="alert">{error}</p>}
     {flow && latest && s && <>
       <div className="flow-stats"><b>{phases[s.phase]}</b><span>已用 {s.asked_count} / 1 次</span></div>
       <div className="flow-bill"><strong>{s.total_cost}</strong> 项待核
-        {s.full_actions.map(a=><span key={a} data-active={s.pending_actions.includes(a)}>{a}</span>)}</div>
-      {s.priority_id && <p>优先核验 · {s.reason==="LOCATED"?"按回复点位核查同一设施":"仅在已查范围内记录未见"}，暂时核销 LN。</p>}
+        {s.full_actions.map(a=><span key={a} data-active={s.pending_actions.includes(a)}>{audit?a:taskLabel[a]}</span>)}</div>
+      {s.priority_id && <p>优先核验 · {s.reason==="LOCATED"?"按回复点位核查同一设施":"仅在已查范围内记录未见"}，{audit?"暂时核销 LN":"暂缓搜寻周边 30 米"}。</p>}
       {s.phase==="WAIT"&&<div className="guard-result" role="status" data-conflict={["WRONG_OBJECT","CONFLICT"].includes(s.reason)}>
-        <b>{s.reason==="WRONG_OBJECT"?"目标不符":s.reason==="CONFLICT"?"证据冲突":"证据不足"} · {s.reason}</b>
-        <p>{latest.withdrawal?"撤回旧优先项，恢复 LN":"未收窄范围，保留全部动作"}。已用一次发问预算，转人工。</p>
-        <code>withdrawn_action_ids = {JSON.stringify(s.withdrawn_action_ids)}</code>
+        <b>{s.reason==="WRONG_OBJECT"?"目标不符":s.reason==="CONFLICT"?"证据冲突":"证据不足"}{audit?" · "+s.reason:""}</b>
+        <p>{latest.withdrawal?(audit?"撤回旧优先项，恢复 LN":"旧线索作废，已恢复周边排查"):"保留全部核查任务"}。已用一次发问预算，转人工。</p>
+        {audit&&<code>withdrawn_action_ids = {JSON.stringify(s.withdrawn_action_ids)}</code>}
       </div>}
-      {latest.withdrawal && <div className="restore"><b>已撤回优先项 · 恢复 LN</b>
+      {latest.withdrawal && <div className="restore"><b>{audit?"已撤回优先项 · 恢复 LN":"已撤回旧依据，恢复周边搜寻"}</b>
         <p>{s.reason==="WRONG_OBJECT"?"新证据指向另一处设施。":"新证据不足以维持优先项。"}原答复不再用于缩小范围。</p>
         <a href={"#ev-"+latest.withdrawal.old_reply_id}>查看旧依据</a>
         <a href={"#ev-"+latest.withdrawal.new_reply_id}>查看新依据</a>
       </div>}
       <div className="timeline">{flow.steps.map(t=><div key={t.event.command.event_id}>
-        <small>v{t.state.version} · {t.state.visible_at_utc.slice(11,19)} UTC</small>
+        <small>{audit?"v"+t.state.version+" · "+t.state.visible_at_utc.slice(11,19)+" UTC":timeLabel(t.state.visible_at_utc)}</small>
         <b>{titles[t.event.command.action]}　{t.before_cost} → {t.state.total_cost}</b>
-        {t.event.reply && <><code>{t.state.reason}</code><blockquote id={"ev-"+t.event.reply.result.reply_id} tabIndex={-1}>
+        {t.event.reply && <>{audit&&<code>{t.state.reason}</code>}<blockquote id={"ev-"+t.event.reply.result.reply_id} tabIndex={-1}>
           {t.event.command.text??"模拟截止时间内未获答复"}</blockquote></>}
       </div>)}</div>
       {(s.phase==="AWAITING_REPLY" || supplemental) && <>
@@ -163,9 +166,9 @@ export default function Workflow({view,route,onFlow,language}:{language:Language
         <button disabled={busy||!text.trim()} onClick={()=>submit("ANSWER")}>接收流程答复</button>
         <button className="quiet" disabled={busy} onClick={()=>submit("TIMEOUT")}>记录模拟超时</button></>}
       {supplemental && <button disabled={busy||!text.trim()} onClick={()=>submit("SUPPLEMENT")}>追加复核证据</button>}
-      <details><summary>演练交接清单 · v{s.version}</summary>
-        {latest.draft.map((d,i)=><p key={i}>{d}</p>)}
-        <small>{s.workflow_id} · {s.rule_version}</small>
+      <details><summary>演练交接清单{audit?" · v"+s.version:""}</summary>
+        {audit&&<>{latest.draft.map((d,i)=><p key={i}>{d}</p>)}
+        <small>{s.workflow_id} · {s.rule_version}</small></>}{!audit&&s.pending_actions.map(a=><p key={a}>{taskLabel[a]}</p>)}
         <button className="quiet" disabled={busy} onClick={()=>submit("RETRY")}>重送末次事件</button>
       </details>
     </>}

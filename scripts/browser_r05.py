@@ -5,7 +5,7 @@ from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
-from browser_m1 import EXPECTED, FORBIDDEN, URL
+from browser_m1 import offline_audit, EXPECTED, FORBIDDEN, URL
 
 
 def run(shots):
@@ -19,6 +19,7 @@ def run(shots):
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("request", lambda r: requests.append(r.url))
         page.on("response", lambda r: responses.append(r))
+        offline_audit(page)
         page.goto(URL, wait_until="networkidle")
         for r in responses:
             if r.request.resource_type in ("document", "script", "fetch", "xhr"):

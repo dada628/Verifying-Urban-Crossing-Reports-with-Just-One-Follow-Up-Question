@@ -1,3 +1,4 @@
+import {Presentation} from "./presentation";
 import { list, message, read, type Entry, type View } from "./read";
 import Workbench from "./workbench";
 
@@ -13,5 +14,5 @@ export default async function Page() {
   } catch (error) {
     issue = message(error);
   }
-  return <Workbench entries={entries} initial={initial} issue={issue} />;
+  return <Presentation><Workbench entries={entries} initial={initial} issue={issue} /></Presentation>;
 }

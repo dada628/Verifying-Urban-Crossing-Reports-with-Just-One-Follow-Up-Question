@@ -1,4 +1,5 @@
 "use client";
+import {useMode, taskLabel} from "./presentation";
 import {useEffect,useMemo,useRef,useState} from "react";
 import type {Map as MapInstance} from "leaflet";
 import {actionRules} from "../src/types/contracts";
@@ -43,6 +44,7 @@ function Diagram({area:g,data:p,zoom}:{area:Area;data:Props;zoom:number}){
 }
 
 export default function CoordinateMap(p:Props){
+  const {audit}=useMode();
   const {lat,lon}=p.pin;
   const g=useMemo(()=>geometry({lat,lon},actionRules),[lat,lon]);
   const root=useRef<HTMLDivElement>(null);
@@ -171,22 +173,22 @@ export default function CoordinateMap(p:Props){
         <div className="svg-zoom">{[1,-1].map(k=><button key={k} aria-label={k>0?"放大":"缩小"}
           onClick={()=>setZoom(x=>Math.min(3,Math.max(.6,x+.2*k)))}>{k>0?"+":"−"}</button>)}</div>
       </>}
-      <div className="north" aria-label="北朝上">N<span>▲</span></div>
+      <div className="north" aria-label="北朝上">{audit?"N":"北"}<span>▲</span></div>
       <button type="button" className="recenter" onClick={()=>{setZoom(1);reset.current();}}>回到报错点</button>
-      <div className="map-label" role="status">{fallback?"离线 SVG · 相对方位":street?"在线街道 · 仅供定位":"本地坐标网格"}
-        {p.active&&" · "+p.active}{p.task&&" · "+p.task}</div>
+      <div className="map-label" role="status">{fallback?(audit?"离线 SVG · 相对方位":"离线方位示意"):street?"在线街道 · 仅供定位":"本地坐标网格"}
+        {p.active&&" · "+(audit?p.active:"已选证据")}{p.task&&" · "+(audit?p.task:taskLabel[p.task])}</div>
       {street&&!fallback&&<a className="osm" href="https://www.openstreetmap.org/copyright" rel="noreferrer" target="_blank">© OpenStreetMap contributors</a>}
     </div>
     <div className="map-key">
-      <span data-on={near}>L0 · {g.near} m{!near&&" 参考"}</span>
-      <span data-on={far}>LN · {g.near}–{g.far} m{east&&" 东侧"}{!far&&" 非待核"}</span>
+      <span data-on={near}>{audit?"L0 · "+g.near+" m":"原点 "+g.near+" 米"}{!near&&" 参考"}</span>
+      <span data-on={far}>{audit?"LN · "+g.near+"–"+g.far+" m":"周边 "+g.near+"–"+g.far+" 米"}{east&&" 东侧"}{!far&&" 非待核"}</span>
       {p.risk&&<b>施工遮挡待核</b>}{p.image&&<b>图像待核</b>}
       {fallback&&<button type="button" onClick={()=>attempt(v=>v+1)}>重试底图</button>}
       {p.streets&&(failure||fallback)&&<button type="button" onClick={()=>{report("");setDelay(null);setSource(fallback?"local":"osm");attempt(v=>v+1);}}>{fallback?"本地网格":"在线街道图 ↗"}</button>}
     </div>
     {failure&&<p role="status">{failure}，已切换方位示意。网格不表示道路。</p>}
     {expanded&&<p className="extension">东北方位示意 · 黄色区域用于聚焦，非实测边界。请分开核对两处设施。</p>}
-    {p.priority&&<p>演练优先点　{p.priority.join(", ")} · 暂核销 LN</p>}
-    {p.withdrawn&&<p>已撤回优先位置 · 恢复邻近查找 LN</p>}
+    {p.priority&&<p>演练优先点　{p.priority.join(", ")} · {audit?"暂核销 LN":"暂缓周边搜寻"}</p>}
+    {p.withdrawn&&<p>已撤回优先位置 · {audit?"恢复邻近查找 LN":"恢复周边搜寻"}</p>}
   </div>;
 }

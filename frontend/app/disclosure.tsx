@@ -1,3 +1,4 @@
+import {useMode, timeLabel, verdict, taskLabel} from "./presentation";
 import Transfer from "./transfer";
 import {useEffect,useRef,useState} from "react";
 import type {Assessment,AssessmentView,RevealResult} from "../src/types/contracts";
@@ -26,39 +27,42 @@ async function valid(a:Assessment){
 }
 
 function Sheet({a,tag}:{a:Assessment;tag:string}){
+  const {audit}=useMode();
   const h=a.draft.handoff;
   return <div className="sheet">
-    <div className="seal-line"><b>{tag} · {h.state}</b><small>成本 {a.plan.total_cost}</small></div>
-    <time>{clock(h.cutoff_utc)}</time><h3>{h.target}</h3>
+    <div className="seal-line"><b>{audit?tag+" · "+h.state:(tag==="A"?"当时判断":"后续判断")+" · "+verdict[h.state]}</b><small>{a.plan.total_cost} 项待核</small></div>
+    <time>{audit?clock(h.cutoff_utc):timeLabel(h.cutoff_utc)}</time><h3>{h.target}</h3>
     <ol>{h.next_actions.map(x=><li key={x}>{x}</li>)}</ol>
     <p><b>未确认</b>　{h.unknowns.join("、")}</p>
     {a.draft.reviewer_note && <p className="note">人工备注　{a.draft.reviewer_note}</p>}
     <div className="jump">{a.proof.links.map(l=><a key={l.segment_id} href={"#"+tag+"-"+l.segment_id}>
-      {l.observation_id} → {l.segment_id}</a>)}</div>
-    <details><summary>查看完整任务与指纹</summary><p>{h.assignee_role} · {h.completion_checks.join("、")}</p>
-      <p>{h.reopen_when}</p><code>{a.packet.review.input_fingerprint}</code><code>{a.draft_fingerprint}</code></details>
+      {audit?l.observation_id+" → "+l.segment_id:"第 "+(a.packet.review.allowed_segments.findIndex(x=>x.segment_id===l.segment_id)+1)+" 条原话"}</a>)}</div>
+    <details><summary>{audit?"查看完整任务与指纹":"查看完整任务"}</summary><p>{audit?h.assignee_role:h.assignee_role.replace("OSM 编辑者","地图编辑者")} · {h.completion_checks.join("、")}</p>
+      <p>{h.reopen_when}</p>{audit&&<><code>{a.packet.review.input_fingerprint}</code><code>{a.draft_fingerprint}</code></>}</details>
   </div>;
 }
 
 function Sources({a,tag,known}:{a:Assessment;tag:string;known:number}){
+  const {audit}=useMode();
   return <div className="dis-sources">{a.packet.review.allowed_segments.map((s,i)=>
     <div key={s.segment_id} id={tag+"-"+s.segment_id} tabIndex={-1}>
-      <b>{tag} · {s.segment_id}　{eventLabels[s.event]} {i>=known?" · 新增":""}</b> <time>{clock(s.visible_at_utc)}</time>
+      <b>{audit?tag+" · "+s.segment_id:"第 "+(i+1)+" 条"}　{eventLabels[s.event]} {i>=known?" · 新增":""}</b> <time>{audit?clock(s.visible_at_utc):timeLabel(s.visible_at_utc)}</time>
       <p>{s.text||"无正文，仅作状态记录"}</p>
     </div>)}</div>;
 }
 
 function Comparison({result,only,setOnly}:{result:RevealResult;only:boolean;setOnly:(v:boolean)=>void}){
+  const {audit}=useMode();
   const {original:a,later:b,diff:d}=result;
 
   const n=a.packet.review.allowed_segments.length;
   return <div className="comparison">
-    <div className="seal-line"><h2>{only?"只读回看首判":"历史对照 · A → B"}</h2>
+    <div className="seal-line"><h2>{only?"只读回看首判":audit?"历史对照 · A → B":"当时判断与后续记录"}</h2>
       <button className="subtle" onClick={()=>setOnly(!only)}>{only?"返回对照":"只看原判"}</button></div>
     {!only && <div className="ledger"><strong>{d.before_cost} → {d.after_cost}</strong>
-      <span>成本变化 {d.cost_delta}　保留 {d.retained_actions.join(" · ")}</span></div>}
+      <span>{audit?"成本变化 "+d.cost_delta:"项待核"}　保留 {d.retained_actions.map(k=>audit?k:taskLabel[k]).join(" · ")}</span></div>}
     <div className="sheets"><Sheet a={a} tag="A"/>{!only&&<Sheet a={b} tag="B"/>}</div>
-    {!only && <details className="delta" open><summary>逐项变化与原文依据</summary>
+    {audit&&!only && <details className="delta" open><summary>逐项变化与原文依据</summary>
       {d.changes.map(x=><div key={x.field} data-change={x.field==="target"?"extend":"add"}><b>{x.field==="target"?"扩展":"新增对照"} · {labels[x.field]}</b>
         <div className="sheets"><p>{x.before.join(" · ")||"无"}</p><p>{x.after.join(" · ")||"无"}</p></div>
         <small>{x.reason}</small> {x.refs.map(i=><a key={i} href={"#B-"+i}>{i}</a>)}</div>)}
@@ -71,6 +75,7 @@ function Comparison({result,only,setOnly}:{result:RevealResult;only:boolean;setO
 }
 
 export default function Disclosure({view,update}:{view:View;update:(s:{later:Assessment|null;stage:string})=>void}){
+  const {audit}=useMode();
   const [only,setOnly]=useState(false);
   const [session,setSession]=useState<AssessmentView|null>(null);
   const [note,setNote]=useState("");
@@ -134,12 +139,12 @@ export default function Disclosure({view,update}:{view:View;update:(s:{later:Ass
     }finally{clearTimeout(timer);pending.current=null;setBusy(false);}
   }
   return <section id="review-lock" tabIndex={-1} className="disclosure" aria-busy={busy}>
-    <div className="seal-line"><h2>首判与历史对照</h2><small>{a?"版本 "+a.revision:"独立审阅"} · 本地审计</small></div>
-    {!a&&<p>先审阅当前截点的判断。锁定后才可读取后续记录。</p>}
+    <div className="seal-line"><h2>{audit?"首判与历史对照":"先记录判断，再看后续"}</h2><small>{a?"版本 "+a.revision:"独立审阅"}{audit?" · 本地审计":" · 仅保存在本地"}</small></div>
+    {!a&&<p>先审阅当时的判断。锁定后才可读取后续记录。</p>}
     {a&&<><p><b>{dirty?"有未保存的修改":r?"首判已锁定":"等待锁定"}</b>　{a.draft.handoff.target}</p>
       <label>人工交接备注　<small>仅此栏可改，保存修改后需重新锁定</small>
       <textarea value={note} disabled={busy} maxLength={400} rows={2} onChange={e=>{setNote(e.target.value);setResult(null);}}/></label>
-      {r&&!dirty&&<div className="receipt"><b>锁判回执</b>　{r.rule_version} · {r.prompt_version}
+      {r&&!dirty&&audit&&<div className="receipt"><b>锁判回执</b>　{r.rule_version} · {r.prompt_version}
         <code>{r.lock_id}</code><code>输入　{r.input_fingerprint}</code><code>完整草稿　{r.draft_fingerprint}</code></div>}</>}
     {error&&<p role="alert">{error}</p>}
     <div className="seal-actions">
@@ -147,7 +152,7 @@ export default function Disclosure({view,update}:{view:View;update:(s:{later:Ass
       {a&&<><button ref={button} disabled={busy} onClick={()=>send(dirty?"assess":r?"reveal":"lock")}>
         {dirty?"保存新版本":r?"揭晓历史":"锁定首判"}</button>
         <button disabled={busy} className="subtle" onClick={()=>send("read")}>读取已保存版本</button></>}
-      {busy&&<span role="status">正在复核指纹与版本…</span>}
+      {busy&&<span role="status">正在核对记录…</span>}
     </div>
     {r&&!dirty&&!busy&&<Transfer key={r.lock_id} route={String(r.note_id)}
       context={{scope:"locked",lock_id:r.lock_id}} fingerprint={r.input_fingerprint}/>}

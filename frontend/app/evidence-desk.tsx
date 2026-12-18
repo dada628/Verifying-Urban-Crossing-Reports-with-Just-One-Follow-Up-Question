@@ -1,3 +1,4 @@
+import {useMode, timeLabel, translated} from "./presentation";
 import {useEffect,useRef,useState,type MouseEvent,type KeyboardEvent} from "react";
 import type {Assessment,WorkflowView} from "../src/types/contracts";
 import type {View} from "./read";
@@ -9,6 +10,7 @@ const events={opened:"首报",closed:"关帖记录",commented:"评论",reopened:
 type Jump={anchor:HTMLAnchorElement;key:string;segment:string;visual:boolean;later:boolean};
 
 export function useDesk(view:View){
+  const {audit}=useMode();
   const [seal,setSeal]=useState<Seal>({later:null,stage:"首判未锁定"});
   const [flow,setFlow]=useState<WorkflowView|null>(null);
   const [assist,setAssist]=useState(false);
@@ -100,9 +102,9 @@ export function useDesk(view:View){
         onClick={()=>choose(!!i)}>{title} <small>{i?view.vision.output?.visual_cues.length??0:showing.allowed_segments.length}</small></button>)}
       {validJump&&<button className="go-back" onClick={back}>↩ 返回草稿</button>}
     </div>
-    {!photo&&snapshot.source_tag==="OSM_BENCHMARK"&&<label className="assist">
+    {audit&&!photo&&snapshot.source_tag==="OSM_BENCHMARK"&&<label className="assist">
       <input type="checkbox" checked={assist} onChange={e=>setAssist(e.target.checked)}/>显示中文观察摘要</label>}
-    {b&&<p className="view-caption">{previous?"正在回查 A · 原始截点":"B · 揭晓后可见"}　{showing.cutoff_utc}</p>}
+    {b&&<p className="view-caption">{audit?(previous?"正在回查 A · 原始截点":"B · 揭晓后可见"):(previous?"当时记录":"后续记录")}　{audit?showing.cutoff_utc:timeLabel(showing.cutoff_utc)}</p>}
   </>;
   const timeline=<div id="panel-0" role="tabpanel" aria-labelledby="tab-0" hidden={photo}>
     <div className="timeline">{showing.allowed_segments.map(seg=>{
@@ -111,13 +113,16 @@ export function useDesk(view:View){
       return <section id={prefix+id} key={prefix+id} tabIndex={-1} data-selected={id===selected}
         data-new={fresh||undefined} data-binding={scope(prefix==="later-")}>
         <div className="event"><strong>{events[seg.event]}</strong>
-          <time dateTime={seg.visible_at_utc}>{seg.visible_at_utc.replace("T"," ").replace("Z"," UTC")}</time>
-          <code>{id}</code>{fresh&&<small>新增</small>}</div>
-        <blockquote lang={snapshot.source_tag==="DOMAIN_EXTENSION_DEMO"?"zh-CN":"en"}>{seg.text}</blockquote>
-        {assist&&seg.text&&observations.filter(o=>o.refs.some(r=>r.segment_id===id)).map(o=>
+          <time dateTime={seg.visible_at_utc}>{!audit?timeLabel(seg.visible_at_utc):seg.visible_at_utc.replace("T"," ").replace("Z"," UTC")}</time>
+          {audit&&<code>{id}</code>}{fresh&&<small>新增</small>}</div>
+        {!audit&&translated(seg.text)&&<p className="translation">{translated(seg.text)}</p>}
+        {!audit&&fresh&&seg.text&&!translated(seg.text)&&observations.filter(o=>o.refs.some(r=>r.segment_id===id)).map(o=>
+          <p key={o.id} className="translation">{o.summary}</p>)}
+        <blockquote lang={translated(seg.text)?"en":snapshot.source_tag==="DOMAIN_EXTENSION_DEMO"?"zh-CN":"en"}>{seg.text}</blockquote>
+        {audit&&assist&&seg.text&&observations.filter(o=>o.refs.some(r=>r.segment_id===id)).map(o=>
           <p className="gloss" key={o.id}>辅助摘要 · {o.summary}</p>)}
         {!seg.text&&<small>无正文 · 仅时间线事件</small>}
-        {rows.length>0&&<div className="observation">{rows.map((r,i)=>
+        {audit&&rows.length>0&&<div className="observation">{rows.map((r,i)=>
           <span key={i}>{r.observation_id}{selected===id&&<q>{r.quote}</q>}</span>)}</div>}
       </section>;
     })}</div>
