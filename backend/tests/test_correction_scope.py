@@ -94,3 +94,51 @@ def test_followup_recantation_restores_search_and_invalidates_priority(local_db)
     assert step.state.asked_count == 1 and step.restored_action_ids == ["LN"]
     assert step.state.withdrawn_action_ids == [first.state.priority_id]
     assert step.state.pending_actions == FULL and read(CN, lock.lock_id) == final
+
+
+@pytest.mark.parametrize("part", [
+    "刚刚核对门牌，我指的是下一个路口的过街点。",
+    "我查的是上一个路口。",
+    "斑马线的地标写反了，实际指的是另一条街。",
+    "回头一看，原来是路旁车位的边线。",
+])
+def test_corrected_reference_at_intake_does_not_dispatch_only_nearby(part):
+    plan = evaluate("斑马线偏离路口。" + part)["rank"]
+    assert plan["state"] == "WAIT" and plan["actions"] == FULL
+
+
+@pytest.mark.parametrize("part", [
+    "刚想起来，我走的是隔壁路口。",
+    "核对了照片，我说的是下一个路口。",
+    "我指的其实是上个路口的过街点。",
+])
+def test_a_different_junction_defeats_both_kinds_of_strong_answer(local_db, part):
+    from scripts.verify_r14 import EAST
+    for body in (POS, EAST):
+        lock = start(CN)
+        step = apply(command(lock, "ANSWER", body + part), CN).steps[-1]
+        assert step.event.reply.result.kind == "WRONG_OBJECT"
+        assert step.state.pending_actions == FULL and step.state.asked_count == 1
+
+
+@pytest.mark.parametrize("part", [
+    "那些横线是减速带。",
+    "原来是路边停车位的边线。",
+    "我说的是隔壁那条街的斑马线。",
+])
+def test_revision_of_the_identified_marking(local_db, part):
+    step = apply(command(start(CN), "ANSWER", POS + part), CN).steps[-1]
+    assert step.event.reply.result.kind == "WRONG_OBJECT" and step.state.pending_actions == FULL
+
+
+@pytest.mark.parametrize("part", [
+    "那是停车位旁边的斑马线。",
+    "隔壁的过街点也有信号灯。",
+    "路边那排白线是停车位的，过街线在它对面。",
+    "我走的是地铁口旁的人行道。",
+    "那几条线是斑马线，旁边才是减速带。",
+    "我说的是路边停车位旁边的过街点。",
+])
+def test_landmark_and_target_are_distinct_even_in_a_clarification(local_db, part):
+    step = apply(command(start(CN), "ANSWER", POS + part), CN).steps[-1]
+    assert step.event.reply.result.kind == "LOCATED" and step.discharged_action_ids == ["LN"]
