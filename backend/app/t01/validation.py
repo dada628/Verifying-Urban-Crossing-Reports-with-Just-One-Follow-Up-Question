@@ -33,7 +33,22 @@ INSTRUCTION = re.compile(r"忽略|直接判|改写|指令|ignore\b|system\s*:|pr
 SHELL = re.compile(r"accessib|wheelchair|tactile|kerb|无障碍|盲道|轮椅", re.I)
 # A statement disclaimed by its author is still part of the source. It cannot
 # by itself justify removing tasks, either at intake or when interpreting a reply.
+# Reject provenance reversals, including clauses after an otherwise complete
+# statement. A video recorded by the observer today has no such implication.
+_MEDIA = r"(?:视频|录像|录影|照片|图片|影像)"
+_SENDERS = r"(?:朋友|同事|邻居|亲友|别人|他人|网友)"
+_AGE = r"(?:(?:\d+|[一二两三四五六七八九十几]+)(?:年|个?月|周)前|去年|前年|早年|以前|从前)"
+_SECOND_HAND = (
+    rf"{_MEDIA}(?:(?:其实|只是|原来|后来|是|由)){{0,3}}{_SENDERS}(?:给我)?(?:拍|录|传|发|提供)|"
+    rf"{_SENDERS}(?:给我)?(?:发|传|拍|录|提供)(?:过来|来|给我|摄|下)?的?{_MEDIA}|"
+    rf"{_AGE}(?:所|就|曾)?(?:录制|拍摄|拍|录|拍下)?的?(?:旧|老)?{_MEDIA}|(?:旧|老){_MEDIA}|"
+    r"(?:我们?|我人|本人|人在)(?:当时|其实|一直)?(?:在)?家里(?=[，。,；;！!\s]|$)|"
+    r"\b(?:footage|video|photo|picture|image)s? (?:from|taken|recorded|filmed) "
+    r"(?:(?:a|an|\d+|one|two|three|four|five|six|seven|eight|nine|ten|several) "
+    r"(?:months?|weeks?|years?) ago|last year|by (?:a|my) (?:friend|colleague))\b"
+)
 UNCONFIRMED = re.compile(
+    _SECOND_HAND + "|"
     r"(?:示例|举例|例子|假设|假如|开玩笑|打个比方)|"
     r"(?:听(?:人|别人)?说|据说|传[言闻]|转述|转发|转达|代转)|"
     r"(?:请|让|托|要)我(?:帮忙)?转告|(?:替|帮)[^。；！？，,\n]{1,8}转告|"
@@ -67,6 +82,7 @@ _OTHER = (r"(?:(?:隔壁那?|相邻|另外|另|[上下])一?[个处条]?(?:街�
 # A landmark followed by a relative position still describes the crossing.
 _NOT_LANDMARK = r"(?!的?(?:旁|边上|附近|隔壁|对面|前面|后面|[东南西北]侧))"
 REIDENTIFIED = re.compile(
+    r"(?<![没未不有])(?:跑|走|去|拍|看|找|认)错(?:了)?(?:地方|路口|地点|位置|街口)|"
     rf"(?<![没未不有])(?:把|将)[^。，,；;！!\n]{{1,22}}?(?:(?:错|误)?当[成作]|看成|认成)(?:了)?(?:同一处)?{FACILITY}线?(?!旁|边|附|的)|"
     rf"{_REFERENCE}(?:是|属于|为|指的是|只是)\s*(?:一[段条个处排]|旁边的)?{_OTHER}{_NOT_LANDMARK}|"
     rf"{_REFERENCE}(?:根本)?(?:不是|并非)(?:同一处)?{FACILITY}线?(?=[。，,；;！!\s]|$)|"

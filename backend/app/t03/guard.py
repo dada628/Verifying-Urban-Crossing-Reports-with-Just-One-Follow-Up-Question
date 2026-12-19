@@ -34,10 +34,20 @@ INDIRECT = (r"(?:没(?:有)?|未|不曾)(?:亲自)?(?:到|去|在)(?:过)?现场
             r"旧(?:图|地图|照片)|导航|"
             r"\b(?:plan(?:ned)? to|intend to|not on site|did not visit|wasn.t there|reportedly|"
             r"tomorrow|next week|will|going to)\b")
-CORRECTION = (r"无效|不算数|错误|(?:认|拍|看|找|写|说|标|报|打|弄)(?:错|反)|"
+CORRECTION = (r"无效|不算数|错误|(?:认|拍|看|找|说|标|报|打|弄)(?:错|反)|"
+              r"写(?:错|反)(?!了?(?:一个|个|一处)?(?:字|标点))|"
               r"(?:这(?:个|处)?|上(?:文|述)|该|前一(?:个|处))(?:定位|位置|坐标|点位)(?:其实|实际|原来)?(?:指|属于|是)|"
               r"\b(?:mistake|wrong (?:location|junction|crossing))\b")
-LIMITED = (r"看不见|无法看清|进不去|走不通|封路|未通|无法(?:进入|通行|抵达|到达|靠近)|"
+# A completed negative search requires access to the entire stated area.
+# A forgotten visit matters; forgetting a pen or a photo does not.
+OMITTED_VISIT = (
+    r"(?<![没不未有])(?:忘记|忘了|忘)(?:了)?(?:去|走|查|看|进|检查|查看|排查|核对|巡视)|"
+    r"(?:没|未)(?:来得及|顾得上|能)(?:去|走|查|看|进|检查|查看|核对|排查)|"
+    r"\b(?:forgot to|didn.t manage to) (?:inspect|visit|check|reach|cover|survey|look at|walk)\b"
+)
+LIMITED = (r"(?:没法|没能|无法|不能)(?:进[入去]|通行|靠近|接近|走到|抵达|到达|查清)|"
+           r"\b(?:couldn.t|could not|unable to|couldnt|cannot|can.t) (?:get (?:in|into|to)|enter|access|reach|visit)\b|"
+           r"看不见|无法看清|进不去|走不通|封路|未通|无法(?:进入|通行|抵达|到达|靠近)|"
            r"没(?:有)?(?:走到|进入|覆盖|看完|查完)|未(?:走到|进入|看完|查完)|"
            r"部分|一半|半段|前半|后半|余下|剩余|只(?:限|检查|核查|查找)|"
            r"\b(?:inaccessible|closed off|road closed|could not enter|not visible)\b")
@@ -147,7 +157,7 @@ def observe(event):
     block=find("obstruction",BLOCK,masked)
     if not block:
         block=find("obstruction",LIMITED)
-    gap=find("gap",INCOMPLETE)
+    gap=find("gap",INCOMPLETE) or find("gap",OMITTED_VISIT)
     if not gap:
         # A missed side invalidates an earlier assertion of complete coverage.
         # Keep negated omissions ("没有漏查") and typos outside this rule.

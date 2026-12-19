@@ -73,6 +73,9 @@ def make_sheet(snapshot, plan, language, model=None, cues=()):
              label("报错点  ", "Report pin  ") + str(snapshot["pin"]["lat"])+", "+str(snapshot["pin"]["lon"]),
              "", why, "", "## " + label("现场要查什么", "Field checks"), ""]
     lines.extend(f"{i}. {task['text']}" for i,task in enumerate(tasks, 1))
+    if any(t["action"]=="LN" for t in tasks):
+        lines += ["", label("如果报错指向圈外，先复核坐标，把圈外位置单独记下。",
+                           "If the report points outside the search area, recheck the pin and note the other location separately.")]
     lines += ["", "## " + label("现场记录与复查", "What to record and recheck"), "", CHECK[en],
               "", REOPEN[0][en], "", "## " + label("报错原文", "Original report")]
     if snapshot["observed"]:

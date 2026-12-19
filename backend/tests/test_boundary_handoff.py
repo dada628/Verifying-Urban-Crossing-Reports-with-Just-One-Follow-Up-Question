@@ -23,7 +23,10 @@ DIRECT = OFFSET + "三十米。"
     "20米不到", "十二米以内", "少于20米", "零点零四公里", "半公里",
 ])
 def test_range_cannot_be_read_as_an_exact_in_range_point(distance):
-    rank = evaluate(OFFSET + distance + "。")["rank"]
+    result = evaluate(OFFSET + distance + "。")
+    assert "先复核坐标" in result["T04"]["zh"]["markdown"]
+    assert "recheck the pin" in result["T04"]["en"]["markdown"]
+    rank = result["rank"]
     assert (rank["state"], rank["actions"], rank["total_cost"]) == ("WAIT", FULL, 4)
 
 

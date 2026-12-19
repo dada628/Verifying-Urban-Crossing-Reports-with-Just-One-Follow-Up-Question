@@ -83,10 +83,26 @@ RETRACTION = re.compile(r"(?:认|拍|看|找|写|说|标|报|打|弄)(?:错|反)
                         r"不在这里|(?:没(?:有)?|未)(?:亲自)?(?:到|去)(?:过|现场)")
 MEASURE = re.compile(
     r"(?<![\d.零〇一二两三四五六七八九十百千万几半])"
-    r"(?P<number>[-+]?\d+(?:\.\d+)?|[零〇一二两三四五六七八九十百千万几半]+)\s*"
-    r"(?P<unit>千米|公里|厘米|公尺|米|km\b|m(?:et(?:er|re)s?)?\b|feet\b|ft\b)", re.I)
+    r"(?P<number>[-+]?\d+(?:\.\d+)?|[零〇一二两三四五六七八九十百千万几半]+"
+    r"(?:点[零〇一二两三四五六七八九\d]+)?)\s*"
+    r"(?:(?P<open>多|余|几|来|[＋+])\s*)?"
+    r"(?P<unit>千米|公里|厘米|公尺|米|k(?:m|ilomet(?:er|re)s?)\b|m(?:et(?:er|re)s?)?\b|feet\b|ft\b)", re.I)
 OPEN_BOUND = re.compile(r"(?:超过|大于|多于|少于|不到|不足|至少|至多|小于|[><≥≤]|"
-                        r"\b(?:more than|less than|over|under|at least))\s*$", re.I)
+                        r"\b(?:more than|less than|over|under|at least|at most|beyond|within))\s*$", re.I)
+END_BOUND = re.compile(r"\s*(?:以[上外下内]|之[内外]|开外|往外|外(?!侧)|多|余|不到|起步|[+＋]|"
+                       r"or (?:more|less|further|farther)\b|and (?:above|beyond)\b)", re.I)
+# An initial endpoint may omit its unit as in "4 到 12 米". Do not read the
+# last number as a stand-alone point, or silently drop the first endpoint.
+_RANGE_START = re.compile(r"[\d零〇一二两三四五六七八九十百千万几半]\s*(?:至|到|[-–~—～]|to)\s*$", re.I)
+
+
+def _ambiguous_distance(part, match):
+    before = part[:match.start()]
+    if match["open"] or OPEN_BOUND.search(before) or END_BOUND.match(part[match.end():]):
+        return True
+    if match["number"].startswith(("-", "+")):
+        return True
+    return bool(_RANGE_START.search(before))
 
 
 def _metres(match):
@@ -102,7 +118,7 @@ def _metres(match):
         value = digits.index(raw.replace("两", "二"))
     else:
         return None
-    if unit in ("公里", "千米", "km"):
+    if unit in ("公里", "千米", "km") or unit.startswith("kilomet"):
         return value * 1000
     if unit in ("米", "公尺") or unit.startswith("m"):
         return value
@@ -118,7 +134,7 @@ def _consistent_action(action, parts):
                 or (action == "LN" and PIN_REVISION.search(part))):
             return False
         for measurement in MEASURE.finditer(part):
-            if OPEN_BOUND.search(part[:measurement.start()]):
+            if _ambiguous_distance(part, measurement):
                 return False
             metres = _metres(measurement)
             if metres is None or not 0 <= metres <= UNITS["LN"]["max_m"] or spatial_action(metres) != action:
