@@ -137,15 +137,20 @@ export default function CoordinateMap(p:Props){
       }
       setStatus("failed");close();
     };
+    // Keep a generous window for the real local tiles, but show a usable
+    // diagram early enough for input and painting on slower mobile engines.
+    const diagramAfterMs=800;
+    const stopLocalAfterMs=6450;
+    const firstTimeoutMs=street?1450:diagramAfterMs;
     const timeout=()=>{
       if(dead)return;
       if(street){failed("加载超时");return;}
-      // The diagram is usable at the same deadline. Keep only this generation's
-      // local request alive; a late import or SVG can finish without a retry.
+      // Keep this generation alive while the diagram is usable. A late
+      // import or SVG can finish without a retry.
       setStatus("delayed");
-      timer=setTimeout(()=>failed("本地图层加载超时"),5000);
+      timer=setTimeout(()=>failed("本地图层加载超时"),stopLocalAfterMs-diagramAfterMs);
     };
-    let timer=setTimeout(timeout,1450);
+    let timer=setTimeout(timeout,firstTimeoutMs);
     const disconnect=()=>{if(street)failed("网络断开");};
     window.addEventListener("offline",disconnect);
     if(street&&!navigator.onLine)disconnect();
@@ -203,7 +208,7 @@ export default function CoordinateMap(p:Props){
         {maxNativeZoom:street?19:22,maxZoom:22,crossOrigin:"anonymous",referrerPolicy:"origin",noWrap:true,keepBuffer:0});
       tile.on("tileerror",()=>queueMicrotask(()=>failed("瓦片未加载")));
       let initial=true;
-      tile.on("loading",()=>{if(!initial&&!dead){clearTimeout(timer);timer=setTimeout(timeout,1450);}});
+      tile.on("loading",()=>{if(!initial&&!dead){clearTimeout(timer);timer=setTimeout(timeout,firstTimeoutMs);}});
       tile.on("load",()=>{
         if(dead)return;
         clearTimeout(timer);
