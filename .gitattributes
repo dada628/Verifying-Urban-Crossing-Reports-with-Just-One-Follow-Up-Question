@@ -1,3 +1,5 @@
+# Keep unclassified files byte-identical in Windows checkouts and archives.
+* -text
 # Keep the original byte hashes of both LF and CRLF evidence exports.
 /fixtures/replay/*.json -text whitespace=cr-at-eol
 /fixtures/cases/**/*.json text eol=lf
