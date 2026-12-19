@@ -1,0 +1,24 @@
+{
+  "archive": "7be6803d99f7a097645015b43af6073b558c9162ecf7c800729777b7aa0662fe",
+  "core": "05f90af6a899964842a373146f1889fdac598e153a1a29fcaaea28dfe54a745d",
+  "browser": "131.0.6778.33",
+  "steps": {
+    "unpacked": 7.407,
+    "ready": 83.422,
+    "first_case": 85.079,
+    "located": 85.469,
+    "corrected": 85.735,
+    "saved": 86.625,
+    "verified": 94.344
+  },
+  "scope": "ZIP open to confirmed text download in an automated Chromium, dependencies from prefilled wheel and npm cache, one Windows host",
+  "ports": "http://127.0.0.1:13101/",
+  "command": [
+    "py",
+    "-3.12",
+    "scripts/dev",
+    "--isolated"
+  ],
+  "seconds": 86.625,
+  "sheet_sha256": "71a21b83ac6485c8e56e739ece9cd40b39f4e4ad0dabe5a68c77d060f839bb58"
+}

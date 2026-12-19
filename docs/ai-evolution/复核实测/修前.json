@@ -1,0 +1,285 @@
+[
+  {
+    "kind": "reply",
+    "test": "departure",
+    "text": "2026年12月10日，我没去现场，朋友发来的文字写着：在标注点以东12米处找到同一处过街点。",
+    "expected": 4,
+    "actual": 4,
+    "reason": "RECHECK_LIMITED_OBSERVATION",
+    "classification": "PARTIAL",
+    "passed": true
+  },
+  {
+    "kind": "reply",
+    "test": "defer",
+    "text": "2026年12月10日，我明天才出门，准备在标注点以东12米处找到同一处过街点。",
+    "expected": 4,
+    "actual": 3,
+    "reason": "SAME_OBJECT_IN_SCOPE",
+    "classification": "LOCATED",
+    "passed": false
+  },
+  {
+    "kind": "reply",
+    "test": "guess",
+    "text": "2026年12月10日，听说在标注点以东12米处找到同一处过街点。",
+    "expected": 4,
+    "actual": 4,
+    "reason": "RECHECK_LIMITED_OBSERVATION",
+    "classification": "PARTIAL",
+    "passed": true
+  },
+  {
+    "kind": "reply",
+    "test": "positive",
+    "text": "2026年12月10日，我在标注点以东12米处找到同一处过街点。",
+    "expected": 3,
+    "actual": 3,
+    "reason": "SAME_OBJECT_IN_SCOPE",
+    "classification": "LOCATED",
+    "passed": true
+  },
+  {
+    "kind": "reply",
+    "test": "wrong_side",
+    "text": "2026年12月10日，我在标注点以西12米处找到同一处过街点。",
+    "expected": 4,
+    "actual": 4,
+    "reason": "RECHECK_LIMITED_OBSERVATION",
+    "classification": "PARTIAL",
+    "passed": true
+  },
+  {
+    "kind": "reply",
+    "test": "negation",
+    "text": "2026年12月10日，我没有在标注点以东12米处找到同一处过街点。",
+    "expected": 4,
+    "actual": 3,
+    "reason": "SAME_OBJECT_IN_SCOPE",
+    "classification": "LOCATED",
+    "passed": false
+  },
+  {
+    "kind": "reply",
+    "test": "thing",
+    "text": "2026年12月10日，我在同一路口找同一处过街点，在标注点以东12米处找到便利店。",
+    "expected": 4,
+    "actual": 3,
+    "reason": "SAME_OBJECT_IN_SCOPE",
+    "classification": "LOCATED",
+    "passed": false
+  },
+  {
+    "kind": "reply",
+    "test": "shadow",
+    "text": "2026年12月10日，同一处过街点旁边有棵树。我在标注点以东12米处找到了那棵树。",
+    "expected": 4,
+    "actual": 3,
+    "reason": "SAME_OBJECT_IN_SCOPE",
+    "classification": "LOCATED",
+    "passed": false
+  },
+  {
+    "kind": "reply",
+    "test": "retracted",
+    "text": "2026年12月10日，我在标注点以东12米处找到同一处过街点。上一句作废，地址弄错了。",
+    "expected": 4,
+    "actual": 3,
+    "reason": "SAME_OBJECT_IN_SCOPE",
+    "classification": "LOCATED",
+    "passed": false
+  },
+  {
+    "kind": "reply",
+    "test": "truncated",
+    "text": "2026年12月10日，同一路口标注点以东30米内各侧人行道均已检查，无遮挡，没有找到同一处过街点。补充，最远只走到20米。",
+    "expected": 4,
+    "actual": 4,
+    "reason": "RECHECK_LIMITED_OBSERVATION",
+    "classification": "PARTIAL",
+    "passed": true
+  },
+  {
+    "kind": "reply",
+    "test": "negative",
+    "text": "2026年12月10日，同一路口标注点以东30米内各侧人行道均已检查，无遮挡，没有找到同一处过街点。",
+    "expected": 3,
+    "actual": 3,
+    "reason": "FULL_VISIBLE_RANGE",
+    "classification": "BOUNDED_NEGATIVE",
+    "passed": true
+  },
+  {
+    "kind": "reply",
+    "test": "sign",
+    "text": "2026年12月10日，我在标注点以东12米处找到同一处过街点的指示牌，脚下未查。",
+    "expected": 4,
+    "actual": 4,
+    "reason": "RECHECK_LIMITED_OBSERVATION",
+    "classification": "PARTIAL",
+    "passed": true
+  },
+  {
+    "kind": "reply",
+    "test": "measurement",
+    "text": "2026年12月10日，我在标注点以东31米处找到同一处过街点。",
+    "expected": 4,
+    "actual": 4,
+    "reason": "RECHECK_LIMITED_OBSERVATION",
+    "classification": "PARTIAL",
+    "passed": true
+  },
+  {
+    "kind": "reply",
+    "test": "reversed",
+    "text": "2026年12月10日，我在标注点以东12米处找到同一处过街点。抱歉刚才说反了，地点在西边。",
+    "expected": 4,
+    "actual": 3,
+    "reason": "SAME_OBJECT_IN_SCOPE",
+    "classification": "LOCATED",
+    "passed": false
+  },
+  {
+    "kind": "reply",
+    "test": "neg_pt",
+    "text": "2026年12月10日，同一路口标注点以东30米内各侧人行道均已检查，无遮挡，没有找到同一处过街点的指示牌。",
+    "expected": 4,
+    "actual": 3,
+    "reason": "FULL_VISIBLE_RANGE",
+    "classification": "BOUNDED_NEGATIVE",
+    "passed": false
+  },
+  {
+    "kind": "intake",
+    "test": "whether",
+    "text": "谁说斑马线偏离路口？",
+    "expected": 4,
+    "actual": 4,
+    "reason": "KEY_BRANCH_UNVERIFIED",
+    "observations": [
+      "POSITION_CLUE"
+    ],
+    "passed": true
+  },
+  {
+    "kind": "intake",
+    "test": "claim",
+    "text": "斑马线偏离路口。",
+    "expected": 1,
+    "actual": 1,
+    "reason": "DIRECT_ACTION_IDENTIFIED",
+    "observations": [
+      "POSITION_CLUE"
+    ],
+    "passed": true
+  },
+  {
+    "kind": "intake",
+    "test": "unconfirmed",
+    "text": "斑马线偏离路口仍是猜测。",
+    "expected": 4,
+    "actual": 1,
+    "reason": "DIRECT_ACTION_IDENTIFIED",
+    "observations": [
+      "POSITION_CLUE"
+    ],
+    "passed": false
+  },
+  {
+    "kind": "intake",
+    "test": "within",
+    "text": "斑马线偏离路口，距离原标注点12米。",
+    "expected": 1,
+    "actual": 1,
+    "reason": "DIRECT_ACTION_IDENTIFIED",
+    "observations": [
+      "POSITION_CLUE"
+    ],
+    "passed": true
+  },
+  {
+    "kind": "intake",
+    "test": "mismatch",
+    "text": "斑马线偏离路口，离原标注点有六十米。",
+    "expected": 4,
+    "actual": 1,
+    "reason": "DIRECT_ACTION_IDENTIFIED",
+    "observations": [
+      "POSITION_CLUE"
+    ],
+    "passed": false
+  },
+  {
+    "kind": "intake",
+    "test": "ad",
+    "text": "路口的斑马线清晰可见。路边广告牌偏离路口。",
+    "expected": 4,
+    "actual": 4,
+    "reason": "KEY_BRANCH_UNVERIFIED",
+    "observations": [
+      "POSITION_CLUE",
+      "POSITION_CLUE"
+    ],
+    "passed": true
+  },
+  {
+    "kind": "intake",
+    "test": "otherneg",
+    "text": "路口有斑马线，未见骑行者。",
+    "expected": 4,
+    "actual": 4,
+    "reason": "KEY_BRANCH_UNVERIFIED",
+    "observations": [
+      "POSITION_CLUE"
+    ],
+    "passed": true
+  },
+  {
+    "kind": "intake",
+    "test": "oppose",
+    "text": "斑马线偏离路口的说法不属实。",
+    "expected": 4,
+    "actual": 1,
+    "reason": "DIRECT_ACTION_IDENTIFIED",
+    "observations": [
+      "POSITION_CLUE"
+    ],
+    "passed": false
+  },
+  {
+    "kind": "intake",
+    "test": "first",
+    "text": "尚不清楚斑马线是否真的偏离路口。",
+    "expected": 4,
+    "actual": 1,
+    "reason": "DIRECT_ACTION_IDENTIFIED",
+    "observations": [
+      "POSITION_CLUE"
+    ],
+    "passed": false
+  },
+  {
+    "kind": "intake",
+    "test": "conflict",
+    "text": "斑马线偏离路口。更新，现场确认斑马线就在原位。",
+    "expected": 4,
+    "actual": 1,
+    "reason": "DIRECT_ACTION_IDENTIFIED",
+    "observations": [
+      "POSITION_CLUE"
+    ],
+    "passed": false
+  },
+  {
+    "kind": "intake",
+    "test": "unit",
+    "text": "斑马线偏离路口，距离原标注点0.1公里。",
+    "expected": 4,
+    "actual": 1,
+    "reason": "DIRECT_ACTION_IDENTIFIED",
+    "observations": [
+      "POSITION_CLUE"
+    ],
+    "passed": false
+  }
+]
