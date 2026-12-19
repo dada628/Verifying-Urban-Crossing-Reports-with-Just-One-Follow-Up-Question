@@ -3,7 +3,7 @@ from datetime import date
 import re
 
 from ..action_costs import ORIGIN_M, spatial_action
-from ..t01.validation import UNCONFIRMED, UNVERIFIED
+from ..t01.validation import PIN_REVISION, REIDENTIFIED, TENTATIVE_LOCATION, UNCONFIRMED, UNVERIFIED
 from ..validator import distance
 from .contracts import Span
 
@@ -139,7 +139,7 @@ def observe(event):
     find("direction",r"[东西南北]侧|以[东西南北]|(?:north|south|east|west)(?:ern)?\b")
     junction=find("junction",JUNCTION)
     identity=find("identity",CROSS)
-    wrong=find("wrong_object",WRONG)
+    wrong=find("wrong_object",WRONG) or find("wrong_object",REIDENTIFIED.pattern)
     unknown=find("uncertainty",UNCERTAIN+"|"+UNVERIFIED)
     neg=find("negative",NEG)
     clear=find("visibility",CLEAR)
@@ -158,7 +158,8 @@ def observe(event):
     point=find("coordinates",POINT)
     found=None if neg else find("positive",FOUND)
     conflict=find("conflict",CONTRA)
-    qualification=INDIRECT+"|"+CORRECTION+"|"+UNCONFIRMED.pattern
+    qualification="|".join((INDIRECT, CORRECTION, UNCONFIRMED.pattern, TENTATIVE_LOCATION.pattern,
+                            PIN_REVISION.pattern))
     indirect=present(qualification)
     if indirect and not unknown:
         unknown=find("uncertainty",qualification)

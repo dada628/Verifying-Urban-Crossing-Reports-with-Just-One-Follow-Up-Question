@@ -7,7 +7,7 @@ from .obstruction import active_risks
 from .ranker import SingleQuestionRanker, Ranking
 from .schemas import Extraction, ReviewInput, RuleSignals, resolve_state
 from .schemas.common import Contract, Fingerprint, Id, Ids, SnapshotKey, State, require
-from .t01.validation import UNCONFIRMED, UNVERIFIED, claims_in
+from .t01.validation import PIN_REVISION, REIDENTIFIED, TENTATIVE_LOCATION, UNCONFIRMED, UNVERIFIED, claims_in
 
 
 class Risk(Contract):
@@ -81,9 +81,6 @@ UNCERTAIN = re.compile(r"\b(?:no|not|possibly|perhaps|maybe|might|unsure|unclear
                        r"(?:无|未|没|不)(?:任何)?(?:残留|磨损|偏离|退后)|(?:偏离路口|退后设置).{0,6}吗", re.I)
 RETRACTION = re.compile(r"(?:认|拍|看|找|写|说|标|报|打|弄)(?:错|反)|"
                         r"不在这里|(?:没(?:有)?|未)(?:亲自)?(?:到|去)(?:过|现场)")
-STILL_AT_PIN = re.compile(r"(?:仍|还|就|实际)?在原(?:标注点|点|位)|(?:未|没(?:有)?|不)(?:再)?偏离路口|"
-                          r"(?:移回|回到|恢复至|返回)原(?:标注点|点|位)|"
-                          r"(?:没有|并未|尚未|未)(?:移动|移位|改动)|\bstill at (?:the )?pin\b", re.I)
 MEASURE = re.compile(
     r"(?<![\d.零〇一二两三四五六七八九十百千万几半])"
     r"(?P<number>[-+]?\d+(?:\.\d+)?|[零〇一二两三四五六七八九十百千万几半]+)\s*"
@@ -117,7 +114,8 @@ def _consistent_action(action, parts):
     # fragment stops immediately before a correction or a disqualifying distance.
     for part in parts:
         if (UNCONFIRMED.search(part) or re.search(UNVERIFIED, part) or RETRACTION.search(part)
-                or (action == "LN" and STILL_AT_PIN.search(part))):
+                or REIDENTIFIED.search(part) or TENTATIVE_LOCATION.search(part)
+                or (action == "LN" and PIN_REVISION.search(part))):
             return False
         for measurement in MEASURE.finditer(part):
             if OPEN_BOUND.search(part[:measurement.start()]):

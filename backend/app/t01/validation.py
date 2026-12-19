@@ -42,6 +42,43 @@ UNCONFIRMED = re.compile(
     r"\b(?:correction|retracted|mistaken|was wrong|false|unverified|incorrect|"
     r"reportedly|hearsay|example only|hypothetical)\b", re.I)
 UNVERIFIED = r"(?:尚未|未能|无法|待|难以)(?:确认|证实|核实)"
+# A later identification needs both a reference back to the reported feature
+# and a replacement object. "Next to a parking bay" alone supplies neither.
+# Share the same matching span with T03 so the handoff can quote the revision.
+_LINES = r"(?:白色?|黄色?)?(?:实线|虚线|条纹|线条|线|标线|标记)"
+_SUBJECT = (rf"(?:[这那](?:些|一|几)?(?:排|道|条|处|块|个)?(?:{_LINES})?|它|{_LINES}|"
+            r"(?:拍到|看见|看到|找到|挪动?|移动|偏离路口)的)")
+_CLAUSE = r"(?:^|(?<=[。，、？！；：,.!?;:\n]))[ \t]*"
+_RECHECK = r"(?:才(?:知道|发现|看清|确认)|后来发现|确认后|仔细看后发现)"
+# Distinguish "原来是停车场" from "旁边原来是停车场". Keep the matched
+# substring intact for the original Unicode offsets in the reply.
+_REFERENCE = (rf"(?:{_CLAUSE}(?:但|却|而)?(?:原来|其实|实际(?:上)?)?{_SUBJECT}?|"
+              rf"{_RECHECK}{_SUBJECT}?|(?:拍到|看到|看见|找到|挪动?|移动)的)"
+              r"(?:其实|实际上?|原来|才|却)?")
+_OTHER = (r"(?:(?:隔壁|相邻|另外一?|另一)一?[个处条]?(?:街口?|路口|路段|道路|斑马线|过街点)|"
+          r"(?:停车场|车库)(?:出入口|入口|出口)?(?:处|上|旁边?)?的?(?:导流线|标线|白线|标记)|"
+          r"(?:停车[格位]|车位|车道|自行车道|非机动车道|公交车道|停车区|停车场)(?:的?(?:标线|白线|边线|线))?|"
+          r"减速(?:带|线|标线|条)|导流(?:线|带)|停止线|路面箭头|人行道砖|红绿灯|信号灯|指示牌|公交站)")
+REIDENTIFIED = re.compile(
+    rf"{_REFERENCE}(?:是|属于|为|指的是|只是)\s*(?:一[段条个处排]|旁边的)?{_OTHER}|"
+    rf"{_REFERENCE}(?:根本)?(?:不是|并非)(?:同一处)?{FACILITY}线?(?=[。，,；;！!\s]|$)|"
+    r"\b(?:those (?:white )?(?:lines|stripes|markings)|it|they|that|these markings) "
+    r"(?:(?:was|were|is|are) (?:actually |just )?|turned out to be )(?:a |the )?"
+    r"(?:parking (?:spaces?|bays?|lines?)|speed bumps?|stop lines?|another crossing)\b", re.I)
+TENTATIVE_LOCATION = re.compile(
+    r"(?:以为|猜想|猜测|怀疑|猜是|推测)[^，,。！？!?；;\n]{0,22}"
+    rf"(?:{FACILITY}|偏离|退后设置|标注点|白线)|"
+    r"(?:这|那|以上|上述|刚才|之前|前面|只|仅|纯属|是)[^，,。！？!?；;\n]{0,10}"
+    r"(?:猜想|猜测|猜的|猜出来的|估计)|"
+    r"\b(?:I thought|assumed|suspected|guessed) (?:that )?(?:the )?(?:crossing|crosswalk)\b", re.I)
+# The omitted subject in "今年已经移回原位" is the crossing. An explicit
+# landmark, e.g. "公交站还在原位", has its own subject and is not a correction.
+PIN_REVISION = re.compile(
+    rf"(?:{_CLAUSE}|{FACILITY}|复查|核实后|看清|发现|才知道|一看)"
+    r"(?:其实|实际(?:上)?|原来|现在|现在看|今年|近期|今天|这次|已经|后来|但|又|仍然|仍|还|就|却|已|确实|并|也){0,5}"
+    r"(?:(?:是|在|移回|回到|恢复至|返回)(?:了)?(?:原标注点|原点|原位|原地|老地方|原来(?:的)?位置|原位置)"
+    r"(?!附近|旁|以?[东西南北])|(?:没有|并未|尚未|未|没)(?:移动|移位|改动|挪动?|搬走|变动?))|"
+    r"(?:未|没(?:有)?|不)(?:再)?偏离路口|\bstill at (?:the )?pin\b", re.I)
 CLUES = {"REPORTED_ABSENCE": ABSENCE, "WORKS_CLUE": WORKS,
          "POSITION_CLUE": POSITION, "OTHER": CHANGE}
 
