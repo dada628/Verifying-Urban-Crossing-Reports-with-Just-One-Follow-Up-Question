@@ -110,8 +110,15 @@ function matchesImage(s: ReviewInput, h: Handoff, v: VisualReport) {
       s.attachment_refs.some(a=>a.status==="verified" && a.url===cue.attachment_url));
 }
 
+function localApi() {
+  if (typeof window !== "undefined") return "";
+  const port = process.env.CROSSING_REVIEW_PORT || "8000";
+  if (!/^(8000|1810[1-9]|1811[0-9]|18120)$/.test(port)) throw new Error("Invalid local review port");
+  return "http://127.0.0.1:" + port;
+}
+
 async function get<T>(route: string, signal?: AbortSignal,run?:string,onReceipt?:(value:string|null)=>void): Promise<T> {
-  const base = typeof window === "undefined" ? "http://127.0.0.1:8000" : "";
+  const base = localApi();
   const res = await fetch(base + "/api/cases" + route, {
     headers:run?{"X-Review-Run":run}:undefined, cache: "no-store", signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(8000)]) : AbortSignal.timeout(8000),
   });
@@ -140,7 +147,7 @@ export async function read(entry: Entry, signal?: AbortSignal, update?:(rows:Sta
     await digest(tag==="OSM_BENCHMARK"?rest:{...rest,source_tag:tag})!==fp) throw Error("MISMATCH");
   frozen?.(a.snapshot);
   const timeout=AbortSignal.timeout(12000);
-  const {rows:trace,receipt}=await stream(typeof window==="undefined"?"http://127.0.0.1:8000":"",routeId(entry),a.snapshot,
+  const {rows:trace,receipt}=await stream(localApi(),routeId(entry),a.snapshot,
     signal?AbortSignal.any([signal,timeout]):timeout,update);
   let trusted=false;
   const b=await get<{mode:string;source_tag:Badge["source_tag"]} & Omit<View,"snapshot"|"trace"> & {input_fingerprint:string}>(path+"/handoff",signal,trace[0].run_id,value=>{trusted=value===receipt;});

@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WIN = os.name == "nt"
 PY = ROOT / "backend/.venv" / ("Scripts/python.exe" if WIN else "bin/python")
 NEXT = ROOT / "frontend/node_modules/next/dist/bin/next"
-ENV = {k: v for k, v in os.environ.items() if not k.startswith(("OPENAI_", "CROSSING_MODEL_"))}
+ENV = {k: v for k, v in os.environ.items() if not k.startswith(("OPENAI_", "CROSSING_MODEL_", "CROSSING_SITE_", "AI_DASHSCOPE_", "DASHSCOPE_", "GEMINI_", "DEEPSEEK_", "ZHIPU_"))}
 ENV.update(NEXT_TELEMETRY_DISABLED="1", PYTHONUTF8="1", PYTHONUNBUFFERED="1")
 
 
@@ -41,15 +41,33 @@ def ready(proc, url):
     raise SystemExit(f"Startup timed out: {url}")
 
 
-def main():
+def free(port):
+    with socket.socket() as sock:
+        if WIN:
+            sock.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        try:
+            sock.bind(("127.0.0.1", port))
+        except OSError:
+            return False
+        return True
+
+
+def ports(isolated):
+    if isolated:
+        for offset in range(20):
+            pair = 18101 + offset, 13101 + offset
+            if all(free(p) for p in pair):
+                return pair
+        raise SystemExit("No free review port pair. Stop a previous review instance.")
     for port in (8000, 3000):
-        with socket.socket() as sock:
-            if WIN:
-                sock.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
-            try:
-                sock.bind(("127.0.0.1", port))
-            except OSError:
-                raise SystemExit(f"Port {port} is busy. Stop the previous service before retrying.")
+        if not free(port):
+            raise SystemExit(f"Port {port} is busy. From a separate checkout, run scripts/dev --isolated.")
+    return 8000, 3000
+
+
+def main():
+    api, ui = ports("--isolated" in sys.argv)
+    ENV["CROSSING_REVIEW_PORT"] = str(api)
     node = shutil.which("node")
     npm = shutil.which("npm.cmd" if WIN else "npm")
     if not node or not npm:
@@ -66,13 +84,14 @@ def main():
     processes = []
     try:
         processes.append(launch([PY, "-m", "uvicorn", "backend.main:app", "--host", "127.0.0.1",
-                                 "--port", "8000"], ROOT))
-        ready(processes[0], "http://127.0.0.1:8000/api/health")
-        processes.append(launch([node, NEXT, "start", "--hostname", "127.0.0.1", "--port", "3000"],
+                                 "--port", str(api)], ROOT))
+        ready(processes[0], f"http://127.0.0.1:{api}/api/health")
+        processes.append(launch([node, NEXT, "start", "--hostname", "127.0.0.1", "--port", str(ui)],
                                 ROOT / "frontend"))
-        url = "http://127.0.0.1:3000/"
+        url = f"http://127.0.0.1:{ui}/"
         ready(processes[1], url)
         print("READY", url, "| Ctrl+C to stop both services", flush=True)
+        print("API", f"http://127.0.0.1:{api}/api/health", flush=True)
         if "--open" in sys.argv:
             webbrowser.open(url)
         while all(p.poll() is None for p in processes):
