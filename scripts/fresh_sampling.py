@@ -64,9 +64,19 @@ DEV36 = {
 }
 
 
+# Development regression only. R26 capture, official verification and the
+# provider gates below must always check the original protocol's own digest.
+DEV_REVIEW = {
+    "backend/app/obstruction.py": "1d60267e5d4f3a76667f73732a92bda8cd5b716c93cee231541c4bf9aa490a92",
+    "backend/app/routing.py": "4f461940c73a2c807c287bc9da5bd3573733447967fb948b394c57dec97bb36a",
+    "backend/app/t01/validation.py": "4e7caf666a8e2eb803e5ab0505e73405994e633657b3667ab99a77dec65da86a",
+    "backend/app/t03/guard.py": "d8a147c77f45e39a8baf800c5055226af6be782b6471ba822e6f4d4b5c4a5b0e",
+}
+
+
 def pin_check(*, development=False):
     require(digest(CONFIG.read_bytes()) == PIN, "PROTOCOL_CHANGED")
-    pins = P["sha256"] | DEV35 | DEV36 if development else P["sha256"]
+    pins = P["sha256"] | DEV35 | DEV36 | DEV_REVIEW if development else P["sha256"]
     for name, pin in pins.items():
         data = (ROOT / name).read_bytes()
         if name.endswith((".py", ".txt", ".js")):
