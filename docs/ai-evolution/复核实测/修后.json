@@ -95,8 +95,8 @@
     "text": "2026年12月10日，同一路口标注点以东30米内各侧人行道均已检查，无遮挡，没有找到同一处过街点。补充，最远只走到20米。",
     "expected": 4,
     "actual": 4,
-    "reason": "RECHECK_LIMITED_OBSERVATION",
-    "classification": "PARTIAL",
+    "reason": "AMBIGUOUS_RANGE",
+    "classification": "UNKNOWN",
     "passed": true
   },
   {

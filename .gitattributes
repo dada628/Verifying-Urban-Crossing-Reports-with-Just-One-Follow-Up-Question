@@ -103,3 +103,5 @@
 /fixtures/** -text
 /scripts/** -text
 /review-code.sha256 -text
+# Subtitle timing files use CRLF as exported.
+/docs/ai-evolution/*.srt -text whitespace=cr-at-eol
