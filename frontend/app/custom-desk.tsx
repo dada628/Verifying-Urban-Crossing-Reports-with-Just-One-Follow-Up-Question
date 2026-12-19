@@ -262,7 +262,7 @@ export function CustomDesk({form,edit,clear,status}:{form:Intake;status:(value:s
         {result.T05.candidates.map(c=><p key={c.cue_id}>待核图像线索 · {c.summary}。请现场确认。</p>)}
         {!(["OK","LOCAL_ONLY","OFFLINE_SELECTED"].includes(result.T05.model.reason))&&<>
           <p>{feedback[result.T05.model.reason]??"辅助核验未通过，已保留可信首报及人工任务。"}</p>
-          <button onClick={()=>document.getElementById("manual-draft")?.focus()}>查看人工核验草稿</button>
+          <button onClick={()=>show(true)}>查看人工核验草稿</button>
         </>}
         {audit&&<code>{result.T05.model.reason}</code>}
       </section>}

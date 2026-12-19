@@ -19,7 +19,15 @@ import os, json, sys, uvicorn
 from backend import main
 from backend.tests.compatible_server import mock
 main.DATABASE=Path(sys.argv[1])
-with mock(browser=True) as srv:
+if sys.argv[4]=="intake":
+    from backend.tests.custom_provider import provider
+    context=provider()
+else:
+    context=mock(browser=True)
+with context as srv:
+    if sys.argv[4]=="intake":
+        # One two-attempt format failure for each of the three browser widths.
+        srv.faults=["bad"]*6
     if sys.argv[4]=="offline":
         os.environ.update(CROSSING_MODEL_MODE="offline_replay")
     else:

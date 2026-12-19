@@ -47,7 +47,10 @@ export function describeCase(entry:Entry,view:View,desk:RecordView){
     b&&expanded?"还要核对路口东北侧的施工和临时通道。":
     !status&&!h.question?reason:plainReason;
   const reasoning=benefit&&h.question?.question_id==="q_location"?
-    "目击者能核对"+(east?"标记点东侧":"附近")+"。确认了位置或查找范围，就可以暂缓周边搜寻。被挡住或认错地点时，仍要查完整范围。":reason;
+    (view.t02.gate.proof
+      ? "演练另有到场记录，确认这位目击者能查看"+(east?"标注点以东":"标注点周边")+view.t02.gate.radius_m+" 米内的区域。只凭留言，仍需查完整范围。"
+      : "缺少到场记录时，仍需查完整范围。")+
+    "答复能确定位置或证实已查遍，才暂缓搜寻。":reason;
 
   return {east,illustration,phase,dual,expanded,price,title,auditReason,plainReason,caption,
     due,nextTitle,benefit,summary,reasoning} as const;

@@ -114,7 +114,7 @@ export function Steps({view,reason}:{view:View;reason:string}){
   const lines=[
     ["报错人怎么说",translated(first)??first],
     ["为何这样决定",reason],
-    ["给现场的建议",view.proof.manual?"原文已保留，请人工核对所有任务。":view.handoff.question?"答复能明确位置或观察范围后，再调整清单。":
+    ["给现场的建议",view.proof.manual?"原文已保留，请人工核对所有任务。":view.handoff.question?"若现场被挡住、有人认错路口，保留全部任务，记下看不清的位置。":
       view.plan.gate==="OBSTRUCTION"?"先查看围挡和视线盲区，记录查不到的位置。":view.handoff.next_actions[0]??view.handoff.target],
   ];
   return <section className="plain-steps">
@@ -128,4 +128,3 @@ export function Steps({view,reason}:{view:View;reason:string}){
     </details>
   </section>;
 }
-
