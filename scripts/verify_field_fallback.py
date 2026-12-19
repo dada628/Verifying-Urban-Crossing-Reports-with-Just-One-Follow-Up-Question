@@ -66,7 +66,11 @@ def local_build(root, folder, mode):
             dev["ready"](api, f"http://127.0.0.1:{port}/api/health")
             front = subprocess.Popen([shutil.which("node"), dev["NEXT"], "start", "--hostname", "127.0.0.1",
                                       "--port", str(ui)], env=env, cwd=root/"frontend")
-            dev["ready"](front, url)
+            dev["frontend_ready"](front, url)
+            if db.exists():
+                with closing(sqlite3.connect(db.as_uri()+"?mode=ro",uri=True)) as connection:
+                    assert connection.execute("select count(*) from assessment_streams").fetchone()==(0,)
+            print("PASS readiness without assessments", mode)
             yield db, url
         finally:
             try:
@@ -160,7 +164,7 @@ def check(root, out, mode, cases):
             ctx.close()
         browser.close()
     hits=json.loads((out/"local-requests.json").read_text("utf8"))
-    assert len(hits)==sum(x["calls"] for x in results)
+    assert len(hits)==sum(x["calls"] for x in results), len(hits)
     assert all(h["task"]=="T01" and h["note"]==5587611 for h in hits)
     (out/"checked.json").write_text(json.dumps(results,indent=2),"utf8")
 

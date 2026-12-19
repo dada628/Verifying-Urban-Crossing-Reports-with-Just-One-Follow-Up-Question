@@ -41,6 +41,11 @@ def ready(proc, url):
     raise SystemExit(f"Startup timed out: {url}")
 
 
+def frontend_ready(proc, base):
+    # The home page assesses a note during SSR. Only the user should start it.
+    ready(proc, base + "icon.svg")
+
+
 def free(port):
     with socket.socket() as sock:
         if WIN:
@@ -89,7 +94,7 @@ def main():
         processes.append(launch([node, NEXT, "start", "--hostname", "127.0.0.1", "--port", str(ui)],
                                 ROOT / "frontend"))
         url = f"http://127.0.0.1:{ui}/"
-        ready(processes[1], url)
+        frontend_ready(processes[1], url)
         print("READY", url, "| Ctrl+C to stop both services", flush=True)
         print("API", f"http://127.0.0.1:{api}/api/health", flush=True)
         if "--open" in sys.argv:

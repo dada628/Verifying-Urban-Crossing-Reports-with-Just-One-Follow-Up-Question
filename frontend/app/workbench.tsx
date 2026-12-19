@@ -200,7 +200,7 @@ function Detail({entry,view,toggle,navigation}:{entry:Entry;view:View;toggle:()=
   const failure=view.proof.error??view.trace[9].fallback??view.trace[1].fallback;
   const [opened,setOpened]=useState(!view.proof.manual&&!failure);
   const manualEntry=!audit&&!b&&!status&&(view.proof.manual||!!failure);
-  const recoveryText=failure==="MODEL_INVALID_OUTPUT_EXHAUSTED"?"AI 两次返回的格式都无法读取。原话和待核任务已保留。":
+  const recoveryText=failure==="MODEL_INVALID_OUTPUT_EXHAUSTED"?"AI 两次返回格式有误，原话和任务已保留。":
     failure==="MODEL_TIMEOUT"?"AI 未能及时回复。原话和待核任务已保留。":
     failure==="MODEL_KEY_MISSING"?"未配置密钥，当前使用离线回放。":"";
   async function copy() {
@@ -234,7 +234,7 @@ function Detail({entry,view,toggle,navigation}:{entry:Entry;view:View;toggle:()=
       <VisualEvidence entry={entry} view={view} toggle={toggle} photo={desk.photo} selected={desk.selected}/>
   </>;
   const draft=opened && !status && <div className="draft">
-        <h2>人工核验草稿{!b&&<button className="copy" onClick={copy}><Icon name="copy"/>{copied||"复制草稿"}</button>}</h2>
+        <h2>{audit?"人工核验草稿":"交接前请核对 · 未发送"}{!b&&<button className="copy" onClick={copy}><Icon name="copy"/>{copied||"复制草稿"}</button>}</h2>
         <dl><dt>接手人</dt><dd>{audit?h.assignee_role:h.assignee_role.replace("OSM 编辑者","地图编辑者")}</dd><dt>核验范围</dt><dd>{h.target}</dd></dl>
         {h.question && <ReplyPanel en={en} setEn={setEn} view={view} route={routeId(entry)}/>}
         <h3>下一步动作</h3>
