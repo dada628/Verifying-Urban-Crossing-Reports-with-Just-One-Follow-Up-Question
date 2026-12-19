@@ -208,7 +208,12 @@ export default function CoordinateMap(p:Props){
         if(dead)return;
         clearTimeout(timer);
         // A user already zooming the diagram should not lose their place.
-        if(usingDiagram.current){setStatus("failed");close();return;}
+        if(usingDiagram.current){
+          // Leaflet still reads its map after firing "load". Only dispose once
+          // the tile callback returns, and only if this generation is current.
+          queueMicrotask(()=>{if(!dead){setStatus("failed");close();}});
+          return;
+        }
         initial=false;
         setStatus("ready");
         arrange();
