@@ -149,6 +149,11 @@ def observe(event):
         block=find("obstruction",LIMITED)
     gap=find("gap",INCOMPLETE)
     if not gap:
+        # A missed side invalidates an earlier assertion of complete coverage.
+        # Keep negated omissions ("没有漏查") and typos outside this rule.
+        gap=find("gap",r"(?<![不未没有])漏(?:查|看|走|检|掉一侧)|"
+                       r"(?:一侧|一边|[东西南北]侧|人行道|路口)(?:我|我们)?(?:还|也)?漏了")
+    if not gap:
         gap=find("gap",r"仅仅|遗漏|没能检查|没走完|并未检查|没有走完|没有去|只走|没覆盖|不包括|部分路段|未观察|没观察|未检查|not every|part of the|only (?:the|one|a)\b")
     if block or gap:
         find("blind_area",r"[^。；;\n]*(?:围挡|遮挡|挡住|未查|看不清|盲区|blocked|barrier)[^。；;\n]*")
