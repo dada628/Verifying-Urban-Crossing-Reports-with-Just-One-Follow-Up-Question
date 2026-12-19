@@ -199,6 +199,10 @@ function Detail({entry,view,toggle,navigation}:{entry:Entry;view:View;toggle:()=
   }
   const failure=view.proof.error??view.trace[9].fallback??view.trace[1].fallback;
   const [opened,setOpened]=useState(!view.proof.manual&&!failure);
+  const manualEntry=!audit&&!b&&!status&&(view.proof.manual||!!failure);
+  const recoveryText=failure==="MODEL_INVALID_OUTPUT_EXHAUSTED"?"AI 两次返回的格式都无法读取。原话和待核任务已保留。":
+    failure==="MODEL_TIMEOUT"?"AI 未能及时回复。原话和待核任务已保留。":
+    failure==="MODEL_KEY_MISSING"?"未配置密钥，当前使用离线回放。":"";
   async function copy() {
     try {
       if(!audit){
@@ -317,7 +321,13 @@ function Detail({entry,view,toggle,navigation}:{entry:Entry;view:View;toggle:()=
         <strong>{audit?title:nextTitle}</strong><small>{price} 项待核</small>
         {!audit&&!status&&h.question&&<span className="not-sent">未发送</span>}
         {!audit&&<button type="button" className="why-link" onClick={()=>openPanel("why")}><Glyph name="help" size={15}/>为什么</button>}
-        </div><p>{audit?auditReason:summary}</p>
+        </div><p>{audit?auditReason:manualEntry&&recoveryText&&view.proof.manual?recoveryText:summary}</p>
+        {manualEntry&&<div className="guard-notice">
+          {!view.proof.manual&&recoveryText&&<span>{recoveryText}</span>}
+          <button type="button" aria-haspopup="dialog" onClick={()=>{setOpened(true);openPanel("draft")}}>
+            <Glyph name="file" size={16}/>查看人工核验草稿
+          </button>
+        </div>}
         {!audit&&!status&&h.question&&<div className="question-help">
           <button onClick={()=>openPanel("question")}>中英文与填答提示 <Glyph name="right" size={14}/></button>
           {!!benefit&&<span>回答明确可少查 {benefit} 项</span>}
@@ -336,7 +346,7 @@ function Detail({entry,view,toggle,navigation}:{entry:Entry;view:View;toggle:()=
         </div>}
         <div className="atlas-links">
           <button onClick={()=>showSources(true)}><Glyph name={view.vision.output?"photo":"clock"} size={16}/>{view.vision.output?"原话与照片":"报错记录"}</button>
-          {draft&&<button onClick={()=>openPanel("draft")}><Glyph name="file" size={16}/>核验草稿</button>}
+          {draft&&!manualEntry&&<button onClick={()=>openPanel("draft")}><Glyph name="file" size={16}/>核验草稿</button>}
         </div>
         {sourceOpen&&<Sheet title="报错记录" close={()=>{showSources(false);if(desk.selected)desk.back()}} kind="sources-sheet">
           <div className="source-scope">{sourceLabel[s.source_tag]} · {timeLabel(s.cutoff_utc)}<p>{lat}, {lon}</p></div>
@@ -361,13 +371,13 @@ function Detail({entry,view,toggle,navigation}:{entry:Entry;view:View;toggle:()=
         {actions.map(id=><button type="button" key={id} aria-pressed={focus===id} onClick={()=>pointTo(id)}>{id}　{actionRules.actions.find(x=>x.id===id)?.task}</button>)}
         {last?.draft.filter(d=>!actionRules.actions.some(a=>d===a.task)).map((d,i)=><p key={i}>{d}</p>)}
       </div>}
-      {failure && !b && <div className="guard-notice" role="status">
+      {audit && failure && !b && <div className="guard-notice" role="status">
         <strong>{failure==="MODEL_KEY_MISSING"?"未配置密钥，已启用离线确定性回放":
           failure==="MODEL_TIMEOUT"?"模型响应超时，已保留可信原文和待核任务":
           failure==="MODEL_INVALID_OUTPUT_EXHAUSTED"?"AI 输出格式无效，修复次数已用尽":
           view.proof.manual?"未能核实提取结果，已保留原文":"线索需复核"}</strong>
         {audit&&<code>{failure} {view.proof.field==="$"?"":view.proof.field}</code>}
-        {!opened && <button onClick={()=>setOpened(true)}>查看人工核验草稿</button>}
+        {!opened && !status && <button onClick={()=>setOpened(true)}>查看人工核验草稿</button>}
       </div>}
       {audit&&draft}
     {h.question?.question_id==="q_location" && <Workflow slot={slot} language={{en,setEn}} view={view} route={routeId(entry)} onFlow={desk.setFlow}/>}
