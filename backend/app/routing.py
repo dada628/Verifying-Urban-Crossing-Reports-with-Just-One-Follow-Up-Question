@@ -2,12 +2,12 @@
 import re
 from typing import Literal
 
-from .action_costs import Action, DIGEST, FULL_ACTIONS, UNITS, VERSION, cost
+from .action_costs import Action, DIGEST, FULL_ACTIONS, UNITS, VERSION, cost, spatial_action
 from .obstruction import active_risks
 from .ranker import SingleQuestionRanker, Ranking
 from .schemas import Extraction, ReviewInput, RuleSignals, resolve_state
 from .schemas.common import Contract, Fingerprint, Id, Ids, SnapshotKey, State, require
-from .t01.validation import claims_in
+from .t01.validation import UNCONFIRMED, UNVERIFIED, claims_in
 
 
 class Risk(Contract):
@@ -42,8 +42,14 @@ class ObstructionGuard:
     @staticmethod
     def inspect(observations, cues, clauses, degraded):
         risks = []
+        # A whole manual sentence can legitimately be both a position and a
+        # works observation. Keep both citations but count that hazard only once.
+        works = {(ref.segment_id, ref.quote) for o in observations if o.kind == "WORKS_CLUE"
+                 for ref in o.refs}
         for o in observations:
             for ref in o.refs:
+                if not degraded and o.kind != "WORKS_CLUE" and (ref.segment_id, ref.quote) in works:
+                    continue
                 parts = clauses[ref.segment_id]
                 # Fallback observations preserve the complete source, including punctuation.
                 quotes = parts if degraded else [ref.quote]
@@ -61,14 +67,65 @@ class ObstructionGuard:
 
 
 OFFSET = re.compile(r"\bcrossing (?:is )?set back from (?:the )?(?:junction|intersection)\b|"
-                    r"(?:过街点|斑马线).{0,6}(?:退后设置|偏离路口)", re.I)
+                    r"(?:过街点|斑马线)\s*(?:已(?:经)?|确实|明显|仍然|仍)?\s*(?:退后设置|偏离路口)", re.I)
 JUNCTION = re.compile(r"\b(?:at|on)\b.+\b(?:junction|intersection) (?:with|of) \w+|"
                       r"\b(?:junction|intersection) of .+ (?:and|&) .+", re.I)
 PRESENCE = re.compile(r"\b(?:is there|check|verify|confirm)\b[^.?!]*\b(?:pedestrian )?crossing\b", re.I)
 STRIPES = re.compile(r"磨损.{0,8}白色条纹|残留.{0,6}条纹|worn (?:white )?(?:stripes|markings)", re.I)
 ORIGIN = re.compile(r"原标注点|原点|at the (?:pin|marked point)", re.I)
 UNCERTAIN = re.compile(r"\b(?:no|not|possibly|perhaps|maybe|might|unsure|unclear|uncertain|"
-                       r"probably|could be|may be)\b|没有|未见|可能|不确定|疑似|并非|并未", re.I)
+                       r"probably|could be|may be|unconfirmed|speculation|rumou?r|hypothetical)\b|"
+                       r"没有|未见|可能|疑似|并非|并未|是否|不清楚|猜测|推测|待(?:确认|核实)|"
+                       r"尚未|如果|原先|曾经|"
+                       r"(?:不|不能|无法|未能|难以)(?:断定|确认|确定|肯定|认为|觉得|相信|排除|证明)|"
+                       r"(?:无|未|没|不)(?:任何)?(?:残留|磨损|偏离|退后)|(?:偏离路口|退后设置).{0,6}吗", re.I)
+RETRACTION = re.compile(r"(?:认|拍|看|找|写|说|标|报|打|弄)(?:错|反)|"
+                        r"不在这里|(?:没(?:有)?|未)(?:亲自)?(?:到|去)(?:过|现场)")
+STILL_AT_PIN = re.compile(r"(?:仍|还|就|实际)?在原(?:标注点|点|位)|(?:未|没(?:有)?|不)(?:再)?偏离路口|"
+                          r"(?:移回|回到|恢复至|返回)原(?:标注点|点|位)|"
+                          r"(?:没有|并未|尚未|未)(?:移动|移位|改动)|\bstill at (?:the )?pin\b", re.I)
+MEASURE = re.compile(
+    r"(?<![\d.零〇一二两三四五六七八九十百千万几半])"
+    r"(?P<number>[-+]?\d+(?:\.\d+)?|[零〇一二两三四五六七八九十百千万几半]+)\s*"
+    r"(?P<unit>千米|公里|厘米|公尺|米|km\b|m(?:et(?:er|re)s?)?\b|feet\b|ft\b)", re.I)
+OPEN_BOUND = re.compile(r"(?:超过|大于|多于|少于|不到|不足|至少|至多|小于|[><≥≤]|"
+                        r"\b(?:more than|less than|over|under|at least))\s*$", re.I)
+
+
+def _metres(match):
+    """Understand precise metres and kilometres. Leave other distances to the reviewer."""
+    raw, unit = match["number"], match["unit"].lower()
+    digits = "零一二三四五六七八九"
+    if re.fullmatch(r"\d+(?:\.\d+)?", raw):
+        value = float(raw)
+    elif re.fullmatch(r"[一二两三四五六七八九]?十[一二三四五六七八九]?", raw):
+        tens, _, ones = raw.replace("两", "二").partition("十")
+        value = digits.index(tens or "一") * 10 + digits.index(ones or "零")
+    elif len(raw) == 1 and raw.replace("两", "二") in digits:
+        value = digits.index(raw.replace("两", "二"))
+    else:
+        return None
+    if unit in ("公里", "千米", "km"):
+        return value * 1000
+    if unit in ("米", "公尺") or unit.startswith("m"):
+        return value
+    return None
+
+
+def _consistent_action(action, parts):
+    # Include later clauses of the same visible segment even when the quoted
+    # fragment stops immediately before a correction or a disqualifying distance.
+    for part in parts:
+        if (UNCONFIRMED.search(part) or re.search(UNVERIFIED, part) or RETRACTION.search(part)
+                or (action == "LN" and STILL_AT_PIN.search(part))):
+            return False
+        for measurement in MEASURE.finditer(part):
+            if OPEN_BOUND.search(part[:measurement.start()]):
+                return False
+            metres = _metres(measurement)
+            if metres is None or not 0 <= metres <= UNITS["LN"]["max_m"] or spatial_action(metres) != action:
+                return False
+    return True
 
 
 def direct_action(observations, clauses):
@@ -89,7 +146,7 @@ def direct_action(observations, clauses):
                     action = "L0"
                 elif o.kind == "OTHER" and STRIPES.search(q) and ORIGIN.search(context):
                     action = "L0"
-                if action:
+                if action and _consistent_action(action, clauses[ref.segment_id]):
                     found.setdefault(action, []).append(o.id)
     if len(found) != 1:
         return None, []
