@@ -96,3 +96,10 @@
 /docs/开发记录/国一冲刺8轮/第29轮/运行/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
 /docs/开发记录/国一冲刺8轮/第30轮/** text=auto eol=lf
 /docs/开发记录/国一冲刺8轮/第30轮/*.csv -text
+# Exact bytes in the distributable code manifest. Preserve original line endings.
+/backend/** -text
+/frontend/** -text
+/rules/** -text
+/fixtures/** -text
+/scripts/** -text
+/review-code.sha256 -text
