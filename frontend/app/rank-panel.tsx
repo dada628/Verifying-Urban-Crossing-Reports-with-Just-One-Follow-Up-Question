@@ -37,9 +37,11 @@ function Comparison({view}:{view:View}) {
   const first=rows[0], second=rows[1];
   const tie=first.min_informative_gain!==second.min_informative_gain?"最低收益更高":
     first.difficulty!==second.difficulty?"同等收益下，可答难度更低":"收益与难度均相同，按问句编号字典序优先";
-  return <section className="comparison" aria-label="生产候选对照">
+  const simple=first.min_informative_gain!==second.min_informative_gain?"它能省下更多现场工作。":
+    first.difficulty!==second.difficulty?"能省下的任务一样多，这个问题更容易回答。":"两个问题能省下的工作相同，回答难度也相同。系统按固定顺序选出一个，避免重复打扰。";
+  return <section className="comparison" aria-label={audit?"生产候选对照":"比较可补问的问题"}>
     <h2>{audit?"只选一句":"为什么只选这一句"} <small>内部比较 · 未发送</small></h2>
-    <p>当前保留 {rank.total_cost} 项任务。{audit?"下表仅展示收到可解答复后的变化。":"下表比较收到清楚答复后，至少可以暂缓几项。"}</p>
+    <p>当前保留 {rank.total_cost} 项任务。{audit?"下表仅展示收到可解答复后的变化。":"点选下方问题，比较答复明确后能少查什么。"}</p>
     {!audit?<div className="compare-paths">{rows.map(s=>{
       const solved=s.branch_matrix.filter(b=>b.tier==="INFORMATIVE");
       const saved=rank.full_actions.filter(k=>solved.every(b=>!b.remaining_actions.includes(k)));
@@ -61,7 +63,7 @@ function Comparison({view}:{view:View}) {
           <td>{rank.winner===s.question_id?"入选":"未选"}</td></tr>;
       })}</tbody>
     </table>}
-    <p><b>{labels[first.missing_fact]}</b>入选。与次选相比，{tie}。</p>
+    <p><b>{labels[first.missing_fact]}</b>入选。{audit?"与次选相比，"+tie+"。":simple}</p>
     <div className="comparison-detail" aria-live="polite">
       <small>点击候选切换试算 · 草稿保持不变</small>
       <p>{q.zh}</p>

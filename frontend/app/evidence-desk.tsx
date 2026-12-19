@@ -5,7 +5,7 @@ import type {View} from "./read";
 import {local,geometry,validPin,type Point} from "./geography";
 import {actionRules} from "../src/types/contracts";
 
-export type Seal={later:Assessment|null;stage:string};
+export type Seal={later:Assessment|null;stage:string;laterLock?:string};
 const events={opened:"首报",closed:"关帖记录",commented:"评论",reopened:"重开",hidden:"隐藏记录",recorded_edit:"地图编辑记录"};
 type Jump={anchor:HTMLAnchorElement;key:string;segment:string;visual:boolean;later:boolean};
 
@@ -80,13 +80,20 @@ export function useDesk(view:View){
     else history.replaceState(history.state,"",a.hash);
     showPhoto(visual);
     setJump({anchor:a,key:scope(later),segment,visual,later});
+    return true;
   }
   function back(){
     const a=validJump?.anchor;
     setJump(null);
     history.replaceState(history.state,"",location.pathname+location.search);
-    if(a?.isConnected){a.focus({preventScroll:true});a.scrollIntoView({block:"center"});}
+    const restore=()=>{if(a?.isConnected){a.focus({preventScroll:true});a.scrollIntoView({block:"nearest"});}};
+    // The link is inert until the evidence layer is closed.
+    if(audit)restore();else requestAnimationFrame(restore);
   }
+  const anchor=validJump?.anchor;
+  const backLabel=audit?"返回草稿":anchor?.closest(".transfer-sheet")?"返回核验单":
+    anchor?.closest(".reason-sheet")?"返回说明":anchor?.closest(".review-sheet")?"返回首判":
+    anchor?.closest(".draft-sheet")?"返回草稿":"返回报错";
   const tabs=useRef<HTMLDivElement>(null);
   function choose(value:boolean){showPhoto(value);setJump(null);}
   function keys(e:KeyboardEvent){
@@ -100,7 +107,7 @@ export function useDesk(view:View){
       {(audit?["原文时间线","图像证据"]:["现场原话","现场照片"]).map((title,i)=><button key={i} id={"tab-"+i} role="tab"
         tabIndex={i===Number(photo)?0:-1} aria-controls={"panel-"+i} aria-selected={i===Number(photo)}
         onClick={()=>choose(!!i)}>{title} <small>{i?view.vision.output?.visual_cues.length??0:showing.allowed_segments.length}</small></button>)}
-      {validJump&&<button className="go-back" onClick={back}>↩ 返回草稿</button>}
+      {validJump&&<button className="go-back" onClick={back}>↩ {backLabel}</button>}
     </div>
     {audit&&!photo&&snapshot.source_tag==="OSM_BENCHMARK"&&<label className="assist">
       <input type="checkbox" checked={assist} onChange={e=>setAssist(e.target.checked)}/>显示中文观察摘要</label>}
@@ -127,5 +134,5 @@ export function useDesk(view:View){
       </section>;
     })}</div>
   </div>;
-  return {seal,setSeal,setFlow,b,status,last,actions,priority,snapshot,handoff,plan,visit,selected,photo,showPhoto,toolbar,timeline};
+  return {seal,setSeal,setFlow,b,status,last,actions,priority,snapshot,handoff,plan,visit,back,selected,photo,showPhoto,toolbar,timeline};
 }

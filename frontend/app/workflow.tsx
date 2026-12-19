@@ -1,4 +1,5 @@
 import {useMode, timeLabel, taskLabel} from "./presentation";
+import {Glyph,ReplyArt} from "./atlas-ui";
 import {createPortal} from "react-dom";
 import Transfer from "./transfer";
 import {useEffect,useRef,useState} from "react";
@@ -190,26 +191,7 @@ export default function Workflow({view,route,onFlow,language,slot}:{slot:HTMLDiv
     }finally{clearTimeout(timer);ctl.current=null;setBusy(false);stage("");}
   }
   const supplemental=s?.phase==="PRIORITIZED";
-  return <div className="flow" aria-busy={busy} data-phase={s?.phase} data-version={s?.version}>
-    {slot&&!audit&&createPortal(<section className="try-reply" aria-label="一键演练" aria-busy={busy}>
-      <div><b>{s?"换个答复，另开一次演练":"模拟一次回复，看清单怎么变"}</b><small>仅本地演练</small></div>
-      <div className="scenes">
-        {([["locate","准确定位","报出准确位置"],["blocked","围挡遮挡","只能看清一部分"],["reverse","先定位后认错","追加反证，恢复排查"]] as const).map(([key,title,detail])=>
-          <button key={key} data-scene={key} disabled={busy} onClick={e=>{if(e.detail<2)void submit("LOCK",key)}}>
-          <b>{title}</b><small>{detail}</small></button>)}
-      </div>
-      <div aria-live="polite"><span>{busy?hint||"核对中…":error||(!s?"每次选择都会开启独立演练":phases[s.phase]+" · 本次已问 "+s.asked_count+" 次")}</span>
-        {busy?<button onClick={()=>ctl.current?.abort()}>停止</button>:saved&&<button onClick={()=>submit("READ")}>读取演练记录</button>}</div>
-      {!busy&&latest?.event.command.text&&<blockquote>{latest.event.command.text}</blockquote>}
-      {!busy&&supplemental&&<button type="button" className="correct-reply" onClick={e=>{if(e.detail<2)void submit("SUPPLEMENT","correct")}}>
-        对方更正了路口 <span>追加到本次演练 →</span>
-      </button>}
-      {!busy&&<details><summary>自定义回复</summary>
-        <textarea rows={2} aria-label="自定义回复" maxLength={1200} placeholder="写下观察日期、位置和看到的情形" value={text} onChange={e=>setText(e.target.value)}/>
-        <button disabled={!text.trim()} onClick={()=>submit("LOCK","custom")}>用这条回复新建演练</button>
-        {supplemental&&<button disabled={!text.trim()} onClick={()=>submit("SUPPLEMENT")}>在本次演练追加反证</button>}
-      </details>}
-    </section>,slot)}
+  const history=<>
     <div className="flow-title"><b>{audit?"连续核验演练 · 回复沙箱":"连续演练 · 查看任务变化"}</b><small>本地模拟 · 无外发</small></div>
     {audit&&!s && <p>从上方未发送的问句建立独立时间线。单条试算不会写入此流程。</p>}
     {error && <p role="alert">{error}</p>}
@@ -251,7 +233,38 @@ export default function Workflow({view,route,onFlow,language,slot}:{slot:HTMLDiv
         <button className="quiet" disabled={busy} onClick={()=>submit("RETRY")}>重送末次事件</button>
       </details>
     </>}
-    {!busy&&!error&&!saved&&!s&&<Transfer run={view.sheets?view.trace[0].run_id:undefined} language={language} route={route} context={{scope:"base"}} fingerprint={view.snapshot.input_fingerprint}/>}
+  </>;
+  const done=!!s&&(s.phase==="PRIORITIZED"||s.phase==="WAIT");
+  const costs=flow?[flow.initial.total_cost,...flow.steps.filter(step=>["ANSWER","SUPPLEMENT","TIMEOUT"].includes(step.event.command.action)).map(step=>step.state.total_cost)]:[];
+  return <div className="flow" aria-busy={busy} data-phase={s?.phase} data-version={s?.version}>
+    {slot&&!audit&&createPortal(<section className="try-reply" aria-label="一键演练" aria-busy={busy}>
+      {done&&<div className="reply-receipt" aria-live="polite">
+        <div><b>目击者回复</b><strong>待核任务 {costs.join(" → ")} 项</strong></div>
+        {latest?.event.command.text&&<blockquote>{latest.event.command.text}</blockquote>}
+        {!busy&&supplemental&&<button type="button" className="correct-reply" onClick={e=>{if(e.detail<2)void submit("SUPPLEMENT","correct")}}>
+          对方更正了路口 <span>追加更正 <Glyph name="next" size={16}/></span>
+        </button>}
+      </div>}
+      <div className="reply-heading"><b>{done?"换一种回复，重新演练":"试选一种目击者回复"}</b>
+        <small>仅本地模拟</small></div>
+      <div className="scenes" data-done={done}>
+        {([["locate","准确定位","找到了，能指出具体位置"],["blocked","围挡遮挡","有遮挡，只看清一部分"],["reverse","先定位后认错","给出位置后，发现看错了路口"]] as const).map(([key,title,detail])=>
+          <button key={key} data-scene={key} disabled={busy} onClick={e=>{if(e.detail<2)void submit("LOCK",key)}}>
+          <ReplyArt type={key}/><span><b>{title}</b><small>{detail}</small></span><Glyph name="right" size={17}/></button>)}
+      </div>
+      {(busy||error||s||saved)&&<div className="reply-progress" aria-live="polite"><span>{busy?hint||"核对中…":error||(s?"本次已模拟发问 "+s.asked_count+" 次":"可继续上次演练")}</span>
+        {busy?<button onClick={()=>ctl.current?.abort()}>停止</button>:saved&&<>
+          {s&&done?<button type="button" onClick={()=>{setFlow(null);setText("");setError("")}}><Glyph name="refresh" size={14}/>回到首报</button>:
+          <button onClick={()=>submit("READ")}>读取演练记录</button>}
+        </>}</div>}
+      {!busy&&<details className="write-reply"><summary><Glyph name="note" size={16}/>自定义回复</summary>
+        <textarea rows={2} aria-label="自定义回复" maxLength={1200} placeholder="写下观察日期、位置和看到的情形" value={text} onChange={e=>setText(e.target.value)}/>
+        <button disabled={!text.trim()} onClick={()=>submit("LOCK","custom")}>用这条回复新建演练</button>
+        {supplemental&&<button disabled={!text.trim()} onClick={()=>submit("SUPPLEMENT")}>在本次演练追加反证</button>}
+      </details>}
+    </section>,slot)}
+    {audit||s&&!done?history:done&&<details className="history-fold"><summary>查看这次演练的完整记录</summary>{history}</details>}
+    {!busy&&!error&&!s&&(!audit||!saved)&&<Transfer run={view.sheets?view.trace[0].run_id:undefined} language={language} route={route} context={{scope:"base"}} fingerprint={view.snapshot.input_fingerprint}/>}
     {!busy && latest&&s&&(s.phase==="WAIT"||s.phase==="PRIORITIZED")&&<Transfer key={latest.state_hash} route={route}
       context={{scope:"flow",workflow_id:s.workflow_id,state_hash:latest.state_hash}} fingerprint={s.input_fingerprint}/>}
     {busy && <p role="status">正在核对版本和原文…</p>}

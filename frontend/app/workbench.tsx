@@ -1,5 +1,7 @@
 "use client";
-import {useMode, Steps, Tasks, Switch, Incoming, sourceLabel, timeLabel, verdict} from "./presentation";
+import {useMode, Steps, Tasks, Switch, Incoming, sourceLabel, timeLabel} from "./presentation";
+import {describeCase} from "./case-guidance";
+import {fieldInstruction} from "./field-note";
 
 import { useEffect, useRef, useState } from "react";
 import {Pipeline} from "./pipeline";
@@ -11,7 +13,7 @@ import Workflow from "./workflow";
 import ReplyPanel from "./reply-panel";
 import { RankPanel, LocationCheck } from "./rank-panel";
 import CoordinateMap from "./coordinate-map";
-import Guide from "./guide";
+import {AtlasHeader, CaseStepper, Glyph, Sheet, type Navigate} from "./atlas-ui";
 import {IntakeDrawer,CustomDesk} from "./custom-desk";
 import type {Intake} from "./custom-stream";
 import { read, routeId, message, type Entry, type View } from "./read";
@@ -20,16 +22,6 @@ import { actionRules, type ActionLine } from "../src/types/contracts";
 
 const caseLabel=(id:string,audit:boolean)=>!audit&&id.startsWith("CN-")?"中文 "+id.slice(3):"#"+id;
 const events = {opened:"首报", closed:"关帖记录", commented:"评论", reopened:"重开", hidden:"隐藏记录", recorded_edit:"地图编辑记录"};
-const causes: Record<string,string> = {
-  EVIDENCE_DEGRADED: "抽取未通过校验，已保留当前截点的可信原文。",
-  EVIDENCE_CONFLICT: "图文线索存在差异，请人工核对拍摄时间、位置和视角。",
-  KEY_BRANCH_UNVERIFIED: "原位未见过街岛，附近设施与变化原因仍需核实。",
-  T02_NO_VALID_CANDIDATE: "暂无可用补问，请按完整范围人工核验。",
-  RESPONDER_UNVERIFIED: "报料人的现场观察范围未核实，暂不追问。",
-  HIGH_OBSTRUCTION_RISK: "现场存在遮挡风险，保留全部核验动作。",
-  DIRECT_ACTION_IDENTIFIED: "已有明确的现场核查地点，可交由人工复核。",
-  QUESTION_WORTH_ASKING: "观察资格通过，已拟好一条补问，等待人工确认。",
-};
 const icons = {
   queue:"M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3",
   pin:"M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
@@ -97,7 +89,7 @@ function VisualEvidence({entry,view,toggle,photo,selected}:{entry:Entry;view:Vie
       </div>
     </div>}
     </div>
-    {entry.case_id==="5587611" && <button className="switch-vision" onClick={toggle}>
+    {audit&&entry.case_id==="5587611" && <button className="switch-vision" onClick={toggle}>
       {drill?"返回公开原案":"查看独立遮挡演练"}</button>}
   </div>;
 }
@@ -174,7 +166,11 @@ function Qualification({view,toggle}:{view:View;toggle:()=>void}) {
   </div>;
 }
 
-function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
+function Detail({entry,view,toggle,navigation}:{entry:Entry;view:View;toggle:()=>void;navigation:Navigate}) {
+  const [panel,openPanel]=useState<"why"|"draft"|"question"|null>(null);
+  // Evidence opens above its caller. Keep the original dialog and its scroll position.
+  const [sourceOpen,showSources]=useState(false);
+  const [compact,collapse]=useState(false);
   const {audit,change}=useMode();
   const [en,setEn]=useState(false);
   const desk=useDesk(view);
@@ -192,26 +188,29 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
   const focus=actions.some(x=>x===(hover||highlight))?hover||highlight:"";
   useEffect(()=>{mark("");preview("")},[s.input_fingerprint,status,desk.selected]);
   const {lat,lon}=s.coordinates;
-  const phase=status?.phase??h.state;
-  const dual=entry.checkpoint==="A";
-  const expanded=!!b&&/东北(方|侧)/.test(h.target)&&b.proof.links.some(l=>/\bNE\b|north.?east/i.test(l.quote));
-  const price=status?.total_cost??plan.total_cost;
-  const title=status?({LOCKED:"问句已锁定",AWAITING_REPLY:"等待答复",PRIORITIZED:"优先核验",WAIT:"待人工取证",SELECTED:"问句已选"})[status.phase]:stateLabels[h.state];
-  const humanTitle=status?title:verdict[h.state];
-  const reason=plan.high_obstruction_risk&&plan.gate==="OBSTRUCTION"?"现场有遮挡，保留全部排查范围。":
-    !b&&view.t02.gate.reason==="RESPONDER_CAPABILITY_UNKNOWN"?"不确定报料人是否到过现场，先不追问。":
-    causes[h.reason_codes[0]]??"请按清单到现场核对。";
-  const auditReason=status?(last?.withdrawal?"已撤回旧依据，恢复完整核验。":status.reason):causes[h.reason_codes[0]];
-  const plainReason=!status?h.question?.zh??h.target:
-    last?.withdrawal?(status.reason==="WRONG_OBJECT"?"对方认错了路口。撤回旧定位，恢复周边搜寻。":"原来的位置依据已失效，恢复周边搜寻。"):
-    status.phase==="PRIORITIZED"?"先按回复核查，周边搜寻暂缓。":
-    status.phase==="WAIT"?"回答不足以缩小范围，按完整清单核查。":"仅作演练，收到答复前保留所有任务。";
   const [copied,setCopied]=useState("");
+  const {east,illustration,phase,dual,expanded,price,title,auditReason,plainReason,caption,
+    due,nextTitle,benefit,summary,reasoning}=describeCase(entry,view,desk);
+  useEffect(()=>{openPanel(null);showSources(false)},[audit,b]);
+  function readSource(){
+    desk.showPhoto(false);
+    if(!audit)showSources(true);
+    else requestAnimationFrame(()=>document.querySelector<HTMLElement>("article blockquote")?.scrollIntoView({block:"center"}));
+  }
   const failure=view.proof.error??view.trace[9].fallback??view.trace[1].fallback;
   const [opened,setOpened]=useState(!view.proof.manual&&!failure);
   async function copy() {
     try {
-      await navigator.clipboard.writeText(["#"+entry.case_id, entry.source_tag,view.trace[0].adapter,h.cutoff_utc,
+      if(!audit){
+        const question=h.question;
+        await navigator.clipboard.writeText([
+          "现场核验草稿 · 未发送",sourceLabel[s.source_tag]+" · "+timeLabel(h.cutoff_utc),h.target,lat+", "+lon,
+          ...h.next_actions.map((task,i)=>(i+1)+". "+fieldInstruction(task,false)),
+          ...(question?[en?question.en:question.zh,...(en?question.input_hints_en:question.input_hints_zh)]:[]),
+          ...h.completion_checks.map(check=>fieldInstruction(check,false)),h.reopen_when,
+          ...s.allowed_segments.filter(x=>h.evidence.includes(x.segment_id)).map(x=>timeLabel(x.visible_at_utc)+"　"+x.text)
+        ].join("\n"));
+      }else await navigator.clipboard.writeText(["#"+entry.case_id, entry.source_tag,view.trace[0].adapter,h.cutoff_utc,
         h.state+" · "+stateLabels[h.state],view.proof.error,h.assignee_role,h.target,
         ...(h.question?["补问草稿 · 未发送",h.question.zh,...h.question.input_hints_zh,h.question.en,...h.question.input_hints_en]:[]),
         ...h.next_actions,
@@ -225,48 +224,135 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
       setCopied("已复制");
     } catch {setCopied("请手动选择草稿复制");}
   }
-  return <div className="scene" onClick={desk.visit}>
-    <div className="context" tabIndex={-1}>
-      <strong>{caseLabel(entry.case_id,audit)}</strong><span>{!audit?sourceLabel[s.source_tag]:s.source_tag==="OSM_BENCHMARK"?"国际公开基准":s.source_tag==="SYNTHETIC_DRILL"?"独立合成演练":"中文迁移演示"}</span>
-      <span><Icon name="clock"/> {audit?(b?"B":entry.checkpoint)+" · "+s.cutoff_utc:(b?"后续记录":"当时记录")+" · "+timeLabel(s.cutoff_utc)}</span>
-      <b>{audit?title:humanTitle}</b><span>{dual?desk.seal.stage:view.sheets?"模型辅助 · 人工复核":"本地回放"}</span>
-      {!audit&&<Incoming snapshot={s} actions={actions} east={view.t02.gate.sector==="east"} later={!!b} expanded={expanded}
-        reply={status?.reason} withdrawn={!!last?.withdrawal} located={!!desk.priority}
-        question={!!h.question} risk={plan.gate==="OBSTRUCTION"} manual={view.proof.manual}/>}
-    </div>
-    <article data-note-id={entry.case_id}>
-      <div className="case-meta"><b>{caseLabel(entry.case_id,audit)}</b><span>{audit?entry.source_tag:sourceLabel[entry.source_tag]}</span></div>
-      <h1>{!audit&&entry.title==="地铁口过街改道"?"地铁口的斑马线去哪了？":entry.title}</h1>{b&&<div className="revealed-target">{!audit&&expanded&&<b>新增东北侧排查范围 · </b>}{h.target}</div>}
-      {audit&&<div className="cut"><Icon name="clock"/>截点 {b?"B":entry.checkpoint}<Time utc={s.cutoff_utc}/></div>}
-      {opened&&!audit&&!b&&!status&&<LocationCheck view={view}/>}
-      {opened&&!b&&!status&&view.t02.candidates.length>1&&<RankPanel view={view}/>}
+  const sources=<>
+      {desk.toolbar}
+      {desk.timeline}
+      <VisualEvidence entry={entry} view={view} toggle={toggle} photo={desk.photo} selected={desk.selected}/>
+  </>;
+  const draft=opened && !status && <div className="draft">
+        <h2>人工核验草稿{!b&&<button className="copy" onClick={copy}><Icon name="copy"/>{copied||"复制草稿"}</button>}</h2>
+        <dl><dt>接手人</dt><dd>{audit?h.assignee_role:h.assignee_role.replace("OSM 编辑者","地图编辑者")}</dd><dt>核验范围</dt><dd>{h.target}</dd></dl>
+        {h.question && <ReplyPanel en={en} setEn={setEn} view={view} route={routeId(entry)}/>}
+        <h3>下一步动作</h3>
+        <ol>{h.next_actions.map((a,i)=><li key={a}><span>{i+1}</span>{audit?a:fieldInstruction(a,false)}</li>)}</ol>
+        <h3>完成判据</h3>
+        {h.completion_checks.map(check=><p key={check} className={check.startsWith("现场注意事项")?"field-note":undefined}>{audit?check:fieldInstruction(check,false)}</p>)}
+        <h3>未确认项</h3><p>{h.unknowns.join("、")}</p>
+        <h3>重开条件</h3><p>{h.reopen_when}</p>
+        <div className="refs">原文依据 {h.evidence.map(id=><a href={(b?"#B-":"#ref-")+id} key={id}>{audit?id:"第 "+(s.allowed_segments.findIndex(x=>x.segment_id===id)+1)+" 条原话"}</a>)}</div>
+        {!!h.visual_evidence.length && <div className="refs visual-refs">{audit?"视觉候选":"图片线索"}
+          {h.visual_evidence.map((id,i)=><a href={"#cue-"+id} key={id}>{audit?id:"图片 "+(i+1)}</a>)}<small>示意图 · 仅供复核</small></div>}
+        {audit&&!b&&<EvidencePath view={view}/>}
+        {audit&&!b&&<details className="trace"><summary>查看指纹与判定依据</summary>
+          <p>{view.trace[0].adapter} · {h.reason_codes[0]}</p><p>输入指纹</p><code data-audit="input">{s.input_fingerprint}</code><p>草稿指纹</p><code data-audit="draft">{view.draft_fingerprint}</code>
+          <p>运行编号</p><code data-audit="run">{view.trace[0].run_id}</code>
+          <p>业务截点</p><code data-audit="cutoff">{s.cutoff_utc}</code>
+          <p>资料来源</p><code data-audit="source">{s.source_tag}</code>
+          <p>截点缓存键</p><code>{view.cache_key}</code>
+          <p>T05 · {view.vision.reason} · {view.vision.origin}</p>
+          {view.vision.image_sha256 && <code>{view.vision.image_sha256}</code>}
+        </details>}
+      </div>;
+  return <div className={audit?"scene":"scene atlas"} onClick={e=>{
+    if(!audit&&(e.target as Element).closest(".go-back"))showSources(false);
+    const jumped=desk.visit(e);
+    if(!audit&&jumped)showSources(true);
+  }}>
+    {audit&&<div className="context" tabIndex={-1}>
+      <strong>{caseLabel(entry.case_id,true)}</strong><span>{s.source_tag==="OSM_BENCHMARK"?"国际公开基准":s.source_tag==="SYNTHETIC_DRILL"?"独立合成演练":"中文迁移演示"}</span>
+      <span><Icon name="clock"/> {(b?"B":entry.checkpoint)+" · "+s.cutoff_utc}</span>
+      <b>{title}</b><span>{dual?desk.seal.stage:view.sheets?"模型辅助 · 人工复核":"本地回放"}</span>
+    </div>}
+    <article data-note-id={entry.case_id} aria-label="核验范围">
+      {audit&&<>
+        <div className="case-meta"><b>{caseLabel(entry.case_id,true)}</b><span>{entry.source_tag}</span></div>
+        <h1>{entry.title}</h1>{b&&<div className="revealed-target">{h.target}</div>}
+        <div className="cut"><Icon name="clock"/>截点 {b?"B":entry.checkpoint}<Time utc={s.cutoff_utc}/></div>
+        {opened&&!b&&!status&&view.t02.candidates.length>1&&<RankPanel view={view}/>}
+      </>}
       <div className="location">
-        <h2><Icon name="pin"/>{s.source_tag==="DOMAIN_EXTENSION_DEMO"?"模拟坐标":"报错坐标"}<small>{lat}, {lon}</small></h2>
+        {audit&&<h2><Icon name="pin"/>{s.source_tag==="DOMAIN_EXTENSION_DEMO"?"模拟坐标":"报错坐标"}<small>{lat}, {lon}</small></h2>}
         <CoordinateMap key={String(!!b)} pin={s.coordinates} scope={s.input_fingerprint}
-          onTask={mark} task={focus} onPin={()=>{desk.showPhoto(false);requestAnimationFrame(()=>document.querySelector<HTMLElement>("article blockquote")?.scrollIntoView({block:"center"}));}}
+          onTask={id=>{collapse(false);mark(id)}} task={focus} onPin={readSource} studio illustrated={illustration}
           pending={actions} east={view.t02.gate.sector==="east"} expanded={expanded} priority={desk.priority}
           withdrawn={!!last?.withdrawal} streets={s.source_tag==="OSM_BENCHMARK"&&(!dual||!!b)}
           active={desk.selected} risk={plan.high_obstruction_risk} image={!!view.vision.output}/>
         {audit&&s.object_refs.length>0 && <p>关联对象　{s.object_refs.join("、")}</p>}
       </div>
-      {desk.toolbar}
-      {desk.timeline}
-      <VisualEvidence entry={entry} view={view} toggle={toggle} photo={desk.photo} selected={desk.selected}/>
+      {!audit&&<div className="atlas-tray" id="tasks" data-compact={compact}>
+        <div className="tray-top">
+          <h2><Glyph name="checks" size={19}/>现场核验清单 <span aria-live="polite">{due} 项待核</span></h2>
+          <small className="tray-caption">点选任务，在地图上查看</small>
+          <button aria-label={compact?"展开核验清单":"收起核验清单"} aria-expanded={!compact} onClick={()=>collapse(!compact)}>
+            <span>{compact?"展开":"收起"}</span><Glyph name="down" size={16}/>
+          </button>
+        </div>
+        <div hidden={compact}>
+          <Tasks actions={actions} east={east} focus={focus} preview={preview} choose={pointTo}
+            paused={status?.discharged_actions.includes("LN")} restored={last?.restored_action_ids.includes("LN")}/>
+        </div>
+      </div>}
+      {audit&&sources}
       {audit&&!b&&<TextEvidence key={view.cache_key} view={view}/>}
-      {!audit&&s.note_id===5598799&&<button className="switch-vision" onClick={toggle}>{entry.source_tag==="SYNTHETIC_DRILL"?"返回公开原案":"查看合格观察者演练"}</button>}
+
       {audit&&!b&&!status&&<Qualification view={view} toggle={toggle}/>}
       {audit&&opened&&!b&&!status&&view.t02.candidates.length<=1&&<RankPanel view={view}/>}
     </article>
     <aside id="task-desk" tabIndex={-1} data-state={phase}>
-      <div className="state"><div>{audit&&<b>{phase}</b>}<strong>{audit?title:humanTitle}</strong><small>{price} 项待核</small></div>
-        <p>{audit?auditReason:plainReason}</p></div>
+      {!audit&&<div className="context report-head" tabIndex={-1}>
+        <div className="report-top">
+          <span className="source-kind" data-source={s.source_tag}><Glyph name={s.source_tag==="OSM_BENCHMARK"?"flag":"compass"} size={16}/>
+            {s.source_tag==="OSM_BENCHMARK"?"公开报错":s.source_tag==="DOMAIN_EXTENSION_DEMO"?"中文演练":"模拟演练"}</span>
+          <CaseStepper {...navigation}/>
+        </div>
+        <h1>{caption}</h1>
+        <Incoming snapshot={s} actions={actions} east={east} later={!!b} expanded={expanded}
+          reply={status?.reason} withdrawn={!!last?.withdrawal} located={!!desk.priority}
+          question={!!h.question} risk={plan.gate==="OBSTRUCTION"} manual={view.proof.manual}/>
+        {b&&<div className="revealed-target">{expanded&&<b>新增东北侧排查范围</b>} {h.target}
+          {expanded&&<p>黄色区域只标出方位，现场需分开核对两处设施。</p>}</div>}
+      </div>}
+      <div className="state" id="decision" tabIndex={-1} aria-live="polite" data-question={!audit&&!status?h.question?.question_id:undefined}><div>
+        {audit?<b>{phase}</b>:<Glyph name={status?"refresh":h.question?"chat":h.state==="DIRECT"?"checks":"marker"} size={19}/>}
+        <strong>{audit?title:nextTitle}</strong><small>{price} 项待核</small>
+        {!audit&&!status&&h.question&&<span className="not-sent">未发送</span>}
+        {!audit&&<button type="button" className="why-link" onClick={()=>openPanel("why")}><Glyph name="help" size={15}/>为什么</button>}
+        </div><p>{audit?auditReason:summary}</p>
+        {!audit&&!status&&h.question&&<div className="question-help">
+          <button onClick={()=>openPanel("question")}>中英文与填答提示 <Glyph name="right" size={14}/></button>
+          {!!benefit&&<span>回答明确可少查 {benefit} 项</span>}
+        </div>}
+      </div>
       <div ref={mount} className="quick-slot"/>
       {dual&&audit&&<a className="review-entry" href="#review-lock">{b?"查看首判与历史对照":desk.seal.stage+" · 进入审阅"} <Icon name="arrow"/></a>}
       {!audit&&<>
-        <Tasks actions={actions} east={view.t02.gate.sector==="east"} focus={focus} preview={preview} choose={pointTo}
-          paused={status?.discharged_actions.includes("LN")} restored={last?.restored_action_ids.includes("LN")}/>
-        {!b&&!status&&<Steps view={view} reason={reason}/>}
-        <button className="audit-link" onClick={()=>change(true)}>查看规则依据与指纹（技术审计）</button>
+        {opened&&!b&&!status&&view.t02.candidates.length>1&&<RankPanel view={view}/>}
+        {s.note_id===5598799&&<button className="switch-vision" onClick={toggle}>{entry.source_tag==="SYNTHETIC_DRILL"?"返回公开原案":"查看合格观察者演练"}</button>}
+        {entry.case_id==="5587611"&&<button className="switch-vision" onClick={toggle}>{entry.source_tag==="SYNTHETIC_DRILL"?"返回公开原案":"查看独立遮挡演练"}</button>}
+        {!h.question&&!status&&<div className="field-plan">
+          <h2>交给现场核验员</h2>
+          {!b&&<p>{h.target}</p>}
+          <ol>{h.next_actions.map((text,i)=><li key={i}><span>{i+1}</span>{text.replace(/^(L0|LN|T|R) · /,"")}</li>)}</ol>
+        </div>}
+        <div className="atlas-links">
+          <button onClick={()=>showSources(true)}><Glyph name={view.vision.output?"photo":"clock"} size={16}/>{view.vision.output?"原话与照片":"报错记录"}</button>
+          {draft&&<button onClick={()=>openPanel("draft")}><Glyph name="file" size={16}/>核验草稿</button>}
+        </div>
+        {sourceOpen&&<Sheet title="报错记录" close={()=>{showSources(false);if(desk.selected)desk.back()}} kind="sources-sheet">
+          <div className="source-scope">{sourceLabel[s.source_tag]} · {timeLabel(s.cutoff_utc)}<p>{lat}, {lon}</p></div>
+          {sources}
+        </Sheet>}
+        {panel==="why"&&<Sheet title="为什么这样处理" close={()=>openPanel(null)} kind="reason-sheet">
+          {status?<div className="reason-live"><p>{plainReason}</p><p>只允许补问一次。收到的答复会和首次报错一起交给核验人员。</p></div>:b?<p className="reason-live">{h.target}</p>:<>
+            <Steps view={view} reason={reasoning}/>
+            {opened&&<LocationCheck view={view}/>}
+          </>}
+          <button className="audit-link" onClick={()=>change(true)}><Glyph name="code" size={16}/>查看技术审计 <Glyph name="right" size={15}/></button>
+        </Sheet>}
+        {panel==="question"&&h.question&&!status&&<Sheet title="补问与填答提示" close={()=>openPanel(null)} kind="answer-sheet">
+          <ReplyPanel en={en} setEn={setEn} view={view} route={routeId(entry)}/>
+        </Sheet>}
+        {panel==="draft"&&draft&&<Sheet title="核验草稿" close={()=>openPanel(null)} kind="draft-sheet">{draft}</Sheet>}
       </>}
       {audit&&!b&&!status&&<Pipeline rows={view.trace} view={view}/>}
       {audit&&opened&&!status&&!b&&<ActionLedger view={view} focus={focus} choose={pointTo}/>}
@@ -283,30 +369,7 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
         {audit&&<code>{failure} {view.proof.field==="$"?"":view.proof.field}</code>}
         {!opened && <button onClick={()=>setOpened(true)}>查看人工核验草稿</button>}
       </div>}
-      {opened && !status && <div className="draft">
-        <h2>人工核验草稿{!b&&<button className="copy" onClick={copy}><Icon name="copy"/>{copied||"复制草稿"}</button>}</h2>
-        <dl><dt>接手人</dt><dd>{audit?h.assignee_role:h.assignee_role.replace("OSM 编辑者","地图编辑者")}</dd><dt>核验范围</dt><dd>{h.target}</dd></dl>
-        {h.question && <ReplyPanel en={en} setEn={setEn} view={view} route={routeId(entry)}/>}
-        <h3>下一步动作</h3>
-        <ol>{h.next_actions.map((a,i)=><li key={a}><span>{i+1}</span>{a}</li>)}</ol>
-        <h3>完成判据</h3>
-        {h.completion_checks.map(check=><p key={check} className={check.startsWith("现场注意事项")?"field-note":undefined}>{check}</p>)}
-        <h3>未确认项</h3><p>{h.unknowns.join("、")}</p>
-        <h3>重开条件</h3><p>{h.reopen_when}</p>
-        <div className="refs">原文依据 {h.evidence.map(id=><a href={(b?"#B-":"#ref-")+id} key={id}>{audit?id:"第 "+(s.allowed_segments.findIndex(x=>x.segment_id===id)+1)+" 条原话"}</a>)}</div>
-        {!!h.visual_evidence.length && <div className="refs visual-refs">{audit?"视觉候选":"图片线索"}
-          {h.visual_evidence.map((id,i)=><a href={"#cue-"+id} key={id}>{audit?id:"图片 "+(i+1)}</a>)}<small>示意图 · 仅供复核</small></div>}
-        {audit&&!b&&<EvidencePath view={view}/>}
-        {audit&&!b&&<details className="trace"><summary>查看指纹与判定依据</summary>
-          <p>{view.trace[0].adapter} · {h.reason_codes[0]}</p><p>输入指纹</p><code data-audit="input">{s.input_fingerprint}</code><p>草稿指纹</p><code data-audit="draft">{view.draft_fingerprint}</code>
-          <p>运行编号</p><code data-audit="run">{view.trace[0].run_id}</code>
-          <p>业务截点</p><code data-audit="cutoff">{s.cutoff_utc}</code>
-          <p>资料来源</p><code data-audit="source">{s.source_tag}</code>
-          <p>截点缓存键</p><code>{view.cache_key}</code>
-          <p>T05 · {view.vision.reason} · {view.vision.origin}</p>
-          {view.vision.image_sha256 && <code>{view.vision.image_sha256}</code>}
-        </details>}
-      </div>}
+      {audit&&draft}
     {h.question?.question_id==="q_location" && <Workflow slot={slot} language={{en,setEn}} view={view} route={routeId(entry)} onFlow={desk.setFlow}/>}
       {audit&&opened&&!b&&!status&&view.sheets&&<details className="trace" data-sheets>
         <summary>本次核验交接 · 中文 / English</summary>
@@ -317,7 +380,9 @@ function Detail({entry,view,toggle}:{entry:Entry;view:View;toggle:()=>void}) {
           {z.evidence_index.map(p=><a key={p.segment_id} href={"#ref-"+p.segment_id}>{p.segment_id} · {p.visible_at_utc} </a>)}
         </section>)}
       </details>}
-      {(!dual||view.sheets&&!b)&&(!view.sheets||opened)&&!h.question&&<div className="paper-area"><Transfer run={view.sheets?view.trace[0].run_id:undefined} route={routeId(entry)} context={{scope:"base"}} fingerprint={view.snapshot.input_fingerprint}/></div>}
+      {(!dual||view.sheets&&!b)&&(!view.sheets||opened)&&(!h.question||(!audit&&h.question.question_id!=="q_location"))&&<div className="paper-area"><Transfer run={view.sheets?view.trace[0].run_id:undefined} route={routeId(entry)} context={{scope:"base"}} fingerprint={view.snapshot.input_fingerprint}/></div>}
+      {!audit&&b&&desk.seal.laterLock&&<div className="paper-area"><Transfer key={desk.seal.laterLock}
+        route={routeId(entry)} context={{scope:"later",lock_id:desk.seal.laterLock}} fingerprint={s.input_fingerprint}/></div>}
       {audit&&<section className="audit-summary">
         <h2>规则依据与指纹</h2>
         <p>{plan.rule_version} · {plan.reason} · {s.source_tag}</p>
@@ -344,6 +409,7 @@ export default function Workbench({entries,first,initial,issue}:{first?:Entry;en
   const [customMode,setCustomMode]=useState("核验准备中");
   const [custom,loadCustom]=useState<Intake|null>(null);
   const [entry,setEntry]=useState<Entry|undefined>(first);
+  const returnCase=useRef(first);
   const [view,setView]=useState(initial);
   const [error,setError]=useState(issue);
   const [rows,progress]=useState<StageEvent[]>([]);
@@ -364,43 +430,53 @@ export default function Workbench({entries,first,initial,issue}:{first?:Entry;en
     } catch(e) {if(!current.signal.aborted) setError(message(e));}
   }
   const mode=(view?.trace??rows)[0]?.adapter;
+  const navigation:Navigate={cases:[...entries.filter(x=>x.source_tag==="DOMAIN_EXTENSION_DEMO"),
+    ...entries.filter(x=>x.source_tag!=="DOMAIN_EXTENSION_DEMO"),competition],current:entry,choose:next=>{
+    window.scrollTo(0,0);
+    if(view&&entry&&routeId(next)===routeId(entry)){
+      document.getElementById("task-desk")?.scrollTo(0,0);return;
+    }
+    void select(next);
+  }};
   return <>
     {drawer&&<IntakeDrawer previous={custom} close={()=>open(false)} start={data=>{
       request.current?.abort();progress([]);preserve(null);setView(null);setError("");setEntry(undefined);
+      if(entry)returnCase.current=entry;
       advance(n=>n+1);setCustomMode("核验准备中");loadCustom(data);open(false);window.scrollTo(0,0);
     }}/>}
-    <a className="skip" href="#task-desk">跳至核验操作</a><header><div className="brand"><span className="crosswalk"/><strong>只补问一句</strong>
-      <span className="subtitle">{audit?"过街设施核验工作台":"给地图志愿者的过街报错核验助手"}</span>
-      <span className="offline">{custom?customMode:mode==="local"?"本机兼容模型":mode==="online"?"在线模型":mode?(audit?"离线确定性回放":"离线回放"):"核验准备中"} <small>{mode==="missing_key"?"缺少密钥":mode==="offline"?(audit?"免 Key":"本地"):view?.proof.manual?"转人工":""}</small></span><Switch/></div></header>
-    {!audit&&<Guide current={custom?"new":entry?.case_id} go={id=>{
-      if(id==="new"){open(true);return;}
-      const target=[...entries,competition].find(x=>x.case_id===id);
-      if(!target)return;
-      if(!view||target.case_id!==entry?.case_id)void select(target);
-      else document.querySelector(".quick-slot button,.comparison button")?.scrollIntoView({block:"nearest"});
-    }}/>}
-    <main>
-      <nav aria-label="案例列表">
+    <a className="skip" href={audit?"#task-desk":"#decision"}>跳至核验操作</a>
+    {!audit?<AtlasHeader {...navigation} create={()=>open(true)} offline={mode==="offline"}
+      mode={custom?customMode:mode==="local"?"本机模型":mode==="online"?"在线模型":mode==="missing_key"?"无密钥 · 离线回放":mode?"离线演示":"核验准备中"}/>:
+    <header><div className="brand"><span className="crosswalk"/><strong>只补问一句</strong>
+      <span className="subtitle">过街设施核验工作台</span>
+      <span className="offline">{custom?customMode:mode==="local"?"本机兼容模型":mode==="online"?"在线模型":mode?"离线确定性回放":"核验准备中"} <small>{mode==="missing_key"?"缺少密钥":mode==="offline"?"免 Key":view?.proof.manual?"转人工":""}</small></span><Switch/></div></header>
+    }
+    <main className={audit?undefined:custom?"atlas-custom":"atlas-main"}>
+      {audit&&<nav aria-label="案例列表">
         <h2><Icon name="queue"/>核验案例<small>{entries.length} 例</small></h2>
-        <button className="intake-open" onClick={()=>open(true)} aria-haspopup="dialog">{audit?"＋ 新建／导入报错":"＋ 新建报错"}</button>
+        <button className="intake-open" onClick={()=>open(true)} aria-haspopup="dialog">＋ 新建／导入报错</button>
         <select aria-label="切换案例" value={entry?.case_id??""} onChange={e=>select([...entries,competition].find(x=>x.case_id===e.target.value)!)}>
           {custom&&<option value="" disabled>当前自主录入</option>}
           {entries.map(x=><option key={x.case_id} value={x.case_id}>{caseLabel(x.case_id,audit)}　{x.title}</option>)}
           <option value={competition.case_id}>合成演练 · {competition.title}</option>
         </select>
-        {(audit?["OSM_BENCHMARK","DOMAIN_EXTENSION_DEMO"]:["DOMAIN_EXTENSION_DEMO","OSM_BENCHMARK"]).map(tag=>
-          <div className="group" key={tag}><h3>{audit?(tag==="OSM_BENCHMARK"?"国际公开基准":"中文迁移演示"):(tag==="OSM_BENCHMARK"?"真实国际路网":"中文城市场景 · 推荐")}</h3>
+        {["OSM_BENCHMARK","DOMAIN_EXTENSION_DEMO"].map(tag=>
+          <div className="group" key={tag}><h3>{tag==="OSM_BENCHMARK"?"国际公开基准":"中文迁移演示"}</h3>
           {entries.filter(x=>x.source_tag===tag).map(x=>
             <button key={x.case_id} data-id={x.case_id} aria-current={x.case_id===entry?.case_id?"true":undefined} onClick={()=>select(x)}>
-              <span>{caseLabel(x.case_id,audit)} <em>{tag==="OSM_BENCHMARK"?(audit?"OSM":"公开"):"演示"}</em></span><strong>{x.title}</strong><Icon name="arrow"/>
+              <span>{caseLabel(x.case_id,audit)} <em>{tag==="OSM_BENCHMARK"?"OSM":"演示"}</em></span><strong>{x.title}</strong><Icon name="arrow"/>
             </button>)}</div>)}
-        <div className="group"><h3>{audit?"独立演练 · 不计入评测":"多问句比较 · 独立演练"}</h3>
+        <div className="group"><h3>独立演练 · 不计入评测</h3>
           <button data-id={competition.case_id} aria-current={entry?.case_id===competition.case_id?"true":undefined}
             onClick={()=>select(competition)}><span>{caseLabel(competition.case_id,audit)} <em>合成</em></span>
             <strong>{competition.title}</strong><Icon name="arrow"/></button>
         </div>
-      </nav>
-      {custom?<CustomDesk status={setCustomMode} key={submission} form={custom} edit={()=>open(true)} clear={()=>{if(entries.length)void select(entries[0]);else location.reload();}}/>:entry && view ? <Detail key={routeId(entry)} entry={entry} view={view} toggle={()=>{
+      </nav>}
+      {custom?<CustomDesk status={setCustomMode} key={submission} form={custom} edit={()=>open(true)} clear={()=>{
+        window.scrollTo(0,0);
+        const origin=returnCase.current??navigation.cases[0];
+        if(origin)void select(origin);else location.reload();
+      }}/>:entry && view ? <Detail key={routeId(entry)} entry={entry} view={view} navigation={navigation} toggle={()=>{
         const original=entries.find(x=>x.case_id===entry.case_id)!;
         select(entry.source_tag==="SYNTHETIC_DRILL" ? original :
           {...original,source_tag:"SYNTHETIC_DRILL",title:entry.case_id==="5598799"?"观察资格 · 合成演练":"施工遮挡 · 独立演练"});
@@ -416,6 +492,6 @@ export default function Workbench({entries,first,initial,issue}:{first?:Entry;en
           {error && <><p>{error}</p><button onClick={()=>entry?select(entry):location.reload()}>重新读取</button></>}
         </div>}
     </main>
-    <footer><span>仅供人工核验，不自动改图或关单。</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors · ODbL</a></footer>
+    {(audit||custom)&&<footer><span>仅供人工核验，不自动改图或关单。</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors · ODbL</a></footer>}
   </>;
 }

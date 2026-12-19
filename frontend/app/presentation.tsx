@@ -70,9 +70,11 @@ export function Incoming({snapshot,actions,east,later,expanded,reply,withdrawn,l
     question?"本次演练已确认目击者能核查"+(east?"东侧":"周边")+"。":
     actions.length===1?"位置线索足够交接，现场仍需确认。":"到场情况还不清楚，先按原文查。";
   return <div className="incoming">
-    <div><a href={(later?"#B-":"#ref-")+source.segment_id}>{reading?"报错原文 · 译文":"报错原文"} ↗</a>
-      <p>{reading||source.text}</p></div>
-    <div aria-live="polite"><strong>{first}</strong>
+    <div><a href={(later?"#B-":"#ref-")+source.segment_id} aria-label={reading?"查看报错原文和译文":"查看报错原文"}>
+      <span>{reading?"报错原文 · 译文":"报错原文"} ↗</span>
+      <p>{reading||source.text}</p></a></div>
+    <div className="next-brief">
+      <strong>{first}</strong>
       <p>{!located&&actions.includes("L0")&&actions.includes("LN")&&!expanded?"再"+around+"。":""}{next}</p>
     </div>
   </div>;
@@ -97,7 +99,7 @@ export function Tasks({actions,paused,restored,focus,choose,east,preview}:Tasks)
           onFocus={()=>preview?.(id)} onBlur={()=>preview?.("")}
           aria-pressed={id===focus} disabled={hold} onClick={()=>choose(id)}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d={path}/></svg>
-        <span><b>{title}{"max_m" in unit?" "+unit.max_m+" 米":""}</b>
+        <span><b>{id==="LN"&&east?"向东搜寻":title}<span className="task-radius">{"max_m" in unit?" "+unit.max_m+" 米":""}</span></b>
           <small>{back?"证据失效 · 已恢复排查":hold?"暂时省去，出现反证时恢复":id==="LN"&&east?"只在标注点以东查找同一处过街设施。":body}</small>
         </span><em>{hold?"已省去":back?"已恢复":id==="LN"&&east?"东侧":tag}</em>
       </button>;
@@ -106,7 +108,6 @@ export function Tasks({actions,paused,restored,focus,choose,east,preview}:Tasks)
 }
 
 export function Steps({view,reason}:{view:View;reason:string}){
-  const {change}=useMode();
   const a=view.snapshot.allowed_segments;
   const source=a.find(s=>s.text);
   const first=source?.text??"仅有事件记录，需人工核查。";
@@ -118,12 +119,12 @@ export function Steps({view,reason}:{view:View;reason:string}){
   ];
   return <section className="plain-steps">
     <ol>{lines.map(([name,value],i)=><li key={name}><b>{name}</b><p>{i===0&&source?<a href={"#ref-"+source.segment_id}>{value}</a>:value}</p></li>)}</ol>
-    <details><summary aria-label="查看 AI 推理与拦截过程">查看推理与拦截过程</summary>
+    <details><summary>查看核验步骤和耗时</summary>
       <ul>{view.trace.filter((_,i)=>i%2===1).map((row,i)=>
         <li key={row.stage}>{["确认可见时间","核对报料原文","检查图片线索","检查发问条件","比较候选问句","生成交接单"][i]}
           <span>{{completed:"完成",blocked:"已拦截",error:"异常",skipped:"已跳过",started:"进行中"}[row.status]} · {row.elapsed_ms.toFixed(1)} 毫秒</span></li>)}</ul>
       <p>{view.vision.output?"图像只提供线索，需人工复核。":view.vision.status==="absent"?"没有附图，仅核对文字。":"图片暂不可用，仅核对文字。"}</p>
-      <p>{reason}</p><button onClick={()=>change(true)}>切换至完整技术记录</button>
+
     </details>
   </section>;
 }

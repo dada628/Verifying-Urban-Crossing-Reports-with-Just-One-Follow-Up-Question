@@ -1,6 +1,7 @@
 "use client";
 import {useMode, timeLabel, verdict, Tasks} from "./presentation";
-import {useEffect,useRef,useState,type FormEvent} from "react";
+import {Glyph,useModalDialog} from "./atlas-ui";
+import {useEffect,useRef,useState,type FormEvent,type ClipboardEvent} from "react";
 import {SiteCheck} from "./site-check";
 import CoordinateMap from "./coordinate-map";
 import {modeLabel,names,review,type Intake,type Pin,type Snapshot,type Progress,type Result} from "./custom-stream";
@@ -29,7 +30,7 @@ function save(result:Result,lang:"zh"|"en",kind:"json"|"md"){
 
 export function IntakeDrawer({close,start,previous}:{previous?:Intake|null;close:()=>void;start:(v:Intake)=>void}){
   const {audit}=useMode();
-  const modal=useRef<HTMLDialogElement>(null);
+  const modal=useModalDialog();
   const [osm,switchTo]=useState(false), [note,setNote]=useState("");
   const [text,setText]=useState(""), [observed,date]=useState("");
   const [lat,y]=useState(""),[lon,x]=useState("");
@@ -38,13 +39,22 @@ export function IntakeDrawer({close,start,previous}:{previous?:Intake|null;close
   const [permit,authorize]=useState(false);
   const [online,allow]=useState(false);
   const serial=useRef(0);
-  useEffect(()=>{
-    const el=modal.current!;el.showModal();
-    return ()=>{serial.current++;el.close();};
-  },[]);
+  useEffect(()=>()=>{serial.current++;},[]);
   const valid=!!lat&&!!lon&&Math.abs(Number(lat))<85&&Math.abs(Number(lon))<=180;
   const pin=valid?{lat:Number(lat),lon:Number(lon)}:{lat:31.2304,lon:121.4737};
   function pick(p:Pin){y(String(p.lat));x(String(p.lon));}
+  // A user paste is local. Do not read the OS clipboard or geolocate on mount.
+  function coordinates(e:ClipboardEvent<HTMLInputElement>){
+    const fields=e.clipboardData.getData("text/plain").trim().split(/(?:[,，]|\s)+/);
+    if(fields.length!==2||!fields.every(x=>/^[+-]?\d+(?:\.\d+)?$/.test(x)))return;
+    const [a,b]=fields.map(Number);
+    if(Math.abs(a)>=85||Math.abs(b)>180)return;
+    e.preventDefault();
+    pick({lat:a,lon:b});
+  }
+  const missing=osm?(!note.trim()?"填写编号或链接":""):busy?"正在读取照片":warning?"请检查照片":
+    !text.trim()?"填写报错原话":!observed?"选择观察日期":!valid?"标出报错位置":
+    photo&&!taken?"填写拍摄日期":photo&&!permission?"请确认照片使用权":"";
   function choose(f?:File){
     const id=++serial.current;
     warn("");setPhoto("");setTaken("");consent(false);reading(false);
@@ -77,19 +87,19 @@ export function IntakeDrawer({close,start,previous}:{previous?:Intake|null;close
   }
   function submit(e:FormEvent){
     e.preventDefault();
-    if(osm){if(note.trim())start({allow_model:permit,kind:"OSM_NOTE",note:note.trim()});return;}
-    if(!text.trim()||!valid||warning||busy)return;
+    if(missing)return;
+    if(osm){start({allow_model:permit,kind:"OSM_NOTE",note:note.trim()});return;}
     start({allow_model:permit,kind:"MANUAL",text,observed,...pin,photo,taken,permission});
   }
   return <dialog className="intake" ref={modal} aria-labelledby="intake-title" onCancel={close}>
     <form onSubmit={submit}>
-      <div className="intake-head"><div><small>独立核验 · 不计入评测</small><h2 id="intake-title">新建／导入报错</h2></div>
+      <div className="intake-head"><div>{audit&&<small>独立核验 · 不计入评测</small>}<h2 id="intake-title">{!audit&&<Glyph name="note" size={22}/>}{audit?"新建／导入报错":"新建报错"}</h2></div>
         <button type="button" aria-label="关闭录入" onClick={close}>×</button></div>
       <div className="intake-body">
-        {!audit&&<div className="intake-tip"><b>给下一位志愿者留一张核验单</b>
-          <p>填入原话和报错点，就能整理出到现场要做的事。单凭留言无法确认谁看过现场，默认不追问。</p>
+        {!audit&&<div className="intake-tip"><b>把报错整理成现场核验单</b>
+          <p>填好描述、日期和位置，系统就能列出要核对的地方。不会向报料人发送消息。</p>
         </div>}
-        {!audit&&<div className="example-fill"><b>填入示例 · 可修改后核验</b>
+        {!audit&&<div className="example-fill"><b>试填示例</b>
           <button type="button" data-example="works" onClick={()=>fill({kind:"MANUAL",text:"地铁口施工，围挡挡住了原来的斑马线，临时通道通往路口东侧。请核对过街点是否移位。",observed:"2026-12-10",lat:31.23456,lon:121.45676,photo:"",taken:"",permission:false})}>中文施工围挡</button>
           <button type="button" data-example="note" onClick={()=>fill({kind:"OSM_NOTE",note:"5522687"})}>公开报错 #5522687</button>
           {previous&&<button type="button" data-example="last" onClick={()=>fill(previous)}>继续编辑上一条</button>}
@@ -102,11 +112,12 @@ export function IntakeDrawer({close,start,previous}:{previous?:Intake|null;close
           <label>现场描述<textarea required maxLength={4000} rows={3} value={text} onChange={e=>setText(e.target.value)}
             placeholder="描述过街点的位置、可见标线与施工遮挡。请勿填写个人联系方式。"/></label>
           <label>观察日期<input type="date" required max={today()} value={observed} onChange={e=>date(e.target.value)}/></label>
+          {!audit&&<div className="coord-heading"><b>报错位置</b><small>可粘贴一对坐标，纬度在前</small></div>}
           <div className="pair">
-            <label>纬度<input type="number" required step="any" min="-84.9999999" max="84.9999999" value={lat} onChange={e=>y(e.target.value)} placeholder="−85 至 85"/></label>
-            <label>经度<input type="number" required step="any" min="-180" max="180" value={lon} onChange={e=>x(e.target.value)} placeholder="−180 至 180"/></label>
+            <label>纬度<input type="number" required step="any" min="-84.9999999" max="84.9999999" onPaste={coordinates} value={lat} onChange={e=>y(e.target.value)} placeholder="−85 至 85"/></label>
+            <label>经度<input type="number" required step="any" min="-180" max="180" onPaste={coordinates} value={lon} onChange={e=>x(e.target.value)} placeholder="−180 至 180"/></label>
           </div>
-          <p>{valid?"点击地图调整报错点。":"先填写坐标或点选地图。初始视图为上海示例，尚未选点。"}</p>
+          <p>{valid?"点击地图调整报错点。":"填写坐标或在地图上点选。下方是上海示例，尚未选点。"}</p>
           <label className="agree"><input type="checkbox" checked={online} onChange={e=>allow(e.target.checked)}/>使用街道底图，向 OpenStreetMap 请求当前区域地图</label>
           <CoordinateMap key={String(online)} pin={pin} pending={valid?["L0","LN"]:[]} expanded={false} east={false}
             risk={false} image={false} priority={null} withdrawn={false} streets={online} onPick={pick} scope="editor" active={valid?"已选点":"示例"}/>
@@ -125,30 +136,32 @@ export function IntakeDrawer({close,start,previous}:{previous?:Intake|null;close
         <small>默认使用本地规则。未授权或配置不完整时不会调用模型。请先遮挡人脸和车牌。</small>
       </div>
       <div className="intake-foot"><button type="button" onClick={close}>取消</button>
-        <button className="primary-live" type="submit" disabled={osm?!note.trim():busy||!!warning||!valid||!text.trim()}>{busy&&!osm?"读取照片中…":"开始核验"}</button></div>
+        {!audit&&<small role="status" className="intake-progress">{missing||"可生成核验单"}</small>}
+        <button className="primary-live" type="submit" disabled={!!missing}>{busy&&!osm?"读取照片中…":"开始核验"}</button></div>
     </form>
   </dialog>;
 }
 
 function SheetPreview({data,lang,close}:{data:Result;lang:"zh"|"en";close:()=>void}){
-  const sheet=useRef<HTMLDialogElement>(null);
-  useEffect(()=>{
-    const dialog=sheet.current!;
-    dialog.showModal();
-    return ()=>dialog.close();
-  },[]);
+  const sheet=useModalDialog();
   // Render the exact downloaded text, without treating any report as markup or HTML.
   const parts=data.T04[lang].markdown.split("\n");
+  const marker=lang==="zh"?"## 核验依据与版本":"## Source and version";
+  const end=parts.lastIndexOf(marker);
+  const body=end<0?parts:parts.slice(0,end);
   return <dialog className="sheet-preview" ref={sheet} aria-label="现场核验单预览" onCancel={close}>
     <div className="sheet-tools"><strong>交接预览</strong>
       <button className="primary-live" onClick={()=>save(data,lang,"md")}>保存当前核验单</button>
       <button aria-label="关闭预览" onClick={close}>关闭</button>
     </div>
     <div className="sheet-copy" lang={lang}>
-      {parts.map((line,i)=>line.startsWith("# ")?<h2 key={i}>{line.slice(2)}</h2>:
+      {body.map((line,i)=>line.startsWith("# ")?<h2 key={i}>{line.slice(2)}</h2>:
         line.startsWith("## ")?<h3 key={i}>{line.slice(3)}</h3>:
         line.startsWith("    ")?<blockquote key={i}>{line.slice(4)}</blockquote>:
         line?<p key={i} className={/^\d+\. /.test(line)?"sheet-task":undefined}>{line}</p>:null)}
+      {end>=0&&<details className="sheet-version"><summary>{marker.slice(3)}</summary>
+        <pre>{parts.slice(end+1).join("\n").trim()}</pre>
+      </details>}
     </div>
   </dialog>;
 }
@@ -181,8 +194,13 @@ export function CustomDesk({form,edit,clear,status}:{form:Intake;status:(value:s
   useEffect(()=>{if(error)status("核验中断");},[error,status]);
   const s=snapshot;
   const pinBack=()=>{focus("report");document.getElementById("custom-original")?.focus();};
-  return <div className="scene custom-scene">
-    <div className="context"><strong>自主录入</strong><span>{audit?"CUSTOM_LIVE_INPUT":"独立核验"}</span><span>{form.kind==="MANUAL"?"中文手动报错":"公开报错首报"}</span>
+  function locateSource(id:string){
+    focus(id);select("");
+    document.querySelector<HTMLElement>(".custom-scene .survey .coordinate-map")?.focus({preventScroll:true});
+    document.querySelector(".custom-scene .survey")?.scrollIntoView({block:"center"});
+  }
+  return <div className={"scene custom-scene"+(audit?"":" custom-atlas atlas")}>
+    <div className="context"><strong>{audit?"自主录入":"我的核验单"}</strong><span>{audit?"CUSTOM_LIVE_INPUT":"仅本地"}</span><span>{form.kind==="MANUAL"?"中文手动报错":"公开报错首报"}</span>
       <button onClick={clear}>清除并返回</button></div>
     <article data-run={started.current} data-fingerprint={s?.input_fingerprint}>
       <div className="case-meta"><b>独立工作区</b><span>不计入基准或实答评测</span></div>
@@ -190,7 +208,7 @@ export function CustomDesk({form,edit,clear,status}:{form:Intake;status:(value:s
       {s&&<>
         <div className="cut">{audit?"首报截点":"首报时间"} <time>{audit?s.cutoff_utc:timeLabel(s.cutoff_utc)}</time></div>
         <div className="location"><h2>报错点<small>{s.pin.lat}, {s.pin.lon}</small></h2>
-          <CoordinateMap pin={s.pin} pending={result?.rank.actions??[]} expanded={false} east={false} priority={null}
+          <CoordinateMap studio pin={s.pin} pending={result?.rank.actions??[]} expanded={false} east={false} priority={null}
             withdrawn={false} streets preferGrid={form.kind==="MANUAL"} scope={s.input_fingerprint}
             risk={!!result?.gate.risks.length} image={false} active={jump} task={hover||task} onTask={select} onPin={pinBack}/>
           {form.kind==="MANUAL"&&<small>手动位置默认不联网。切换街道底图会向 OpenStreetMap 请求当前区域地图。</small>}
@@ -200,7 +218,8 @@ export function CustomDesk({form,edit,clear,status}:{form:Intake;status:(value:s
           <blockquote>{s.segments[0].text}</blockquote>
           {s.external_media&&<small>原文链接未访问，附件内容待核实。</small>}
           {s.unverified_objects.length>0&&<p>待核对象　{s.unverified_objects.join("、")}</p>}
-          {result?.T01.observations.map(o=><button key={o.id} onClick={()=>{focus(o.id);document.querySelector(".survey")?.scrollIntoView({block:"center"});}}>{audit?o.id+" · ":""}{o.refs[0]?.quote} ↗</button>)}
+          {audit?result?.T01.observations.map(o=><button key={o.id} onClick={()=>locateSource(o.id)}>{o.id+" · "}{o.refs[0]?.quote} ↗</button>):
+            <button onClick={()=>locateSource("report")}><Glyph name="target" size={16}/>在地图上定位</button>}
         </section>
         {s.photo&&form.kind==="MANUAL"&&<figure className="live-preview">
           <img src={form.photo} alt="本地上传照片，内容待人工核验"/>
@@ -208,12 +227,12 @@ export function CustomDesk({form,edit,clear,status}:{form:Intake;status:(value:s
         </figure>}
       </>}
       {!s&&!error&&<div className="waiting" role="status">正在读取首报…</div>}
-      <div className="edit-live"><button onClick={edit}>新建另一条</button></div>
+      <div className="edit-live"><button onClick={edit}>{audit?"新建另一条":"编辑或新建报错"}</button></div>
     </article>
     <aside id="task-desk" tabIndex={-1} data-state={result?.rank.state}>
-      <div className="state"><div>{audit&&<b>{result?.rank.state??(error?"中断":"核验中")}</b>}
-        <strong>{result?(audit?"人工核验草稿":verdict[result.rank.state]):"独立核验"}</strong><small>{result&&result.rank.total_cost+" 项待核"}</small></div>
-        <p>{result?reasons[result.gate.reason]:"正在核对运行状态"}</p></div>
+      <div className="state" id="decision" tabIndex={-1}><div>{audit&&<b>{result?.rank.state??(error?"中断":"核验中")}</b>}
+        <strong>{result?(audit?"人工核验草稿":verdict[result.rank.state]):error?"核验未完成":"正在核验"}</strong><small>{result&&result.rank.total_cost+" 项待核"}</small></div>
+        <p>{result?reasons[result.gate.reason]??"保留原文，交给现场核验员。":error?"请检查原文与位置后重试。":"正在整理报错与现场任务…"}</p></div>
       {result&&<div className="save-first">
         <button onClick={()=>show(true)} className="primary-live">查看现场核验单 <span aria-hidden="true">↗</span></button>
         <small>可导出给同伴 · {lang==="zh"?"中文":"English"}</small>
@@ -222,7 +241,7 @@ export function CustomDesk({form,edit,clear,status}:{form:Intake;status:(value:s
       {result&&<SiteCheck form={form} result={result} audit={audit} key={result.T04.receipt.run}/>}
       {result&&<section className="model-record" data-mode={result.T05.model.mode} role="status">
         <b>{modeLabel(result.T05.model)}</b>
-        <small>文本请求 {result.T05.model.attempts.length-result.T05.model_calls} 次 · 视觉请求 {result.T05.model_calls} 次</small>
+        {audit&&<small>文本请求 {result.T05.model.attempts.length-result.T05.model_calls} 次 · 视觉请求 {result.T05.model_calls} 次</small>}
         {result.T05.candidates.map(c=><p key={c.cue_id}>待核图像线索 · {c.summary}。请现场确认。</p>)}
         {!(["OK","LOCAL_ONLY","OFFLINE_SELECTED"].includes(result.T05.model.reason))&&<>
           <p>{feedback[result.T05.model.reason]??"辅助核验未通过，已保留可信首报及人工任务。"}</p>
@@ -230,7 +249,8 @@ export function CustomDesk({form,edit,clear,status}:{form:Intake;status:(value:s
         </>}
         {audit&&<code>{result.T05.model.reason}</code>}
       </section>}
-      {!audit&&result?<section className="plain-steps">
+      {!audit&&result?<details className="custom-explainer">
+        <summary>为什么这样处理</summary><section className="plain-steps">
         <ol>
           <li><b>读到了什么</b><p><a href="#custom-original">{result.snapshot.segments[0].text}</a></p></li>
           <li><b>为何这样决定</b><p>{reasons[result.gate.reason]}</p></li>
@@ -240,7 +260,7 @@ export function CustomDesk({form,edit,clear,status}:{form:Intake;status:(value:s
           <ul>{stages.map((title,i)=><li key={title}>{title}<span>{rows[i]?.ms} 毫秒</span></li>)}</ul>
           <p>照片仅供核验参考，不能单独定案。</p>
         </details>
-      </section>:<section className="live-flow" aria-live="polite">
+      </section></details>:<section className="live-flow" aria-live="polite">
         <h2>执行进度 <small>累计耗时</small></h2>
         {stages.map((title,i)=><div key={title} data-done={!!rows[i]}><span>{rows[i]?"✓":i+1}　{title}</span>
           <small>{rows[i]?rows[i].ms+" ms":"…"}</small></div>)}

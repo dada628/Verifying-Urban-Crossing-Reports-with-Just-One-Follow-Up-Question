@@ -1,9 +1,11 @@
+import {Sheet as AtlasSheet} from "./atlas-ui";
 import {useMode, timeLabel, verdict, taskLabel} from "./presentation";
 import {createPortal} from "react-dom";
 import Transfer from "./transfer";
 import {useEffect,useRef,useState} from "react";
 import type {Assessment,AssessmentView,RevealResult} from "../src/types/contracts";
 import type {View} from "./read";
+import type {Seal} from "./evidence-desk";
 import {validPin} from "./geography";
 import {canonical,digest} from "./reply-panel";
 
@@ -68,15 +70,16 @@ function Comparison({result,only,setOnly}:{result:RevealResult;only:boolean;setO
         <div className="sheets"><p>{x.before.join(" · ")||"无"}</p><p>{x.after.join(" · ")||"无"}</p></div>
         <small>{x.reason}</small> {x.refs.map(i=><a key={i} href={"#B-"+i}>{i}</a>)}</div>)}
     </details>}
-    {!only&&<Transfer route={String(result.receipt.note_id)} context={{scope:"later",lock_id:result.receipt.lock_id}}
+    {audit&&!only&&<Transfer route={String(result.receipt.note_id)} context={{scope:"later",lock_id:result.receipt.lock_id}}
       fingerprint={b.packet.review.input_fingerprint}/>}
     <h3>原文时间线</h3>
     <div className="sheets"><Sources a={a} tag="A" known={n}/>{!only&&<Sources a={b} tag="B" known={n}/>}</div>
   </div>;
 }
 
-export default function Disclosure({view,update,slot}:{slot:HTMLDivElement|null;view:View;update:(s:{later:Assessment|null;stage:string})=>void}){
+export default function Disclosure({view,update,slot}:{slot:HTMLDivElement|null;view:View;update:(s:Seal)=>void}){
   const {audit}=useMode();
+  const [reviewing,review]=useState(false);
   const [only,setOnly]=useState(false);
   const [session,setSession]=useState<AssessmentView|null>(null);
   const [note,setNote]=useState("");
@@ -95,6 +98,7 @@ export default function Disclosure({view,update,slot}:{slot:HTMLDivElement|null;
   const a=session?.current,r=session?.receipt,dirty=!!a && note!==a.draft.reviewer_note;
   useEffect(()=>{
     update({later:only?null:result?.later??null,
+      laterLock:!only&&!dirty&&result?result.receipt.lock_id:undefined,
       stage:dirty?"修改待保存":result&&!only?"历史已揭晓":r?"首判已锁定":a?"等待锁定":"首判未锁定"});
   },[dirty,result,only,r,a,update]);
   const gap=result?Math.floor((Date.parse(result.later.packet.review.cutoff_utc)-Date.parse(view.snapshot.cutoff_utc))/60000):0;
@@ -149,17 +153,7 @@ export default function Disclosure({view,update,slot}:{slot:HTMLDivElement|null;
         "未能核对服务端记录，请重新读取。已保存的版本仍可复查。");
     }finally{clearTimeout(timer);pending.current=null;setBusy(false);}
   }
-  return <section id="review-lock" tabIndex={-1} className="disclosure" aria-busy={busy}>
-    {!audit&&slot&&createPortal(<section className="capsule" aria-label="时间胶囊">
-      <b>时间胶囊 · {result&&!only?"已揭晓":r&&!dirty?"第 2 步":"第 1 步"}</b>
-      <p>{result&&!only?timeLabel(result.later.packet.review.cutoff_utc):timeLabel(view.snapshot.cutoff_utc)} · {r&&!dirty?"首判已锁定":"先保存当时能做的判断"}</p>
-      {result&&!only?<a href="#review-lock">相隔 {Math.floor(gap/60)} 小时 {gap%60} 分钟 · 查看原话与首判对照 ↓</a>:
-        <button disabled={busy} onClick={e=>{if(e.detail<2)void send(!a?"read":dirty?"assess":r?"reveal":"lock",true)}}>
-          {busy?"正在核对…":dirty?"保存修改":r?"揭晓后续记录":"锁定 "+view.snapshot.cutoff_utc.slice(11,16)+" 的判断"}</button>}
-      {!r&&a&&note&&<p>请先核对已保存的备注</p>}
-      {error&&<p>{error}</p>}
-      {!result&&<a href="#review-lock">审阅首判与备注 ↓</a>}
-    </section>,slot)}
+  const record=<>
     <div className="seal-line"><h2>{audit?"首判与历史对照":"先记录判断，再看后续"}</h2><small>{a?"版本 "+a.revision:"独立审阅"}{audit?" · 本地审计":" · 仅保存在本地"}</small></div>
     {!a&&<p>先审阅当时的判断。锁定后才可读取后续记录。</p>}
     {a&&<><p><b>{dirty?"有未保存的修改":r?"首判已锁定":"等待锁定"}</b>　{a.draft.handoff.target}</p>
@@ -178,5 +172,22 @@ export default function Disclosure({view,update,slot}:{slot:HTMLDivElement|null;
     {r&&!dirty&&!busy&&<Transfer key={r.lock_id} route={String(r.note_id)}
       context={{scope:"locked",lock_id:r.lock_id}} fingerprint={r.input_fingerprint}/>}
     {result&&<Comparison result={result} only={only} setOnly={setOnly}/>}
+  </>;
+  return <section id="review-lock" tabIndex={-1} className="disclosure" aria-busy={busy}>
+    {!audit&&slot&&createPortal(<section className="capsule" aria-label="时间胶囊" onClick={e=>{
+      if((e.target as Element).closest("a[href='#review-lock']")){e.preventDefault();review(true)}
+    }}>
+      <b>时间胶囊 · {result&&!only?"已揭晓":r&&!dirty?"第 2 步":"第 1 步"}</b>
+      <p>{result&&!only?timeLabel(result.later.packet.review.cutoff_utc):timeLabel(view.snapshot.cutoff_utc)} · {r&&!dirty?"首判已锁定":"先保存当时能做的判断"}</p>
+      {result&&!only?<a href="#review-lock">相隔 {Math.floor(gap/60)} 小时 {gap%60} 分钟 · 查看原话与首判对照 ↗</a>:
+        <button disabled={busy} onClick={e=>{if(e.detail<2)void send(!a?"read":dirty?"assess":r?"reveal":"lock",true)}}>
+          {busy?"正在核对…":dirty?"保存修改":r?"揭晓后续记录":"锁定 "+view.snapshot.cutoff_utc.slice(11,16)+" 的判断"}</button>}
+      {!r&&a&&note&&<p>请先核对已保存的备注</p>}
+      {error&&<p>{error}</p>}
+      {!result&&<a href="#review-lock">审阅首判与备注 ↗</a>}
+    </section>,slot)}
+    {audit?record:reviewing&&<AtlasSheet title="首判与历史对照" close={()=>review(false)} kind="review-sheet">
+      <div className="review-body">{record}</div>
+    </AtlasSheet>}
   </section>;
 }

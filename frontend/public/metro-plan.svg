@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-1440 -1440 2880 2880" preserveAspectRatio="none">
+  <title>地铁口演练街区。仅作方位示意，图中道路、植被和建筑均非实测。</title>
+  <!-- Local illustration, 10 drawing units to a metre. No crossing is drawn at the disputed pin. -->
+  <defs>
+    <linearGradient id="lawn" x1="0" y1="0" x2=".85" y2="1">
+      <stop stop-color="#c7e8c8"/><stop offset="1" stop-color="#acdbb7"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2=".3" y2="1">
+      <stop stop-color="#99d89e"/><stop offset="1" stop-color="#56ad82"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2=".9" y2="1">
+      <stop stop-color="#a2e2e4"/><stop offset="1" stop-color="#7dcada"/>
+    </linearGradient>
+    <pattern id="paving" width="17" height="17" patternUnits="userSpaceOnUse">
+      <rect width="17" height="17" fill="#f6f4eb"/><path d="M0 17V0H17" stroke="#e7e6dd" stroke-width="1.6" fill="none"/>
+    </pattern>
+    <g id="oak">
+      <ellipse cy="12" cx="3" rx="19" ry="13" fill="#406852" opacity=".17"/>
+      <path d="M0 1v13" stroke="#95876a" stroke-width="5" stroke-linecap="round"/>
+      <circle r="18" cy="-3" fill="#479d79"/><circle r="16.8" cx="-1" cy="-6" fill="url(#leaf)"/>
+      <path d="M-13-9a12 12 0 0 1 10-10" stroke="#b4e6aa" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/>
+    </g>
+    <g id="tree"><ellipse cx="2" cy="11" rx="15" ry="10" fill="#507966" opacity=".2"/>
+      <circle cy="1" r="15" fill="#7bb078"/><circle cy="-3.5" r="14.4" fill="#a7d988"/>
+      <path d="M-10-8q3-6 8-6" stroke="#c9e999" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </g>
+    <g id="grove">
+      <use xlink:href="#tree" x="21" y="-9"/><use xlink:href="#oak" x="-11" y="3"/><use xlink:href="#oak" transform="translate(21 23) scale(.8)"/>
+      <use xlink:href="#tree" transform="translate(0 29) scale(.7)"/>
+    </g>
+    <g id="avenue">
+      <use xlink:href="#oak"/><use xlink:href="#tree" x="49"/><use xlink:href="#oak" x="98"/>
+      <use xlink:href="#oak" x="147"/><use xlink:href="#tree" x="196"/><use xlink:href="#oak" x="245"/>
+    </g>
+    <g id="vent">
+      <rect width="28" height="23" y="4" rx="2" fill="#aabbca"/><rect x="-1" y="-1" width="28" height="21" rx="2" fill="#eff3f5" stroke="#d0dce2" stroke-width="2"/>
+      <circle cx="13" cy="9" r="7" fill="#bac9d1"/><path d="M7 7h12M7 11h12" stroke="#f1f6f7" stroke-width="2"/>
+    </g>
+    <g id="villa">
+      <rect x="6" y="27" width="171" height="90" rx="6" fill="#637d8c" opacity=".17"/>
+      <rect y="15" width="170" height="90" rx="4" fill="#afbfcc"/>
+      <path d="M8 95h153" stroke="#94a9b8" stroke-width="8" stroke-dasharray="11 7"/>
+      <rect width="170" height="88" rx="5" fill="#fdfefe" stroke="#c7d5dd" stroke-width="2"/>
+      <rect x="7" y="7" width="156" height="74" rx="3" fill="#e8edf4" stroke="#d8e1e8" stroke-width="1.8"/>
+      <path d="M77 7v74" stroke="#d5dde4" stroke-width="2"/>
+      <rect x="25" y="21" width="47" height="43" rx="3" fill="#cfdae2"/>
+      <rect x="23" y="16" width="47" height="42" rx="3" fill="#fcfefe"/>
+      <use xlink:href="#vent" x="121" y="43"/>
+    </g>
+    <g id="loft">
+      <path d="M9 43h227v101H103v70H9Z" fill="#556b80" opacity=".17"/>
+      <path d="M0 23H226V120H95v70H0Z" fill="#b2bfce"/>
+      <path d="M7 177h84m10-70h120" stroke="#8c9fb2" stroke-width="12" stroke-dasharray="8 7"/>
+      <path d="M0 0H226V95H95v70H0Z" fill="#fdfefe" stroke="#c6d2df" stroke-linejoin="round" stroke-width="3"/>
+      <path d="M8 8H218V87H87v70H8Z" fill="#e5eaf1" stroke="#d6dfe7" stroke-width="2"/>
+      <path d="M8 87h79V8" fill="none" stroke="#d4dee5" stroke-width="2"/>
+      <rect x="115" y="34" width="83" height="39" rx="2" fill="#c5d1dc"/>
+      <rect x="112" y="26" width="82" height="40" rx="2" fill="white"/>
+      <use xlink:href="#vent" x="24" y="116"/><use xlink:href="#vent" x="56" y="116"/>
+      <path d="M19 31h57m-57 17h57m-57 17h57" stroke-width="13" stroke="#a1bccd" stroke-dasharray="12 3"/>
+    </g>
+    <g id="city">
+      <rect width="545" height="444" rx="30" fill="#fcfcf6" stroke="#cfd8d8" stroke-width="4"/>
+      <rect width="515" x="15" y="15" height="414" rx="22" fill="#e5e8df"/>
+      <path d="M242 13v420M12 236h520" fill="none" stroke="#faf9f3" stroke-width="20"/>
+      <use xlink:href="#loft" transform="translate(37 38) scale(.81)"/>
+      <use xlink:href="#villa" x="300" y="50"/><use xlink:href="#villa" x="40" y="289"/>
+      <use xlink:href="#loft" transform="translate(284 255) scale(.85 .75)"/>
+      <use xlink:href="#grove" x="166" y="171"/><use xlink:href="#grove" x="456" y="377"/>
+      <use xlink:href="#avenue" transform="translate(285 200) scale(.8)"/><use xlink:href="#tree" x="260" y="377"/>
+    </g>
+    <pattern id="blocks" width="624" height="514" x="763" y="628" patternUnits="userSpaceOnUse">
+      <rect width="624" height="514" fill="#c8d3da"/>
+      <path d="M0 480H624M585 0v514" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="19 13"/>
+      <use xlink:href="#city"/>
+    </pattern>
+    <path id="canal" d="M-1490 660C-1130 630-750 70-505 125S-400 515 90 516 506 595 755 780 1190 679 1700 490"/>
+    <g id="auto">
+      <rect x="-20" y="-8" width="44" height="22" rx="7" fill="#344757" opacity=".28"/>
+      <rect x="-21" y="-11" width="42" height="22" rx="7" fill="currentColor"/>
+      <path d="M9-9h4q6 8 0 18H9l2-4V-5ZM-13-9h3v18h-3q-4-9 0-18Z" fill="#576d7c"/>
+      <path d="M-7-8H6M-7 8H6" stroke="#8294a0" stroke-width="2"/>
+      <path d="M19-7v4m0 6v4" stroke="#fffcde" stroke-width="2.5"/>
+    </g>
+    <g id="zebra">
+      <path d="M0-66V66" stroke="#fff" stroke-width="32" stroke-dasharray="7 5"/>
+      <path d="M-23 9V66M23-9V-66" stroke="white" stroke-width="4"/>
+    </g>
+    <g id="street">
+      <path d="M-2160 0H2160" stroke="#f8f8ef" stroke-width="186"/>
+      <path d="M-2160 0H2160" stroke="#9baebd" stroke-width="150"/>
+      <path d="M-2160 0H2160" stroke="#bac8d3" stroke-width="144"/>
+      <path d="M-2160-64H2160M-2160 64H2160" stroke="white" stroke-width="2.3"/>
+      <path d="M-2160-33H2160M-2160 33H2160" stroke="#f9fbfc" stroke-width="2.5" stroke-dasharray="23 19"/>
+      <path d="M-2160-3H2160M-2160 3H2160" stroke="#fff3c5" stroke-width="2.7"/>
+    </g>
+    <g id="corner">
+      <path d="M-104-74Q-74-74-74-104V-74Z" fill="#bac8d3" stroke="#9babba" stroke-width="2"/>
+      <path d="M-113-64Q-64-64-64-113" stroke="#fff" stroke-width="2.3" fill="none"/>
+    </g>
+    <g id="arrow"><path d="M-14 0H12M5-6l8 6-8 6" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></g>
+    <g id="bench"><rect width="32" height="12" rx="3" fill="#ad9276"/><rect width="32" height="8" rx="2" fill="#edc79c"/></g>
+    <g id="bush"><rect width="68" height="20" rx="10" fill="#84c49a"/><rect width="68" height="14" rx="7" fill="#a3d998"/></g>
+  </defs>
+  <g transform="rotate(-17)">
+    <rect x="-2050" y="-2050" width="4100" height="4100" fill="url(#blocks)"/>
+    <rect x="-1020" y="-765" width="1715" height="1360" rx="37" fill="#e6ebdd" stroke="#fefbf3" stroke-width="22"/>
+    <!-- footpaths, a small park and the canal -->
+    <path d="M-900 90H661V572H-900Z" fill="url(#lawn)"/>
+    <g fill="none">
+      <use xlink:href="#canal" stroke="#f8f6e7" stroke-width="205"/>
+      <use xlink:href="#canal" stroke="#8ac5b3" stroke-width="167"/>
+      <use xlink:href="#canal" stroke="url(#water)" stroke-width="153"/>
+      <use xlink:href="#canal" stroke="#d7f8f1" stroke-width="3" stroke-dasharray="22 17 6 15 13 65"/>
+      <path d="M-315 110C-111 115-283 384 40 386M-95 110c-28 105-78 96-122 196M-470 230q-40 137-298 130" stroke="#faf6e6" stroke-width="20"/>
+    </g>
+    <use xlink:href="#city" x="-942" y="-708"/>
+    <use xlink:href="#city" x="164" y="-742"/>
+    <path d="M-918-213H636M-420-745V-100" stroke="#fbfaf4" stroke-width="55"/>
+    <path d="M-918-213H636M-420-745V-100" stroke="#c6d3db" stroke-width="37"/>
+    <rect x="-366" y="-430" width="372" height="340" rx="21" fill="url(#paving)" stroke="#f9f8ed" stroke-width="16"/>
+    <use xlink:href="#loft" transform="translate(-355 -676) scale(1.32 1.12)"/>
+    <use xlink:href="#villa" transform="translate(-351 -395) scale(1.21 1.4)"/>
+    <use xlink:href="#villa" transform="translate(-27 -402) rotate(90) scale(.82)"/>
+    <use xlink:href="#villa" transform="translate(-733 -164) scale(1.3 .65)"/>
+    <use xlink:href="#grove" x="-472" y="-155"/>
+    <use xlink:href="#avenue" x="-879" y="-108"/>
+    <use xlink:href="#grove" x="-311" y="-196"/>
+    <use xlink:href="#grove" x="-67" y="-234"/>
+    <use xlink:href="#avenue" transform="translate(-19 -565) rotate(90) scale(.76)"/>
+    <path d="M190-434H520a119 119 0 0 1 119 119V-90H185Z" fill="url(#lawn)"/>
+    <path d="M182-318H391Q520-318 522-403M290-413v104q0 100 137 100H640M435-205q59 0 59 113M297-263q15 38-133 93" stroke="#faf7e9" stroke-width="19" fill="none"/>
+    <circle cx="402" cy="-219" r="63" fill="#f6f4e7"/><circle cx="402" cy="-219" r="47" fill="#92d9e0" stroke="#e1e4d7" stroke-width="6"/>
+    <use xlink:href="#grove" x="235" y="-379"/><use xlink:href="#grove" x="338" y="-385"/>
+    <use xlink:href="#grove" x="231" y="-261"/><use xlink:href="#grove" x="309" y="-160"/>
+    <use xlink:href="#grove" x="554" y="-150"/><use xlink:href="#bench" x="373" y="-145"/>
+    <use xlink:href="#avenue" transform="translate(584 -411) rotate(90) scale(.62)"/>
+    <use xlink:href="#grove" x="537" y="-283"/>
+    <rect x="184" y="104" width="485" height="305" rx="20" fill="url(#paving)" stroke="#fcfbf8" stroke-width="20"/>
+    <path d="M250 390V200Q250 175 286 175H650" fill="none" stroke="#cfdfcc" stroke-width="66"/>
+    <use xlink:href="#loft" transform="translate(310 222) scale(.94 .86)"/>
+    <use xlink:href="#villa" transform="translate(650 194) rotate(90) scale(1.03 .87)"/>
+    <use xlink:href="#grove" x="246" y="181"/><use xlink:href="#grove" x="451" y="337"/>
+    <use xlink:href="#avenue" transform="translate(238 244) rotate(90) scale(.62)"/>
+    <use xlink:href="#grove" x="-244" y="246"/><use xlink:href="#grove" x="-54" y="220"/>
+    <use xlink:href="#grove" x="-61" y="315"/><use xlink:href="#grove" x="-168" y="147"/>
+    <use xlink:href="#bench" transform="translate(-121 291) rotate(-65)"/>
+    <use xlink:href="#grove" x="-455" y="394"/><use xlink:href="#grove" x="-495" y="493"/>
+    <use xlink:href="#avenue" x="225" y="630"/>
+    <!-- Main junction. The report is anchored at (0,0) beside the north-south road. -->
+    <use xlink:href="#street"/><use xlink:href="#street" transform="translate(84) rotate(90)"/>
+    <g transform="translate(84)">
+      <rect x="-98" y="-94" width="196" height="188" rx="21" fill="#f8f8ef"/>
+      <path d="M-117 0H117M0-117V117" stroke="#bac8d3" stroke-width="148"/>
+      <use xlink:href="#corner"/><use xlink:href="#corner" transform="rotate(90)"/>
+      <use xlink:href="#corner" transform="rotate(180)"/><use xlink:href="#corner" transform="rotate(270)"/>
+      <use xlink:href="#arrow" x="-161" y="47"/><use xlink:href="#arrow" x="-161" y="17"/>
+      <use xlink:href="#arrow" transform="translate(162 -49) rotate(180)"/>
+      <use xlink:href="#arrow" transform="translate(162 -16) rotate(180)"/>
+      <use xlink:href="#arrow" transform="translate(-48 -149) rotate(90)"/>
+      <use xlink:href="#arrow" transform="translate(45 157) rotate(-90)"/>
+    </g>
+    <use xlink:href="#zebra" x="-419"/><use xlink:href="#zebra" x="636"/>
+    <use xlink:href="#zebra" transform="translate(84 -447) rotate(90)"/>
+    <use xlink:href="#auto" transform="translate(-260 46)" color="#fff"/>
+    <use xlink:href="#auto" transform="translate(-150 -15) rotate(180)" color="#779dbb"/>
+    <use xlink:href="#auto" transform="translate(-500 -49) rotate(180)" color="#fff"/>
+    <use xlink:href="#auto" transform="translate(409 48)" color="#f7ae56"/>
+    <use xlink:href="#auto" transform="translate(487 -13) rotate(180)" color="#f8fafb"/>
+    <use xlink:href="#auto" transform="translate(36 -280) rotate(90)" color="#fbbe66"/>
+    <use xlink:href="#auto" transform="translate(99 -191) rotate(-90)" color="white"/>
+    <use xlink:href="#auto" transform="translate(129 297) rotate(-90)" color="#407e9e"/>
+    <use xlink:href="#auto" transform="translate(64 415) rotate(90)" color="#fff"/>
+    <!-- Station steps with a glazed canopy and planted sidewalk -->
+    <g transform="translate(-218 -186)">
+      <rect width="114" y="5" height="55" rx="7" fill="#587989" opacity=".28"/>
+      <rect width="112" height="50" rx="6" fill="#fcfcf6" stroke="#b6c3cc" stroke-width="2"/>
+      <rect x="6" y="7" width="100" height="37" rx="1" fill="#8ba5b8"/>
+      <path d="M10 24h96" stroke="#f0f3f7" stroke-width="35" stroke-dasharray="3 6"/>
+      <rect x="-6" y="-7" width="75" height="50" rx="5" fill="#3c78ae"/>
+      <path d="M0 26V0h62v26Z" fill="#88cce4"/>
+      <path d="M16 0v26M32 0v26M48 0v26" stroke="#c5e9f1" stroke-width="3"/>
+      <path d="M-3 34h68" stroke="#fff" stroke-width="3"/>
+    </g>
+    <use xlink:href="#bench" x="-289" y="-150"/><use xlink:href="#bush" x="-330" y="-117"/>
+    <use xlink:href="#bush" x="-213" y="-117"/><use xlink:href="#bush" x="-108" y="-117"/>
+    <use xlink:href="#oak" x="-352" y="-111"/><use xlink:href="#tree" x="-241" y="-111"/><use xlink:href="#oak" x="-125" y="-111"/>
+    <use xlink:href="#tree" x="-32" y="-119"/><use xlink:href="#tree" x="-53" y="-170"/>
+    <use xlink:href="#avenue" transform="translate(206 -107) scale(.78)"/>
+    <use xlink:href="#avenue" transform="translate(437 -107) scale(.78)"/>
+    <use xlink:href="#avenue" transform="translate(-299 109) scale(.86)"/>
+    <use xlink:href="#avenue" transform="translate(234 117) scale(.84)"/>
+    <use xlink:href="#avenue" transform="translate(187 207) rotate(90) scale(.82)"/>
+    <use xlink:href="#avenue" transform="translate(188 -407) rotate(90) scale(.81)"/>
+    <use xlink:href="#avenue" transform="translate(-21 139) rotate(90) scale(.86)"/>
+  </g>
+</svg>

@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-1440 -1440 2880 2880" preserveAspectRatio="none">
+  <title>高校北门西侧路口演练示意。建筑、植被与道路均非实测。</title>
+  <defs>
+    <linearGradient id="leaf" x1="0" y1="0" x2=".5" y2="1">
+      <stop stop-color="#a5dda3"/><stop offset="1" stop-color="#64b88d"/>
+    </linearGradient>
+    <g id="tree">
+      <ellipse cx="3" cy="10" rx="20" ry="14" fill="#243c3f" opacity=".14"/>
+      <circle r="20" fill="#51a280"/><circle cy="-4" r="19" fill="url(#leaf)"/>
+      <path d="M-14-9a13 13 0 0 1 9-10" fill="none" stroke="#c7e9b5" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="tree2">
+      <ellipse cx="3" cy="11" rx="14" ry="11" fill="#243c3f" opacity=".14"/>
+      <circle r="15" fill="#73ad78"/><circle cy="-4" r="14" fill="#a9d98e"/>
+    </g>
+    <g id="row">
+      <use xlink:href="#tree"/><use xlink:href="#tree2" x="53"/><use xlink:href="#tree" x="106"/>
+      <use xlink:href="#tree" x="159"/><use xlink:href="#tree2" x="212"/><use xlink:href="#tree" x="265"/>
+    </g>
+    <g id="garden">
+      <use xlink:href="#tree" x="-16" y="4"/><use xlink:href="#tree2" x="18" y="-4"/>
+      <use xlink:href="#tree" x="11" y="28"/><use xlink:href="#tree2" x="-29" y="34"/>
+    </g>
+    <g id="building">
+      <rect x="7" y="33" width="292" height="120" rx="7" fill="#526776" opacity=".17"/>
+      <rect y="20" width="289" height="113" rx="6" fill="#a2b7c9"/>
+      <path d="M6 120h277" stroke="#879eaf" stroke-width="10" stroke-dasharray="9 6"/>
+      <rect width="289" height="112" rx="5" stroke="#cddaea" fill="white" stroke-width="3"/>
+      <rect x="8" y="8" width="273" height="96" rx="3" fill="#e5ecf1" stroke="#d6e1ea" stroke-width="2"/>
+      <path d="M89 8v96m110-96v96" stroke="#d1dde5" stroke-width="2"/>
+      <path d="M20 24h58m-58 20h58m-58 20h58m-58 20h58" stroke="#a9c1d3" stroke-width="15" stroke-dasharray="11 4"/>
+      <rect x="103" y="23" width="84" height="80" rx="2" fill="#b5c9d5"/>
+      <rect x="100" y="13" width="84" height="80" rx="2" fill="#f9fbfd"/>
+      <path d="M220 23h38v38h-38Z" fill="#fff" stroke="#c5d1db" stroke-width="3"/>
+      <circle r="11" cx="239" cy="42" fill="#b9cbd5"/>
+    </g>
+    <g id="campus">
+      <rect width="463" height="402" rx="20" fill="#f8f8f0"/>
+      <rect x="11" y="11" width="441" height="379" rx="20" fill="#d1e8ce"/>
+      <path d="M0 215h463M334 0v400" stroke="#f7f4e8" stroke-width="24"/>
+      <use xlink:href="#building" x="24" y="30"/>
+      <use xlink:href="#building" transform="translate(434 39) rotate(90) scale(.7 .56)"/>
+      <use xlink:href="#garden" x="404" y="293"/>
+      <use xlink:href="#row" x="39" y="254"/><use xlink:href="#row" x="39" y="349"/>
+      <path d="M11 303h310" stroke="#fffcef" stroke-width="20"/>
+    </g>
+    <pattern id="t" width="542" height="481" patternUnits="userSpaceOnUse">
+      <rect width="542" height="481" fill="#c4d0d8"/><path d="M0 441h542M502 0v481" stroke="white" stroke-width="2" stroke-dasharray="16 11"/>
+      <use xlink:href="#campus"/>
+    </pattern>
+    <g id="car">
+      <rect width="43" height="22" x="-19" y="-8" rx="7" opacity=".22" fill="#283745"/>
+      <rect width="43" height="22" x="-22" y="-11" rx="7" fill="currentColor"/>
+      <path d="M-9-8h-6q-4 6 0 16h6M8-8h6q5 9 0 16H8" fill="#637785"/>
+      <path d="M-6-7H6M-6 7H6" stroke="#91a4ac" stroke-width="2"/>
+    </g>
+    <g id="road">
+      <path d="M-2000 0H2000" stroke="#f8f9f1" stroke-width="176"/>
+      <path d="M-2000 0H2000" stroke="#99aab7" stroke-width="125"/>
+      <path d="M-2000 0H2000" stroke="#b7c6d1" stroke-width="120"/>
+      <path d="M-2000 0H2000" stroke="#fff7cd" stroke-width="3"/>
+      <path d="M-2000-29H2000M-2000 29H2000" stroke="white" stroke-width="2.4" stroke-dasharray="23 18"/>
+      <path d="M-2000-54H2000M-2000 54H2000" stroke="white" stroke-width="2"/>
+    </g>
+  </defs>
+  <g transform="rotate(12)">
+    <rect x="-1930" y="-1930" width="3860" height="3860" fill="url(#t)"/>
+    <rect x="-810" y="-726" width="1660" height="1490" rx="42" fill="#d9e9d0" stroke="#f9f8f0" stroke-width="27"/>
+    <path d="M-440-700v580q0 60 64 60h207M161-720v306q0 81 78 81H826M-792-306H-154M318-275v155h528" stroke="#faf8ea" stroke-width="25" fill="none"/>
+    <use xlink:href="#campus" x="-732" y="-741"/>
+    <use xlink:href="#garden" x="-230" y="-492"/>
+    <use xlink:href="#row" transform="translate(-208 -412) rotate(90)"/>
+    <use xlink:href="#building" transform="translate(-533 -284) scale(.94 1.05)"/>
+    <use xlink:href="#building" transform="translate(-2 -683) rotate(90) scale(1.1 -.85)"/>
+    <use xlink:href="#building" transform="translate(250 -640) scale(1.32 1.55)"/>
+    <use xlink:href="#building" transform="translate(378 -262) scale(1.07 .87)"/>
+    <use xlink:href="#row" x="255" y="-375"/>
+    <use xlink:href="#row" transform="translate(224 -400) rotate(-90) scale(.9)"/>
+    <rect x="32" y="-309" width="248" height="186" rx="28" fill="#95d7dc" stroke="#f4fbef" stroke-width="13"/>
+    <path d="M43-179q54-30 89-11t139-16" fill="none" stroke="#ddf8f4" stroke-dasharray="32 18 5 24" stroke-width="3"/>
+    <use xlink:href="#garden" x="261" y="-179"/><use xlink:href="#garden" x="34" y="-284"/>
+    <path d="M190 71v352q0 68 80 68h570M-49 242h880M351 488v270" fill="none" stroke="#faf7e7" stroke-width="39"/>
+    <path d="M-811 473h702M-520 475v284" stroke="#faf7e7" stroke-width="21"/>
+    <path d="M-7 128h135m126 0h640" stroke="#aebcbb" stroke-width="11"/>
+    <rect x="122" y="101" width="15" height="47" rx="2" fill="#889baa"/>
+    <rect x="247" y="101" width="15" height="47" rx="2" fill="#889baa"/>
+    <path d="M114 107h153" stroke="#7792ac" stroke-width="18"/><path d="M114 101h153" stroke="#f8fcff" stroke-width="13"/>
+    <use xlink:href="#row" transform="translate(301 173) scale(.93)"/>
+    <use xlink:href="#garden" x="55" y="164"/>
+    <use xlink:href="#building" x="246" y="288"/>
+    <use xlink:href="#building" x="405" y="538"/>
+    <use xlink:href="#row" transform="translate(153 214) rotate(90)"/>
+    <use xlink:href="#garden" x="80" y="332"/><use xlink:href="#garden" x="572" y="404"/>
+    <rect x="-770" y="115" width="552" height="333" rx="165" fill="#f3a988" stroke="white" stroke-width="4"/>
+    <rect x="-754" y="130" width="520" height="303" rx="150" stroke="white" stroke-width="2" fill="none"/>
+    <rect x="-739" y="145" width="490" height="273" rx="136" stroke="white" stroke-width="2" fill="none"/>
+    <rect x="-724" y="160" width="460" height="243" rx="120" stroke="white" stroke-width="2" fill="#83cc98"/>
+    <path d="M-311 204h-365v156h365zM-493 204v156M-311 245h-55v74h55" fill="none" stroke="#eaffef" stroke-width="3"/>
+    <circle r="39" cx="-493" cy="282" stroke="#eaffef" stroke-width="3" fill="none"/>
+    <use xlink:href="#row" x="-493" y="532"/>
+    <use xlink:href="#road"/>
+    <use xlink:href="#road" transform="translate(-92) rotate(90)"/>
+    <path d="M-199 0H16M-92-103v206" stroke="#b7c6d1" stroke-width="124"/>
+    <path d="M413-53V53M-548-53V53" stroke="white" stroke-width="29" stroke-dasharray="6 6"/>
+    <use xlink:href="#car" transform="translate(-344 43)" color="#f1b94c"/>
+    <use xlink:href="#car" transform="translate(-239 -16)" color="white"/>
+    <use xlink:href="#car" transform="translate(133 17)" color="#609cc0"/>
+    <use xlink:href="#car" transform="translate(339 -43)" color="#f7faff"/>
+    <use xlink:href="#car" transform="translate(-132 -244) rotate(90)" color="white"/>
+    <use xlink:href="#car" transform="translate(-78 231) rotate(-90)" color="#f7bd6a"/>
+    <use xlink:href="#car" transform="translate(-47 -344) rotate(-90)" color="#6d91b3"/>
+    <use xlink:href="#row" transform="translate(-191 138) rotate(90)"/>
+    <use xlink:href="#row" transform="translate(-470 -98) scale(.94)"/>
+    <use xlink:href="#row" transform="translate(38 -98) scale(.92)"/>
+    <use xlink:href="#row" transform="translate(327 -98) scale(.86)"/>
+  </g>
+</svg>
