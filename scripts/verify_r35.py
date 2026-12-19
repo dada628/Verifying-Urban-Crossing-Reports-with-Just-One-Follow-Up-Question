@@ -54,7 +54,7 @@ def check(browser, db, out, width, server):
             L(".live-draft").wait_for()
             banner=L(".model-record")
             expect(banner).to_have_attribute("data-mode",mode)
-            assert L(".brand .offline").inner_text().strip()==banner.locator("b").inner_text()
+            assert L(".mode-indicator").inner_text().strip()==banner.locator("b").inner_text()
             if faults:
                 banner.locator("button").click()
                 expect(L(".live-draft")).to_be_focused()

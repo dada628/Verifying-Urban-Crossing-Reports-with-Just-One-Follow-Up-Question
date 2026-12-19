@@ -84,12 +84,19 @@ def check(browser, db, folder, width, live):
 
     def go(case):
         start = now()
-        L('[data-go="'+case+'"]').click()
         if case == "new":
+            L('header [data-go="new"]').click()
             L("dialog[open]").wait_for()
         else:
+            L("[data-library]").click()
+            L('.atlas-cases button[data-id="'+case+'"]').click()
             L('article[data-note-id="'+case+'"]').wait_for()
-        record("enter-"+case, start, 1)
+        record("enter-"+case, start, 1 if case=="new" else 2)
+
+    def guide():
+        L("[data-help]").focus()
+        p.keyboard.press("Enter")
+        L(".guide").wait_for()
 
     def button(title):
         return p.get_by_role("button",name=title,exact=True)
@@ -156,13 +163,13 @@ def check(browser, db, folder, width, live):
         expect(L(".compare-paths button")).to_have_count(3)
         expect(L(".compare-paths [data-winner=true]")).to_have_count(1)
         winner=L(".compare-paths [data-winner=true]").get_attribute("data-candidate")
-        assert winner==L(".question").get_attribute("data-question")
+        assert winner==L(".state[data-question]").get_attribute("data-question")
         print("PASS",width,winner,L(".compare-paths").inner_text().replace("\n"," "),flush=True)
         snap("compare")
         for opt in L(".compare-paths button").all():
             opt.tap() if width==390 else opt.click()
             assert opt.get_attribute("aria-pressed")=="true"
-            assert L(".question").get_attribute("data-question")==winner
+            assert L(".state[data-question]").get_attribute("data-question")==winner
         go("new")
         t=now()
         L("[data-example=works]").click()
@@ -180,7 +187,8 @@ def check(browser, db, folder, width, live):
         with closing(sqlite3.connect(db.with_name(db.name+".custom.sqlite3"))) as con:
             row=con.execute("select receipt from custom_runs where id=?",(frames[0]["run"],)).fetchone()
             assert json.loads(row[0])==result["receipt"]
-        record("four-guide-walk-including-capture",(start,0),11)
+        # Opening the case library twice adds two real clicks. Work within each case stays unchanged.
+        record("four-guide-walk-including-capture",(start,0),13)
         snap("custom",True)
         with p.expect_download() as ev:
             button("导出 Markdown").click()
@@ -284,7 +292,7 @@ def check(browser, db, folder, width, live):
         delayed[0].continue_()
         p.wait_for_timeout(350)
         assert flows[-1].json()["steps"][-1]["state"]["phase"]=="AWAITING_REPLY"
-        assert winner==L(".question").get_attribute("data-question")
+        assert winner==L(".state[data-question]").get_attribute("data-question")
         go("CN-01")
         L("[data-scene=reverse]").click()
         L("[data-change=paused]").wait_for()
@@ -293,13 +301,15 @@ def check(browser, db, folder, width, live):
         p.wait_for_timeout(1250)
         assert len(flows)==before
         state(4)
+        guide()
         L(".guide button").first.focus()
         p.keyboard.press("Enter")
         expect(L(".paths")).to_have_count(0)
-        button("技术审计").click()
+        L(".guide-end button").click()
         p.reload(wait_until="networkidle")
         expect(L("[data-view-mode]")).to_have_attribute("data-view-mode","audit")
         button("直观模式").click()
+        guide()
         expect(L(".paths")).to_have_count(0)
         L(".guide button").first.focus()
         p.keyboard.press("Space")
@@ -317,6 +327,7 @@ def check(browser, db, folder, width, live):
             L("[data-change=paused]").wait_for()
             L("[data-change=restored]").wait_for()
             state(4)
+            guide()
             L('[data-go="4927158"]').focus()
             p.keyboard.press("Enter")
             L(".capsule button").focus()
@@ -325,6 +336,7 @@ def check(browser, db, folder, width, live):
             L(".capsule button").focus()
             p.keyboard.press("Enter")
             expect(L(".revealed-target")).to_contain_text("东北")
+            guide()
             L("[data-go=CN-25]").focus()
             p.keyboard.press("Enter")
             L(".compare-paths button").last.focus()

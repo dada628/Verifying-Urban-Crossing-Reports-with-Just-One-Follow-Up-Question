@@ -95,12 +95,36 @@ def exercise(browser,db,out,width):
         L(".transfer[data-scope=flow] button").first.click()
         L(".paper-head").wait_for()
         btn("确认草稿").click()
+        with page.expect_download() as txt:
+            btn("保存文本").click()
+        txt.value.save_as(folder/"field.txt")
+        readable=(folder/"field.txt").read_text("utf-8-sig")
+        assert "恢复周边搜寻" in readable and "4 项待核" in readable and "另一路口" in readable
+        assert "以东" in readable and "旧定位已撤回" in readable and "WRONG_OBJECT" not in readable
+        expect(btn("Markdown")).to_have_count(0)
+        btn("更多格式").click()
         with page.expect_download() as event:
             btn("Markdown").click()
         event.value.save_as(folder/"restored.md")
         md=(folder/"restored.md").read_text("utf8")
         assert md.index("恢复周边搜寻")<md.index("核验任务")<md.index("核验指纹与依据")
         assert "4 项待核" in md and "另一路口" in md and "以东" in md
+        with page.expect_download() as structured:
+            btn("结构化数据").click()
+        structured.value.save_as(folder/"field.json")
+        data=json.loads((folder/"field.json").read_text("utf8"))
+        assert data["confirmed"] and data["pending_actions"]==steps[-1]["state"]["pending_actions"]
+        assert data["total_cost"]==4 and data["asked_count"]==1
+        assert data["input_fingerprint"] in md
+        assert all(f["quote"] in readable for f in data["drill_history"] if f["quote"])
+        btn("English").click()
+        with page.expect_download() as en:
+            btn("Save text").click()
+        en.value.save_as(folder/"field-en.txt")
+        english=(folder/"field-en.txt").read_text("utf-8-sig")
+        assert "4 pending" in english and "Resume the nearby search" in english and "Local exercise" in english
+        page.keyboard.press("Escape")
+        expect(L(".transfer-sheet")).to_have_count(0)
         for index,text in enumerate((TEXT,TEXT+" ")):
             enter(text)
             L(".site-check summary").click()

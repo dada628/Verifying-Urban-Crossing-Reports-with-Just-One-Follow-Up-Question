@@ -19,11 +19,14 @@ def run(browser,width,out):
     L=p.locator
     def click(text,box=p):
         box.get_by_role("button",name=text,exact=True).click()
+    def dismiss():
+        if L("dialog[open]").count():
+            p.keyboard.press("Escape")
+            expect(L("dialog[open]")).to_have_count(0)
     def case(key):
-        if L("nav select").is_visible():
-            p.get_by_label("切换案例").select_option(key)
-        else:
-            L('nav button[data-id="'+key+'"]').click()
+        dismiss()
+        L("[data-library]").click()
+        L('.atlas-cases button[data-id="'+key+'"]').click()
         L('article[data-note-id="'+key+'"]').wait_for()
         L(".survey[data-map=ready]").wait_for()
     def shot(name,full=False):
@@ -43,12 +46,21 @@ def run(browser,width,out):
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"),label
         assert not errors,errors
     def switch(audit):
-        click("技术审计" if audit else "直观模式",L(".view-switch"))
+        dismiss()
+        if not audit:
+            click("直观模式",L(".view-switch"))
+        elif L(".enter-audit").is_visible():
+            L(".enter-audit").click()
+        else:
+            L("[data-help]").click()
+            L(".guide-end button").click()
         expect(L("[data-view-mode]")).to_have_attribute("data-view-mode","audit" if audit else "friendly")
     try:
         p.goto(URL+"?case=4927158",wait_until="networkidle")
         for i,key in enumerate(CASES):
             if i:case(key)
+            expect(L(".plain-steps")).to_have_count(0)
+            L(".why-link").click()
             L(".plain-steps").wait_for()
             expected=L("aside").get_attribute("data-state")
             n=1 if expected=="DIRECT" else 4
@@ -58,16 +70,22 @@ def run(browser,width,out):
             assert L(".patrol svg").count()==n
             if key=="CN-01":
                 expect(L(".patrol [data-action=LN]")).to_contain_text("以东")
-            if key=="CN-02":
-                expect(L(".vision")).to_contain_text("人工")
-            if i<5:
-                assert L("article .translation").count()==L("article blockquote").count()>0
+            dismiss()
+            if key=="CN-02" or i<5:
+                L(".atlas-links button").first.click()
+                if key=="CN-02":
+                    expect(L(".vision")).to_contain_text("人工")
+                else:
+                    assert L(".sources-sheet .translation").count()==L(".sources-sheet blockquote").count()>0
+                check(key+"-sources")
+                dismiss()
             if key in ("4927158","CN-01","CN-02","5598799"):
                 p.evaluate("window.scrollTo(0,0)")
                 shot(key)
             check(key)
             fingerprint=L(".survey").get_attribute("data-scope")
             assert re.fullmatch("sha256:[a-f0-9]{64}",fingerprint)
+            L(".why-link").click()
             L(".plain-steps summary").click()
             expect(L(".plain-steps ul li")).to_have_count(6)
             check(key+"-open")
@@ -93,17 +111,19 @@ def run(browser,width,out):
             check(key+"-back")
             print("PASS",width,key,expected,n,"friendly / audit / friendly",flush=True)
         case("5522687")
-        click("生成双语交接单")
+        click("生成现场核验单")
         L(".transfer .paper-head").wait_for()
         check("handoff")
         case("4927158")
         assert "东北" not in L("body").inner_text()
+        L(".capsule a").click()
         click("审阅首判")
         note=L(".disclosure textarea")
         note.fill("请先复核标注点")
         switch(True)
         expect(note).to_have_value("请先复核标注点")
         switch(False)
+        L(".capsule a").click()
         note.fill("")
         click("锁定首判")
         expect(p.get_by_text("揭晓历史",exact=True)).to_be_enabled()
@@ -111,8 +131,11 @@ def run(browser,width,out):
         L(".receipt").wait_for()
         switch(False)
         assert "东北" not in L("body").inner_text()
+        L(".capsule a").click()
         click("揭晓历史")
         L(".revealed-target").wait_for()
+        dismiss()
+        L(".atlas-links button").first.click()
         check("revealed")
         expect(L(".revealed-target")).to_contain_text("东北")
         print("PASS",width,"locked A / revealed B",flush=True)
