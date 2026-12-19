@@ -68,9 +68,9 @@ DEV36 = {
 # provider gates below must always check the original protocol's own digest.
 DEV_REVIEW = {
     "backend/app/obstruction.py": "1d60267e5d4f3a76667f73732a92bda8cd5b716c93cee231541c4bf9aa490a92",
-    "backend/app/routing.py": "4f461940c73a2c807c287bc9da5bd3573733447967fb948b394c57dec97bb36a",
-    "backend/app/t01/validation.py": "4e7caf666a8e2eb803e5ab0505e73405994e633657b3667ab99a77dec65da86a",
-    "backend/app/t03/guard.py": "d8a147c77f45e39a8baf800c5055226af6be782b6471ba822e6f4d4b5c4a5b0e",
+    "backend/app/routing.py": "2a72cd2bf3764eadcf98f145c557902c4a475711c7ca4b72da9072621e55b614",
+    "backend/app/t01/validation.py": "d8d5ea1a3b319b69872f75dc130579d0435cc20e082c72e6b56327f8e37dff2c",
+    "backend/app/t03/guard.py": "ef111fece89a2178e09f8fb5655e6286c453d1cb954ee1b8ec9244bf24a063ad",
 }
 
 

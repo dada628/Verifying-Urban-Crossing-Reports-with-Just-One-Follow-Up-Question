@@ -45,9 +45,11 @@ UNVERIFIED = r"(?:尚未|未能|无法|待|难以)(?:确认|证实|核实)"
 # A later identification needs both a reference back to the reported feature
 # and a replacement object. "Next to a parking bay" alone supplies neither.
 # Share the same matching span with T03 so the handoff can quote the revision.
-_LINES = r"(?:白色?|黄色?)?(?:实线|虚线|条纹|线条|线|标线|标记)"
+_LINES = r"(?:白色?|黄色?)?(?:实线|虚线|横线|条纹|线条|线|标线|标记)"
+_VISIT = (r"(?:我们?|本人)?(?:刚才|当时|之前)?(?:说|走|指|查|检查|提到|经过|到|去|核对|"
+          r"拍到|拍|看见|看到|找到|挪动?|移动|偏离路口)(?:过)?的")
 _SUBJECT = (rf"(?:[这那](?:些|一|几)?(?:排|道|条|处|块|个)?(?:{_LINES})?|它|{_LINES}|"
-            r"(?:拍到|看见|看到|找到|挪动?|移动|偏离路口)的)")
+            rf"{_VISIT})")
 _CLAUSE = r"(?:^|(?<=[。，、？！；：,.!?;:\n]))[ \t]*"
 _RECHECK = r"(?:才(?:知道|发现|看清|确认)|后来发现|确认后|仔细看后发现)"
 # Distinguish "原来是停车场" from "旁边原来是停车场". Keep the matched
@@ -55,12 +57,14 @@ _RECHECK = r"(?:才(?:知道|发现|看清|确认)|后来发现|确认后|仔细
 _REFERENCE = (rf"(?:{_CLAUSE}(?:但|却|而)?(?:原来|其实|实际(?:上)?)?{_SUBJECT}?|"
               rf"{_RECHECK}{_SUBJECT}?|(?:拍到|看到|看见|找到|挪动?|移动)的)"
               r"(?:其实|实际上?|原来|才|却)?")
-_OTHER = (r"(?:(?:隔壁|相邻|另外一?|另一)一?[个处条]?(?:街口?|路口|路段|道路|斑马线|过街点)|"
+_OTHER = (r"(?:(?:隔壁那?|相邻|另外|另|[上下])一?[个处条]?(?:街口?|路口|路段|道路|斑马线|过街点)|"
           r"(?:停车场|车库)(?:出入口|入口|出口)?(?:处|上|旁边?)?的?(?:导流线|标线|白线|标记)|"
-          r"(?:停车[格位]|车位|车道|自行车道|非机动车道|公交车道|停车区|停车场)(?:的?(?:标线|白线|边线|线))?|"
+          r"(?:路边|路旁|路侧|街边)?(?:停车[格位]|车位|车道|自行车道|非机动车道|公交车道|停车区|停车场)(?:的?(?:标线|白线|边线|线))?|"
           r"减速(?:带|线|标线|条)|导流(?:线|带)|停止线|路面箭头|人行道砖|红绿灯|信号灯|指示牌|公交站)")
+# A landmark followed by a relative position still describes the crossing.
+_NOT_LANDMARK = r"(?!的?(?:旁|边上|附近|隔壁|对面|前面|后面|[东南西北]侧))"
 REIDENTIFIED = re.compile(
-    rf"{_REFERENCE}(?:是|属于|为|指的是|只是)\s*(?:一[段条个处排]|旁边的)?{_OTHER}|"
+    rf"{_REFERENCE}(?:是|属于|为|指的是|只是)\s*(?:一[段条个处排]|旁边的)?{_OTHER}{_NOT_LANDMARK}|"
     rf"{_REFERENCE}(?:根本)?(?:不是|并非)(?:同一处)?{FACILITY}线?(?=[。，,；;！!\s]|$)|"
     r"\b(?:those (?:white )?(?:lines|stripes|markings)|it|they|that|these markings) "
     r"(?:(?:was|were|is|are) (?:actually |just )?|turned out to be )(?:a |the )?"
