@@ -1,0 +1,164 @@
+[
+  {
+    "width": 1440,
+    "scenario": "exact",
+    "report": "斑马线偏离路口，离原标注点30米。",
+    "mode": "offline",
+    "state": "DIRECT",
+    "tasks": [
+      "LN"
+    ],
+    "calls": [],
+    "reason": "LOCAL_ONLY",
+    "gate": "DIRECT_ACTION_IDENTIFIED",
+    "db_match": true,
+    "export_match": true
+  },
+  {
+    "width": 1440,
+    "scenario": "beyond",
+    "report": "斑马线偏离路口，离原标注点30米以外。",
+    "mode": "offline",
+    "state": "WAIT",
+    "tasks": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "calls": [],
+    "reason": "LOCAL_ONLY",
+    "gate": "RESPONDER_CAPABILITY_UNKNOWN",
+    "db_match": true,
+    "export_match": true
+  },
+  {
+    "width": 1440,
+    "scenario": "failed",
+    "report": "斑马线偏离路口，离原标注点30米。",
+    "mode": "manual",
+    "state": "WAIT",
+    "tasks": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "calls": [
+      "T01",
+      "T01"
+    ],
+    "reason": "MODEL_INVALID_OUTPUT_EXHAUSTED",
+    "gate": "EVIDENCE_BLOCKED",
+    "db_match": true,
+    "export_match": true
+  },
+  {
+    "width": 1280,
+    "scenario": "exact",
+    "report": "斑马线偏离路口，离原标注点30米。",
+    "mode": "offline",
+    "state": "DIRECT",
+    "tasks": [
+      "LN"
+    ],
+    "calls": [],
+    "reason": "LOCAL_ONLY",
+    "gate": "DIRECT_ACTION_IDENTIFIED",
+    "db_match": true,
+    "export_match": true
+  },
+  {
+    "width": 1280,
+    "scenario": "beyond",
+    "report": "斑马线偏离路口，离原标注点30米以外。",
+    "mode": "offline",
+    "state": "WAIT",
+    "tasks": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "calls": [],
+    "reason": "LOCAL_ONLY",
+    "gate": "RESPONDER_CAPABILITY_UNKNOWN",
+    "db_match": true,
+    "export_match": true
+  },
+  {
+    "width": 1280,
+    "scenario": "failed",
+    "report": "斑马线偏离路口，离原标注点30米。",
+    "mode": "manual",
+    "state": "WAIT",
+    "tasks": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "calls": [
+      "T01",
+      "T01"
+    ],
+    "reason": "MODEL_INVALID_OUTPUT_EXHAUSTED",
+    "gate": "EVIDENCE_BLOCKED",
+    "db_match": true,
+    "export_match": true
+  },
+  {
+    "width": 390,
+    "scenario": "exact",
+    "report": "斑马线偏离路口，离原标注点30米。",
+    "mode": "offline",
+    "state": "DIRECT",
+    "tasks": [
+      "LN"
+    ],
+    "calls": [],
+    "reason": "LOCAL_ONLY",
+    "gate": "DIRECT_ACTION_IDENTIFIED",
+    "db_match": true,
+    "export_match": true
+  },
+  {
+    "width": 390,
+    "scenario": "beyond",
+    "report": "斑马线偏离路口，离原标注点30米以外。",
+    "mode": "offline",
+    "state": "WAIT",
+    "tasks": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "calls": [],
+    "reason": "LOCAL_ONLY",
+    "gate": "RESPONDER_CAPABILITY_UNKNOWN",
+    "db_match": true,
+    "export_match": true
+  },
+  {
+    "width": 390,
+    "scenario": "failed",
+    "report": "斑马线偏离路口，离原标注点30米。",
+    "mode": "manual",
+    "state": "WAIT",
+    "tasks": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "calls": [
+      "T01",
+      "T01"
+    ],
+    "reason": "MODEL_INVALID_OUTPUT_EXHAUSTED",
+    "gate": "EVIDENCE_BLOCKED",
+    "db_match": true,
+    "export_match": true
+  }
+]

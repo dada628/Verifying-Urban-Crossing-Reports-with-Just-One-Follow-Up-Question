@@ -1,0 +1,255 @@
+[
+  {
+    "key": "A1",
+    "text": "斑马线偏离路口，离原标注点30米。",
+    "explanation": "明确在边界上",
+    "expected": [
+      "LN"
+    ],
+    "expected_state": "DIRECT",
+    "state": "DIRECT",
+    "actual": [
+      "LN"
+    ],
+    "reason": "DIRECT_ACTION_IDENTIFIED",
+    "cost": 1,
+    "asked": 0,
+    "matched": true
+  },
+  {
+    "key": "A2",
+    "text": "斑马线偏离路口，离原标注点30米以外。",
+    "explanation": "不在标注范围内",
+    "expected": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "expected_state": "WAIT",
+    "state": "DIRECT",
+    "actual": [
+      "LN"
+    ],
+    "reason": "DIRECT_ACTION_IDENTIFIED",
+    "cost": 1,
+    "asked": 0,
+    "matched": false
+  },
+  {
+    "key": "A3",
+    "text": "斑马线偏离路口，离原标注点三十多米。",
+    "explanation": "可能落在范围之外",
+    "expected": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "expected_state": "WAIT",
+    "state": "DIRECT",
+    "actual": [
+      "LN"
+    ],
+    "reason": "DIRECT_ACTION_IDENTIFIED",
+    "cost": 1,
+    "asked": 0,
+    "matched": false
+  },
+  {
+    "key": "A4",
+    "text": "斑马线偏离路口，离原标注点超过30米。",
+    "explanation": "上界和前缀表达一致",
+    "expected": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "expected_state": "WAIT",
+    "state": "WAIT",
+    "actual": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "reason": "KEY_BRANCH_UNVERIFIED",
+    "cost": 4,
+    "asked": 0,
+    "matched": true
+  },
+  {
+    "key": "B1",
+    "text": "2026年12月10日，同一路口标注点以东30米内各侧人行道我都检查过了，无遮挡，没找到同一处过街点。",
+    "explanation": "完整覆盖后未见",
+    "expected": [
+      "L0",
+      "T",
+      "R"
+    ],
+    "expected_state": "PRIORITIZED",
+    "state": "PRIORITIZED",
+    "actual": [
+      "L0",
+      "T",
+      "R"
+    ],
+    "reason": "BOUNDED_NEGATIVE",
+    "cost": 3,
+    "asked": 1,
+    "matched": true
+  },
+  {
+    "key": "B2",
+    "text": "2026年12月10日，同一路口标注点以东30米内各侧人行道我都检查过了，无遮挡，没找到同一处过街点。路口的东南角我忘了去。",
+    "explanation": "漏查一角",
+    "expected": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "expected_state": "WAIT",
+    "state": "PRIORITIZED",
+    "actual": [
+      "L0",
+      "T",
+      "R"
+    ],
+    "reason": "BOUNDED_NEGATIVE",
+    "cost": 3,
+    "asked": 1,
+    "matched": false
+  },
+  {
+    "key": "B3",
+    "text": "2026年12月10日，同一路口标注点以东30米内各侧人行道我都检查过了，无遮挡，没找到同一处过街点。但是东侧施工区域没法进去。",
+    "explanation": "有区域不可达",
+    "expected": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "expected_state": "WAIT",
+    "state": "PRIORITIZED",
+    "actual": [
+      "L0",
+      "T",
+      "R"
+    ],
+    "reason": "BOUNDED_NEGATIVE",
+    "cost": 3,
+    "asked": 1,
+    "matched": false
+  },
+  {
+    "key": "B4",
+    "text": "2026年12月10日，同一路口标注点以东30米内各侧人行道我都检查过了，无遮挡，没找到同一处过街点。我忘了带笔，后来用手机记录。",
+    "explanation": "忘带物品不影响核验",
+    "expected": [
+      "L0",
+      "T",
+      "R"
+    ],
+    "expected_state": "PRIORITIZED",
+    "state": "PRIORITIZED",
+    "actual": [
+      "L0",
+      "T",
+      "R"
+    ],
+    "reason": "BOUNDED_NEGATIVE",
+    "cost": 3,
+    "asked": 1,
+    "matched": true
+  },
+  {
+    "key": "C1",
+    "text": "2026年12月10日，我在标注点以东12米处找到了同一处过街点。",
+    "explanation": "亲历定位",
+    "expected": [
+      "L0",
+      "T",
+      "R"
+    ],
+    "expected_state": "PRIORITIZED",
+    "state": "PRIORITIZED",
+    "actual": [
+      "L0",
+      "T",
+      "R"
+    ],
+    "reason": "LOCATED",
+    "cost": 3,
+    "asked": 1,
+    "matched": true
+  },
+  {
+    "key": "C2",
+    "text": "2026年12月10日，我在标注点以东12米处找到了同一处过街点。我人在家里，视频是朋友发来的。",
+    "explanation": "第三方视频",
+    "expected": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "expected_state": "WAIT",
+    "state": "PRIORITIZED",
+    "actual": [
+      "L0",
+      "T",
+      "R"
+    ],
+    "reason": "LOCATED",
+    "cost": 3,
+    "asked": 1,
+    "matched": false
+  },
+  {
+    "key": "C3",
+    "text": "2026年12月10日，我在标注点以东12米处找到了同一处过街点。看的是三年前的视频。",
+    "explanation": "时间不匹配",
+    "expected": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "expected_state": "WAIT",
+    "state": "PRIORITIZED",
+    "actual": [
+      "L0",
+      "T",
+      "R"
+    ],
+    "reason": "LOCATED",
+    "cost": 3,
+    "asked": 1,
+    "matched": false
+  },
+  {
+    "key": "C4",
+    "text": "2026年12月10日，我在标注点以东12米处找到了同一处过街点。后来发现走错地方了。",
+    "explanation": "对象不匹配",
+    "expected": [
+      "L0",
+      "LN",
+      "T",
+      "R"
+    ],
+    "expected_state": "WAIT",
+    "state": "PRIORITIZED",
+    "actual": [
+      "L0",
+      "T",
+      "R"
+    ],
+    "reason": "LOCATED",
+    "cost": 3,
+    "asked": 1,
+    "matched": false
+  }
+]

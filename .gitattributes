@@ -110,3 +110,6 @@
 /docs/ai-evolution/复核实测/*.json -text whitespace=cr-at-eol
 /docs/ai-evolution/加严回归/预检*.json -text whitespace=cr-at-eol
 /docs/ai-evolution/加严回归/更正后.txt -text whitespace=cr-at-eol
+/docs/ai-evolution/加严回归/本机三视口对照.json -text whitespace=cr-at-eol
+/docs/ai-evolution/加严回归/边界修订前.json -text whitespace=cr-at-eol
+/docs/ai-evolution/加严回归/边界修订后.json -text whitespace=cr-at-eol
