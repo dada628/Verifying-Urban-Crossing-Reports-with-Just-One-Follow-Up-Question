@@ -1,4 +1,5 @@
 "use client";
+import {fieldPocket} from "./field-pocket";
 import {useMode, timeLabel, verdict, Tasks} from "./presentation";
 import {Glyph,useModalDialog} from "./atlas-ui";
 import {useEffect,useRef,useState,type FormEvent,type ClipboardEvent} from "react";
@@ -20,11 +21,11 @@ const feedback:Record<string,string>={
   NO_CACHED_IMAGE:"外部照片未读取，请人工核实。"
 };
 const today=()=>new Date().toISOString().slice(0,10);
-function save(result:Result,lang:"zh"|"en",kind:"json"|"md"){
+function save(result:Result,lang:"zh"|"en",kind:"json"|"md"|"txt"){
   const link=document.createElement("a");
-  const value=kind==="json"?JSON.stringify(result,null,2):result.T04[lang].markdown;
-  link.href=URL.createObjectURL(new Blob([value],{type:kind==="json"?"application/json":"text/markdown;charset=utf-8"}));
-  link.download="custom-"+result.T04.receipt.run+"-"+lang+"."+kind;
+  const value=kind==="json"?JSON.stringify(result,null,2):kind==="txt"?"\uFEFF"+fieldPocket(result,lang):result.T04[lang].markdown;
+  link.href=URL.createObjectURL(new Blob([value],{type:kind==="json"?"application/json":kind==="txt"?"text/plain;charset=utf-8":"text/markdown;charset=utf-8"}));
+  link.download=kind==="txt"?(lang==="zh"?"过街点现场核验单":"Crossing-field-sheet")+".txt":"custom-"+result.T04.receipt.run+"-"+lang+"."+kind;
   link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
 }
 
@@ -144,16 +145,32 @@ export function IntakeDrawer({close,start,previous}:{previous?:Intake|null;close
 
 function SheetPreview({data,lang,close}:{data:Result;lang:"zh"|"en";close:()=>void}){
   const sheet=useModalDialog();
-  // Render the exact downloaded text, without treating any report as markup or HTML.
+  const [pocket,setPocket]=useState(false);
+  // The preview and the download share the same projection, including the quoted report.
   const parts=data.T04[lang].markdown.split("\n");
   const marker=lang==="zh"?"## 核验依据与版本":"## Source and version";
   const end=parts.lastIndexOf(marker);
   const body=end<0?parts:parts.slice(0,end);
   return <dialog className="sheet-preview" ref={sheet} aria-label="现场核验单预览" onCancel={close}>
     <div className="sheet-tools"><strong>交接预览</strong>
-      <button className="primary-live" onClick={()=>save(data,lang,"md")}>保存当前核验单</button>
+      <button className="primary-live" onClick={()=>save(data,lang,pocket?"txt":"md")}>
+        {pocket?(lang==="zh"?"保存现场版 TXT":"Save field TXT"):"保存当前核验单"}
+      </button>
       <button aria-label="关闭预览" onClick={close}>关闭</button>
     </div>
+    <div className="pocket-download" lang={lang}>
+      <div role="group" aria-label={lang==="zh"?"选择核验单版本":"Choose a format"}>
+        <button type="button" aria-pressed={!pocket} onClick={()=>setPocket(false)}>
+          {lang==="zh"?"完整版":"Full"}
+        </button>
+        <button type="button" data-pocket={lang} aria-pressed={pocket} onClick={()=>setPocket(true)}>
+          {lang==="zh"?"现场版":"Field"}
+        </button>
+      </div>
+      <span role="status">{pocket?(lang==="zh"?"附现场记录栏 · TXT":"Fill in field notes · TXT"):
+        (lang==="zh"?"含来源与版本 · Markdown":"With sources · Markdown")}</span>
+    </div>
+    {pocket?<pre tabIndex={0} lang={lang} className="pocket-preview">{fieldPocket(data,lang)}</pre>:
     <div className="sheet-copy" lang={lang}>
       {body.map((line,i)=>line.startsWith("# ")?<h2 key={i}>{line.slice(2)}</h2>:
         line.startsWith("## ")?<h3 key={i}>{line.slice(3)}</h3>:
@@ -162,7 +179,7 @@ function SheetPreview({data,lang,close}:{data:Result;lang:"zh"|"en";close:()=>vo
       {end>=0&&<details className="sheet-version"><summary>{marker.slice(3)}</summary>
         <pre>{parts.slice(end+1).join("\n").trim()}</pre>
       </details>}
-    </div>
+    </div>}
   </dialog>;
 }
 

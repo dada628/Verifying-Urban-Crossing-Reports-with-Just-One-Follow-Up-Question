@@ -113,3 +113,30 @@
   .custom-atlas .sheet-tools strong {font-size:13px}
   .custom-atlas .sheet-tools button {font-size:12px}
 }
+.sheet-preview .pocket-download {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:6px 12px;padding:12px clamp(16px,4vw,28px);font-size:13px;line-height:1.45;
+  color:#315752;border-bottom:1px solid #d2eae1;
+}
+.sheet-preview .pocket-download [role="group"] {display:flex;padding:3px;border-radius:10px;background:#e6f0ef}
+.sheet-preview .pocket-download button {
+  flex:none;font-size:14px;font-weight:560;min-height:38px;color:#315752;
+  background:none;border:0;padding:7px 14px;border-radius:8px;
+}
+.sheet-preview .pocket-download button[aria-pressed=true] {
+  background:white;color:#075e51;font-weight:700;box-shadow:0 1px 4px #17385130
+}
+.sheet-preview .pocket-download button:hover {color:#053a32;text-decoration:underline}
+.sheet-preview .pocket-download button:focus-visible,.pocket-preview:focus-visible {
+  outline:3px solid #155e9e;outline-offset:2px
+}
+.sheet-preview .pocket-preview {
+  padding:0 clamp(16px,4vw,32px) 24px;font:inherit;font-size:16px;line-height:1.65;white-space:pre-wrap;
+  font-variant-numeric:tabular-nums;text-align:left;color:#153846;overflow-wrap:anywhere;
+}
+.sheet-preview .pocket-preview::first-line {font-weight:700;color:#075e51;font-size:18px}
+@media(max-width:370px){
+  .sheet-preview .pocket-download button{font-size:13px;padding-inline:10px}
+  .sheet-preview .pocket-download span{font-size:12px}
+  .sheet-preview .pocket-preview{font-size:15px}
+}

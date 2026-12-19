@@ -262,6 +262,27 @@ def check(browser, out, w, h):
         find(".save-first button").first.click()
         expect(find(".sheet-task")).to_have_count(4)
         snap("export")
+        find("[data-pocket=zh]").click()
+        expect(find("[data-pocket=zh]")).to_have_attribute("aria-pressed","true")
+        snap("field-copy")
+        with p.expect_download() as capture:
+            find(".sheet-tools .primary-live").click()
+        txt = folder / "field.txt"
+        capture.value.save_as(txt)
+        portable = txt.read_text("utf-8-sig")
+        assert portable.count("□ ") == 4 and "走过的范围" in portable
+        assert all(part in portable for part in ("31.2345", "121.4564", "未发送", "30 米",
+                                                find(".source-live blockquote").inner_text().strip()))
+        assert find(".pocket-preview").text_content().replace("\r\n","\n")==portable
+        find(".pocket-download button").first.click()
+        expect(find(".sheet-task")).to_have_count(4)
+        assert all(item.text_content().strip()[3:] in portable for item in find(".sheet-task").all())
+        assert not any(label in portable for label in ("sha256:", "RESPONDER_", "CUSTOM_LIVE_INPUT", "VISUAL_CANDIDATE"))
+        with p.expect_download() as full:
+            find(".sheet-tools .primary-live").click()
+        record = folder / "audit.md"
+        full.value.save_as(record)
+        assert "sha256:" in record.read_text("utf8") and "核验依据与版本" in record.read_text("utf8")
         p.keyboard.press("Escape")
         find(".context button").click()
         find('article[data-note-id="CN-02"]').wait_for()
