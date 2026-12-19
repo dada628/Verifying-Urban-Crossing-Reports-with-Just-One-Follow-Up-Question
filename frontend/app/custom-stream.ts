@@ -59,7 +59,9 @@ function verify(result:Result,run:string,form:Intake){
     vision.model_calls===calls.filter(c=>c.task==="T05").length&&vision.candidate_count===vision.candidates.length&&
     (!vision.candidate_count||m.reason==="OK"&&vision.model_calls>0&&vision.reason==="VISUAL_CANDIDATE")&&
     vision.candidates.every((c,i)=>c.source_level==="VISUAL_CANDIDATE"&&c.cue_id==="v"+(i+1)));
-  requireValid(g.asked_count===0&&g.reason!=="ELIGIBLE"&&
+  requireValid((m.mode!=="manual"||text.manual)&&
+    (!text.manual||r.state==="WAIT"&&["EVIDENCE_BLOCKED","HIGH_OBSTRUCTION_RISK"].includes(g.reason))&&
+    g.asked_count===0&&g.reason!=="ELIGIBLE"&&
     !r.calls&&!r.matrix.length&&!r.candidates.length&&receipt.state===r.state&&receipt.reason===r.reason&&
     receipt.actions.join()===r.actions.join()&&receipt.total_cost===r.total_cost);
   const catalog=actionRules.actions;

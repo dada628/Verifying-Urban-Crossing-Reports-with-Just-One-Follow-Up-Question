@@ -102,7 +102,12 @@ def make_sheet(snapshot, plan, language, model=None, cues=()):
 def stages(review, snapshot, run, *, initial=None, session=None):
     yield "snapshot", snapshot
     facts, degraded = initial or extract(review)
-    yield "T01", dict(manual=degraded, observations=[x.model_dump() for x in facts.observations])
+    # A failed text request cannot be turned into permission to dispatch a
+    # single task by treating the local fallback as a successful extraction.
+    # Retain locally cited text, including any independently visible hazard.
+    text_failure = session is not None and session.mode == "manual"
+    yield "T01", dict(manual=degraded or text_failure,
+                      observations=[x.model_dump() for x in facts.observations])
     available = snapshot["photo"] is not None
     report = VisualReport(note_id=review.note_id,cutoff_utc=review.cutoff_utc,
                           source_tag=review.source_tag.value,input_fingerprint=review.input_fingerprint,
@@ -122,6 +127,9 @@ def stages(review, snapshot, run, *, initial=None, session=None):
             vision["reason"]="VISUAL_CANDIDATE"
     yield "T05", vision
     _, stage, _, risks = preflight(review,facts,degraded=degraded)
+    if text_failure and stage not in ("OBSTRUCTION", "EVIDENCE"):
+        degraded = True
+        _, stage, _, risks = preflight(review,facts,degraded=True)
     gate = AnswerabilityGate.check(review,facts,stage)
     if gate.verified or gate.reason=="ELIGIBLE":
         raise Invalid("UNTRUSTED_QUALIFICATION")
@@ -129,7 +137,8 @@ def stages(review, snapshot, run, *, initial=None, session=None):
     receipt = generate(review,facts,run,monotonic()+8,degraded=degraded)
     _, candidate, plan = route(review,facts,degraded=degraded,t02=receipt,run_id=run)
     if (receipt.gate!=gate or receipt.network_calls or receipt.fixture_calls or candidate
-            or plan.state=="ASK" or plan.input_fingerprint != snapshot["projection_hash"]):
+            or plan.state=="ASK" or (text_failure and plan.state!="WAIT")
+            or plan.input_fingerprint != snapshot["projection_hash"]):
         raise Invalid("UNSAFE_ROUTE")
     yield "rank", dict(state=plan.state, reason=plan.reason, actions=[r.action for r in plan.lines],
                        total_cost=plan.total_cost, matrix=[], candidates=[], calls=0, rule=plan.rule_version)
