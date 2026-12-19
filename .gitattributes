@@ -105,3 +105,4 @@
 /review-code.sha256 -text
 # Subtitle timing files use CRLF as exported.
 /docs/ai-evolution/*.srt -text whitespace=cr-at-eol
+/docs/ai-evolution/复核实测/*.json -text whitespace=cr-at-eol
