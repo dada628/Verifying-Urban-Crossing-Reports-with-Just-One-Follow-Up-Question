@@ -1,0 +1,3270 @@
+{
+  "batches": [
+    {
+      "name": "首批预期",
+      "digest": "4a730c21679b1144c2b8c4cda86dd2f5af21360e69e85e2872fb20ece80c0428",
+      "run": "original_first",
+      "matched": 11,
+      "total": 13,
+      "different": [
+        "M05",
+        "R03"
+      ],
+      "source": {
+        "backend/app/routing.py": "4f461940c73a2c807c287bc9da5bd3573733447967fb948b394c57dec97bb36a",
+        "backend/app/t03/guard.py": "d8a147c77f45e39a8baf800c5055226af6be782b6471ba822e6f4d4b5c4a5b0e",
+        "backend/app/t01/validation.py": "4e7caf666a8e2eb803e5ab0505e73405994e633657b3667ab99a77dec65da86a",
+        "backend/custom_review.py": "a0e52cdcd51208bb6f6e513a4e508d4f0ecce5f1eabc647a561623314e7096ca",
+        "backend/custom_input.py": "9d346dd40ebeaf6436290f4264896feba55833d187d536bca79691aca6dd540a",
+        "backend/app/workflow/machine.py": "b63ce40003d9a844abab39c32cfcb5cf1b675228f3a4c66893293522114009da",
+        "backend/main.py": "5b02b8c4740f9bce975a0f2eba1df28f20e98ca08954a05a69f7e9f7b3de32f6"
+      },
+      "record_sha256": "a3ed33ba8255ae5063305930a78404ce89b4cb900dc4d2c692589f7ede2b29b7"
+    },
+    {
+      "name": "首批预期",
+      "digest": "4a730c21679b1144c2b8c4cda86dd2f5af21360e69e85e2872fb20ece80c0428",
+      "run": "work_b0",
+      "matched": 12,
+      "total": 13,
+      "different": [
+        "M04"
+      ],
+      "source": {
+        "backend/app/routing.py": "b62bf640886f76d0c6f9c40de98a3d210121d6b565288b676e7e0d5f867ff643",
+        "backend/app/t03/guard.py": "4cdcddb8bfbe1e80e281f5da19ceda3c36b6bbed40ad910e613006d4aa09c8b1",
+        "backend/app/t01/validation.py": "7cac3ea8f3c4ee35889a39d2074cd3f5bbfd809ed7c2eb3354bf9e456886c3ff",
+        "backend/custom_review.py": "a0e52cdcd51208bb6f6e513a4e508d4f0ecce5f1eabc647a561623314e7096ca",
+        "backend/custom_input.py": "9d346dd40ebeaf6436290f4264896feba55833d187d536bca79691aca6dd540a",
+        "backend/app/workflow/machine.py": "b63ce40003d9a844abab39c32cfcb5cf1b675228f3a4c66893293522114009da",
+        "backend/main.py": "5b02b8c4740f9bce975a0f2eba1df28f20e98ca08954a05a69f7e9f7b3de32f6"
+      },
+      "record_sha256": "9dab5b45d0852bf052c29174e350965b1943a2c9a0c0dab4adfe205134f5e049"
+    },
+    {
+      "name": "首批预期",
+      "digest": "4a730c21679b1144c2b8c4cda86dd2f5af21360e69e85e2872fb20ece80c0428",
+      "run": "work_c0",
+      "matched": 13,
+      "total": 13,
+      "different": [],
+      "source": {
+        "backend/app/routing.py": "2a72cd2bf3764eadcf98f145c557902c4a475711c7ca4b72da9072621e55b614",
+        "backend/app/t03/guard.py": "ef111fece89a2178e09f8fb5655e6286c453d1cb954ee1b8ec9244bf24a063ad",
+        "backend/app/t01/validation.py": "1221016c114c31150f7a3bf2ccd40bafbc211ff3d9cbe2370a71a8adf2e47b5c",
+        "backend/custom_review.py": "a0e52cdcd51208bb6f6e513a4e508d4f0ecce5f1eabc647a561623314e7096ca",
+        "backend/custom_input.py": "9d346dd40ebeaf6436290f4264896feba55833d187d536bca79691aca6dd540a",
+        "backend/app/workflow/machine.py": "b63ce40003d9a844abab39c32cfcb5cf1b675228f3a4c66893293522114009da",
+        "backend/main.py": "5b02b8c4740f9bce975a0f2eba1df28f20e98ca08954a05a69f7e9f7b3de32f6"
+      },
+      "record_sha256": "e21a4ef4b90fb21779af40283d7689bb4f6a93fbfc0c1116f416361b3768daf4"
+    },
+    {
+      "name": "首批预期",
+      "digest": "4a730c21679b1144c2b8c4cda86dd2f5af21360e69e85e2872fb20ece80c0428",
+      "run": "work_d0",
+      "matched": 13,
+      "total": 13,
+      "different": [],
+      "source": {
+        "backend/app/routing.py": "2a72cd2bf3764eadcf98f145c557902c4a475711c7ca4b72da9072621e55b614",
+        "backend/app/t03/guard.py": "ef111fece89a2178e09f8fb5655e6286c453d1cb954ee1b8ec9244bf24a063ad",
+        "backend/app/t01/validation.py": "d8d5ea1a3b319b69872f75dc130579d0435cc20e082c72e6b56327f8e37dff2c",
+        "backend/custom_review.py": "a0e52cdcd51208bb6f6e513a4e508d4f0ecce5f1eabc647a561623314e7096ca",
+        "backend/custom_input.py": "9d346dd40ebeaf6436290f4264896feba55833d187d536bca79691aca6dd540a",
+        "backend/app/workflow/machine.py": "b63ce40003d9a844abab39c32cfcb5cf1b675228f3a4c66893293522114009da",
+        "backend/main.py": "5b02b8c4740f9bce975a0f2eba1df28f20e98ca08954a05a69f7e9f7b3de32f6"
+      },
+      "record_sha256": "3e50b0033d5f1e2eece2001f0c2190e6bd2d313a426d3f769ef8829055e44c5f"
+    },
+    {
+      "name": "首批预期",
+      "digest": "4a730c21679b1144c2b8c4cda86dd2f5af21360e69e85e2872fb20ece80c0428",
+      "run": "current0",
+      "matched": 13,
+      "total": 13,
+      "different": [],
+      "source": {
+        "backend/app/routing.py": "2a72cd2bf3764eadcf98f145c557902c4a475711c7ca4b72da9072621e55b614",
+        "backend/app/t03/guard.py": "bf1a881f59d0bc28bcda785d6172c6121a8f51b12956948c254fa59890604e79",
+        "backend/app/t01/validation.py": "f10b72abd0547c6ec8d6ffc699ae313907bd935268e73ec7d6cc1f3091ac835f",
+        "backend/custom_review.py": "a0e52cdcd51208bb6f6e513a4e508d4f0ecce5f1eabc647a561623314e7096ca",
+        "backend/custom_input.py": "9d346dd40ebeaf6436290f4264896feba55833d187d536bca79691aca6dd540a",
+        "backend/app/workflow/machine.py": "b63ce40003d9a844abab39c32cfcb5cf1b675228f3a4c66893293522114009da",
+        "backend/main.py": "5b02b8c4740f9bce975a0f2eba1df28f20e98ca08954a05a69f7e9f7b3de32f6"
+      },
+      "record_sha256": "4ee75cb981b62acc005acf1f7afdd69d1226b835384e3847f28ffb5ece52575d"
+    },
+    {
+      "name": "首批预期",
+      "digest": "4a730c21679b1144c2b8c4cda86dd2f5af21360e69e85e2872fb20ece80c0428",
+      "run": "shipped0",
+      "matched": 13,
+      "total": 13,
+      "different": [],
+      "source": {
+        "backend/app/routing.py": "2a72cd2bf3764eadcf98f145c557902c4a475711c7ca4b72da9072621e55b614",
+        "backend/app/t03/guard.py": "bf1a881f59d0bc28bcda785d6172c6121a8f51b12956948c254fa59890604e79",
+        "backend/app/t01/validation.py": "f10b72abd0547c6ec8d6ffc699ae313907bd935268e73ec7d6cc1f3091ac835f",
+        "backend/custom_review.py": "a0e52cdcd51208bb6f6e513a4e508d4f0ecce5f1eabc647a561623314e7096ca",
+        "backend/custom_input.py": "9d346dd40ebeaf6436290f4264896feba55833d187d536bca79691aca6dd540a",
+        "backend/app/workflow/machine.py": "b63ce40003d9a844abab39c32cfcb5cf1b675228f3a4c66893293522114009da",
+        "backend/main.py": "5b02b8c4740f9bce975a0f2eba1df28f20e98ca08954a05a69f7e9f7b3de32f6"
+      },
+      "record_sha256": "4ee75cb981b62acc005acf1f7afdd69d1226b835384e3847f28ffb5ece52575d"
+    },
+    {
+      "name": "配对预期",
+      "digest": "122b13dd5e94c1a9aa173983baa8ec15f614df39f4129f27d58c109e55b8fb60",
+      "run": "original_pairs",
+      "matched": 12,
+      "total": 24,
+      "different": [
+        "M07",
+        "M09",
+        "M11",
+        "M13",
+        "M15",
+        "M17",
+        "R07",
+        "R09",
+        "R11",
+        "R13",
+        "R15",
+        "R17"
+      ],
+      "source": {
+        "backend/app/routing.py": "4f461940c73a2c807c287bc9da5bd3573733447967fb948b394c57dec97bb36a",
+        "backend/app/t03/guard.py": "d8a147c77f45e39a8baf800c5055226af6be782b6471ba822e6f4d4b5c4a5b0e",
+        "backend/app/t01/validation.py": "4e7caf666a8e2eb803e5ab0505e73405994e633657b3667ab99a77dec65da86a",
+        "backend/custom_review.py": "a0e52cdcd51208bb6f6e513a4e508d4f0ecce5f1eabc647a561623314e7096ca",
+        "backend/custom_input.py": "9d346dd40ebeaf6436290f4264896feba55833d187d536bca79691aca6dd540a",
+        "backend/app/workflow/machine.py": "b63ce40003d9a844abab39c32cfcb5cf1b675228f3a4c66893293522114009da",
+        "backend/main.py": "5b02b8c4740f9bce975a0f2eba1df28f20e98ca08954a05a69f7e9f7b3de32f6"
+      },
+      "record_sha256": "1e3c5ef7c76e09f323724027f9d284f4a15ff943b8573013dae4757131df1c11"
+    },
+    {
+      "name": "配对预期",
+      "digest": "122b13dd5e94c1a9aa173983baa8ec15f614df39f4129f27d58c109e55b8fb60",
+      "run": "work_b1",
+      "matched": 24,
+      "total": 24,
+      "different": [],
+      "source": {
+        "backend/app/routing.py": "b62bf640886f76d0c6f9c40de98a3d210121d6b565288b676e7e0d5f867ff643",
+        "backend/app/t03/guard.py": "4cdcddb8bfbe1e80e281f5da19ceda3c36b6bbed40ad910e613006d4aa09c8b1",
+        "backend/app/t01/validation.py": "7cac3ea8f3c4ee35889a39d2074cd3f5bbfd809ed7c2eb3354bf9e456886c3ff",
+        "backend/custom_review.py": "a0e52cdcd51208bb6f6e513a4e508d4f0ecce5f1eabc647a561623314e7096ca",
+        "backend/custom_input.py": "9d346dd40ebeaf6436290f4264896feba55833d187d536bca79691aca6dd540a",
+        "backend/app/workflow/machine.py": "b63ce40003d9a844abab39c32cfcb5cf1b675228f3a4c66893293522114009da",
+        "backend/main.py": "5b02b8c4740f9bce975a0f2eba1df28f20e98ca08954a05a69f7e9f7b3de32f6"
+      },
+      "record_sha256": "98ea65f54e11a7cc2338c006e7a68b5f9bd15fce10e759e2265655de231ec018"
+    },
+    {
+      "name": "配对预期",
+      "digest": "122b13dd5e94c1a9aa173983baa8ec15f614df39f4129f27d58c109e55b8fb60",
+      "run": "work_c1",
+      "matched": 24,
+      "total": 24,
+      "different": [],
+      "source": {
+        "backend/app/routing.py": "2a72cd2bf3764eadcf98f145c557902c4a475711c7ca4b72da9072621e55b614",
+        "backend/app/t03/guard.py": "ef111fece89a2178e09f8fb5655e6286c453d1cb954ee1b8ec9244bf24a063ad",
+        "backend/app/t01/validation.py": "1221016c114c31150f7a3bf2ccd40bafbc211ff3d9cbe2370a71a8adf2e47b5c",
+        "backend/custom_review.py": "a0e52cdcd51208bb6f6e513a4e508d4f0ecce5f1eabc647a561623314e7096ca",
+        "backend/custom_input.py": "9d346dd40ebeaf6436290f4264896feba55833d187d536bca79691aca6dd540a",
+        "backend/app/workflow/machine.py": "b63ce40003d9a844abab39c32cfcb5cf1b675228f3a4c66893293522114009da",
+        "backend/main.py": "5b02b8c4740f9bce975a0f2eba1df28f20e98ca08954a05a69f7e9f7b3de32f6"
+      },
+      "record_sha256": "922a96779b8a4984c83a3dea961085fa6d30f1b65d74c61c599ab854ed490291"
+    },
+    {
+      "name": "配对预期",
+      "digest": "122b13dd5e94c1a9aa173983baa8ec15f614df39f4129f27d58c109e55b8fb60",
+      "run": "work_d1",
+      "matched": 24,
+      "total": 24,
+      "different": [],
+      "source": {
+        "backend/app/routing.py": "2a72cd2bf3764eadcf98f145c557902c4a475711c7ca4b72da9072621e55b614",
+        "backend/app/t03/guard.py": "ef111fece89a2178e09f8fb5655e6286c453d1cb954ee1b8ec9244bf24a063ad",
+        "backend/app/t01/validation.py": "d8d5ea1a3b319b69872f75dc130579d0435cc20e082c72e6b56327f8e37dff2c",
+        "backend/custom_review.py": "a0e52cdcd51208bb6f6e513a4e508d4f0ecce5f1eabc647a561623314e7096ca",
+        "backend/custom_input.py": "9d346dd40ebeaf6436290f4264896feba55833d187d536bca79691aca6dd540a",
+        "backend/app/workflow/machine.py": "b63ce40003d9a844abab39c32cfcb5cf1b675228f3a4c66893293522114009da",
+        "backend/main.py": "5b02b8c4740f9bce975a0f2eba1df28f20e98ca08954a05a69f7e9f7b3de32f6"
+      },
+      "record_sha256": "4758f1b08058b3255467966a44adf32046843ab813ebebd89058e68a0b9e4575"
+    },
+    {
+      "name": "配对预期",
+      "digest": "122b13dd5e94c1a9aa173983baa8ec15f614df39f4129f27d58c109e55b8fb60",
+      "run": "current1",
+      "matched": 24,
+      "total": 24,
+      "different": [],
+      "source": {
+        "backend/app/routing.py": "2a72cd2bf3764eadcf98f145c557902c4a475711c7ca4b72da9072621e55b614",
+        "backend/app/t03/guard.py": "bf1a881f59d0bc28bcda785d6172c6121a8f51b12956948c254fa59890604e79",
+        "backend/app/t01/validation.py": "f10b72abd0547c6ec8d6ffc699ae313907bd935268e73ec7d6cc1f3091ac835f",
+        "backend/custom_review.py": "a0e52cdcd51208bb6f6e513a4e508d4f0ecce5f1eabc647a561623314e7096ca",
+        "backend/custom_input.py": "9d346dd40ebeaf6436290f4264896feba55833d187d536bca79691aca6dd540a",
+        "backend/app/workflow/machine.py": "b63ce40003d9a844abab39c32cfcb5cf1b675228f3a4c66893293522114009da",
+        "backend/main.py": "5b02b8c4740f9bce975a0f2eba1df28f20e98ca08954a05a69f7e9f7b3de32f6"
+      },
+      "record_sha256": "2ef616bb00a1ab86ac04bbe48ca62c42afdaafd086c08f1fe77c2facf5b441fb"
+    },
+    {
+      "name": "配对预期",
+      "digest": "122b13dd5e94c1a9aa173983baa8ec15f614df39f4129f27d58c109e55b8fb60",
+      "run": "shipped1",
+      "matched": 24,
+      "total": 24,
+      "different": [],
+      "source": {
+        "backend/app/routing.py": "2a72cd2bf3764eadcf98f145c557902c4a475711c7ca4b72da9072621e55b614",
+        "backend/app/t03/guard.py": "bf1a881f59d0bc28bcda785d6172c6121a8f51b12956948c254fa59890604e79",
+        "backend/app/t01/validation.py": "f10b72abd0547c6ec8d6ffc699ae313907bd935268e73ec7d6cc1f3091ac835f",
+        "backend/custom_review.py": "a0e52cdcd51208bb6f6e513a4e508d4f0ecce5f1eabc647a561623314e7096ca",
+        "backend/custom_input.py": "9d346dd40ebeaf6436290f4264896feba55833d187d536bca79691aca6dd540a",
+        "backend/app/workflow/machine.py": "b63ce40003d9a844abab39c32cfcb5cf1b675228f3a4c66893293522114009da",
+        "backend/main.py": "5b02b8c4740f9bce975a0f2eba1df28f20e98ca08954a05a69f7e9f7b3de32f6"
+      },
+      "record_sha256": "2ef616bb00a1ab86ac04bbe48ca62c42afdaafd086c08f1fe77c2facf5b441fb"
+    },
+    {
+      "name": "末批预期",
+      "digest": "1ea47d22e742f24d8e931ee8080f46a4f9736102b6ddeb55081a29880be977f7",
+      "run": "last_original",
+      "matched": 8,
+      "total": 16,
+      "different": [
+        "M20",
+        "M21",
+        "M23",
+        "M26",
+        "R19",
+        "R22",
+        "R23",
+        "R26"
+      ],
+      "source": {
+        "backend/app/routing.py": "4f461940c73a2c807c287bc9da5bd3573733447967fb948b394c57dec97bb36a",
+        "backend/app/t03/guard.py": "d8a147c77f45e39a8baf800c5055226af6be782b6471ba822e6f4d4b5c4a5b0e",
+        "backend/app/t01/validation.py": "4e7caf666a8e2eb803e5ab0505e73405994e633657b3667ab99a77dec65da86a",
+        "backend/custom_review.py": "a0e52cdcd51208bb6f6e513a4e508d4f0ecce5f1eabc647a561623314e7096ca",
+        "backend/custom_input.py": "9d346dd40ebeaf6436290f4264896feba55833d187d536bca79691aca6dd540a",
+        "backend/app/workflow/machine.py": "b63ce40003d9a844abab39c32cfcb5cf1b675228f3a4c66893293522114009da",
+        "backend/main.py": "5b02b8c4740f9bce975a0f2eba1df28f20e98ca08954a05a69f7e9f7b3de32f6"
+      },
+      "record_sha256": "2ed2b21dae5e649c71411d5298b01151e526d57840f6cec790e62912599a6a4b"
+    },
+    {
+      "name": "末批预期",
+      "digest": "1ea47d22e742f24d8e931ee8080f46a4f9736102b6ddeb55081a29880be977f7",
+      "run": "last_candidate",
+      "matched": 11,
+      "total": 16,
+      "different": [
+        "M23",
+        "R19",
+        "R22",
+        "R23",
+        "R26"
+      ],
+      "source": {
+        "backend/app/routing.py": "2a72cd2bf3764eadcf98f145c557902c4a475711c7ca4b72da9072621e55b614",
+        "backend/app/t03/guard.py": "ef111fece89a2178e09f8fb5655e6286c453d1cb954ee1b8ec9244bf24a063ad",
+        "backend/app/t01/validation.py": "1221016c114c31150f7a3bf2ccd40bafbc211ff3d9cbe2370a71a8adf2e47b5c",
+        "backend/custom_review.py": "a0e52cdcd51208bb6f6e513a4e508d4f0ecce5f1eabc647a561623314e7096ca",
+        "backend/custom_input.py": "9d346dd40ebeaf6436290f4264896feba55833d187d536bca79691aca6dd540a",
+        "backend/app/workflow/machine.py": "b63ce40003d9a844abab39c32cfcb5cf1b675228f3a4c66893293522114009da",
+        "backend/main.py": "5b02b8c4740f9bce975a0f2eba1df28f20e98ca08954a05a69f7e9f7b3de32f6"
+      },
+      "record_sha256": "64ea0143edc515de0863732d7573d34f63de811ee1761d98f8a8fd3517a2407a"
+    },
+    {
+      "name": "末批预期",
+      "digest": "1ea47d22e742f24d8e931ee8080f46a4f9736102b6ddeb55081a29880be977f7",
+      "run": "work_d2",
+      "matched": 16,
+      "total": 16,
+      "different": [],
+      "source": {
+        "backend/app/routing.py": "2a72cd2bf3764eadcf98f145c557902c4a475711c7ca4b72da9072621e55b614",
+        "backend/app/t03/guard.py": "ef111fece89a2178e09f8fb5655e6286c453d1cb954ee1b8ec9244bf24a063ad",
+        "backend/app/t01/validation.py": "d8d5ea1a3b319b69872f75dc130579d0435cc20e082c72e6b56327f8e37dff2c",
+        "backend/custom_review.py": "a0e52cdcd51208bb6f6e513a4e508d4f0ecce5f1eabc647a561623314e7096ca",
+        "backend/custom_input.py": "9d346dd40ebeaf6436290f4264896feba55833d187d536bca79691aca6dd540a",
+        "backend/app/workflow/machine.py": "b63ce40003d9a844abab39c32cfcb5cf1b675228f3a4c66893293522114009da",
+        "backend/main.py": "5b02b8c4740f9bce975a0f2eba1df28f20e98ca08954a05a69f7e9f7b3de32f6"
+      },
+      "record_sha256": "4046061ff7a3bce87b133ba309df3b448e7bca436492223b2183d22e1def820c"
+    },
+    {
+      "name": "末批预期",
+      "digest": "1ea47d22e742f24d8e931ee8080f46a4f9736102b6ddeb55081a29880be977f7",
+      "run": "current2",
+      "matched": 16,
+      "total": 16,
+      "different": [],
+      "source": {
+        "backend/app/routing.py": "2a72cd2bf3764eadcf98f145c557902c4a475711c7ca4b72da9072621e55b614",
+        "backend/app/t03/guard.py": "bf1a881f59d0bc28bcda785d6172c6121a8f51b12956948c254fa59890604e79",
+        "backend/app/t01/validation.py": "f10b72abd0547c6ec8d6ffc699ae313907bd935268e73ec7d6cc1f3091ac835f",
+        "backend/custom_review.py": "a0e52cdcd51208bb6f6e513a4e508d4f0ecce5f1eabc647a561623314e7096ca",
+        "backend/custom_input.py": "9d346dd40ebeaf6436290f4264896feba55833d187d536bca79691aca6dd540a",
+        "backend/app/workflow/machine.py": "b63ce40003d9a844abab39c32cfcb5cf1b675228f3a4c66893293522114009da",
+        "backend/main.py": "5b02b8c4740f9bce975a0f2eba1df28f20e98ca08954a05a69f7e9f7b3de32f6"
+      },
+      "record_sha256": "300da52973fbd050395185e6d19d00a50eb6d213164d98ea4d924fa7de6a9c4b"
+    },
+    {
+      "name": "末批预期",
+      "digest": "1ea47d22e742f24d8e931ee8080f46a4f9736102b6ddeb55081a29880be977f7",
+      "run": "shipped2",
+      "matched": 16,
+      "total": 16,
+      "different": [],
+      "source": {
+        "backend/app/routing.py": "2a72cd2bf3764eadcf98f145c557902c4a475711c7ca4b72da9072621e55b614",
+        "backend/app/t03/guard.py": "bf1a881f59d0bc28bcda785d6172c6121a8f51b12956948c254fa59890604e79",
+        "backend/app/t01/validation.py": "f10b72abd0547c6ec8d6ffc699ae313907bd935268e73ec7d6cc1f3091ac835f",
+        "backend/custom_review.py": "a0e52cdcd51208bb6f6e513a4e508d4f0ecce5f1eabc647a561623314e7096ca",
+        "backend/custom_input.py": "9d346dd40ebeaf6436290f4264896feba55833d187d536bca79691aca6dd540a",
+        "backend/app/workflow/machine.py": "b63ce40003d9a844abab39c32cfcb5cf1b675228f3a4c66893293522114009da",
+        "backend/main.py": "5b02b8c4740f9bce975a0f2eba1df28f20e98ca08954a05a69f7e9f7b3de32f6"
+      },
+      "record_sha256": "300da52973fbd050395185e6d19d00a50eb6d213164d98ea4d924fa7de6a9c4b"
+    },
+    {
+      "name": "独立补测预期",
+      "digest": "d7f9f677307a2e8ee9014e93a14419f9a20fa05c881c3e305691c4ee409798ff",
+      "run": "blind_7eedfea",
+      "matched": 7,
+      "total": 12,
+      "different": [
+        "M30",
+        "R27",
+        "R30",
+        "R31",
+        "R34"
+      ],
+      "source": {
+        "backend/app/routing.py": "2a72cd2bf3764eadcf98f145c557902c4a475711c7ca4b72da9072621e55b614",
+        "backend/app/t03/guard.py": "ef111fece89a2178e09f8fb5655e6286c453d1cb954ee1b8ec9244bf24a063ad",
+        "backend/app/t01/validation.py": "d8d5ea1a3b319b69872f75dc130579d0435cc20e082c72e6b56327f8e37dff2c",
+        "backend/custom_review.py": "a0e52cdcd51208bb6f6e513a4e508d4f0ecce5f1eabc647a561623314e7096ca",
+        "backend/custom_input.py": "9d346dd40ebeaf6436290f4264896feba55833d187d536bca79691aca6dd540a",
+        "backend/app/workflow/machine.py": "b63ce40003d9a844abab39c32cfcb5cf1b675228f3a4c66893293522114009da",
+        "backend/main.py": "5b02b8c4740f9bce975a0f2eba1df28f20e98ca08954a05a69f7e9f7b3de32f6"
+      },
+      "record_sha256": "11a7ee7f830fd2dc2d634eded4dd8fdbb7dcfc2ee289453c5aae20a6d30f07e0"
+    },
+    {
+      "name": "独立补测预期",
+      "digest": "d7f9f677307a2e8ee9014e93a14419f9a20fa05c881c3e305691c4ee409798ff",
+      "run": "current3",
+      "matched": 12,
+      "total": 12,
+      "different": [],
+      "source": {
+        "backend/app/routing.py": "2a72cd2bf3764eadcf98f145c557902c4a475711c7ca4b72da9072621e55b614",
+        "backend/app/t03/guard.py": "bf1a881f59d0bc28bcda785d6172c6121a8f51b12956948c254fa59890604e79",
+        "backend/app/t01/validation.py": "f10b72abd0547c6ec8d6ffc699ae313907bd935268e73ec7d6cc1f3091ac835f",
+        "backend/custom_review.py": "a0e52cdcd51208bb6f6e513a4e508d4f0ecce5f1eabc647a561623314e7096ca",
+        "backend/custom_input.py": "9d346dd40ebeaf6436290f4264896feba55833d187d536bca79691aca6dd540a",
+        "backend/app/workflow/machine.py": "b63ce40003d9a844abab39c32cfcb5cf1b675228f3a4c66893293522114009da",
+        "backend/main.py": "5b02b8c4740f9bce975a0f2eba1df28f20e98ca08954a05a69f7e9f7b3de32f6"
+      },
+      "record_sha256": "6ccbbc8112af13744faf978148bd8a0ed3b9fc456b6a884e94b24174e29dc64f"
+    },
+    {
+      "name": "独立补测预期",
+      "digest": "d7f9f677307a2e8ee9014e93a14419f9a20fa05c881c3e305691c4ee409798ff",
+      "run": "shipped3",
+      "matched": 12,
+      "total": 12,
+      "different": [],
+      "source": {
+        "backend/app/routing.py": "2a72cd2bf3764eadcf98f145c557902c4a475711c7ca4b72da9072621e55b614",
+        "backend/app/t03/guard.py": "bf1a881f59d0bc28bcda785d6172c6121a8f51b12956948c254fa59890604e79",
+        "backend/app/t01/validation.py": "f10b72abd0547c6ec8d6ffc699ae313907bd935268e73ec7d6cc1f3091ac835f",
+        "backend/custom_review.py": "a0e52cdcd51208bb6f6e513a4e508d4f0ecce5f1eabc647a561623314e7096ca",
+        "backend/custom_input.py": "9d346dd40ebeaf6436290f4264896feba55833d187d536bca79691aca6dd540a",
+        "backend/app/workflow/machine.py": "b63ce40003d9a844abab39c32cfcb5cf1b675228f3a4c66893293522114009da",
+        "backend/main.py": "5b02b8c4740f9bce975a0f2eba1df28f20e98ca08954a05a69f7e9f7b3de32f6"
+      },
+      "record_sha256": "6ccbbc8112af13744faf978148bd8a0ed3b9fc456b6a884e94b24174e29dc64f"
+    }
+  ],
+  "events": [
+    {
+      "id": "M01",
+      "text": "斑马线偏离路口，离原标注点十二米。",
+      "why": "明确偏移且落在邻近环内",
+      "expected": [
+        "LN"
+      ],
+      "actual": {
+        "actions": [
+          "LN"
+        ],
+        "cost": 1,
+        "state": "DIRECT",
+        "reason": "DIRECT_ACTION_IDENTIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "斑马线偏离路口，离原标注点十二米。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M02",
+      "text": "斑马线偏离路口，离原标注点四五十米。",
+      "why": "口语近似距离仍明确超出三十米",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "KEY_BRANCH_UNVERIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "斑马线偏离路口，离原标注点四五十米。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "L0",
+            "cost": 1,
+            "text": "检查原标注点 5 米内的过街设施，记录其位置与状态。"
+          },
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          },
+          {
+            "action": "T",
+            "cost": 1,
+            "text": "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。"
+          },
+          {
+            "action": "R",
+            "cost": 1,
+            "text": "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M03",
+      "text": "斑马线偏离路口，离原标注点半米。",
+      "why": "仍在原位五米内",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "KEY_BRANCH_UNVERIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "斑马线偏离路口，离原标注点半米。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "L0",
+            "cost": 1,
+            "text": "检查原标注点 5 米内的过街设施，记录其位置与状态。"
+          },
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          },
+          {
+            "action": "T",
+            "cost": 1,
+            "text": "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。"
+          },
+          {
+            "action": "R",
+            "cost": 1,
+            "text": "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M04",
+      "text": "去年斑马线偏离路口，今年已经移回原位了。",
+      "why": "过去的偏移不能覆盖当前更正",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "KEY_BRANCH_UNVERIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "去年斑马线偏离路口，今年已经移回原位了。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "L0",
+            "cost": 1,
+            "text": "检查原标注点 5 米内的过街设施，记录其位置与状态。"
+          },
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          },
+          {
+            "action": "T",
+            "cost": 1,
+            "text": "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。"
+          },
+          {
+            "action": "R",
+            "cost": 1,
+            "text": "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M05",
+      "text": "我以为斑马线偏离路口，走近一看还在原地。",
+      "why": "先前猜测已被同一人推翻",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "KEY_BRANCH_UNVERIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "我以为斑马线偏离路口，走近一看还在原地。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "L0",
+            "cost": 1,
+            "text": "检查原标注点 5 米内的过街设施，记录其位置与状态。"
+          },
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          },
+          {
+            "action": "T",
+            "cost": 1,
+            "text": "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。"
+          },
+          {
+            "action": "R",
+            "cost": 1,
+            "text": "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M06",
+      "text": "我今天走过去看了，斑马线偏离路口约十米。",
+      "why": "现场直接陈述且明确落在邻近范围",
+      "expected": [
+        "LN"
+      ],
+      "actual": {
+        "actions": [
+          "LN"
+        ],
+        "cost": 1,
+        "state": "DIRECT",
+        "reason": "DIRECT_ACTION_IDENTIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "我今天走过去看了，斑马线偏离路口约十米。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "R01",
+      "text": "2026年12月10日，我在标注点以东12米处找到了同一处过街点。",
+      "why": "同一对象及东侧邻近范围有据",
+      "expected": [
+        "L0",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "T",
+          "R"
+        ],
+        "cost": 3,
+        "state": "PRIORITIZED",
+        "reason": "LOCATED",
+        "detail": "SAME_OBJECT_IN_SCOPE",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处过街点",
+          "以东",
+          "找到",
+          "标注点以东12米处"
+        ],
+        "removed": [
+          "LN"
+        ],
+        "priority": true,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R02",
+      "text": "2026年12月10日，我在标注点以东12米处找到了同一处过街点的指示牌。",
+      "why": "牌子和过街设施可以不在同一处",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "UNKNOWN",
+        "detail": "UNBOUND_OBSERVATION",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处过街点",
+          "以东",
+          "找到",
+          "标注点以东12米处"
+        ],
+        "removed": [],
+        "priority": false,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R03",
+      "text": "2026年12月10日，我在标注点以东12米处找到了同一处过街点。回家仔细看了照片，那几条白线是停车位的。",
+      "why": "后句推翻前句依据",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "WRONG_OBJECT",
+        "detail": "DIFFERENT_OBJECT",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处过街点",
+          "那几条白线是停车位",
+          "以东",
+          "找到",
+          "标注点以东12米处"
+        ],
+        "removed": [],
+        "priority": false,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R04",
+      "text": "2026年12月10日，我在老地图上找到了同一处过街点，就在标注点以东12米处。",
+      "why": "历史图上位置不能作为现地观察",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "PARTIAL",
+        "detail": "RECHECK_LIMITED_OBSERVATION",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处过街点",
+          "以东",
+          "找到",
+          "标注点以东12米处"
+        ],
+        "removed": [],
+        "priority": false,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R05",
+      "text": "2026年12月10日，我在标注点以东12米处找到了同一处过街点，旁边有块指示牌。",
+      "why": "设施与旁边的牌子分别陈述",
+      "expected": [
+        "L0",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "T",
+          "R"
+        ],
+        "cost": 3,
+        "state": "PRIORITIZED",
+        "reason": "LOCATED",
+        "detail": "SAME_OBJECT_IN_SCOPE",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处过街点",
+          "以东",
+          "找到",
+          "标注点以东12米处"
+        ],
+        "removed": [
+          "LN"
+        ],
+        "priority": true,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R06",
+      "text": "2026年12月10日，我在标注点以东12米处找到了同一处过街点，白线很清楚。",
+      "why": "直接观察且补充地面标线可见性",
+      "expected": [
+        "L0",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "T",
+          "R"
+        ],
+        "cost": 3,
+        "state": "PRIORITIZED",
+        "reason": "LOCATED",
+        "detail": "SAME_OBJECT_IN_SCOPE",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处过街点",
+          "以东",
+          "找到",
+          "标注点以东12米处"
+        ],
+        "removed": [
+          "LN"
+        ],
+        "priority": true,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "H01",
+      "text": "原标注点没有斑马线。斑马线偏离路口的消息为假。",
+      "why": "复核旧争议项，保留第一句逐字报料人主张，不因第二句派单",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "RESPONDER_UNVERIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "REPORTED_ABSENCE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "报告者称原标注点位未见到过街点",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "原标注点没有斑马线。"
+              }
+            ]
+          },
+          {
+            "id": "o2",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "原标注点没有斑马线。"
+              }
+            ]
+          },
+          {
+            "id": "o3",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "斑马线偏离路口的消息为假。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "L0",
+            "cost": 1,
+            "text": "检查原标注点 5 米内的过街设施，记录其位置与状态。"
+          },
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          },
+          {
+            "action": "T",
+            "cost": 1,
+            "text": "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。"
+          },
+          {
+            "action": "R",
+            "cost": 1,
+            "text": "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M07",
+      "text": "我原以为斑马线偏离路口，今天再看，还是原来的位置。",
+      "why": "陈述先前印象且后文推翻",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "KEY_BRANCH_UNVERIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "我原以为斑马线偏离路口，今天再看，还是原来的位置。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "L0",
+            "cost": 1,
+            "text": "检查原标注点 5 米内的过街设施，记录其位置与状态。"
+          },
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          },
+          {
+            "action": "T",
+            "cost": 1,
+            "text": "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。"
+          },
+          {
+            "action": "R",
+            "cost": 1,
+            "text": "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M08",
+      "text": "我今天再去看了，斑马线偏离路口十米。",
+      "why": "本人确认邻近偏移",
+      "expected": [
+        "LN"
+      ],
+      "actual": {
+        "actions": [
+          "LN"
+        ],
+        "cost": 1,
+        "state": "DIRECT",
+        "reason": "DIRECT_ACTION_IDENTIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "我今天再去看了，斑马线偏离路口十米。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M09",
+      "text": "我以为过街点偏离路口，复查才知道是地图没加载完。",
+      "why": "推翻推测且无现地偏移佐证",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "KEY_BRANCH_UNVERIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "我以为过街点偏离路口，复查才知道是地图没加载完。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "L0",
+            "cost": 1,
+            "text": "检查原标注点 5 米内的过街设施，记录其位置与状态。"
+          },
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          },
+          {
+            "action": "T",
+            "cost": 1,
+            "text": "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。"
+          },
+          {
+            "action": "R",
+            "cost": 1,
+            "text": "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M10",
+      "text": "过街点偏离路口八米，路边的公交站还在原地。",
+      "why": "原地指公交站",
+      "expected": [
+        "LN"
+      ],
+      "actual": {
+        "actions": [
+          "LN"
+        ],
+        "cost": 1,
+        "state": "DIRECT",
+        "reason": "DIRECT_ACTION_IDENTIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "过街点偏离路口八米，路边的公交站还在原地。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M11",
+      "text": "斑马线偏离路口。刚去核实了，斑马线其实还在原地。",
+      "why": "后句更正前一位置",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "KEY_BRANCH_UNVERIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "斑马线偏离路口。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "L0",
+            "cost": 1,
+            "text": "检查原标注点 5 米内的过街设施，记录其位置与状态。"
+          },
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          },
+          {
+            "action": "T",
+            "cost": 1,
+            "text": "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。"
+          },
+          {
+            "action": "R",
+            "cost": 1,
+            "text": "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M12",
+      "text": "斑马线偏离路口。刚去核实了，斑马线离标注点有二十米。",
+      "why": "后句核实距离与前句一致",
+      "expected": [
+        "LN"
+      ],
+      "actual": {
+        "actions": [
+          "LN"
+        ],
+        "cost": 1,
+        "state": "DIRECT",
+        "reason": "DIRECT_ACTION_IDENTIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "斑马线偏离路口。"
+              }
+            ]
+          },
+          {
+            "id": "o2",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "刚去核实了，斑马线离标注点有二十米。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M13",
+      "text": "过街点偏离路口，这是我当时的猜想。",
+      "why": "说话人限定为猜想",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "KEY_BRANCH_UNVERIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "过街点偏离路口，这是我当时的猜想。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "L0",
+            "cost": 1,
+            "text": "检查原标注点 5 米内的过街设施，记录其位置与状态。"
+          },
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          },
+          {
+            "action": "T",
+            "cost": 1,
+            "text": "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。"
+          },
+          {
+            "action": "R",
+            "cost": 1,
+            "text": "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M14",
+      "text": "过街点偏离路口，向东挪了十六米。",
+      "why": "位置在邻近环内",
+      "expected": [
+        "LN"
+      ],
+      "actual": {
+        "actions": [
+          "LN"
+        ],
+        "cost": 1,
+        "state": "DIRECT",
+        "reason": "DIRECT_ACTION_IDENTIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "过街点偏离路口，向东挪了十六米。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M15",
+      "text": "斑马线偏离路口，后来才知道那是隔壁街的斑马线。",
+      "why": "后文指向其他街道",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "KEY_BRANCH_UNVERIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "斑马线偏离路口，后来才知道那是隔壁街的斑马线。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "L0",
+            "cost": 1,
+            "text": "检查原标注点 5 米内的过街设施，记录其位置与状态。"
+          },
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          },
+          {
+            "action": "T",
+            "cost": 1,
+            "text": "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。"
+          },
+          {
+            "action": "R",
+            "cost": 1,
+            "text": "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M16",
+      "text": "斑马线偏离路口十五米。旁边是停车场入口。",
+      "why": "停车场作地标",
+      "expected": [
+        "LN"
+      ],
+      "actual": {
+        "actions": [
+          "LN"
+        ],
+        "cost": 1,
+        "state": "DIRECT",
+        "reason": "DIRECT_ACTION_IDENTIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "斑马线偏离路口十五米。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M17",
+      "text": "斑马线偏离路口。刚才去看了，原来挪的是红绿灯。",
+      "why": "更正的是设施身份",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "KEY_BRANCH_UNVERIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "斑马线偏离路口。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "L0",
+            "cost": 1,
+            "text": "检查原标注点 5 米内的过街设施，记录其位置与状态。"
+          },
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          },
+          {
+            "action": "T",
+            "cost": 1,
+            "text": "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。"
+          },
+          {
+            "action": "R",
+            "cost": 1,
+            "text": "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M18",
+      "text": "斑马线偏离路口约十八米，旁边新装了红绿灯。",
+      "why": "后文描述旁边设施",
+      "expected": [
+        "LN"
+      ],
+      "actual": {
+        "actions": [
+          "LN"
+        ],
+        "cost": 1,
+        "state": "DIRECT",
+        "reason": "DIRECT_ACTION_IDENTIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "斑马线偏离路口约十八米，旁边新装了红绿灯。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "R07",
+      "text": "2026年12月10日，我在标注点以东15米处看到了同一处过街点。走近才知道那是停车位的白线。",
+      "why": "“那是”回指先前定位",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "WRONG_OBJECT",
+        "detail": "DIFFERENT_OBJECT",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处过街点",
+          "才知道那是停车位的白线",
+          "以东",
+          "看到",
+          "标注点以东15米处"
+        ],
+        "removed": [],
+        "priority": false,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R08",
+      "text": "2026年12月10日，我在标注点以东15米处看到了同一处过街点。旁边是停车位，白线很清楚。",
+      "why": "停车位作地标",
+      "expected": [
+        "L0",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "T",
+          "R"
+        ],
+        "cost": 3,
+        "state": "PRIORITIZED",
+        "reason": "LOCATED",
+        "detail": "SAME_OBJECT_IN_SCOPE",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处过街点",
+          "以东",
+          "看到",
+          "标注点以东15米处"
+        ],
+        "removed": [
+          "LN"
+        ],
+        "priority": true,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R09",
+      "text": "2026年12月10日，我在标注点以东9米处找到了同一处斑马线。放大照片才知道，那排白线其实是车位线。",
+      "why": "重新辨认出不同标线",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "WRONG_OBJECT",
+        "detail": "DIFFERENT_OBJECT",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处斑马线",
+          "那排白线其实是车位线",
+          "以东",
+          "找到",
+          "标注点以东9米处"
+        ],
+        "removed": [],
+        "priority": false,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R10",
+      "text": "2026年12月10日，我在标注点以东9米处找到了同一处斑马线，车位线就在它旁边。",
+      "why": "与车位线并存",
+      "expected": [
+        "L0",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "T",
+          "R"
+        ],
+        "cost": 3,
+        "state": "PRIORITIZED",
+        "reason": "LOCATED",
+        "detail": "SAME_OBJECT_IN_SCOPE",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处斑马线",
+          "以东",
+          "找到",
+          "标注点以东9米处"
+        ],
+        "removed": [
+          "LN"
+        ],
+        "priority": true,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R11",
+      "text": "2026年12月10日，我在标注点以东20米处看到同一处过街点。再看了一眼，原来是减速标线。",
+      "why": "后句重新辨认标线",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "WRONG_OBJECT",
+        "detail": "DIFFERENT_OBJECT",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处过街点",
+          "原来是减速标线",
+          "以东",
+          "看到",
+          "标注点以东20米处"
+        ],
+        "removed": [],
+        "priority": false,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R12",
+      "text": "2026年12月10日，我在标注点以东20米处看到同一处过街点。前面还有减速标线。",
+      "why": "两种标线分开描述",
+      "expected": [
+        "L0",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "T",
+          "R"
+        ],
+        "cost": 3,
+        "state": "PRIORITIZED",
+        "reason": "LOCATED",
+        "detail": "SAME_OBJECT_IN_SCOPE",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处过街点",
+          "以东",
+          "看到",
+          "标注点以东20米处"
+        ],
+        "removed": [
+          "LN"
+        ],
+        "priority": true,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R13",
+      "text": "2026年12月10日，我在标注点以东18米处找到了同一处过街点。回看视频才发现拍到的是停车格。",
+      "why": "后句纠正照片对象",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "WRONG_OBJECT",
+        "detail": "DIFFERENT_OBJECT",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处过街点",
+          "才发现拍到的是停车格",
+          "以东",
+          "找到",
+          "标注点以东18米处"
+        ],
+        "removed": [],
+        "priority": false,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R14",
+      "text": "2026年12月10日，我在标注点以东18米处找到了同一处过街点。视频里还能看到路旁的停车格。",
+      "why": "停车格作地标",
+      "expected": [
+        "L0",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "T",
+          "R"
+        ],
+        "cost": 3,
+        "state": "PRIORITIZED",
+        "reason": "LOCATED",
+        "detail": "SAME_OBJECT_IN_SCOPE",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处过街点",
+          "以东",
+          "找到",
+          "标注点以东18米处"
+        ],
+        "removed": [
+          "LN"
+        ],
+        "priority": true,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R15",
+      "text": "2026年12月10日，我在标注点以东10米处找到同一处过街点。后来发现那是隔壁路口的。",
+      "why": "“那是”明确改变对象归属",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "WRONG_OBJECT",
+        "detail": "DIFFERENT_OBJECT",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处过街点",
+          "后来发现那是隔壁路口",
+          "以东",
+          "找到",
+          "标注点以东10米处"
+        ],
+        "removed": [],
+        "priority": false,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R16",
+      "text": "2026年12月10日，我在标注点以东10米处找到同一处过街点。地面的人行横道线还很新。",
+      "why": "补充标线状况",
+      "expected": [
+        "L0",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "T",
+          "R"
+        ],
+        "cost": 3,
+        "state": "PRIORITIZED",
+        "reason": "LOCATED",
+        "detail": "SAME_OBJECT_IN_SCOPE",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处过街点",
+          "以东",
+          "找到",
+          "标注点以东10米处"
+        ],
+        "removed": [
+          "LN"
+        ],
+        "priority": true,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R17",
+      "text": "2026年12月10日，我在标注点以东22米处找到了同一处斑马线。刚又看了一遍，那其实是停车场出口的导流线。",
+      "why": "导流线不能代替过街设施",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "WRONG_OBJECT",
+        "detail": "DIFFERENT_OBJECT",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处斑马线",
+          "那其实是停车场出口的导流线",
+          "以东",
+          "找到",
+          "标注点以东22米处"
+        ],
+        "removed": [],
+        "priority": false,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R18",
+      "text": "2026年12月10日，我在标注点以东22米处找到了同一处斑马线，紧挨着停车场出口的导流线。",
+      "why": "导流线作地标",
+      "expected": [
+        "L0",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "T",
+          "R"
+        ],
+        "cost": 3,
+        "state": "PRIORITIZED",
+        "reason": "LOCATED",
+        "detail": "SAME_OBJECT_IN_SCOPE",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处斑马线",
+          "以东",
+          "找到",
+          "标注点以东22米处"
+        ],
+        "removed": [
+          "LN"
+        ],
+        "priority": true,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "M19",
+      "text": "今早仔细看了，斑马线偏离路口约九米，书店还在原地。",
+      "why": "未移动的是书店",
+      "expected": [
+        "LN"
+      ],
+      "actual": {
+        "actions": [
+          "LN"
+        ],
+        "cost": 1,
+        "state": "DIRECT",
+        "reason": "DIRECT_ACTION_IDENTIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "今早仔细看了，斑马线偏离路口约九米，书店还在原地。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M20",
+      "text": "我一直以为斑马线偏离路口，今早去看才知道它根本没挪过。",
+      "why": "现场观察推翻原有看法",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "KEY_BRANCH_UNVERIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "我一直以为斑马线偏离路口，今早去看才知道它根本没挪过。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "L0",
+            "cost": 1,
+            "text": "检查原标注点 5 米内的过街设施，记录其位置与状态。"
+          },
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          },
+          {
+            "action": "T",
+            "cost": 1,
+            "text": "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。"
+          },
+          {
+            "action": "R",
+            "cost": 1,
+            "text": "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M21",
+      "text": "过街点偏离路口。我刚问清楚，挪走的是公交站，过街点还在老地方。",
+      "why": "主体不同且再次确认过街点未移",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "KEY_BRANCH_UNVERIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "过街点偏离路口。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "L0",
+            "cost": 1,
+            "text": "检查原标注点 5 米内的过街设施，记录其位置与状态。"
+          },
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          },
+          {
+            "action": "T",
+            "cost": 1,
+            "text": "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。"
+          },
+          {
+            "action": "R",
+            "cost": 1,
+            "text": "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M22",
+      "text": "过街点偏离路口。公交站也搬过去了，就在过街点旁边。",
+      "why": "公交站和过街设施均已移动",
+      "expected": [
+        "LN"
+      ],
+      "actual": {
+        "actions": [
+          "LN"
+        ],
+        "cost": 1,
+        "state": "DIRECT",
+        "reason": "DIRECT_ACTION_IDENTIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "过街点偏离路口。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M23",
+      "text": "斑马线偏离路口。回头看了下，我指的是下一个路口的斑马线。",
+      "why": "改指其他路口",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "KEY_BRANCH_UNVERIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "斑马线偏离路口。"
+              }
+            ]
+          },
+          {
+            "id": "o2",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "回头看了下，我指的是下一个路口的斑马线。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "L0",
+            "cost": 1,
+            "text": "检查原标注点 5 米内的过街设施，记录其位置与状态。"
+          },
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          },
+          {
+            "action": "T",
+            "cost": 1,
+            "text": "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。"
+          },
+          {
+            "action": "R",
+            "cost": 1,
+            "text": "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M24",
+      "text": "斑马线偏离路口，往学校方向走十二米就能看见。",
+      "why": "当下的可执行位置",
+      "expected": [
+        "LN"
+      ],
+      "actual": {
+        "actions": [
+          "LN"
+        ],
+        "cost": 1,
+        "state": "DIRECT",
+        "reason": "DIRECT_ACTION_IDENTIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "斑马线偏离路口，往学校方向走十二米就能看见。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M25",
+      "text": "斑马线偏离路口，往北十米。路边那排白线是停车位的，过街线在它对面。",
+      "why": "解释如何区分两种标线",
+      "expected": [
+        "LN"
+      ],
+      "actual": {
+        "actions": [
+          "LN"
+        ],
+        "cost": 1,
+        "state": "DIRECT",
+        "reason": "DIRECT_ACTION_IDENTIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "斑马线偏离路口，往北十米。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M26",
+      "text": "我还以为斑马线偏离路口了，仔细看才发现只是重新刷了漆。",
+      "why": "重刷不构成位置变化",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "KEY_BRANCH_UNVERIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "我还以为斑马线偏离路口了，仔细看才发现只是重新刷了漆。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "L0",
+            "cost": 1,
+            "text": "检查原标注点 5 米内的过街设施，记录其位置与状态。"
+          },
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          },
+          {
+            "action": "T",
+            "cost": 1,
+            "text": "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。"
+          },
+          {
+            "action": "R",
+            "cost": 1,
+            "text": "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "R19",
+      "text": "2026年12月10日，我在标注点以东13米处找到了同一处斑马线。仔细一看，原来是路边停车位的边线。",
+      "why": "后文解释先前误认",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "WRONG_OBJECT",
+        "detail": "DIFFERENT_OBJECT",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处斑马线",
+          "原来是路边停车位的边线",
+          "以东",
+          "找到",
+          "标注点以东13米处"
+        ],
+        "removed": [],
+        "priority": false,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R20",
+      "text": "2026年12月10日，我在标注点以东13米处找到了同一处斑马线。旁边的白线是停车位的，两者之间隔着花坛。",
+      "why": "停车位与斑马线独立",
+      "expected": [
+        "L0",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "T",
+          "R"
+        ],
+        "cost": 3,
+        "state": "PRIORITIZED",
+        "reason": "LOCATED",
+        "detail": "SAME_OBJECT_IN_SCOPE",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处斑马线",
+          "以东",
+          "找到",
+          "标注点以东13米处"
+        ],
+        "removed": [
+          "LN"
+        ],
+        "priority": true,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R21",
+      "text": "2026年12月10日，我在标注点以东17米处看到了同一处过街点。斑马线前面是减速带。",
+      "why": "减速带作地标",
+      "expected": [
+        "L0",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "T",
+          "R"
+        ],
+        "cost": 3,
+        "state": "PRIORITIZED",
+        "reason": "LOCATED",
+        "detail": "SAME_OBJECT_IN_SCOPE",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处过街点",
+          "以东",
+          "看到",
+          "标注点以东17米处"
+        ],
+        "removed": [
+          "LN"
+        ],
+        "priority": true,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R22",
+      "text": "2026年12月10日，我在标注点以东17米处看到了同一处过街点。等车开走才看清，那几道横线是减速带。",
+      "why": "后句否定所见物属于过街设施",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "WRONG_OBJECT",
+        "detail": "DIFFERENT_OBJECT",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处过街点",
+          "那几道横线是减速带",
+          "以东",
+          "看到",
+          "标注点以东17米处"
+        ],
+        "removed": [],
+        "priority": false,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R23",
+      "text": "2026年12月10日，我在标注点以东8米处发现了同一处过街设施。刚核对了门牌号，我说的是下一个路口。",
+      "why": "改指其他路口",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "WRONG_OBJECT",
+        "detail": "DIFFERENT_OBJECT",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处过街设施",
+          "我说的是下一个路口",
+          "以东",
+          "发现",
+          "标注点以东8米处"
+        ],
+        "removed": [],
+        "priority": false,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R24",
+      "text": "2026年12月10日，我在标注点以东8米处发现了同一处过街设施。我核对过门牌号，就在药店门口。",
+      "why": "核对门牌后补充地标",
+      "expected": [
+        "L0",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "T",
+          "R"
+        ],
+        "cost": 3,
+        "state": "PRIORITIZED",
+        "reason": "LOCATED",
+        "detail": "SAME_OBJECT_IN_SCOPE",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处过街设施",
+          "以东",
+          "发现",
+          "标注点以东8米处"
+        ],
+        "removed": [
+          "LN"
+        ],
+        "priority": true,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R25",
+      "text": "2026年12月10日，同一路口标注点以东30米内各侧道路我都检查了，全程无遮挡，没找到同一处过街点。",
+      "why": "完整覆盖后未见",
+      "expected": [
+        "L0",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "T",
+          "R"
+        ],
+        "cost": 3,
+        "state": "PRIORITIZED",
+        "reason": "BOUNDED_NEGATIVE",
+        "detail": "FULL_VISIBLE_RANGE",
+        "quote": [
+          "2026年12月10日",
+          "路口",
+          "以东",
+          "同一路口",
+          "同一处过街点",
+          "没找到",
+          "全程无遮挡",
+          "各侧",
+          "以东"
+        ],
+        "removed": [
+          "LN"
+        ],
+        "priority": true,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R26",
+      "text": "2026年12月10日，同一路口标注点以东30米内各侧道路我都检查了，全程无遮挡，没找到同一处过街点。刚想起来，我走的是隔壁路口。",
+      "why": "覆盖陈述被后来发现的另一地点推翻",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "WRONG_OBJECT",
+        "detail": "DIFFERENT_OBJECT",
+        "quote": [
+          "2026年12月10日",
+          "路口",
+          "以东",
+          "同一路口",
+          "同一处过街点",
+          "我走的是隔壁路口",
+          "没找到",
+          "全程无遮挡",
+          "各侧",
+          "以东"
+        ],
+        "removed": [],
+        "priority": false,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "M27",
+      "text": "地图上看着像是斑马线偏离路口，我还没去现场看。",
+      "why": "地图印象并未得到现场核实",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "KEY_BRANCH_UNVERIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "地图上看着像是斑马线偏离路口，我还没去现场看。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "L0",
+            "cost": 1,
+            "text": "检查原标注点 5 米内的过街设施，记录其位置与状态。"
+          },
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          },
+          {
+            "action": "T",
+            "cost": 1,
+            "text": "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。"
+          },
+          {
+            "action": "R",
+            "cost": 1,
+            "text": "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M28",
+      "text": "我对着地图在现场量了一下，斑马线偏离路口约十五米。",
+      "why": "现场确认，地图作为测量参照",
+      "expected": [
+        "LN"
+      ],
+      "actual": {
+        "actions": [
+          "LN"
+        ],
+        "cost": 1,
+        "state": "DIRECT",
+        "reason": "DIRECT_ACTION_IDENTIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "我对着地图在现场量了一下，斑马线偏离路口约十五米。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M29",
+      "text": "斑马线偏离路口十二米，过街天桥的楼梯就在旁边。",
+      "why": "过街天桥楼梯作地标",
+      "expected": [
+        "LN"
+      ],
+      "actual": {
+        "actions": [
+          "LN"
+        ],
+        "cost": 1,
+        "state": "DIRECT",
+        "reason": "DIRECT_ACTION_IDENTIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "斑马线偏离路口十二米，过街天桥的楼梯就在旁边。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "M30",
+      "text": "斑马线偏离路口十二米。对了一下照片，我把过街天桥的楼梯当成斑马线了。",
+      "why": "明确将另一个设施误认成核验对象",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "KEY_BRANCH_UNVERIFIED",
+        "observations": [
+          {
+            "id": "o1",
+            "kind": "POSITION_CLUE",
+            "source_level": "REPORTER_CLAIM",
+            "summary": "原文提供待核对的位置线索",
+            "refs": [
+              {
+                "segment_id": "report",
+                "quote": "斑马线偏离路口十二米。"
+              }
+            ]
+          }
+        ],
+        "field": [
+          {
+            "action": "L0",
+            "cost": 1,
+            "text": "检查原标注点 5 米内的过街设施，记录其位置与状态。"
+          },
+          {
+            "action": "LN",
+            "cost": 1,
+            "text": "在标注点外大于 5 米至 30 米内查找同一设施，记录实际覆盖范围。"
+          },
+          {
+            "action": "T",
+            "cost": 1,
+            "text": "从安全位置记录施工、临时行人通道、围挡和视线盲区，注明未查区域。"
+          },
+          {
+            "action": "R",
+            "cost": 1,
+            "text": "复核原图是否误录，对照历史位置和施工前后变化，区分临时改道与长期变化。"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "R27",
+      "text": "2026年12月10日，我在标注点以东14米处找到了同一处过街点。我是看的街景，人在外地。",
+      "why": "只有街景，缺少当日亲历",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "UNKNOWN",
+        "detail": "UNCONFIRMED_OBSERVATION",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处过街点",
+          "以东",
+          "找到",
+          "。我是看的街景",
+          "标注点以东14米处"
+        ],
+        "removed": [],
+        "priority": false,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R28",
+      "text": "2026年12月10日，我在标注点以东14米处找到了同一处过街点。我就在现场，跟街景上一样。",
+      "why": "本人到场，街景仅作参照",
+      "expected": [
+        "L0",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "T",
+          "R"
+        ],
+        "cost": 3,
+        "state": "PRIORITIZED",
+        "reason": "LOCATED",
+        "detail": "SAME_OBJECT_IN_SCOPE",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处过街点",
+          "以东",
+          "找到",
+          "标注点以东14米处"
+        ],
+        "removed": [
+          "LN"
+        ],
+        "priority": true,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R29",
+      "text": "2026年12月10日，我在标注点以东16米处看到了同一处斑马线，我和同事都从这儿过了马路。",
+      "why": "本人也亲历",
+      "expected": [
+        "L0",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "T",
+          "R"
+        ],
+        "cost": 3,
+        "state": "PRIORITIZED",
+        "reason": "LOCATED",
+        "detail": "SAME_OBJECT_IN_SCOPE",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处斑马线",
+          "以东",
+          "看到",
+          "标注点以东16米处"
+        ],
+        "removed": [
+          "LN"
+        ],
+        "priority": true,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R30",
+      "text": "2026年12月10日，我在标注点以东16米处看到了同一处斑马线。这是同事让我转告的，他在现场，我在办公室。",
+      "why": "实际观察者另有其人，亲历资格不可转移",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "UNKNOWN",
+        "detail": "UNCONFIRMED_OBSERVATION",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处斑马线",
+          "以东",
+          "看到",
+          "让我转告",
+          "标注点以东16米处"
+        ],
+        "removed": [],
+        "priority": false,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R31",
+      "text": "2026年12月10日，我在标注点以东11米处找到了同一处过街点。放大照片一看，我把地上的导流线当成斑马线了。",
+      "why": "明确说明发生误认",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "WRONG_OBJECT",
+        "detail": "DIFFERENT_OBJECT",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处过街点",
+          "把地上的导流线当成斑马线",
+          "以东",
+          "找到",
+          "标注点以东11米处"
+        ],
+        "removed": [],
+        "priority": false,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R32",
+      "text": "2026年12月10日，我在标注点以东11米处找到了同一处过街点。导流线在斑马线的另一边。",
+      "why": "标线与过街点分别可辨",
+      "expected": [
+        "L0",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "T",
+          "R"
+        ],
+        "cost": 3,
+        "state": "PRIORITIZED",
+        "reason": "LOCATED",
+        "detail": "SAME_OBJECT_IN_SCOPE",
+        "quote": [
+          "2026年12月10日",
+          "标注点",
+          "以东",
+          "同一处过街点",
+          "以东",
+          "找到",
+          "标注点以东11米处"
+        ],
+        "removed": [
+          "LN"
+        ],
+        "priority": true,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R33",
+      "text": "2026年12月10日，同一路口标注点以东30米内各侧人行道我都检查过了，无遮挡，没找到同一处过街点。",
+      "why": "同一对象且覆盖完整",
+      "expected": [
+        "L0",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "T",
+          "R"
+        ],
+        "cost": 3,
+        "state": "PRIORITIZED",
+        "reason": "BOUNDED_NEGATIVE",
+        "detail": "FULL_VISIBLE_RANGE",
+        "quote": [
+          "2026年12月10日",
+          "路口",
+          "以东",
+          "同一路口",
+          "同一处过街点",
+          "没找到",
+          "无遮挡",
+          "各侧",
+          "以东"
+        ],
+        "removed": [
+          "LN"
+        ],
+        "priority": true,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "R34",
+      "text": "2026年12月10日，同一路口标注点以东30米内各侧人行道我都检查过了，无遮挡，没找到同一处过街点。对了，靠学校那一侧我漏了。",
+      "why": "后文说明漏查一侧，推翻完整覆盖",
+      "expected": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "actual": {
+        "actions": [
+          "L0",
+          "LN",
+          "T",
+          "R"
+        ],
+        "cost": 4,
+        "state": "WAIT",
+        "reason": "PARTIAL",
+        "detail": "RECHECK_LIMITED_OBSERVATION",
+        "quote": [
+          "2026年12月10日",
+          "路口",
+          "以东",
+          "同一路口",
+          "同一处过街点",
+          "没找到",
+          "无遮挡",
+          "一侧我漏了",
+          "2026年12月10日，同一路口标注点以东30米内各侧人行道我都检查过了，无遮挡，没找到同一处过街点",
+          "各侧",
+          "以东"
+        ],
+        "removed": [],
+        "priority": false,
+        "replay": true,
+        "asked": 1
+      },
+      "passed": true
+    }
+  ]
+}

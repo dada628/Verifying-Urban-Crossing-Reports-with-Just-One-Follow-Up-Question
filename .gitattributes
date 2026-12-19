@@ -108,3 +108,5 @@
 # Subtitle timing files use CRLF as exported.
 /docs/ai-evolution/*.srt -text whitespace=cr-at-eol
 /docs/ai-evolution/复核实测/*.json -text whitespace=cr-at-eol
+/docs/ai-evolution/加严回归/预检*.json -text whitespace=cr-at-eol
+/docs/ai-evolution/加严回归/更正后.txt -text whitespace=cr-at-eol
