@@ -27,7 +27,13 @@ with mock(browser=True) as srv:
         if sys.argv[4]=="missing":
             os.environ.pop("OPENAI_API_KEY")
     server=uvicorn.Server(uvicorn.Config(main.app,host="127.0.0.1",port=int(sys.argv[2]),log_level="warning"))
-    worker=Thread(target=server.run,daemon=True)
+    def serve():
+        import asyncio
+        # On Windows a proxy closing its idle TCP pool can race a proactor
+        # shutdown. Own a selector loop for this local socket-only test.
+        with asyncio.Runner(loop_factory=asyncio.SelectorEventLoop) as runner:
+            runner.run(server.serve())
+    worker=Thread(target=serve,daemon=True)
     worker.start()
     sys.stdin.readline()
     server.should_exit=True
@@ -55,20 +61,21 @@ def local_build(root, folder, mode):
         db = Path(tmp).resolve()/"test.sqlite"
         api = subprocess.Popen([dev["PY"], "-c", CHILD, db, str(port), hits, mode],
                                cwd=root, env=env, stdin=subprocess.PIPE)
+        front = None
         try:
             dev["ready"](api, f"http://127.0.0.1:{port}/api/health")
             front = subprocess.Popen([shutil.which("node"), dev["NEXT"], "start", "--hostname", "127.0.0.1",
                                       "--port", str(ui)], env=env, cwd=root/"frontend")
-            try:
-                dev["ready"](front, url)
-                yield db, url
-            finally:
-                if front.poll() is None:
-                    front.terminate()
-                front.wait(12)
+            dev["ready"](front, url)
+            yield db, url
         finally:
-            api.communicate(b"stop\n", timeout=16)
-            assert api.returncode == 0
+            try:
+                api.communicate(b"stop\n", timeout=16)
+                assert api.returncode == 0
+            finally:
+                if front is not None and front.poll() is None:
+                    front.terminate()
+                    front.wait(12)
 
 
 def check(root, out, mode, cases):
