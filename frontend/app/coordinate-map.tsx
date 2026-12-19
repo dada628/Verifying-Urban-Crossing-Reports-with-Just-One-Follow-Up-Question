@@ -88,12 +88,13 @@ export default function CoordinateMap(p:Props){
   const [failure,report]=useState("");
   const [retry,attempt]=useState(0);
   const [zoom,setZoom]=useState(1);
+  const usingDiagram=useRef(false);
   const reset=useRef(()=>{});
   const {expanded,east}=p;
   const near=p.pending.includes("L0"),far=p.pending.includes("LN");
   const north=p.priority?.[0],west=p.priority?.[1];
   const street=source==="osm"&&p.streets;
-  const fallback=status==="failed";
+  const fallback=status==="failed"||status==="delayed";
   useEffect(()=>{
     if(!large||!studio)return;
     const others=Array.from(document.querySelectorAll<HTMLElement>(
@@ -112,6 +113,7 @@ export default function CoordinateMap(p:Props){
     const el=root.current!;
     let dead=false,observer:ResizeObserver|undefined,map:MapInstance|undefined;
     const start=performance.now();
+    usingDiagram.current=false;
     setStatus("loading");setZoom(1);
     const key=[lat,lon,expanded,east,studio,studio&&street].join("|");
     if(camera.current?.key!==key)camera.current=null;
@@ -131,11 +133,18 @@ export default function CoordinateMap(p:Props){
       report(why);
       if(street){
         setDelay(Math.round(performance.now()-start));
-        if((retry===0||studio)&&map){setSource("local");close();return;}
+        if(retry===0||studio){setSource("local");close();return;}
       }
       setStatus("failed");close();
     };
-    const timeout=()=>failed("加载超时");
+    const timeout=()=>{
+      if(dead)return;
+      if(street){failed("加载超时");return;}
+      // The diagram is usable at the same deadline. Keep only this generation's
+      // local request alive; a late import or SVG can finish without a retry.
+      setStatus("delayed");
+      timer=setTimeout(()=>failed("本地图层加载超时"),5000);
+    };
     let timer=setTimeout(timeout,1450);
     const disconnect=()=>{if(street)failed("网络断开");};
     window.addEventListener("offline",disconnect);
@@ -195,7 +204,15 @@ export default function CoordinateMap(p:Props){
       tile.on("tileerror",()=>queueMicrotask(()=>failed("瓦片未加载")));
       let initial=true;
       tile.on("loading",()=>{if(!initial&&!dead){clearTimeout(timer);timer=setTimeout(timeout,1450);}});
-      tile.on("load",()=>{if(!dead){initial=false;clearTimeout(timer);setStatus("ready");}});
+      tile.on("load",()=>{
+        if(dead)return;
+        clearTimeout(timer);
+        // A user already zooming the diagram should not lose their place.
+        if(usingDiagram.current){setStatus("failed");close();return;}
+        initial=false;
+        setStatus("ready");
+        arrange();
+      });
       tile.addTo(m);
       if(illustrated){
         // The illustration belongs only to a simulated site. Anchor to the same geodesic
@@ -294,7 +311,7 @@ export default function CoordinateMap(p:Props){
       const key=e.target.matches(".pin-ring")?"L0":e.target.matches(".nearby-ring")?"LN":e.target.matches(".extension-ring")?"T":"";
       if(p.pending.includes(key))link(key);
     }}>
-      <div key={source+retry} ref={root} className="coordinate-map" aria-label="地理核验范围，上下左右键平移，加减键缩放" aria-hidden={fallback} inert={fallback} hidden={fallback}/>
+      <div key={source+retry} ref={root} className="coordinate-map" aria-label="地理核验范围，上下左右键平移，加减键缩放" aria-hidden={fallback} inert={fallback} hidden={status==="failed"}/>
       {studio&&p.illustrated&&!fallback&&!artFailed&&<div className="map-mode art-mode" role="group" aria-label="地图显示">
         <button type="button" aria-pressed={!grid} onClick={()=>showGrid(false)}><Glyph name="map" size={16}/>街区示意</button>
         <button type="button" aria-pressed={grid} onClick={()=>showGrid(true)}><Glyph name="grid" size={16}/>方位网格</button>
@@ -309,7 +326,7 @@ export default function CoordinateMap(p:Props){
       {fallback&&<>
         <Diagram area={g} data={p} zoom={zoom}/>
         <div className="svg-zoom">{[1,-1].map(k=><button key={k} aria-label={k>0?"放大":"缩小"}
-          onClick={()=>setZoom(x=>Math.min(3,Math.max(.6,x+.2*k)))}>{k>0?"+":"−"}</button>)}</div>
+          onClick={()=>{usingDiagram.current=true;setZoom(x=>Math.min(3,Math.max(.6,x+.2*k)));}}>{k>0?"+":"−"}</button>)}</div>
       </>}
       <div className="north" aria-label="北朝上">{studio?<><b>N</b><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L5 21l7-4 7 4Z" fill="#F05D43"/><path d="M12 0v17l7 4Z" fill="#992f23"/></svg></>:<>{audit?"N":"北"}<span>▲</span></>}</div>
       <button type="button" className="recenter" aria-label="回到报错点" title="回到报错点" onClick={()=>{setZoom(1);reset.current();}}>{studio?<Glyph name="target" size={21}/>:"回到报错点"}</button>
