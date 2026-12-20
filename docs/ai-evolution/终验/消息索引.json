@@ -1,0 +1,841 @@
+{
+  "notes": "行号从 0 起。公开文本摘要对脱敏后正文重算。历史核对标记沿用摘录记录，未比对者保留 null。",
+  "chains": [
+    {
+      "subject": "后续评论为何不能提前出现",
+      "anchors": [
+        [
+          5,
+          0,
+          "user",
+          "未来评论与地图变更隔离"
+        ],
+        [
+          5,
+          3,
+          "commentary",
+          "重算过清单的倒填时间"
+        ],
+        [
+          15,
+          0,
+          "user",
+          "先独立首判、后锁定原稿、再揭晓历史"
+        ],
+        [
+          15,
+          6,
+          "commentary",
+          "锁判前没有再核对首次审计记录"
+        ]
+      ],
+      "commits": [
+        [
+          "b013af3",
+          "e8dd25be5b98f0502acbd7974306e604eaae396f"
+        ],
+        [
+          "7229172",
+          "2042919edf5bc3caba2a24944c18d14fefbf89d1"
+        ]
+      ]
+    },
+    {
+      "subject": "同一张清单换序后为何被误拒",
+      "anchors": [
+        [
+          11,
+          0,
+          "user",
+          "重复动作计费、动作成本篡改、伪造收益"
+        ],
+        [
+          11,
+          7,
+          "commentary",
+          "重复动作会导致矩阵校验异常"
+        ],
+        [
+          25,
+          0,
+          "user",
+          "修复动作顺序归一化缺陷并扩展三类生产问句族"
+        ],
+        [
+          25,
+          2,
+          "commentary",
+          "我会保留矩阵对最终结果的严格校验，在生成矩阵前统一动作顺序，并记录原始输入。"
+        ],
+        [
+          25,
+          4,
+          "commentary",
+          "原探针复测已从 22/528 提升到 528/528"
+        ]
+      ],
+      "commits": [
+        [
+          "8b38c23",
+          "7530cee36ebdaa6114be5fcdf70fadbbb0c9bcfd"
+        ],
+        [
+          "1160b35",
+          "0bf5e495f2e09f06f942fa041b647779472a5d17"
+        ]
+      ]
+    },
+    {
+      "subject": "认错路口后怎样恢复搜寻",
+      "anchors": [
+        [
+          13,
+          0,
+          "user",
+          "禁止升级为完整范围否定"
+        ],
+        [
+          13,
+          5,
+          "commentary",
+          "把“没能找到”当成找到"
+        ],
+        [
+          14,
+          0,
+          "user",
+          "原始依据、新增反证、恢复动作、恢复成本及撤回原因"
+        ],
+        [
+          14,
+          3,
+          "commentary",
+          "后恢复到 4。模拟发问只消耗一次预算"
+        ]
+      ],
+      "commits": [
+        [
+          "0ffd380",
+          "4cbb1f3d9dd068c1435a0f18105385050bd590d3"
+        ],
+        [
+          "5f29145",
+          "e1b034b32f9b00e4a3894c3789b9f8a2aa8717df"
+        ]
+      ]
+    },
+    {
+      "subject": "地图销毁后谁还在读旧位置",
+      "anchors": [
+        [
+          28,
+          0,
+          "user",
+          "切案后和旧请求迟到时"
+        ],
+        [
+          28,
+          8,
+          "commentary",
+          "地图销毁后仍在读取中心点的回调"
+        ]
+      ],
+      "commits": [
+        [
+          "be090ff",
+          "04deaf48aa0fdacac2fbd8705891794d1b09f616"
+        ],
+        [
+          "9067374",
+          "0f7f302daa069b945345c22a07c634f1af48db3b"
+        ]
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "round": 5,
+      "index": 0,
+      "role": "user",
+      "utc": "2026-12-12T11:48:06.649Z",
+      "public_utf8_sha256": "020c60170c89e9a5b7a92159f5e40d868a8096600088747316aae527d593bf49",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 5,
+      "index": 1,
+      "role": "commentary",
+      "utc": "2026-12-12T11:48:15.234Z",
+      "public_utf8_sha256": "237e85bea5aeb2009726c0de6cf0196eb0a6efd4bdebd703db4109096e1551ba",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 5,
+      "index": 2,
+      "role": "commentary",
+      "utc": "2026-12-12T11:49:23.925Z",
+      "public_utf8_sha256": "3970e10f3f910aade3a1c3508013ef05fce1582cb21634169b5fc79be3a2f58d",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 5,
+      "index": 3,
+      "role": "commentary",
+      "utc": "2026-12-12T11:50:05.616Z",
+      "public_utf8_sha256": "f821fb7dea53b134a0c986f13e6330429f9cb27a35664940aa57109c71ef3fbf",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 5,
+      "index": 4,
+      "role": "commentary",
+      "utc": "2026-12-12T11:51:31.957Z",
+      "public_utf8_sha256": "b1cb908928627e8e321d338a017325ac8dabb06e385fc75bb03ab400a6953f91",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 5,
+      "index": 5,
+      "role": "commentary",
+      "utc": "2026-12-12T11:53:12.375Z",
+      "public_utf8_sha256": "6f86ba718e5e04c7eb493ea4c479193695ef870ca5075480e31cdaf249ebee32",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 5,
+      "index": 6,
+      "role": "commentary",
+      "utc": "2026-12-12T11:54:55.755Z",
+      "public_utf8_sha256": "c9d454503605ad49f2b1e96b10abdf61c7acbdb9dd81c6da2a3cbda38c66ba82",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 5,
+      "index": 7,
+      "role": "commentary",
+      "utc": "2026-12-12T11:56:25.846Z",
+      "public_utf8_sha256": "ee99a2aecf639924bc9a44f563855c332eeb783972185280ebb8c129b60bde5c",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 5,
+      "index": 8,
+      "role": "final_answer",
+      "utc": "2026-12-12T12:01:41.274Z",
+      "public_utf8_sha256": "448084f020ec856ef6712ab0b70e5d122c2ddd7cdf9080068c445f7db9f30dbd",
+      "same_text_digest": false,
+      "legacy_comparison": true
+    },
+    {
+      "round": 11,
+      "index": 0,
+      "role": "user",
+      "utc": "2026-12-12T15:25:53.694Z",
+      "public_utf8_sha256": "95ea89bb4b9cdc38eca907e0811d5b0cb3b80852fb08d2a4c48068f6aa8eab4f",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 11,
+      "index": 1,
+      "role": "commentary",
+      "utc": "2026-12-12T15:25:57.837Z",
+      "public_utf8_sha256": "b42e8ae11251e49c470ada25c14f417cdef1f21ce9a768fac7e9fe16b8361960",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 11,
+      "index": 2,
+      "role": "commentary",
+      "utc": "2026-12-12T15:27:08.781Z",
+      "public_utf8_sha256": "633db349fbebe35a1cc3e635646ced23a8438eea385a163daf36ea130cc711ff",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 11,
+      "index": 3,
+      "role": "commentary",
+      "utc": "2026-12-12T15:28:49.290Z",
+      "public_utf8_sha256": "b0edf9aa310f97ccf30ec8238f33898f28b232f4e9ba58457caebac4c01f34ce",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 11,
+      "index": 4,
+      "role": "commentary",
+      "utc": "2026-12-12T15:30:28.781Z",
+      "public_utf8_sha256": "359c58503bd83d071793cc5203897352b9d67c5b0425aedcf471d93ff58e1015",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 11,
+      "index": 5,
+      "role": "commentary",
+      "utc": "2026-12-12T15:40:14.963Z",
+      "public_utf8_sha256": "bc65dc7940f850217715b8eef1e4cbd5e7d27df54c38dea9fdce17cc082afee5",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 11,
+      "index": 6,
+      "role": "commentary",
+      "utc": "2026-12-12T15:42:31.278Z",
+      "public_utf8_sha256": "7049ecbc280ea3b313ec5900b678427b8e5604900d8c1ace009a12b7a0f3d2f4",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 11,
+      "index": 7,
+      "role": "commentary",
+      "utc": "2026-12-12T15:44:54.365Z",
+      "public_utf8_sha256": "3fffa1afe06db6e9091af68636a15aeeebe69ffb37007629e2675907ae1fbc49",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 11,
+      "index": 8,
+      "role": "commentary",
+      "utc": "2026-12-12T15:46:52.800Z",
+      "public_utf8_sha256": "a6431962942e4b2399a646462bd0c8106010bd64dc9c18b464d7c681aafd34bb",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 11,
+      "index": 9,
+      "role": "final_answer",
+      "utc": "2026-12-12T16:06:26.797Z",
+      "public_utf8_sha256": "b528d3a8683631703b3c18fdabc90e9d25aed2b215503e5c23cd2e65d1e45dbb",
+      "same_text_digest": false,
+      "legacy_comparison": true
+    },
+    {
+      "round": 13,
+      "index": 0,
+      "role": "user",
+      "utc": "2026-12-12T17:11:19.838Z",
+      "public_utf8_sha256": "cf1a2b18bb60d671de1916197bb44c551bf3eb6e09135439b2357ede713c71f0",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 13,
+      "index": 1,
+      "role": "commentary",
+      "utc": "2026-12-12T17:11:25.287Z",
+      "public_utf8_sha256": "a4ce224245fcaa47576109ab2b8debcdc31a4bb422d9900dca4e1971931dac10",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 13,
+      "index": 2,
+      "role": "commentary",
+      "utc": "2026-12-12T17:12:53.386Z",
+      "public_utf8_sha256": "b9a28e842727f4706d197f2afbc988067ffe369a75f3042e36935f521dbfc680",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 13,
+      "index": 3,
+      "role": "commentary",
+      "utc": "2026-12-12T17:14:41.812Z",
+      "public_utf8_sha256": "4d5175b8bbecb10d5d2d367f70ead91072d4b78d89203d123afd50e81d6bfbaa",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 13,
+      "index": 4,
+      "role": "commentary",
+      "utc": "2026-12-12T17:19:38.367Z",
+      "public_utf8_sha256": "be221d219192bf56655088bb183142c0fe9f0741f83bebfe38845c5a4d7ba634",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 13,
+      "index": 5,
+      "role": "commentary",
+      "utc": "2026-12-12T17:22:30.555Z",
+      "public_utf8_sha256": "0700947819f4f5030ffeae8e23092a708590d570543c10f968b2a219761b5cdc",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 13,
+      "index": 6,
+      "role": "commentary",
+      "utc": "2026-12-12T17:26:13.198Z",
+      "public_utf8_sha256": "4583c5a8c0d274cfa3621093099a63ee9cfabe0d51b36d54c7a4ba9704a4066c",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 13,
+      "index": 7,
+      "role": "commentary",
+      "utc": "2026-12-12T17:28:08.043Z",
+      "public_utf8_sha256": "a379f16d1d725ccffc7cd694c1c4265e360419bbba439578e3de628096527f0c",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 13,
+      "index": 8,
+      "role": "final_answer",
+      "utc": "2026-12-12T17:33:53.312Z",
+      "public_utf8_sha256": "9edfe42b661d5526745bdcfa64862a84da07715ce47c079fe0a5a402392979d6",
+      "same_text_digest": false,
+      "legacy_comparison": true
+    },
+    {
+      "round": 14,
+      "index": 0,
+      "role": "user",
+      "utc": "2026-12-12T17:34:22.157Z",
+      "public_utf8_sha256": "a5415614eb47e09d123d8e83f89165ff82b780bd03902daa3d4d1b1efebfe702",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 14,
+      "index": 1,
+      "role": "commentary",
+      "utc": "2026-12-12T17:34:26.682Z",
+      "public_utf8_sha256": "561baba670a92845d4223d7f2c07b9dd0832c7824cf039c0554a0c9aad26f2d1",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 14,
+      "index": 2,
+      "role": "commentary",
+      "utc": "2026-12-12T17:36:04.066Z",
+      "public_utf8_sha256": "8c28fa61a513c26ad96bf3c03d414222c9a64b3df5f16d5ee48ccffbaab856c9",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 14,
+      "index": 3,
+      "role": "commentary",
+      "utc": "2026-12-12T17:38:12.068Z",
+      "public_utf8_sha256": "c824ecd22b723f9a345f19a4eed95911cce30112b9b9c5ab2730417a93c2574b",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 14,
+      "index": 4,
+      "role": "commentary",
+      "utc": "2026-12-12T17:41:38.209Z",
+      "public_utf8_sha256": "345dfd9e0d20d482b442dd4f68994a938744f23dcb5cf93a31c68215af680c39",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 14,
+      "index": 5,
+      "role": "commentary",
+      "utc": "2026-12-12T19:13:24.314Z",
+      "public_utf8_sha256": "c8808b18c752dd93c3559491767605be6dd3a04373eb60900b6ba215dbc5aacc",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 14,
+      "index": 6,
+      "role": "commentary",
+      "utc": "2026-12-12T19:14:47.898Z",
+      "public_utf8_sha256": "eb90d6e5b24a2f9f59e65bf7434f7f64fa900c780f74ccc8cd8517d2087a3af4",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 14,
+      "index": 7,
+      "role": "commentary",
+      "utc": "2026-12-12T19:16:58.965Z",
+      "public_utf8_sha256": "94de9e72ba8c78693613afa0341308c48217da927060f7f15efb039dcdfc8b98",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 14,
+      "index": 8,
+      "role": "commentary",
+      "utc": "2026-12-12T20:30:45.155Z",
+      "public_utf8_sha256": "ab7e8df5c3c5746e6b55a5b01db02aaae4c93f4e079da6da4b9f3c689654d017",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 14,
+      "index": 9,
+      "role": "commentary",
+      "utc": "2026-12-12T20:33:26.838Z",
+      "public_utf8_sha256": "714a9526da3a22e4f6437e90b7f7261c49a3e886acc40f1f0b9b0b11561c97a4",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 14,
+      "index": 10,
+      "role": "final_answer",
+      "utc": "2026-12-12T20:38:22.831Z",
+      "public_utf8_sha256": "235f8ad43edc6eac734adfb548cd25fd2b7e6603301ed6c0e6da7225eefb9c4b",
+      "same_text_digest": false,
+      "legacy_comparison": true
+    },
+    {
+      "round": 15,
+      "index": 0,
+      "role": "user",
+      "utc": "2026-12-12T20:40:29.199Z",
+      "public_utf8_sha256": "07e30d9efab495f4ee6f7ba64fc680cb8ad5be1bfe1a3592ead6ab6cbf70700f",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 15,
+      "index": 1,
+      "role": "commentary",
+      "utc": "2026-12-12T20:40:35.761Z",
+      "public_utf8_sha256": "6656d71315710dea488757494169a8c1ab536143ef69d940f395204bae99e424",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 15,
+      "index": 2,
+      "role": "commentary",
+      "utc": "2026-12-12T20:42:18.989Z",
+      "public_utf8_sha256": "a25e5d69e7e5a7626348761bb0c028b368c8f705344e801a9ab3fb0ff139cddb",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 15,
+      "index": 3,
+      "role": "commentary",
+      "utc": "2026-12-12T20:43:35.440Z",
+      "public_utf8_sha256": "8c36af4a602bbae00e6aeb4c57ca31821eb9673a8212db78d9fbb91c4fae76b8",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 15,
+      "index": 4,
+      "role": "commentary",
+      "utc": "2026-12-12T20:45:21.478Z",
+      "public_utf8_sha256": "e66851e137c8b145cfe9acf5c29776898bed91f6f9f7846311c257aa3e1c737d",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 15,
+      "index": 5,
+      "role": "commentary",
+      "utc": "2026-12-12T20:48:36.126Z",
+      "public_utf8_sha256": "4e8ee26ddb1e2903d57485043d2bfcc2ced9709f325a48b1a8d12743852bf331",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 15,
+      "index": 6,
+      "role": "commentary",
+      "utc": "2026-12-12T20:51:01.509Z",
+      "public_utf8_sha256": "bbbde2b2f63f0fd56b1ae19d1fc40029268cb255173d51d4b78cc36a73ab0cbb",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 15,
+      "index": 7,
+      "role": "commentary",
+      "utc": "2026-12-12T20:53:18.704Z",
+      "public_utf8_sha256": "7ad0500910ebfb3eece7f4bac7d2230b921cd03feeab51dd5d61c54e3453d92c",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 15,
+      "index": 8,
+      "role": "commentary",
+      "utc": "2026-12-12T20:55:38.548Z",
+      "public_utf8_sha256": "bc460ed9edaa3627c31cb476d13091280ebe4030700a50a57bf29d4fe1a6defb",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 15,
+      "index": 9,
+      "role": "final_answer",
+      "utc": "2026-12-12T21:00:57.370Z",
+      "public_utf8_sha256": "613a00b52c801d2f9e4231408592be0b3251ff83c645d35291de0c0bb22292fd",
+      "same_text_digest": false,
+      "legacy_comparison": true
+    },
+    {
+      "round": 25,
+      "index": 0,
+      "role": "user",
+      "utc": "2026-12-14T17:27:07.807Z",
+      "public_utf8_sha256": "23dc2d80f7a0d27180d017408be249aef3237cf7075ea9d49f6253ad77157989",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 25,
+      "index": 1,
+      "role": "commentary",
+      "utc": "2026-12-14T17:27:44.500Z",
+      "public_utf8_sha256": "3f3162e317cffabae3f8d0944468ea4bd375a108ebeb06eeae1a29c885d67a4a",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 25,
+      "index": 2,
+      "role": "commentary",
+      "utc": "2026-12-14T17:29:27.527Z",
+      "public_utf8_sha256": "93fc9cc2fda4612bdcc70a92bf668f4268b217908b778fd4e6e827eb50f07067",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 25,
+      "index": 3,
+      "role": "commentary",
+      "utc": "2026-12-14T17:31:39.196Z",
+      "public_utf8_sha256": "80191bac522eb3088a486a26a994c5cf6a4168f6a691118fc66d2e0fcd88d302",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 25,
+      "index": 4,
+      "role": "commentary",
+      "utc": "2026-12-14T17:34:35.342Z",
+      "public_utf8_sha256": "38f8a1079ed71ec2636be1e827751ab7a936dca87e4a752b9f422ec42b06b39c",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 25,
+      "index": 5,
+      "role": "commentary",
+      "utc": "2026-12-14T17:37:12.847Z",
+      "public_utf8_sha256": "7e4f84dab7fe628c19b5477716b5c6682ecd439967286e6a7e3681cda269ded5",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 25,
+      "index": 6,
+      "role": "commentary",
+      "utc": "2026-12-14T17:47:47.946Z",
+      "public_utf8_sha256": "d5fd8d00ea0d29b6d70668ed96208b24c7b886c6c2bbf308c8adb217f0dc64e6",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 25,
+      "index": 7,
+      "role": "commentary",
+      "utc": "2026-12-14T17:51:10.764Z",
+      "public_utf8_sha256": "49266c39d9fa6c77d2959fa212b1e0c981d38dec05a549eb7439c0f3ad2b80b6",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 25,
+      "index": 8,
+      "role": "commentary",
+      "utc": "2026-12-14T18:01:29.106Z",
+      "public_utf8_sha256": "1bcd5ebe70899ad01117a4a0fbdab0ab2de6e0d85677f677ee7f94e1a41d00eb",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 25,
+      "index": 9,
+      "role": "commentary",
+      "utc": "2026-12-14T18:03:47.194Z",
+      "public_utf8_sha256": "1915cac2fed0c4bb8b36fcaf34c371a781fafc6251eebff6057e5a3027f61cc6",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 25,
+      "index": 10,
+      "role": "commentary",
+      "utc": "2026-12-14T18:07:20.620Z",
+      "public_utf8_sha256": "5e11a25dffb2125080597b37724972d31243f2f5acabacb061196fd83e868228",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 25,
+      "index": 11,
+      "role": "commentary",
+      "utc": "2026-12-14T19:04:46.239Z",
+      "public_utf8_sha256": "b166a6d4dbab99a735bb61ff06b314970039207e330eaddc04e59bcb155c1880",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 25,
+      "index": 12,
+      "role": "commentary",
+      "utc": "2026-12-14T19:06:38.553Z",
+      "public_utf8_sha256": "b27be13fae88c1fb35e30409ba4d6b63f4e36cc64f256015673b1c27b9c2d2a3",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 25,
+      "index": 13,
+      "role": "final_answer",
+      "utc": "2026-12-14T19:40:18.100Z",
+      "public_utf8_sha256": "a295d70a927e9bb6e987cd1f2e7fb849c57d506a1b4fc3154372ae128352ee33",
+      "same_text_digest": false,
+      "legacy_comparison": null
+    },
+    {
+      "round": 28,
+      "index": 0,
+      "role": "user",
+      "utc": "2026-12-15T09:11:10.978Z",
+      "public_utf8_sha256": "cc1fc45f9606f89a0531a03b4adefe545ebc34b6bba2bca54e64ea9f9d89bf3c",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 28,
+      "index": 1,
+      "role": "commentary",
+      "utc": "2026-12-15T09:11:18.421Z",
+      "public_utf8_sha256": "41737043e30d3bbb27dfd1fedd1d684e5f6a39918009b7e0a381593019504c45",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 28,
+      "index": 2,
+      "role": "commentary",
+      "utc": "2026-12-15T09:13:37.564Z",
+      "public_utf8_sha256": "d9e3a27524a01f569afb364b2891c2ec01a6500e42dab6bdc85837318210f573",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 28,
+      "index": 3,
+      "role": "commentary",
+      "utc": "2026-12-15T09:16:56.945Z",
+      "public_utf8_sha256": "56318538ee2bb1c04a968edeeab5ead47b4d1870d42f0db60b96cb9d62b3ea49",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 28,
+      "index": 4,
+      "role": "commentary",
+      "utc": "2026-12-15T09:20:53.018Z",
+      "public_utf8_sha256": "81abebc85b8b08f5d711b390ce5d5b743f5ca0eee3f546510a16918e09d2004c",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 28,
+      "index": 5,
+      "role": "commentary",
+      "utc": "2026-12-15T09:39:49.876Z",
+      "public_utf8_sha256": "a0b4500a0c4021278efd2f8d6dd68ee3980b4e73edceb8a8b5b33b0853d83279",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 28,
+      "index": 6,
+      "role": "commentary",
+      "utc": "2026-12-15T09:43:36.698Z",
+      "public_utf8_sha256": "b76006db9d399d4225ee987cf68749e8f8ef4fa2f432d97ea13a0a8e1545941c",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 28,
+      "index": 7,
+      "role": "commentary",
+      "utc": "2026-12-15T11:48:41.586Z",
+      "public_utf8_sha256": "edfc02bee8671cbc5a0bc6f461f882427abfb177dc41e0bd4c496525acb7d5f3",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 28,
+      "index": 8,
+      "role": "commentary",
+      "utc": "2026-12-15T11:51:13.692Z",
+      "public_utf8_sha256": "f593462b8ccc25b929ca88b21c6628d55bad4d9c33d76db1c8f7b85df1f0a2d7",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 28,
+      "index": 9,
+      "role": "commentary",
+      "utc": "2026-12-15T11:54:45.731Z",
+      "public_utf8_sha256": "02114fb922c130585485b6378ccbf91997c8fdf0eaca70884500d750c63e7f16",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 28,
+      "index": 10,
+      "role": "commentary",
+      "utc": "2026-12-15T13:20:39.439Z",
+      "public_utf8_sha256": "01368386bb6c8d068816f1f9b0bcfbab2329b5121a0e6f2fbcc263fa290bd45a",
+      "same_text_digest": true,
+      "legacy_comparison": true
+    },
+    {
+      "round": 28,
+      "index": 11,
+      "role": "commentary",
+      "utc": "2026-12-15T13:24:16.051Z",
+      "public_utf8_sha256": "a617874263f24e99bc6f68dca2c776848cca0a157d7163fd62489632a224f527",
+      "same_text_digest": true,
+      "legacy_comparison": null
+    },
+    {
+      "round": 28,
+      "index": 12,
+      "role": "final_answer",
+      "utc": "2026-12-15T13:32:44.039Z",
+      "public_utf8_sha256": "225f22e242c7f5c2e54f7546d4ed2e2cd0ac8979ab00847906222bd1c69da462",
+      "same_text_digest": false,
+      "legacy_comparison": null
+    }
+  ]
+}
