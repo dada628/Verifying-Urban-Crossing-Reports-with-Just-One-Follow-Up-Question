@@ -1,0 +1,156 @@
+{
+  "attachment_hashes": {
+    "docs/ai-evolution/地图分镜.jpg": "969ae9b43b26cbc36d12f17db5754a8d92f7042e64b7924e0055c45abafd1b6e",
+    "docs/ai-evolution/地图主片.srt": "a9b4b31ae57a32ced2f9e4cc0aa452f0170d3242dac3fdedfcf4d8dd1a7cd677",
+    "docs/技术报告/国赛交付/只补问一句-技术报告.pdf": "cf304925397caa0361d0ee601b23135fef061f08ced145823ab74f4ab21254fa",
+    "docs/ai-evolution/终验/E13.json": "7cb4c299a80dc76b37929d5aeea67d03226b1aadd6c1dabb896adc8bf2bcd40b",
+    "docs/ai-evolution/终验/消息索引.json": "70fb899ad74cafa8217ec565b895b120f670e3bd79b3f97d12b5f732e59be762"
+  },
+  "video": {
+    "name": "只补问一句-演示视频-1080P.mp4",
+    "size": 194351515,
+    "sha256": "a9ccef4b3b9e93f85efb21eec838adb407dac078ef3eff0018efbf576a42ed74",
+    "video_payload": "SHA256=645c2f937f06d0887eb75092bfcda35a668b651deea9b24b2e7b95651d13439e",
+    "containers": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "frame_count": 10750,
+    "seconds": 430,
+    "frame_rate": 25,
+    "interval_ms": 40,
+    "last_frame": 429.96,
+    "width": 1920,
+    "height": 1080,
+    "format": "MP4, AVC 4:2:0, AAC LC 48 kHz stereo",
+    "decode_errors": 0,
+    "black_over_160ms": 0,
+    "silence_over_2s": 0,
+    "chapters": [
+      [
+        0,
+        "只补问一句 · 给地图志愿者的核验工作台"
+      ],
+      [
+        18.6,
+        "地铁口的斑马线去哪了"
+      ],
+      [
+        32,
+        "只拟一句补问"
+      ],
+      [
+        50,
+        "准确定位，暂缓沿街搜寻"
+      ],
+      [
+        67,
+        "认错路口，恢复第四项"
+      ],
+      [
+        88,
+        "录入报错与交接"
+      ],
+      [
+        121,
+        "伦敦过街岛 · 先锁定，再揭晓"
+      ],
+      [
+        156,
+        "问日期还是问位置"
+      ],
+      [
+        180,
+        "AI 协同 · 本次读取第 11、25 轮原始指令"
+      ],
+      [
+        205,
+        "AI 协同 · 第 25 轮原速开发录屏"
+      ],
+      [
+        238.52,
+        "复现 506 组误拒"
+      ],
+      [
+        258.56,
+        "保留校验，改动上游"
+      ],
+      [
+        289.08,
+        "故意少交一项任务"
+      ],
+      [
+        316.32,
+        "重新验证 528 组排列"
+      ],
+      [
+        340,
+        "合成演练 · 三题只选一句"
+      ],
+      [
+        365,
+        "连续两次格式错误后，转人工"
+      ],
+      [
+        379,
+        "直接核验与五案开发对照"
+      ],
+      [
+        401,
+        "两条命令复现"
+      ],
+      [
+        415,
+        "交给下一位志愿者"
+      ]
+    ]
+  },
+  "collaboration": {
+    "film_sha256": "a9ccef4b3b9e93f85efb21eec838adb407dac078ef3eff0018efbf576a42ed74",
+    "fps": 25,
+    "frame_count": 4000,
+    "seconds": 160.0,
+    "parts": [
+      {
+        "part": "本次查证",
+        "frames": 625,
+        "seconds": 25.0,
+        "source_start": 11.52,
+        "film_start": 180.0,
+        "minimum_correlation": 0.974344,
+        "mean_correlation": 0.978686,
+        "source_sha256": "bf577ffb0dcacbebe0d88d8da5254c031b947e65c2e7645b530633dd970f7519",
+        "source_step": 1
+      },
+      {
+        "part": "第25轮原录",
+        "frames": 3375,
+        "seconds": 135.0,
+        "source_start": 14.0,
+        "film_start": 205.0,
+        "minimum_correlation": 0.968941,
+        "mean_correlation": 0.980727,
+        "source_sha256": "8f4038c7e02d2d01360f20d421f8b633c115c0b2b3fbd60cf70b91974c44fc35",
+        "source_step": 1
+      }
+    ],
+    "min_threshold": 0.94,
+    "measure": "逐帧比较画面内部裁切后的 240 × 158 灰度图，检测画面对应与时序，允许转码误差。"
+  },
+  "speech": {
+    "sample_rate": 48000,
+    "srt_sha256": "a9b4b31ae57a32ced2f9e4cc0aa452f0170d3242dac3fdedfcf4d8dd1a7cd677",
+    "sha256": "a9ccef4b3b9e93f85efb21eec838adb407dac078ef3eff0018efbf576a42ed74",
+    "aac_padding_samples": 0,
+    "n": 88,
+    "max_absolute_lag_samples": 0,
+    "lowest_correlation": 0.991073,
+    "measurement": "将 AAC 解码后左右声道取平均，与 88 段干声逐段互相关。在原位置前后 40 ms 内搜索，核对字幕覆盖。"
+  },
+  "loudness_lufs": -16.01,
+  "true_peak_dbtp": -2.22,
+  "voice": "阿里云百炼 Qwen-Audio-3.1-TTS-Flash 谢舒柔，既有原始语音分句调速。",
+  "music": "J. S. Bach, BWV 846 Prelude，1866 年 Kroll 版印刷页 3–4，重新配器。"
+}
