@@ -1,0 +1,48 @@
+{
+  "purpose": "表 10。报告汇入前使用相同的 344 文件清单。新建本地克隆，空 pip 与 npm 缓存，不访问真实模型。历史文件摘要只识别当时版次。",
+  "core_sha256": "acd2bb4ebbeecc57168ee476c94dc28771f62c1c92e7d7ee1047e365bcf88a6f",
+  "trial": {
+    "origin": "local",
+    "commit": "53af15eab8d61281769f8459749f23c809a5ed84",
+    "dependency_cache": "empty",
+    "environment": "Windows, new checkout on same machine, automated browser",
+    "browser": "131.0.6778.33",
+    "states": [
+      "L0,LN,T,R",
+      "L0,T,R",
+      "L0,LN,T,R"
+    ],
+    "steps": {
+      "clean_checkout": 10.312,
+      "ready": 108.093,
+      "home": 111.5,
+      "located": 112.562,
+      "restored": 112.968,
+      "handoff": 114.031,
+      "A": 115.062,
+      "locked": 115.406,
+      "B": 115.75,
+      "three0": 118.359,
+      "three1": 122.203,
+      "three2": 126.062,
+      "three3": 129.937,
+      "custom": 133.234,
+      "export": 133.625,
+      "judges": 140.312,
+      "replay": 141.281
+    },
+    "all_under_10m": true,
+    "commands": [
+      "py -3.12 scripts/dev --isolated",
+      "py -3.12 scripts/judges.py",
+      "backend venv Python scripts/verify_replay.py"
+    ],
+    "files": {
+      "README.md": "b4e1f107ce6c42659ffab94ce039b95a1812c91b48afe607be3f784763298812",
+      "review-code.sha256": "acd2bb4ebbeecc57168ee476c94dc28771f62c1c92e7d7ee1047e365bcf88a6f",
+      "docs/技术报告/国赛交付/只补问一句-技术报告.pdf": "bf2d616ae83c49c1a18fe8e20c29411ccfbc127685bef8e946b5e2e89a9a1937",
+      "docs/ai-evolution/地图主片.srt": "4b444854d8a07b832ba58eeaecd1f93b0225135024f4f25a5689bf9bda880a98"
+    },
+    "cpu_browser_host": "same_machine_not_human_test"
+  }
+}
