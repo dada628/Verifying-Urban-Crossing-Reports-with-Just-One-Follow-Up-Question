@@ -10,8 +10,8 @@
 
 格式修复等待 HTTP 清理时预算已到，回执未及时终结造成 BAD_ATTEMPTS。先在阶段退出时终结，再允许网络收尾。另一问题在工作树和 Git 文本换行不同导致预检指纹不一致，保留两种原始字节摘要并对照运行文本。跨目录 preflight 差异须与模板字节检测分开查。
 
-- bdf8ade → [50d5d61 源码差异](diff/50d5d61.diff) · `backend/app/model_adapter.py`。全量 `git diff bdf8ade 50d5d61`。
-- 23a875d → [bf64ef7 源码差异](diff/bf64ef7.diff) · `backend/evaluation/holdout.py`、`scripts/check_r22.py`。全量 `git diff 23a875d bf64ef7`。
+- bdf8ade → [50d5d61 源码差异](diff/50d5d61.diff) · `backend/app/model_adapter.py`。全量 `git diff 82322501 ca6db984`。
+- 23a875d → [bf64ef7 源码差异](diff/bf64ef7.diff) · `backend/evaluation/holdout.py`、`scripts/check_r22.py`。全量 `git diff bb3d908e 2c5b7452`。
 
 ## 当时的失败与复验
 

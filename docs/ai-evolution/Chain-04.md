@@ -11,8 +11,8 @@
 
 三栏工作台将 Leaflet 环带、证据锚点及任务同步。原生 :target 曾未激活，瓦片失败切回后容器仍不可用。恢复真实锚点并重建有尺寸的地图容器。六阶段 SSE 加入后 M1 把 6 行进度算进 2 项任务，改为独立列表。另见 5eca877 的摘要与取消守卫。锁后揭示、断流游标续读、切案取消、单一问句双语与回复沙箱均有浏览器记录。
 
-- a55a9dc → [8be2b0f 源码差异](diff/8be2b0f.diff) · `frontend/app/coordinate-map.tsx`、`frontend/app/desk.css`、`frontend/app/disclosure.tsx`、`frontend/app/evidence-desk.tsx`。全量 `git diff a55a9dc 8be2b0f`。
-- ed7518f → [40ee36e 源码差异](diff/40ee36e.diff) · `backend/main.py`、`frontend/app/coordinate-map.tsx`、`frontend/app/pipeline.css`、`frontend/app/pipeline.tsx`。全量 `git diff ed7518f 40ee36e`。
+- a55a9dc → [8be2b0f 源码差异](diff/8be2b0f.diff) · `frontend/app/coordinate-map.tsx`、`frontend/app/desk.css`、`frontend/app/disclosure.tsx`、`frontend/app/evidence-desk.tsx`。全量 `git diff 36e049c4 f6aaf4d4`。
+- ed7518f → [40ee36e 源码差异](diff/40ee36e.diff) · `backend/main.py`、`frontend/app/coordinate-map.tsx`、`frontend/app/pipeline.css`、`frontend/app/pipeline.tsx`。全量 `git diff 879a0adf d44d037a`。
 
 ## 当时的失败与复验
 

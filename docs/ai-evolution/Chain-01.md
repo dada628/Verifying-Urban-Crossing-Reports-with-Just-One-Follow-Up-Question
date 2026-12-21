@@ -11,8 +11,8 @@
 
 #4927158 的 A 只含早期原文，缓存绑定案件、时点、来源和输入摘要。改变两项时间曾能将 c4 倒填到 A，缺少采集时间也未按待核处理。以冻结发布时间约束可见性。第二段把授权推进到服务端，暴露重算版本摘要和无改动事件编号可复用的缺口，回查首次审计并登记幂等键。未锁、仅锁阶段均不可读取东北侧增量。B 揭示后仍 WAIT。
 
-- 2bd0468 → [b013af3 源码差异](diff/b013af3.diff) · `backend/app/archives.py`、`backend/app/snapshot_builder.py`、`scripts/browser_r05.py`。全量 `git diff 2bd0468 b013af3`。
-- 04f9d1b → [7229172 源码差异](diff/7229172.diff) · `backend/app/disclosure/__init__.py`、`frontend/app/globals.css`、`scripts/browser_r15.py`。全量 `git diff 04f9d1b 7229172`。
+- 2bd0468 → [b013af3 源码差异](diff/b013af3.diff) · `backend/app/archives.py`、`backend/app/snapshot_builder.py`、`scripts/browser_r05.py`。全量 `git diff 9aba49a4 e8dd25be`。
+- 04f9d1b → [7229172 源码差异](diff/7229172.diff) · `backend/app/disclosure/__init__.py`、`frontend/app/globals.css`、`scripts/browser_r15.py`。全量 `git diff 9f03ebe5 2042919e`。
 
 ## 当时的失败与复验
 

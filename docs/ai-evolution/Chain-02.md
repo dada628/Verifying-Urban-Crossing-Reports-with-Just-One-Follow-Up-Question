@@ -11,8 +11,8 @@
 
 把回退收益并入最小值会使可问候选全部归零。这是方法反例，未发现旧生产版全量死锁的运行证据。实际红测是日期诊断编号可冒用、重复动作破坏矩阵、东西两版胜者行缺完整契约。保留诊断编号，投影前去重，服务端写齐条件、成本与引用。#5598799 合格演练 Q1 两项各 4−3=1，五项回退各 4−4=0。Q2 仅日期在隔离诊断中为 0。施工目录漏 PARTIAL_SITE_OBSERVATION 拒收，补齐后即使可解最低值 1，高遮挡仍 WAIT。按最低收益降序、难度和编号升序选一条。
 
-- f8b1f28 → [d555b6c 源码差异](diff/d555b6c.diff) · `backend/app/ranker.py`、`backend/app/t02/validation.py`、`frontend/app/ranking.ts`。全量 `git diff f8b1f28 d555b6c`。
-- c63fc04 → [8b38c23 源码差异](diff/8b38c23.diff) · `backend/app/matrix.py`、`backend/app/offline.py`、`backend/app/ranker.py`、`backend/app/routing.py`。全量 `git diff c63fc04 8b38c23`。
+- f8b1f28 → [d555b6c 源码差异](diff/d555b6c.diff) · `backend/app/ranker.py`、`backend/app/t02/validation.py`、`frontend/app/ranking.ts`。全量 `git diff 23f9c26b 3e65b964`。
+- c63fc04 → [8b38c23 源码差异](diff/8b38c23.diff) · `backend/app/matrix.py`、`backend/app/offline.py`、`backend/app/ranker.py`、`backend/app/routing.py`。全量 `git diff 29308b60 7530cee3`。
 
 ## 当时的失败与复验
 

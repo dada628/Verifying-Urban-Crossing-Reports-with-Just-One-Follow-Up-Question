@@ -11,8 +11,8 @@
 
 T03 必须绑定真实问句和实答引文。否定、未查范围、猜测坐标等误分导致 7 条失败，分离候选抽取与语义守卫。后续纯函数按版本处理事件，同键同载荷幂等，乱序拒收。PARTIAL、WEAK_NEGATIVE 不扣动作，WRONG_OBJECT 和 CONFLICT 分开。准确定位使 LN 暂退，反证撤回旧优先项，查 withdrawn_action_ids 和恢复的 LN，4→3→4，发问预算仍为 1。第14轮实测还发现回滚核对只预期13张表，实际15张，修复的是验收覆盖。
 
-- af909f6 → [0ffd380 源码差异](diff/0ffd380.diff) · `backend/app/t03/__init__.py`、`backend/app/t03/guard.py`。全量 `git diff af909f6 0ffd380`。
-- 97bbeac → [5f29145 源码差异](diff/5f29145.diff) · `scripts/check_r14.py`、`scripts/verify_r14.py`。全量 `git diff 97bbeac 5f29145`。
+- af909f6 → [0ffd380 源码差异](diff/0ffd380.diff) · `backend/app/t03/__init__.py`、`backend/app/t03/guard.py`。全量 `git diff bb864747 4cbb1f3d`。
+- 97bbeac → [5f29145 源码差异](diff/5f29145.diff) · `scripts/check_r14.py`、`scripts/verify_r14.py`。全量 `git diff 60b32cda e1b034b3`。
 
 ## 当时的失败与复验
 
