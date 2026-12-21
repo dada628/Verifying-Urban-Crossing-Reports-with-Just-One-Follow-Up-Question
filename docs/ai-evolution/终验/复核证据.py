@@ -68,19 +68,39 @@ def validate(movie=None):
         path=(ROOT/key).resolve()
         check(path.is_relative_to(ROOT) and sha(path)==h,'文件有变动 '+key)
     print('PASS 同一核心清单 344 项，表 10 的两次计时均来自本地克隆后的同一次运行')
+    check(sha(D/'成片核对.json')=='2827c8db69e52732fb4a8ff3f57468b6b8c7ba75bc3ceadd9b1bd0d198aad201','成片核对记录已变更')
     item=read(D/'成片核对.json')
     for file,h in item['attachment_hashes'].items():
         path=(ROOT/file).resolve()
         check(path.is_relative_to(ROOT) and sha(path)==h,file)
     vid=item['video']
-    check(vid['width']==1920 and vid['height']==1080 and vid['frame_rate']==25 and vid['frame_count']==10750
-        and vid['seconds']==430 and vid['decode_errors']==0,'媒体格式')
+    check(vid['width']==1920 and vid['height']==1080 and vid['frame_rate']==25 and vid['frame_count']==11501
+        and vid['seconds']==460.12 and vid['decode_errors']==0,'媒体格式')
     runs=item['collaboration']['parts']
-    check([(r['film_start'],r['source_start'],r['frames'],r['source_step']) for r in runs]==[(180,11.52,625,1),(205,14.,3375,1)],'协同段来源')
+    check([(r['film_start'],r['source_start'],r['frames'],r['source_step']) for r in runs]==[(210.12,11.52,625,1),(235.12,14.,3375,1)],'协同段来源')
     check(min(r['minimum_correlation'] for r in runs)>=.94 and sum(r['frames'] for r in runs)==4000,'逐帧核对')
-    check(item['speech']['n']==len((D.parent/'地图主片.srt').read_text('utf-8').strip().split('\n\n')),'字幕数量')
+    check(item['speech']['n']==94==len((D.parent/'地图主片.srt').read_text('utf-8').strip().split('\n\n')),'字幕数量')
     check(item['collaboration']['film_sha256']==item['speech']['sha256']==vid['sha256'],'成片对应关系')
-    print('PASS PDF、字幕、分镜、成片检测记录一致。视频 430 秒，协作 25 + 135 秒')
+    print('PASS PDF、字幕、分镜、成片检测记录一致。视频 460.12 秒，协作 25 + 135 秒')
+    check(vid['sha256']=='2c5d55ccd262a8a0f2ac5386c9c0a96504c392f7b5f6dfc951c51a9c396c20b1' and len(vid['chapters'])==19 and [vid['chapters'][i][0] for i in (8,9,14)]==[210,235,370],'成片版本或章节')
+    def table(name):
+        with (D/name).open(encoding='utf-8-sig',newline='') as fp:return list(csv.reader(fp))[1:]
+    frames=table('协作画面对照.csv')
+    check(len(frames)==4000,'协作帧数')
+    for j,row in enumerate(frames):
+        check(int(row[0])==5251+j and abs(float(row[1])-210.12-j*.04)<1e-6 and int(row[3])==(288+j if j<625 else 350+j-625) and float(row[-1])>=.94,'协作画面 '+str(j))
+    speech=table('逐句同步.csv')
+    srt=D.parent/'地图主片.srt'
+    check(sha(srt)==item['speech']['srt_sha256'] and len(speech)==94,'字幕版本')
+    for j,(chunk,row) in enumerate(zip(srt.read_text('utf-8-sig').strip().split('\n\n'),speech),1):
+        idx,stamp,body=chunk.split('\n',2)
+        check(idx==row[0]==str(j) and body==row[-1] and abs(int(row[5]))<=96 and float(row[6])>=.95,'第 '+idx+' 条字幕')
+    mapping=table('第33至36轮提交映射.csv')
+    for n,dev,web in [(33,5,1),(34,6,1),(35,8,1),(36,111,50)]:
+        rows=[r for r in mapping if r[0]==str(n)]
+        check(len({r[1] for r in rows if r[1]})==dev and len({r[3] for r in rows if r[3]})==web,'提交映射 '+str(n))
+    check(len(table('命令复验.csv'))==11,'命令清单')
+    print('PASS 94 段字幕、4,000 帧记录、四轮提交对照和 11 条命令记录')
     if movie:
         check(sha(movie)==vid['sha256'],'所选 MP4 与发布摘要不符')
         print('PASS 外部 MP4 字节与本次交付一致')
