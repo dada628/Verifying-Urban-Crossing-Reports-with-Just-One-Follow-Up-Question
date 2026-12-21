@@ -8,13 +8,23 @@
 
 ![地铁口报错、东侧限定范围和现场核验清单](docs/ai-evolution/home.png)
 
-[7 分 10 秒演示与字幕](docs/ai-evolution/视频与复验.md) · [主片分镜](docs/ai-evolution/地图分镜.jpg) · [25 页技术报告](docs/技术报告/国赛交付/只补问一句-技术报告.pdf) · [协作原话与提交](docs/ai-evolution/终验/README.md) · [手机视口](docs/ai-evolution/phone.png)
+[7 分 40 秒演示与字幕](docs/ai-evolution/视频与复验.md) · [主片分镜](docs/ai-evolution/地图分镜.jpg) · [25 页技术报告](docs/技术报告/国赛交付/只补问一句-技术报告.pdf) · [协作原话与提交](docs/ai-evolution/终验/README.md) · [手机视口](docs/ai-evolution/phone.png)
 
 ## 十分钟复现指南
 
+**只想看核验单**，直接使用分发包里的视频或打开上方分镜。**想自己复现**，用 Git 完整克隆下方仓库。已有评审源码 ZIP 时，解压并进入 `review`，跳过前两行。代码差异和提交历史需要完整克隆。
+
+~~~powershell
+git clone https://github.com/dada628/Verifying-Urban-Crossing-Reports-with-Just-One-Follow-Up-Question.git crossing-review
+Set-Location crossing-review
+py -3.12 scripts/dev --isolated
+~~~
+
+如果已运行第三行，直接从下文第 2 步开始。日志出现 READY 后，打开显示的地址。
+
 在解压后的 `review` 目录或本版仓库根目录打开 PowerShell。环境为 Windows、Python 3.12、Node.js 24、npm 11。初次安装须能访问 Python 与 npm 包源，已有完整依赖缓存时可离线安装。[后端依赖](backend/requirements-workbench.lock) · [前端依赖](frontend/package-lock.json) · [配置模板](.env.example) · [当前架构](docs/工程架构.md)。默认演练不需要任何 Key。请保留原始目录层级。
 
-1. 运行 `py -3.12 scripts/dev --isolated`，看到 READY 后打开提示的本机地址。此命令与演示片 06:41 一致。Ctrl+C 停止服务。若需固定端口，可在 3000 和 8000 空闲时运行 `py -3.12 scripts/dev`。
+1. 运行 `py -3.12 scripts/dev --isolated`，看到 READY 后打开提示的本机地址。此命令与演示片 07:11 一致。Ctrl+C 停止服务。若需固定端口，可在 3000 和 8000 空闲时运行 `py -3.12 scripts/dev`。
 2. 点地铁口演练的「准确定位」「追加更正」。看蓝色范围消失又恢复，打开「生成现场核验单」，确认后保存。原点、周边、遮挡和历史四项都应回来。
 3. 新建报错，试填中文施工示例。查看现场核验单。完整版带依据，现场版 TXT 保留同一批任务和可填的记录栏。对方没到场或只有猜测时保留人工核验。手动位置默认使用本地示意图。主动选择街道图会请求公开瓦片。
 
@@ -31,6 +41,26 @@ py -3.12 scripts/judges.py
 本机从克隆相同应用核心的本地评审分支开始，使用独立的空 pip 和 npm 缓存联网安装。自动走完更正并下载核验单用时 **114.031 秒**。接着验证双截点、三问、自由录入、评审命令与七案回放，累计 **141.281 秒**。对应报告第 23 页表 10 和 [E13 原始记录](docs/ai-evolution/终验/E13.json)。这是同机自动化计时，未包含公网下载仓库或人工阅读所需时间。
 
 **复验一句话中的更正。** 先说查遍路口，接着说“东南角我忘了去”和“忘了带笔”，该不该让同伴再去一趟？[看 12 组前后对照和免密钥复跑命令](docs/ai-evolution/加严回归/README.md#临行前的交接)。
+
+### 离线核对材料
+
+演练使用 `CROSSING_MODEL_MODE=offline`。无需填写 `.env`，不要上传密钥。若安装中断，请检查包源连接、`py -3.12 --version`、`node --version` 和 `npm --version`，再重试启动命令。完整克隆和首次安装耗时受网络影响。
+
+~~~powershell
+py -3.12 -X utf8 docs/ai-evolution/终验/复核证据.py
+~~~
+
+可将另行交付的 MP4 路径作为最后一个参数。无参数时核对仓库材料与检测记录。视频为无缝顺接版，精确片长 460.12 秒。03:30 开始复核原始指令，03:55 至 06:10 为第 25 轮开发原录。查看[逐段对照](docs/ai-evolution/视频与复验.md)。
+
+### 三条核心 Prompt 链
+
+| 追查的错误 | 参赛者的要求如何改变实现 | 复查入口 |
+|---|---|---|
+| 时间倒填后出现未来评论 | 固定原始时间，再要求服务端先锁首判、后揭晓 | [第 5、15 轮](docs/ai-evolution/终验/时间隔离.md) |
+| 同一组任务换序后被误拒 | 保留缺项检查，先去重、重排，再计算收益 | [第 11、25 轮](docs/ai-evolution/终验/动作归一.md) |
+| 把没找到当成找到，或更正后仍沿用旧位置 | 区分弱否定，记录撤回依据并恢复搜寻 | [第 13、14 轮](docs/ai-evolution/终验/反证撤回.md) |
+
+每条链都可读当轮完整公开问答、助手修改建议、失败和复测。后续轮次的要求按原时间标注。[第 1–32 轮历史编号](commit-map.csv) · [第 33–36 轮提交映射及合并说明](docs/ai-evolution/终验/提交说明.md) · [11 条可运行的 Git 差异命令](docs/ai-evolution/终验/命令复验.csv)。
 
 ## 先试一次更正
 
@@ -72,7 +102,7 @@ py -3.12 scripts/judges.py
 
 | 评分项 | 现场核对 | 实现与运行证据 |
 |---|---|---|
-| 过程可复现性与演进链路 25% | 从原始提示追到首次失败和修复提交 | [指令与公开提交](docs/ai-evolution/终验/README.md) · [指令与公开提交](docs/ai-evolution/终验/README.md) · [指令与公开提交](docs/ai-evolution/终验/README.md) · [五次取舍](docs/ai-evolution/评委复验.md) · [独立复算](scripts/review_public.py) |
+| 过程可复现性与演进链路 25% | 从原始提示追到首次失败和修复提交 | [时间隔离](docs/ai-evolution/终验/时间隔离.md) · [动作归一](docs/ai-evolution/终验/动作归一.md) · [反证撤回](docs/ai-evolution/终验/反证撤回.md) · [五次取舍](docs/ai-evolution/评委复验.md) · [独立复算](scripts/review_public.py) |
 | 解题有效性与实用价值 25% | 导入报错，从原文生成可接手的双语任务 | [录入实现](backend/custom_input.py) · [中文交接](docs/开发记录/国一冲刺8轮/第28轮/运行/1440/manual-zh.md) · [英文交接](docs/开发记录/国一冲刺8轮/第28轮/运行/1440/manual-en.md) |
 | 方法创新性与意图控制 20% | 比较三族问句，验证唯一胜者和安全回退 | [排序器](backend/app/ranker.py) · [三题逐分支矩阵](docs/开发记录/国一冲刺8轮/第25轮/运行/competition.json) |
 | 工程质量与架构设计 15% | 调换动作顺序、故意漏掉回退分支 | [528/528 顺序一致，381 种漏列均拒收](docs/开发记录/国一冲刺8轮/第28轮/运行/r25.txt) · [1,065 项基线](docs/开发记录/国一冲刺8轮/第28轮/运行/full3.txt) |
