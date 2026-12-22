@@ -2,7 +2,7 @@
   "attachment_hashes": {
     "docs/ai-evolution/地图分镜.jpg": "28c7446fe1236f70c0c0951a3630820467ad7d6e484c2eeb92e2d9b9b78014c9",
     "docs/ai-evolution/地图主片.srt": "d24116e097d21dc5b51e98e151cfadd2198fbc227d5167b25659774e575e35af",
-    "docs/技术报告/国赛交付/只补问一句-技术报告.pdf": "592c2fdd4125d56287e5180b487fec6ba441ce97d3e6cd35fa3491817494cf34",
+    "docs/技术报告/国赛交付/只补问一句-技术报告.pdf": "9e0ac5b4fef937799e77ebfce16bde04e50a907f75f21b0257672b8446f3db5d",
     "docs/ai-evolution/终验/E13.json": "7cb4c299a80dc76b37929d5aeea67d03226b1aadd6c1dabb896adc8bf2bcd40b",
     "docs/ai-evolution/终验/消息索引.json": "70fb899ad74cafa8217ec565b895b120f670e3bd79b3f97d12b5f732e59be762",
     "docs/ai-evolution/终验/逐句同步.csv": "54aacf8dcb299d1fc362c4259333a8494c7ef749383be6d11497814f92e6e7a2",
@@ -11,7 +11,9 @@
     "docs/ai-evolution/终验/命令复验.csv": "c2e23991301c19b136b96d013b2aaa69442055da5278eb0b90e9f659fca173d9",
     "docs/ai-evolution/终验/时间隔离.md": "9a273254759cb534bfbca26c6335684a9fe84a91554e2d5a401300d2b2df3160",
     "docs/ai-evolution/终验/反证撤回.md": "beb995666f4ba3cb0a790c49a5b9fbe5722d3522363b33bd1ac896b58bd3f780",
-    "docs/ai-evolution/终验/动作归一.md": "39b90041abf009a9892c8283789f1636334b9b8e22db54554e2ca33db3d23580"
+    "docs/ai-evolution/终验/动作归一.md": "39b90041abf009a9892c8283789f1636334b9b8e22db54554e2ca33db3d23580",
+    "docs/技术报告/国赛交付/B-源码包.json": "753a24ff83f2d42f52f1a08a377f4051539881bcfa900866009a30f1aa909073",
+    "docs/技术报告/国赛交付/C-公网.json": "d43a682a3d37c621a431a2aff7b0ac62cc01461781cfcbd817bd18b565597962"
   },
   "video": {
     "name": "只补问一句-演示视频-1080P.mp4",

@@ -67,12 +67,17 @@ def validate(movie=None):
         h,key=line.split('  ',1)
         path=(ROOT/key).resolve()
         check(path.is_relative_to(ROOT) and sha(path)==h,'文件有变动 '+key)
-    print('PASS 同一核心清单 344 项，表 10 的两次计时均来自本地克隆后的同一次运行')
-    check(sha(D/'成片核对.json')=='2827c8db69e52732fb4a8ff3f57468b6b8c7ba75bc3ceadd9b1bd0d198aad201','成片核对记录已变更')
+    print('PASS 同一核心清单 344 项，表 10 的 A 行来自本地克隆，同次运行记录两个累计时间')
+    check(sha(D/'成片核对.json')=='3acc0c89634c042ccbc3f1331f0924dfdbee1cfeb6b49572bcaa4bd4ced26aa7','成片核对记录已变更')
     item=read(D/'成片核对.json')
     for file,h in item['attachment_hashes'].items():
         path=(ROOT/file).resolve()
         check(path.is_relative_to(ROOT) and sha(path)==h,file)
+    for name,origin,times in [('B-源码包.json','zip',(162.844,178.828)),('C-公网.json','github',(237.719,266.609))]:
+        spec=read(ROOT/'docs/技术报告/国赛交付'/name)
+        check(spec['origin']==origin and spec['dependency_cache']=='empty' and spec['files']['review-code.sha256']==sha(core),name)
+        check((spec['steps']['handoff'],spec['steps']['replay'])==times,name+'累计时间')
+    print('PASS 表 10 的 B、C 两行与源码压缩包及公网克隆记录一致')
     vid=item['video']
     check(vid['width']==1920 and vid['height']==1080 and vid['frame_rate']==25 and vid['frame_count']==11501
         and vid['seconds']==460.12 and vid['decode_errors']==0,'媒体格式')
