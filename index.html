@@ -17,31 +17,37 @@
     p { max-width: 58ch; }
     section { margin-bottom: 1rem; padding: clamp(1rem, 4vw, 1.7rem); background: #fff; border: 1px solid #cad9d3; border-radius: .5rem; }
     section:target { border-color: #155747; }
+    img{display:block;width:100%;height:auto;margin:1rem 0;border-radius:.5rem} code{overflow-wrap:anywhere} p{max-width: 52rem} footer{padding-top:1rem}
   </style>
 </head>
 <body>
   <header>
     <h1>只补问一句 · 城市过街设施报错高可信核验工作台</h1>
+    <p>地图志愿者收到一句“没看到斑马线”，先查哪里？工作台把目击者的原话整理成现场核验单，写明哪些地方还得查，为什么。</p>
     <nav aria-label="项目导航">
-      <a href="#case-4927158" aria-current="true">主案例 #4927158</a>
-      <a href="#scope">首版范围</a>
-      <a href="#progress">开发记录</a>
+      <a href="#case-cn">地铁口演练</a>
+      <a href="#case-4927158">历史报错</a>
+      <a href="#check">复算</a>
+      <a href="docs/技术报告/国赛交付/只补问一句-技术报告.pdf#page=23">第七节 · 可复现性</a>
+      <a href="docs/ai-evolution/视频与复验.md">无缝顺接版 · 07:40.12</a>
     </nav>
   </header>
   <main>
-    <section id="case-4927158" data-default-case="4927158" aria-labelledby="case-heading">
-      <h2 id="case-heading">主案例 #4927158</h2>
-      <p>过街岛变动报错。核验任务是确认同一处过街设施的位置、存在性和施工影响。</p>
-      <p><a href="http://127.0.0.1:3000/">打开本地工作台</a> · <a href="README.md">查看启动说明</a></p>
+    <section id="case-cn" data-default-case="CN-01">
+      <h2>先试地铁 3 号口 · #CN-01</h2>
+      <p>用 Windows、Python 3.12、Node.js 24 和 npm 11，在源码根目录执行 <code>py -3.12 scripts/dev --isolated</code>。首次安装需联网。看到 READY 后打开终端给出的本机地址，无需模型密钥。</p>
+      <p>点击「准确定位」，确认东侧查找暂缓。再点「追加更正」，确认四项任务全部恢复。全程只模拟发问一次。</p>
+      <img src="docs/ai-evolution/home.png" alt="地铁口演练首页与东侧核验范围">
+      <nav><a href="docs/ai-evolution/located.png">定位后 3 项</a><a href="docs/ai-evolution/restored.png">更正后 4 项</a></nav>
     </section>
-    <section id="scope" aria-labelledby="scope-heading">
-      <h2 id="scope-heading">首版范围</h2>
-      <p>核验人行过街点的位置、存在性，以及影响存在判断的施工变化。过街岛在影响过街点核验范围时纳入。</p>
+    <section id="case-4927158">
+      <h2>伦敦过街岛 · #4927158</h2>
+      <p>从案例库切换到过街岛变动，先锁定判断，再揭晓后续。只有揭晓后才出现东北侧的施工线索。<a href="docs/ai-evolution/revealed.png">查看揭晓后的核验范围</a></p>
     </section>
-    <section id="progress" aria-labelledby="progress-heading">
-      <h2 id="progress-heading">开发记录</h2>
-      <p>第 01 轮已接入五条公开案例的首轮证据与离线坐标示意图。</p>
-      <a href="docs/工程架构.md">查看第 01 轮范围与基线</a>
+    <section id="check">
+      <h2>复算与证据</h2>
+      <p>另开终端执行 <code>py -3.12 scripts/judges.py</code>。视频 07:11 展示这两条命令。</p>
+      <nav><a href="README.md">复现指南</a><a href="docs/技术报告/README.md">报告与本次实测</a><a href="docs/工程架构.md">工程架构</a><a href="docs/ai-evolution/地图分镜.jpg">演示片分镜</a></nav>
     </section>
   </main>
 </body>

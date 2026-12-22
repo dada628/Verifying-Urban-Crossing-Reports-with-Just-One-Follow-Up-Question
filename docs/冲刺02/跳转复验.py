@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 if not __debug__:
     raise RuntimeError("请启用断言")
 base = Path(__file__).resolve().parent
-pdf = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else base.parent / "技术报告/只补问一句-技术报告-冲刺02.pdf"
+pdf = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else base.parent / "技术报告/历史记录/冲刺02/只补问一句-技术报告-冲刺02.pdf"
 proof = Path(sys.argv[2]) if len(sys.argv) > 2 else None
 if proof:
     proof.mkdir(parents=True, exist_ok=True)

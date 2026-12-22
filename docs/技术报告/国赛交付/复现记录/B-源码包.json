@@ -1,0 +1,44 @@
+{
+  "origin": "zip",
+  "commit": "f4b81c39c85cfea7b7bee8b5dae2b09bc6291c64",
+  "dependency_cache": "empty",
+  "environment": "Windows, new checkout on same machine, automated browser",
+  "browser": "131.0.6778.33",
+  "states": [
+    "L0,LN,T,R",
+    "L0,T,R",
+    "L0,LN,T,R"
+  ],
+  "steps": {
+    "clean_checkout": 7.938,
+    "ready": 105.563,
+    "home": 107.391,
+    "located": 108.0,
+    "restored": 108.5,
+    "handoff": 109.485,
+    "A": 110.625,
+    "locked": 110.985,
+    "B": 111.344,
+    "three0": 113.282,
+    "three1": 113.938,
+    "three2": 114.579,
+    "three3": 115.235,
+    "custom": 116.266,
+    "export": 116.954,
+    "judges": 126.5,
+    "replay": 127.782
+  },
+  "all_under_10m": true,
+  "commands": [
+    "py -3.12 scripts/dev --isolated",
+    "py -3.12 scripts/judges.py",
+    "backend venv Python scripts/verify_replay.py"
+  ],
+  "files": {
+    "README.md": "a169f08b58715d4434901ed38b6259a062df3fc967cda3b8ed6db02e4cbfe7a3",
+    "review-code.sha256": "acd2bb4ebbeecc57168ee476c94dc28771f62c1c92e7d7ee1047e365bcf88a6f",
+    "docs/技术报告/国赛交付/只补问一句-技术报告.pdf": "9e0ac5b4fef937799e77ebfce16bde04e50a907f75f21b0257672b8446f3db5d",
+    "docs/ai-evolution/地图主片.srt": "d24116e097d21dc5b51e98e151cfadd2198fbc227d5167b25659774e575e35af"
+  },
+  "cpu_browser_host": "same_machine_not_human_test"
+}

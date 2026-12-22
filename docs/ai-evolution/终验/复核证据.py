@@ -53,31 +53,50 @@ def build():
 def validate(movie=None):
     check(read(D/'消息索引.json')==build(),'公开对话、引文、顺序或提交映射不匹配')
     print('PASS 7 轮 76 条公开消息，4 组修改过程，历史映射 8 项')
-    record=read(D/'E13.json')
-    trial=record['trial']
-    check(trial['origin']=='local' and trial['dependency_cache']=='empty' and trial['states']==['L0,LN,T,R','L0,T,R','L0,LN,T,R'],'E13 实验条件')
-    t=trial['steps']
-    check(sorted(t.values())==list(t.values()) and t['handoff']==114.031 and t['replay']==141.281,'表 10')
-    check(t['locked']<t['B'] and t['export']<t['judges']<t['replay']<600,'复验顺序')
     core=ROOT/'review-code.sha256'
-    check(sha(core)==trial['files']['review-code.sha256']==record['core_sha256'],'版本清单')
-    entries=core.read_text('utf-8').splitlines()
+    entries=core.read_text('utf8').splitlines()
     check(len(entries)==344,'核心清单行数')
     for line in entries:
         h,key=line.split('  ',1)
         path=(ROOT/key).resolve()
         check(path.is_relative_to(ROOT) and sha(path)==h,'文件有变动 '+key)
-    print('PASS 同一核心清单 344 项，表 10 的 A 行来自本地克隆，同次运行记录两个累计时间')
-    check(sha(D/'成片核对.json')=='3acc0c89634c042ccbc3f1331f0924dfdbee1cfeb6b49572bcaa4bd4ced26aa7','成片核对记录已变更')
+    check(sha(D/'成片核对.json')=='f0a871d02effbc6caee218e2516d8238fc40b3647dcda2dcd5a0a9469f3531b6','当前报告、成片及复核记录清单已变更')
     item=read(D/'成片核对.json')
     for file,h in item['attachment_hashes'].items():
         path=(ROOT/file).resolve()
         check(path.is_relative_to(ROOT) and sha(path)==h,file)
-    for name,origin,times in [('B-源码包.json','zip',(162.844,178.828)),('C-公网.json','github',(237.719,266.609))]:
-        spec=read(ROOT/'docs/技术报告/国赛交付'/name)
-        check(spec['origin']==origin and spec['dependency_cache']=='empty' and spec['files']['review-code.sha256']==sha(core),name)
-        check((spec['steps']['handoff'],spec['steps']['replay'])==times,name+'累计时间')
-    print('PASS 表 10 的 B、C 两行与源码压缩包及公网克隆记录一致')
+    data=ROOT/'docs/技术报告/国赛交付/复现记录'
+    summary=read(data/'本次复验.json')
+    check(summary['core_sha256']==sha(core) and summary['files']==344,'本次代码版本')
+    check(summary['full_backend']==(data/'pytest.log').read_text('utf8').strip().splitlines()[-1] and summary['full_backend'].startswith('1452 passed'),'后端实测范围')
+    proof=None
+    for name,origin in [('A-本地克隆','local'),('B-源码包','zip'),('C-公网','github')]:
+        trial=read(data/(name+'.json'))
+        check(trial['origin']==origin and trial['dependency_cache']=='empty' and trial['states']==['L0,LN,T,R','L0,T,R','L0,LN,T,R'],name+' 实验条件')
+        check(trial['files']['review-code.sha256']==sha(core),name+' 源码')
+        check(trial['files']['docs/ai-evolution/地图主片.srt']==sha(D.parent/'地图主片.srt'),name+' 字幕')
+        t=trial['steps']
+        check(sorted(t.values())==list(t.values()) and t['locked']<t['B'] and t['export']<t['judges']<t['replay']<600,'复验顺序或时限')
+        s=read(data/(name[0]+'-复算.json'))
+        s.pop('elapsed_s')
+        check(proof is None or proof==s,'各路径复算不一致')
+        proof=s
+        print('PASS 表 10',name,trial['commit'][:7],t['handoff'],t['replay'])
+    check(proof['coverage']['rejected']==381 and proof['order']['len4_valid']+proof['order']['len5_valid']==528,'动作和漏列')
+    cards=read(data/'开发判分.json')
+    for strategy in ['Main','B1','No-Gain-Ranker','Text-Only','B2']:
+        rows=[x for x in cards if x['strategy']==strategy and x['denominator']=='international']
+        check(len(rows)==len(set(x['case_id']for x in rows))==5,strategy+' 分母')
+        if strategy=='B2':
+            check(all(x['status']=='SKIPPED'for x in rows),'B2 未实测')
+        else:
+            check(all(x['status']=='PASS'and not x['missing']and not x['narrowed']and not x['reply_event']for x in rows) and sum(x['required_count']for x in rows)==14,strategy+' 任务与答复')
+    ev=read(data/'表8-连续演练.json')['events']
+    check([x['cost']for x in ev]==[4,4,3,4]and [x['asked']for x in ev]==[0,1,1,1]and ev[-1]['restored']==['LN'],'同一流程')
+    sse=[json.loads(x[6:])for x in (data/'表9-施工演练.sse').read_text('utf8').splitlines() if x.startswith('data: ')]
+    check([x['stage']for x in sse]==['start','snapshot','T01','T05','gate','rank','T04'] and len({x['run']for x in sse})==1,'六阶段及运行编号')
+    check(sse[5]['data']['actions']==['L0','LN','T','R']and sse[5]['data']['calls']==0 and sse[3]['data']['model_calls']==0,'施工演练')
+    print('PASS 同一核心清单 344 项，表 7–10 复验，528 组排列、381 组漏列')
     vid=item['video']
     check(vid['width']==1920 and vid['height']==1080 and vid['frame_rate']==25 and vid['frame_count']==11501
         and vid['seconds']==460.12 and vid['decode_errors']==0,'媒体格式')

@@ -1,0 +1,38 @@
+[
+  {
+    "width": 390,
+    "height": 844,
+    "actions": [
+      "L0,LN,T,R",
+      "L0,T,R",
+      "L0,LN,T,R"
+    ],
+    "page_errors": [],
+    "overflow": false,
+    "reduced_motion": true
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "actions": [
+      "L0,LN,T,R",
+      "L0,T,R",
+      "L0,LN,T,R"
+    ],
+    "page_errors": [],
+    "overflow": false,
+    "reduced_motion": true
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "actions": [
+      "L0,LN,T,R",
+      "L0,T,R",
+      "L0,LN,T,R"
+    ],
+    "page_errors": [],
+    "overflow": false,
+    "reduced_motion": true
+  }
+]

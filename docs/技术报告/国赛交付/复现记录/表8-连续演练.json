@@ -1,0 +1,89 @@
+{
+  "scenario": "CN-01",
+  "source": "DOMAIN_EXTENSION_DEMO",
+  "at": "2026-12-10T01:05:00Z",
+  "fingerprint": "sha256:1a77104232ece9b70ffd20479a42396ec4d2f2a9ba90b5714fc9e51f1c56c35e",
+  "question": {
+    "question_id": "q_location",
+    "zh": "标注点以东 30 米内同一处过街设施的核查结果是什么？",
+    "en": "What did your check find for the same crossing within 30 m east of the pin?"
+  },
+  "workflow_sha256": "89be136f71e4ffde68284e41ca6dfd1fcefea92aec2106fe7637f0a80f0295e2",
+  "record_sha256": "1c3b155313d99ca5bf5dd17db3c2e4e4fadb9e1de74245150d7ac1bb76385c1c",
+  "events": [
+    {
+      "action": "LOCK",
+      "occurred": "2026-12-10T01:05:01Z",
+      "reply": null,
+      "asked": 0,
+      "tasks": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "cost": 4,
+      "phase": "LOCKED",
+      "restored": [],
+      "withdrawn": false,
+      "before": "sha256:4c06f0e4b7836b134897f9696899ca7d6e182ebc2b74ab0168d2de8f196270bf",
+      "after": "sha256:984751d9372fa220f9d89de86cb593d41bf037d65e631534959938696112eb72"
+    },
+    {
+      "action": "SIMULATE_SEND",
+      "occurred": "2026-12-10T01:05:02Z",
+      "reply": null,
+      "asked": 1,
+      "tasks": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "cost": 4,
+      "phase": "AWAITING_REPLY",
+      "restored": [],
+      "withdrawn": false,
+      "before": "sha256:984751d9372fa220f9d89de86cb593d41bf037d65e631534959938696112eb72",
+      "after": "sha256:a758c06f03177793951c3a5a7949def1d7d42c1ea242373e394e4d6312f48c66"
+    },
+    {
+      "action": "ANSWER",
+      "occurred": "2026-12-10T01:06:01Z",
+      "reply": "2026年12月10日，我在同一路口标注点以东找到同一处过街点，定位是 31.23456, 121.45690。",
+      "asked": 1,
+      "tasks": [
+        "L0",
+        "T",
+        "R"
+      ],
+      "cost": 3,
+      "phase": "PRIORITIZED",
+      "restored": [],
+      "withdrawn": false,
+      "before": "sha256:a758c06f03177793951c3a5a7949def1d7d42c1ea242373e394e4d6312f48c66",
+      "after": "sha256:a5eb04a75ae76c838601acf5df5ef0fa9fd7bd154f496f7011b42ddec282f67c"
+    },
+    {
+      "action": "SUPPLEMENT",
+      "occurred": "2026-12-10T01:07:01Z",
+      "reply": "我拍到的是另一路口的另一处过街点。",
+      "asked": 1,
+      "tasks": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "cost": 4,
+      "phase": "WAIT",
+      "restored": [
+        "LN"
+      ],
+      "withdrawn": true,
+      "before": "sha256:a5eb04a75ae76c838601acf5df5ef0fa9fd7bd154f496f7011b42ddec282f67c",
+      "after": "sha256:9a0c05958977a6f6cc6fc6da50ab97122dbd3b1f2d7999d95268a258ed8e94fb"
+    }
+  ],
+  "sqlite_verified": true
+}

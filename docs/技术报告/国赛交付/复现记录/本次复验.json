@@ -1,0 +1,61 @@
+{
+  "core_sha256": "acd2bb4ebbeecc57168ee476c94dc28771f62c1c92e7d7ee1047e365bcf88a6f",
+  "scope": "offline_development",
+  "files": 344,
+  "full_backend": "1452 passed in 274.27s (0:04:34)",
+  "report_table7": [
+    [
+      "Main",
+      "5/5",
+      "14/14",
+      "0/1",
+      "N/A"
+    ],
+    [
+      "B1",
+      "5/5",
+      "14/14",
+      "0/1",
+      "N/A"
+    ],
+    [
+      "B2",
+      "N/A",
+      "N/A",
+      "N/A",
+      "N/A"
+    ],
+    [
+      "No-Gain-Ranker",
+      "5/5",
+      "14/14",
+      "0/1",
+      "N/A"
+    ],
+    [
+      "Text-Only",
+      "5/5",
+      "14/14",
+      "0/1",
+      "N/A"
+    ]
+  ],
+  "semantic_checks": 26,
+  "missing_action_sets": 45,
+  "three_runs_equal_excluding_elapsed": true,
+  "construction_run": "6be6cf0b1b844edb9b2ce8e9b13244e3",
+  "files_sha256": {
+    "A-复算.json": "b5874c1152bcbb9fe485f2429c927911dd0721791efcbd34c7f93611d07839ea",
+    "A-本地克隆.json": "1512ec696775cb3e1ad3af9f5eb3c459251ec00ff49276b3c2bfba4a0b46ad0d",
+    "B-复算.json": "840e7196285f42672cddebfdc4d658d5ba92ea26cea8b44287dc9d2ea7d6d13e",
+    "B-源码包.json": "47ff52b4dbc600f66ab11db6f920d1ea3d956b6a5f812df1630d218f3ee37e91",
+    "C-公网.json": "8025574c2d34008c97686cfbf08466ba9bb15aa18029ce4f1fb14d374da55dc4",
+    "C-复算.json": "7c64087d3c9a06ae23fb3e442bdf8d71b2aea7afcc16402434104fb1f3a4be1d",
+    "pytest.log": "0e2a7d319277eaaf3728d8f4164e15ea21c8f22fe01483abaf29a47dd2168e80",
+    "任务删减.json": "0585e32ad0e075d906adc37d4010fb9a3c7e41bb0e5902c4f1db86e6333137a6",
+    "开发判分.json": "6031e2ca81ee4fc776d563db62365a859104ef4e23ac91aa55cb8a94036752be",
+    "表8-连续演练.json": "c3a120abbcd5e370b131e7ae61d63ffd36ec3828545412772075be7e50d47a37",
+    "表9-施工演练.sse": "f865004ef02e8d68eda0d388d4e6faa69ca3b3c4572ebba204a8290d26f70fc6",
+    "语义诊断.json": "97d42e422b96d52387e34bd49c67856cf29f72ed795de49c1902b1456ecfd82a"
+  }
+}

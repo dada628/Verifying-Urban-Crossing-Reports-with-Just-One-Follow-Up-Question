@@ -1,0 +1,179 @@
+{
+  "mode": "offline_development",
+  "files": {
+    "files": 344,
+    "sha256": "acd2bb4ebbeecc57168ee476c94dc28771f62c1c92e7d7ee1047e365bcf88a6f"
+  },
+  "seven_snapshots": true,
+  "separate_qualification": true,
+  "replies": [
+    {
+      "title": "正确定位",
+      "original": "2026年12月10日，我在标注点以东10米处找到同一处过街点。",
+      "event": "ANSWER",
+      "kind": "LOCATED",
+      "reason": "SAME_OBJECT_IN_SCOPE",
+      "tasks": [
+        "L0",
+        "T",
+        "R"
+      ],
+      "cost": 3,
+      "asks": 1,
+      "sqlite_replay": true,
+      "network": 0
+    },
+    {
+      "title": "同流程追加更正",
+      "original": "现场确认是相邻另一处设施",
+      "event": "SUPPLEMENT",
+      "kind": "WRONG_OBJECT",
+      "reason": "DIFFERENT_OBJECT",
+      "tasks": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "cost": 4,
+      "asks": 1,
+      "sqlite_replay": true,
+      "network": 0
+    },
+    {
+      "title": "全程未见",
+      "original": "2026年12月10日，同一路口标注点以东30米内各侧人行道均已检查，无遮挡，没有找到同一处过街点。",
+      "event": "ANSWER",
+      "kind": "BOUNDED_NEGATIVE",
+      "reason": "FULL_VISIBLE_RANGE",
+      "tasks": [
+        "L0",
+        "T",
+        "R"
+      ],
+      "cost": 3,
+      "asks": 1,
+      "sqlite_replay": true,
+      "network": 0
+    },
+    {
+      "title": "视线受阻",
+      "original": "2026年12月10日，我只看到路口一侧，其余被脚手架挡住。",
+      "event": "ANSWER",
+      "kind": "PARTIAL",
+      "reason": "LIMITED_OBSERVATION",
+      "tasks": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "cost": 4,
+      "asks": 1,
+      "sqlite_replay": true,
+      "network": 0
+    },
+    {
+      "title": "对象错配",
+      "original": "2026年12月10日，我在同一路口寻找同一处过街点。在标注点以东10米处找到一个公交站。",
+      "event": "ANSWER",
+      "kind": "UNKNOWN",
+      "reason": "UNBOUND_OBSERVATION",
+      "tasks": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "cost": 4,
+      "asks": 1,
+      "sqlite_replay": true,
+      "network": 0
+    },
+    {
+      "title": "未证覆盖",
+      "original": "2026年12月10日，我没有在标注点以东12米处找到同一处过街点。",
+      "event": "ANSWER",
+      "kind": "UNKNOWN",
+      "reason": "UNCONFIRMED_OBSERVATION",
+      "tasks": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "cost": 4,
+      "asks": 1,
+      "sqlite_replay": true,
+      "network": 0
+    }
+  ],
+  "manual": [
+    {
+      "text": "斑马线偏离路口。",
+      "state": "DIRECT",
+      "tasks": [
+        "LN"
+      ],
+      "cost": 1
+    },
+    {
+      "text": "斑马线未偏离路口。",
+      "state": "WAIT",
+      "tasks": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "cost": 4
+    },
+    {
+      "text": "斑马线是否偏离路口，待确认。",
+      "state": "WAIT",
+      "tasks": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "cost": 4
+    },
+    {
+      "text": "斑马线偏离路口，离标注点约80米。",
+      "state": "WAIT",
+      "tasks": [
+        "L0",
+        "LN",
+        "T",
+        "R"
+      ],
+      "cost": 4
+    }
+  ],
+  "order": {
+    "len4_valid": 48,
+    "len5_valid": 480,
+    "omissions_rejected": 127
+  },
+  "episode": {
+    "before": 22,
+    "after": 528,
+    "executed_now": 528,
+    "original_candidate": "6812f294911d7adeb5dbdb0ba9274ac61472c5284b645fac44975a5cf901c70b",
+    "current_candidate": "797da17df13fe314b457d21fd46875510b0cee5bfdd2d95b9081c81ac406ca20",
+    "same_question_across_versions": false,
+    "identical_order_inputs": true
+  },
+  "coverage": {
+    "rejected": 381,
+    "permutations": 6,
+    "order": [
+      "q_crossing_coverage",
+      "q_works_scope",
+      "q_location"
+    ],
+    "source": "SYNTHETIC_DRILL"
+  },
+  "elapsed_s": 7.313
+}

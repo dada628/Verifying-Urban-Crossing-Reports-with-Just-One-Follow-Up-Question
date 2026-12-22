@@ -1,0 +1,4 @@
+*.sse -text whitespace=-blank-at-eof
+*.log -text whitespace=cr-at-eol
+*.txt -text whitespace=cr-at-eol,-blank-at-eof
+*.json -text whitespace=cr-at-eol
