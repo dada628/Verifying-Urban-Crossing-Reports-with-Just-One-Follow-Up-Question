@@ -12,7 +12,7 @@ import sys
 
 D=Path(__file__).resolve().parent
 ROOT=D.parents[2] if len(D.parents)>2 else None
-ANCHOR='56450c253c8f6ba95960c58e4e98e6120ee9a4b9a7386177fb8b2800520fc3dd'
+ANCHOR='ff58f3315ea0d89b695fd513b930d951707d72e2b6cd38ef36fdd98ea4cbc52b'
 BASE='b2df627ea482ebcf3a6eeeed438cd7582dd22f44'
 SIZES={'R05':9,'R11':10,'R12':11,'R13':9,'R14':11,'R15':10,'R25':14,'R34':11,'R35':13}
 HIST={'R05','R11','R13','R14','R15','R25'}
@@ -27,6 +27,8 @@ def h(v):
 def read(n):return json.loads((D/n).read_bytes())
 def git(*args):
     return sp.check_output(['git','-c','core.quotepath=false','-c','color.ui=false','-C',str(ROOT),*args])
+SCREEN_FILES=['R13-七处误判.png', 'R13-否定语义.png', 'R13-建议下一步.png', 'R14-引导原文.png', 'R14-更正与撤回.png', 'R15-原始任务与建议.png', 'R15-改稿后重锁.png', 'R15-故障与复测.png', 'R25-修与验.png', 'R25-问与改.png', 'R35-修复与复测.png', 'R35-映射要求.png']
+
 def sha_files():
     data=(D/'SHA256SUMS.txt').read_bytes()
     expect(h(data)==ANCHOR,'文件指纹清单已变更')
@@ -41,6 +43,8 @@ def sha_files():
               '首判锁定.md','动作顺序.md','反证撤回.md','三族兼容.md'}
     expected.update('会话/'+r+'.'+ext for r in SIZES for ext in ['json','md'])
     expected.update('实证/'+r+'-'+typ+'.json' for r in SELECTED for typ in ['代码','复跑','历史'])
+    expected.update({'Codex截图/README.md','Codex截图/索引.json','.gitattributes'})
+    expected.update('Codex截图/'+n for n in SCREEN_FILES)
     expect(names==expected,'清单与发布范围不符')
     return names
 def verify_messages(index,turns,with_git):
@@ -174,6 +178,56 @@ def verify_evidence(index,with_git):
             git('merge-base','--is-ancestor',check['new'],BASE)
         print('PASS',r,f'{n}/{t} → {t}/{t}',check['name'])
     return result
+def verify_photos(index,entries,page):
+    import base64
+    import struct
+    records=read('Codex截图/索引.json')
+    payload=json.loads(page.split('<script id="photos" type="application/json">',1)[1].split('</script>',1)[0])
+    expect(payload['shots']==records,'离线阅读页的截图索引有差异')
+    keys={c['key']:set(c['rounds']) for c in index['chains']}
+    expected={'order':2,'lock':3,'restore':5,'family':2}
+    expect(Counter(x['chain'] for x in records)==Counter(expected),'截图组数')
+    expect(len(set(x['sha256'] for x in records))==len(records),'重复截图')
+    expect({x['file'] for x in records}==set(payload['png'])==set(SCREEN_FILES),'截图范围')
+    md=(D/'Codex截图/README.md').read_text('utf8')
+    grouped={k:set() for k in keys}
+    buckets={k:set() for k in keys}
+    seen=0
+    for shot in records:
+        k=shot['chain']
+        f=shot['file']
+        raw=(D/'Codex截图'/f).read_bytes()
+        expect(raw[:8]==b'\x89PNG\r\n\x1a\n' and len(raw)==shot['bytes'] and h(raw)==shot['sha256'],f+' 图片摘要')
+        expect(struct.unpack('>II',raw[16:24])==(shot['width'],shot['height']),f+' 尺寸')
+        expect(base64.b64decode(payload['png'][f],validate=True)==raw,f+' 离线图不同')
+        expect('!['+shot['title']+']('+f+')' in md and shot['caption'] in md,f+' 图片说明')
+        expect(shot['refs'],f+' 空图注')
+        times=[]
+        for anchor in shot['refs']:
+            ident=anchor['id']
+            m=entries[ident]
+            excerpt=anchor['text'];text=m['text']
+            expect(ident.startswith(f[:3]+'-') and ident[:3] in keys[k] and ident not in ('R12-05','R35-06'),f+' 跨功能引用')
+            expect(m['utc']==anchor['utc'] and m['role']==anchor['role'] and anchor['source_sha256']==m['source_sha256'],ident+' 消息身份')
+            expect(excerpt and text.count(excerpt)==1 and text.index(excerpt)==anchor['start'],ident+' 截图引文')
+            expect('../会话/'+ident[:3]+'.md#'+ident.lower() in md,ident+' 原文链接')
+            if shot['lines']:
+                a,b=shot['lines']
+                lines=text.splitlines()
+                block='\n'.join(lines[a-1:b])
+                expect(m['source']=='pasted' and 0<a<=b<=len(lines) and excerpt in block and h(block)==shot['excerpt_sha256'],ident+' 附件行号')
+            else:
+                expect(shot['excerpt_sha256'] is None,ident+' 图片类型')
+            times.append(m['utc']);seen+=1;grouped[k].add(m['role']);buckets[k].add(ident)
+        expect(times==sorted(times),f+' 时间次序')
+    expect(seen==24,'截图消息定位数')
+    for key,roles in grouped.items():
+        expect({'user','commentary'}<=roles,key+' 缺少提问或 AI 回应')
+    for key,ids in {'order':['R25-00','R25-02','R25-04'],'lock':['R15-00','R15-03','R15-06','R15-07'],
+                    'restore':['R13-00','R13-05','R13-08','R14-00','R14-02','R14-03'],'family':['R35-00','R35-03','R35-04']}.items():
+        expect(set(ids)<=buckets[key],key+' 缺关键修复消息')
+    print('PASS 12 张 Codex 原窗口截图，24 处消息定位，4 份长提问附件所示行号，离线图与 PNG 一致')
+
 def run(with_git=False):
     names=sha_files()
     if with_git:
@@ -188,6 +242,7 @@ def run(with_git=False):
     page=(D/'打开快照.html').read_text('utf8')
     obj=json.loads(page.split('<script id="records" type="application/json">',1)[1].split('</script>',1)[0])
     expect(obj==dict(index=index,turns=turns,evidence=source),'离线阅读页与公开数据不一致')
+    verify_photos(index,entries,page)
     print('PASS 离线阅读页与结构化原文、复跑、代码差异一致，核对',len(names),'份文件')
     if with_git:print('PASS 本地 Git 核对 63 条早期正文与摘要、8 组代码差异及公开归档')
 if __name__=='__main__':

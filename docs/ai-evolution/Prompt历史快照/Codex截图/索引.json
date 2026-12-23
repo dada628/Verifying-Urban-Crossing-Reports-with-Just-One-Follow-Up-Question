@@ -1,0 +1,374 @@
+[
+  {
+    "chain": "order",
+    "file": "R25-问与改.png",
+    "title": "参赛者要求修复顺序缺陷，AI 先复现再提出改法",
+    "caption": "同一组任务只换排列，528 组输入中有 506 组被拒。AI 建议在生成矩阵之前统一顺序，保留原来的结果校验。",
+    "width": 1622,
+    "height": 762,
+    "bytes": 153793,
+    "sha256": "c41d4c11a6ba267104b9dec71157153485e2d4a562a770d6e095c3ba2f02b38b",
+    "lines": null,
+    "excerpt_sha256": null,
+    "refs": [
+      {
+        "id": "R25-00",
+        "role": "user",
+        "text": "修复动作顺序归一化缺陷并扩展三类生产问句族",
+        "start": 25,
+        "source_sha256": "23dc2d80f7a0d27180d017408be249aef3237cf7075ea9d49f6253ad77157989",
+        "utc": "2026-12-14T17:27:07.807Z"
+      },
+      {
+        "id": "R25-01",
+        "role": "commentary",
+        "text": "实测图 5 的问题能否在当前版本复现",
+        "start": 68,
+        "source_sha256": "3f3162e317cffabae3f8d0944468ea4bd375a108ebeb06eeae1a29c885d67a4a",
+        "utc": "2026-12-14T17:27:44.500Z"
+      },
+      {
+        "id": "R25-02",
+        "role": "commentary",
+        "text": "在生成矩阵前统一动作顺序",
+        "start": 90,
+        "source_sha256": "93fc9cc2fda4612bdcc70a92bf668f4268b217908b778fd4e6e827eb50f07067",
+        "utc": "2026-12-14T17:29:27.527Z"
+      }
+    ]
+  },
+  {
+    "chain": "order",
+    "file": "R25-修与验.png",
+    "title": "同一组输入再测一次",
+    "caption": "两张截图都保留 R25-02，方便接着读。528 组排列全部通过，127 组缺少分支的输入仍被拒收。",
+    "width": 1622,
+    "height": 553,
+    "bytes": 124747,
+    "sha256": "13e8d0f107da346207d4a13803080d41e5baed37ac4cb7ebc3aa96c6dd1e82e9",
+    "lines": null,
+    "excerpt_sha256": null,
+    "refs": [
+      {
+        "id": "R25-02",
+        "role": "commentary",
+        "text": "在生成矩阵前统一动作顺序",
+        "start": 90,
+        "source_sha256": "93fc9cc2fda4612bdcc70a92bf668f4268b217908b778fd4e6e827eb50f07067",
+        "utc": "2026-12-14T17:29:27.527Z"
+      },
+      {
+        "id": "R25-03",
+        "role": "commentary",
+        "text": "录制从复现到修改、复测的过程",
+        "start": 42,
+        "source_sha256": "80191bac522eb3088a486a26a994c5cf6a4168f6a691118fc66d2e0fcd88d302",
+        "utc": "2026-12-14T17:31:39.196Z"
+      },
+      {
+        "id": "R25-04",
+        "role": "commentary",
+        "text": "原探针复测已从 22/528 提升到 528/528",
+        "start": 0,
+        "source_sha256": "38f8a1079ed71ec2636be1e827751ab7a936dca87e4a752b9f422ec42b06b39c",
+        "utc": "2026-12-14T17:34:35.342Z"
+      }
+    ]
+  },
+  {
+    "chain": "lock",
+    "file": "R15-改稿后重锁.png",
+    "title": "参赛者把改一个字写进验收条件",
+    "caption": "一旦修改草稿，旧回执应失效。原来的首判和回执仍须保留，便于对照。",
+    "width": 1998,
+    "height": 523,
+    "bytes": 107410,
+    "sha256": "e95709c04544f50fd513826c5d4e651b398f7c0134ea487d8dbe4c33a2422815",
+    "lines": [
+      95,
+      105
+    ],
+    "excerpt_sha256": "e0b2486936c6415b877dfc5c4fc0ed84e7411831ec1914e72371775d76fafd7c",
+    "refs": [
+      {
+        "id": "R15-00",
+        "role": "user",
+        "text": "用户修改草稿后必须形成可追溯的新版本",
+        "start": 3120,
+        "source_sha256": "07e30d9efab495f4ee6f7ba64fc680cb8ad5be1bfe1a3592ead6ab6cbf70700f",
+        "utc": "2026-12-12T20:40:29.199Z"
+      }
+    ]
+  },
+  {
+    "chain": "lock",
+    "file": "R15-原始任务与建议.png",
+    "title": "AI 建议按草稿版本保存回执",
+    "caption": "旧表只能保存一份回执。AI 提出保留旧表，另存各次草稿对应的回执。",
+    "width": 1622,
+    "height": 756,
+    "bytes": 144513,
+    "sha256": "9a06e51af8663bf5c40b06ad1bb41d4fd95e36b6aeeaf952f8399c58ee50cbf9",
+    "lines": null,
+    "excerpt_sha256": null,
+    "refs": [
+      {
+        "id": "R15-01",
+        "role": "commentary",
+        "text": "再实现首判、锁判和揭晓三个接口",
+        "start": 80,
+        "source_sha256": "6656d71315710dea488757494169a8c1ab536143ef69d940f395204bae99e424",
+        "utc": "2026-12-12T20:40:35.761Z"
+      },
+      {
+        "id": "R15-02",
+        "role": "commentary",
+        "text": "从已校验的路口询问和施工原文生成范围变化",
+        "start": 65,
+        "source_sha256": "a25e5d69e7e5a7626348761bb0c028b368c8f705344e801a9ab3fb0ff139cddb",
+        "utc": "2026-12-12T20:42:18.989Z"
+      },
+      {
+        "id": "R15-03",
+        "role": "commentary",
+        "text": "新增按草稿版本保存的回执",
+        "start": 90,
+        "source_sha256": "8c36af4a602bbae00e6aeb4c57ca31821eb9673a8212db78d9fbb91c4fae76b8",
+        "utc": "2026-12-12T20:43:35.440Z"
+      }
+    ]
+  },
+  {
+    "chain": "lock",
+    "file": "R15-故障与复测.png",
+    "title": "AI 补做反例，查出两处遗漏",
+    "caption": "AI 发现重算草稿摘要后缺少首次记录校验，保存相同备注时也没有登记事件编号。两处修复后，桌面和手机端均拒绝用旧回执揭晓。",
+    "width": 1622,
+    "height": 572,
+    "bytes": 123517,
+    "sha256": "3f0cb4f5055df415360b8dcb351f7c10e4735bfdbdad5c1c1aa6456cfa9c11dd",
+    "lines": null,
+    "excerpt_sha256": null,
+    "refs": [
+      {
+        "id": "R15-06",
+        "role": "commentary",
+        "text": "锁判前没有再核对首次审计记录",
+        "start": 43,
+        "source_sha256": "bbbde2b2f63f0fd56b1ae19d1fc40029268cb255173d51d4b78cc36a73ab0cbb",
+        "utc": "2026-12-12T20:51:01.509Z"
+      },
+      {
+        "id": "R15-07",
+        "role": "commentary",
+        "text": "改稿未重锁",
+        "start": 44,
+        "source_sha256": "7ad0500910ebfb3eece7f4bac7d2230b921cd03feeab51dd5d61c54e3453d92c",
+        "utc": "2026-12-12T20:53:18.704Z"
+      },
+      {
+        "id": "R15-08",
+        "role": "commentary",
+        "text": "两次并发锁判只保留一份回执",
+        "start": 27,
+        "source_sha256": "bc460ed9edaa3627c31cb476d13091280ebe4030700a50a57bf29d4fe1a6defb",
+        "utc": "2026-12-12T20:55:38.548Z"
+      }
+    ]
+  },
+  {
+    "chain": "restore",
+    "file": "R13-否定语义.png",
+    "title": "参赛者限定“没找到”能说明什么",
+    "caption": "只看过局部、还有盲区，或不清楚观察日期时，不能据此断言整段路都没有设施。",
+    "width": 1253,
+    "height": 615,
+    "bytes": 114694,
+    "sha256": "15346ff411103c2081be10e29b5b28dc81c61fb481c6aad4e437c6ddcbcce184",
+    "lines": [
+      59,
+      65
+    ],
+    "excerpt_sha256": "346b1e9ff44a73070a8678bf9cb32d66b1bf1503a2f29bb2016e92f4a70fb1e3",
+    "refs": [
+      {
+        "id": "R13-00",
+        "role": "user",
+        "text": "禁止将局部未见扩展为整体不存在",
+        "start": 2886,
+        "source_sha256": "cf1a2b18bb60d671de1916197bb44c551bf3eb6e09135439b2357ede713c71f0",
+        "utc": "2026-12-12T17:11:19.838Z"
+      }
+    ]
+  },
+  {
+    "chain": "restore",
+    "file": "R13-七处误判.png",
+    "title": "AI 找出七个误判并复测",
+    "caption": "首轮 93 项中有 7 项误判，其中一例把“没能找到”当成“找到”。修复后项目扩充到 104 项专项。原来 93 项的同组对照另存于历史复跑。",
+    "width": 1622,
+    "height": 642,
+    "bytes": 119639,
+    "sha256": "8b12ae1f4d2d8416e7d9a234df81f7258ac5a6e123495fc4372eb221db50e716",
+    "lines": null,
+    "excerpt_sha256": null,
+    "refs": [
+      {
+        "id": "R13-05",
+        "role": "commentary",
+        "text": "把“没能找到”当成找到",
+        "start": 28,
+        "source_sha256": "0700947819f4f5030ffeae8e23092a708590d570543c10f968b2a219761b5cdc",
+        "utc": "2026-12-12T17:22:30.555Z"
+      },
+      {
+        "id": "R13-06",
+        "role": "commentary",
+        "text": "修复后，104 项 T03 专项和 574 项后端全量测试均通过",
+        "start": 0,
+        "source_sha256": "4583c5a8c0d274cfa3621093099a63ee9cfabe0d51b36d54c7a4ba9704a4066c",
+        "utc": "2026-12-12T17:26:13.198Z"
+      }
+    ]
+  },
+  {
+    "chain": "restore",
+    "file": "R13-建议下一步.png",
+    "title": "AI 提出下一轮的连续更正实验",
+    "caption": "图中是 AI 建议的开头。R13-08 末尾代码块与下一轮实际发送的 R14-00 逐字相同，完整内容共 6,412 个字符。",
+    "width": 1622,
+    "height": 526,
+    "bytes": 69164,
+    "sha256": "1281c308d6e9b6d779818bc3c44873f23fd0c83a3e78b88130d18aec38762193",
+    "lines": null,
+    "excerpt_sha256": null,
+    "refs": [
+      {
+        "id": "R13-08",
+        "role": "final_answer",
+        "text": "按最终版《24轮提示词圣经》继续执行第14轮「实现纯函数状态机与弱证据／冲突零误收窄回退」。",
+        "start": 15697,
+        "source_sha256": "5671991ec5cd72fb481dd6c456369216bdc4380876b9e01f972075fcda9f30ad",
+        "utc": "2026-12-12T17:33:53.312Z"
+      }
+    ]
+  },
+  {
+    "chain": "restore",
+    "file": "R14-引导原文.png",
+    "title": "参赛者实际发送的两阶段实验要求",
+    "caption": "先用准确定位减少一项搜寻，再在同一个工作流追加“认错了相邻设施”的更正。检验任务恢复后是否仍只问过一次。",
+    "width": 1998,
+    "height": 753,
+    "bytes": 138086,
+    "sha256": "bfd9c160d8a461c40e8b486c1afbef2d7ca790acba12d60e6b376bfb2badd55f",
+    "lines": [
+      93,
+      107
+    ],
+    "excerpt_sha256": "6bd6717d85cea3c9495130aa8ecf7d1e21aacac98fbdc9fff551740bf3b6367d",
+    "refs": [
+      {
+        "id": "R14-00",
+        "role": "user",
+        "text": "在同一工作流中追加具有合法时间顺序且来源明确的新证据",
+        "start": 4080,
+        "source_sha256": "a5415614eb47e09d123d8e83f89165ff82b780bd03902daa3d4d1b1efebfe702",
+        "utc": "2026-12-12T17:34:22.157Z"
+      }
+    ]
+  },
+  {
+    "chain": "restore",
+    "file": "R14-更正与撤回.png",
+    "title": "AI 分开记下撤回与恢复，并在原工作流复测",
+    "caption": "定位优先项撤回，周边搜寻恢复。实际演练中成本从 4 降到 3，再恢复到 4，模拟发问只用一次。",
+    "width": 1622,
+    "height": 751,
+    "bytes": 142124,
+    "sha256": "14aeb88c59bed889022c29711f53abc90593d9d0e78c36bf14c51741c38d4961",
+    "lines": null,
+    "excerpt_sha256": null,
+    "refs": [
+      {
+        "id": "R14-01",
+        "role": "commentary",
+        "text": "再实现状态机、并发控制和冲突回退",
+        "start": 72,
+        "source_sha256": "561baba670a92845d4223d7f2c07b9dd0832c7824cf039c0554a0c9aad26f2d1",
+        "utc": "2026-12-12T17:34:26.682Z"
+      },
+      {
+        "id": "R14-02",
+        "role": "commentary",
+        "text": "把“撤回定位优先项”和“恢复 LN”分别记账",
+        "start": 81,
+        "source_sha256": "8c28fa61a513c26ad96bf3c03d414222c9a64b3df5f16d5ee48ccffbaab856c9",
+        "utc": "2026-12-12T17:36:04.066Z"
+      },
+      {
+        "id": "R14-03",
+        "role": "commentary",
+        "text": "模拟发问只消耗一次预算",
+        "start": 49,
+        "source_sha256": "c824ecd22b723f9a345f19a4eed95911cce30112b9b9c5ab2730417a93c2574b",
+        "utc": "2026-12-12T17:38:12.068Z"
+      }
+    ]
+  },
+  {
+    "chain": "family",
+    "file": "R35-映射要求.png",
+    "title": "参赛者要求先留下失败，再改两处字段映射",
+    "caption": "要求先保存异常和输入，再把 works_scope 对应到 works，把 crossing_coverage 对应到 origin，同时检查三类问句的双语表达和目录。",
+    "width": 1253,
+    "height": 569,
+    "bytes": 70114,
+    "sha256": "dfaaaff962efd86c8fe009827e4f7fed07c34c6dbf14ebbbe036db0f517bc272",
+    "lines": [
+      53,
+      64
+    ],
+    "excerpt_sha256": "bac8e6eadadcd45aef97dbff0bf32552ad02237461c85d6a9a6b9f76d80db7b2",
+    "refs": [
+      {
+        "id": "R35-00",
+        "role": "user",
+        "text": "在修改前构造真实失败用例",
+        "start": 931,
+        "source_sha256": "cac9bb2c42ddd54428bb2610a3cada096e497a96a248386cd8f78feca174ad77",
+        "utc": "2026-12-17T15:31:51.659Z"
+      }
+    ]
+  },
+  {
+    "chain": "family",
+    "file": "R35-修复与复测.png",
+    "title": "AI 定位报错和误拒，修正后复测三族问句",
+    "caption": "一条路径抛出 KeyError，另一条路径误拒合法问句。AI 将候选编号、目录和双语句对绑定，19 项专项全部通过。",
+    "width": 1622,
+    "height": 420,
+    "bytes": 93298,
+    "sha256": "2df252337c3f98e1b892703201a934096d7e0a134b1c0b49612c6b21e2c692fd",
+    "lines": null,
+    "excerpt_sha256": null,
+    "refs": [
+      {
+        "id": "R35-03",
+        "role": "commentary",
+        "text": "接下来会绑定候选编号、目录和双语句对",
+        "start": 111,
+        "source_sha256": "b65986f97180abe9687d5c7d5cefb8becb9b7abe06e3d097cf77dd25cb38f4e9",
+        "utc": "2026-12-17T15:36:46.066Z"
+      },
+      {
+        "id": "R35-04",
+        "role": "commentary",
+        "text": "三族问句修复后的 19 项专项已通过",
+        "start": 0,
+        "source_sha256": "c1a6b808666d2117b89ee2829522af48b034f47963ba2509c896f263d9714023",
+        "utc": "2026-12-17T15:38:17.549Z"
+      }
+    ]
+  }
+]
