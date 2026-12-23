@@ -1,0 +1,50 @@
+[
+  {
+    "stage": "修复前",
+    "receipt": {
+      "round": "R14",
+      "version": "f83671dc065fa0265129c4f10389e7a6714add55",
+      "recovered_t02": "c49983100d0b093e29df59e7375688c538c21643d250916ee12ed3751b5342e1",
+      "test": "backend/tests/test_workflow.py",
+      "filter": "progress_then_retract",
+      "source_sha256": "d0be09f28dca7ecfb78d831a8e9fa73ea31c3be81b4eb16ad3cdb80e3a5c599e",
+      "prior_test_sha256": "d0be09f28dca7ecfb78d831a8e9fa73ea31c3be81b4eb16ad3cdb80e3a5c599e",
+      "exit_code": 1,
+      "failed": 1,
+      "passed": 0,
+      "expected": [
+        1,
+        0
+      ],
+      "ok": true,
+      "failed_cases": [
+        "backend/tests/test_workflow.py::test_progress_then_retract"
+      ]
+    },
+    "output": "F                                                                        [100%]\r\n================================== FAILURES ===================================\r\n_________________________ test_progress_then_retract __________________________\r\nbackend\\tests\\test_workflow.py:9: in test_progress_then_retract\r\n    from backend.app.workflow import command\r\nE   ModuleNotFoundError: No module named 'backend.app.workflow'\r\n=========================== short test summary info ===========================\r\nFAILED backend/tests/test_workflow.py::test_progress_then_retract - ModuleNot...\r\n1 failed in 1.33s\r\n",
+    "output_sha256": "d68f366b8aae61dab873f0b8a1ca837333212f396953b858bd2038665fd054a5"
+  },
+  {
+    "stage": "修复后",
+    "receipt": {
+      "round": "R14",
+      "version": "b0cda6da4c4ed6067dba84d62eb5718b2e92ed71",
+      "recovered_t02": "c49983100d0b093e29df59e7375688c538c21643d250916ee12ed3751b5342e1",
+      "test": "backend/tests/test_workflow.py",
+      "filter": "progress_then_retract",
+      "source_sha256": "d0be09f28dca7ecfb78d831a8e9fa73ea31c3be81b4eb16ad3cdb80e3a5c599e",
+      "prior_test_sha256": "d0be09f28dca7ecfb78d831a8e9fa73ea31c3be81b4eb16ad3cdb80e3a5c599e",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 1,
+      "expected": [
+        0,
+        1
+      ],
+      "ok": true,
+      "failed_cases": []
+    },
+    "output": ".                                                                        [100%]\r\n1 passed in 1.50s\r\n",
+    "output_sha256": "3d0bd1ef22433e352fa4d40526b3ac3dadd9ff85bf2166cde323bdcb40e887ca"
+  }
+]

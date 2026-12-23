@@ -1,0 +1,51 @@
+[
+  {
+    "stage": "修复前",
+    "receipt": {
+      "round": "R05",
+      "version": "9aba49a4dbc9ee3f890c8048c5efbc3026607314",
+      "recovered_t02": null,
+      "test": "backend/tests/test_cutoffs.py",
+      "filter": "backdating_both or unknown_capture",
+      "source_sha256": "d480b920d499916ebb718e885b9ec3f56cfa19188992591cf2043ca1fcae271e",
+      "prior_test_sha256": "d480b920d499916ebb718e885b9ec3f56cfa19188992591cf2043ca1fcae271e",
+      "exit_code": 1,
+      "failed": 2,
+      "passed": 0,
+      "expected": [
+        2,
+        0
+      ],
+      "ok": true,
+      "failed_cases": [
+        "backend/tests/test_cutoffs.py::test_backdating_both_clocks_cannot_publish_c4\r",
+        "backend/tests/test_cutoffs.py::test_unknown_capture_time_is_pending"
+      ]
+    },
+    "output": "FF                                                                       [100%]\r\n================================== FAILURES ===================================\r\n________________ test_backdating_both_clocks_cannot_publish_c4 ________________\r\nbackend\\tests\\test_cutoffs.py:201: in test_backdating_both_clocks_cannot_publish_c4\r\n    with pytest.raises(ValueError, match=\"SOURCE_TIME_MISMATCH\"):\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nE   Failed: DID NOT RAISE ValueError\r\n____________________ test_unknown_capture_time_is_pending _____________________\r\nbackend\\tests\\test_cutoffs.py:208: in test_unknown_capture_time_is_pending\r\n    builder = SnapshotBuilder(history)\r\n              ^^^^^^^^^^^^^^^^^^^^^^^^\r\nbackend\\app\\snapshot_builder.py:75: in __init__\r\n    self.history = History.model_validate(history)\r\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nE   pydantic_core._pydantic_core.ValidationError: 1 validation error for History\r\nE   photos.0.captured_at_utc\r\nE     Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\r\nE       For further information visit https://errors.pydantic.dev/2.14/v/string_type\r\n=========================== short test summary info ===========================\r\nFAILED backend/tests/test_cutoffs.py::test_backdating_both_clocks_cannot_publish_c4\r\nFAILED backend/tests/test_cutoffs.py::test_unknown_capture_time_is_pending - ...\r\n2 failed, 24 deselected in 0.91s\r\n",
+    "output_sha256": "5829b061736ae827974a3801818327f17be9d10da024bdb0969a01034042dd98"
+  },
+  {
+    "stage": "修复后",
+    "receipt": {
+      "round": "R05",
+      "version": "e8dd25be5b98f0502acbd7974306e604eaae396f",
+      "recovered_t02": null,
+      "test": "backend/tests/test_cutoffs.py",
+      "filter": "backdating_both or unknown_capture",
+      "source_sha256": "d480b920d499916ebb718e885b9ec3f56cfa19188992591cf2043ca1fcae271e",
+      "prior_test_sha256": "d480b920d499916ebb718e885b9ec3f56cfa19188992591cf2043ca1fcae271e",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 2,
+      "expected": [
+        0,
+        2
+      ],
+      "ok": true,
+      "failed_cases": []
+    },
+    "output": "..                                                                       [100%]\r\n2 passed, 24 deselected in 0.46s\r\n",
+    "output_sha256": "432d52ef98645d678fe94ff1151d471fa93696179b25a6f12198e8c32c99a2be"
+  }
+]

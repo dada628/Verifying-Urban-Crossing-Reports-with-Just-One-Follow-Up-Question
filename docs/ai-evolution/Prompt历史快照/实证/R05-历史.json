@@ -1,0 +1,26 @@
+[
+  {
+    "name": "timeRed",
+    "source": {
+      "path": "docs/开发记录/24轮/第05轮/运行证据.json",
+      "sha256": "ef30523e5a6b54dab336cfd09979856e0cccb91c3cddef099b8046d47b60e2a5"
+    },
+    "record": {
+      "cmd": "backend/.venv/Scripts/python.exe -X utf8 -m pytest -q backend/tests/test_cutoffs.py --tb=short -k 'backdating_both or unknown_capture'",
+      "exit_code": 1,
+      "output": "FF                                                                       [100%]\n================================== FAILURES ===================================\n________________ test_backdating_both_clocks_cannot_publish_c4 ________________\nbackend\\tests\\test_cutoffs.py:201: in test_backdating_both_clocks_cannot_publish_c4\n    with pytest.raises(ValueError, match=\"SOURCE_TIME_MISMATCH\"):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   Failed: DID NOT RAISE ValueError\n____________________ test_unknown_capture_time_is_pending _____________________\nbackend\\tests\\test_cutoffs.py:208: in test_unknown_capture_time_is_pending\n    builder = SnapshotBuilder(history)\n              ^^^^^^^^^^^^^^^^^^^^^^^^\nbackend\\app\\snapshot_builder.py:75: in __init__\n    self.history = History.model_validate(history)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   pydantic_core._pydantic_core.ValidationError: 1 validation error for History\nE   photos.0.captured_at_utc\nE     Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\nE       For further information visit https://errors.pydantic.dev/2.14/v/string_type\n=========================== short test summary info ===========================\nFAILED backend/tests/test_cutoffs.py::test_backdating_both_clocks_cannot_publish_c4\nFAILED backend/tests/test_cutoffs.py::test_unknown_capture_time_is_pending - ...\n2 failed, 24 deselected in 0.70s\n"
+    }
+  },
+  {
+    "name": "timeGreen",
+    "source": {
+      "path": "docs/开发记录/24轮/第05轮/运行证据.json",
+      "sha256": "ef30523e5a6b54dab336cfd09979856e0cccb91c3cddef099b8046d47b60e2a5"
+    },
+    "record": {
+      "cmd": "backend/.venv/Scripts/python.exe -X utf8 -m pytest -q backend/tests/test_cutoffs.py --tb=short -k 'backdating_both or unknown_capture'",
+      "exit_code": 0,
+      "output": "..                                                                       [100%]\n2 passed, 24 deselected in 0.50s\n"
+    }
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "round": "R25",
+  "excerpt_paths": [
+    "backend/app/action_costs.py",
+    "backend/app/ranker.py"
+  ],
+  "command": [
+    "git",
+    "diff",
+    "--no-ext-diff",
+    "--no-textconv",
+    "--no-color",
+    "--ignore-cr-at-eol",
+    "--full-index",
+    "--no-renames",
+    "--unified=3",
+    "e2b36f08e3c39df8f91f192ccb4712ea88546ee4",
+    "0bf5e495f2e09f06f942fa041b647779472a5d17",
+    "--",
+    "backend/app/action_costs.py",
+    "backend/app/ranker.py"
+  ],
+  "diff_sha256": "a5a7108107ee270e896edb738c80a460ba569786b48d75cda59a89c3c3d856d2",
+  "diff": "diff --git a/backend/app/action_costs.py b/backend/app/action_costs.py\nindex 1321e884467eef5f7b5e0ec1dc95cbe4e2a832fc..d23d73db0ef715b92505f49a0f0a40de2a1331ef 100644\n--- a/backend/app/action_costs.py\n+++ b/backend/app/action_costs.py\n@@ -40,9 +40,17 @@ def spatial_action(metres: float) -> Action | None:\n     return \"LN\" if metres <= NEARBY_M else None\r\n \r\n \r\n-def cost(actions):\n-    \"\"\"Union for repeated evidence. The public decision schema rejects duplicate action IDs.\"\"\"\n-    unique = set(actions)\n-    if not unique <= UNITS.keys():\n+def canonicalize_actions(actions) -> list[Action]:\r\n+    \"\"\"Project a multiset onto the order pinned by action_costs.json.\"\"\"\r\n+    if isinstance(actions, (str, bytes)):\r\n         raise ValueError(\"UNKNOWN_ACTION\")\r\n-    return sum(UNITS[k][\"cost\"] for k in unique)\n+    unique = set()\r\n+    for item in actions:\r\n+        if not isinstance(item, str) or item not in UNITS:\r\n+            raise ValueError(\"UNKNOWN_ACTION\")\r\n+        unique.add(item)\r\n+    return [item for item in FULL_ACTIONS if item in unique]\r\n+\r\n+\r\n+def cost(actions):\r\n+    return sum(UNITS[k][\"cost\"] for k in canonicalize_actions(actions))\r\ndiff --git a/backend/app/ranker.py b/backend/app/ranker.py\nindex 54e093b49ee07b9fa0bec9412ce4291a9a19c4d9..eceebe6998ef7d25c08a610a72d4c5d811d59feb 100644\n--- a/backend/app/ranker.py\n+++ b/backend/app/ranker.py\n@@ -4,7 +4,7 @@ import json\n from pathlib import Path\n from .matrix import MATRIX, read_matrix\n \n-from .action_costs import DIGEST, FULL_ACTIONS, cost, load_rules\n+from .action_costs import Action, canonicalize_actions, DIGEST, FULL_ACTIONS, cost, load_rules\n from .schemas import QuestionCandidate, sha256_json\n from .schemas.common import Contract, Fingerprint, Id, Ids, SnapshotKey, State\n from .schemas.decision import Actions, CATALOGS, MatrixRow\n@@ -42,6 +42,7 @@ class Score(Contract):\n     catalog_id: Id\n     missing_fact: Id\n     evidence_refs: Ids\n+    normalized_from_order: list[Action]\n     difficulty_features: Ids\n     difficulty: int\n     branch_matrix: list[MatrixRow]\n@@ -97,7 +98,10 @@ def score(q, registry, policy, full, blocker=None):\n     \"\"\"Lower-level arithmetic shared by authorized selection and isolated diagnostics.\"\"\"\n     spec = check_coverage(q, registry)\n     q = QuestionCandidate.model_validate(q)\n-    full = list(dict.fromkeys(full))\n+    original = list(full)\n+    full = canonicalize_actions(original)\n+    if tuple(full) != FULL_ACTIONS:\n+        raise ValueError(\"MATRIX_MISMATCH: incomplete action set\")\n     total = cost(full)\n     rows, gains = [], []\n     for tier in (\"INFORMATIVE\", \"DEGRADED_FALLBACK\"):\n@@ -122,7 +126,7 @@ def score(q, registry, policy, full, blocker=None):\n                                   remaining_cost=remaining, gain=total-remaining, handler=handler))\n     minimum = min(gains)\n     features = policy[\"requirements\"][q.missing_fact]\n-    return Score(question_id=q.question_id, catalog_id=q.catalog_id, missing_fact=q.missing_fact,\n+    return Score(normalized_from_order=original, question_id=q.question_id, catalog_id=q.catalog_id, missing_fact=q.missing_fact,\n                  evidence_refs=q.evidence_refs, difficulty_features=features,\n                  difficulty=sum(policy[\"difficulty\"][f] for f in features),\n                  branch_matrix=rows, min_informative_gain=minimum, fallback_safe=True,\n@@ -132,6 +136,8 @@ def score(q, registry, policy, full, blocker=None):\n def compare(candidates, full, allowed_refs, blocker=None):\n     \"\"\"Pure computation. The return value has no authority to change a workflow.\"\"\"\n     registry, policy = load_policy()\n+    full = tuple(full)\n+    canonicalize_actions(full)  # Reject unknown units even for an empty candidate pool.\n     if len(candidates) > 3:\n         raise ValueError(\"TOO_MANY_CANDIDATES\")\n     ids = [q.question_id for q in candidates]\n"
+}

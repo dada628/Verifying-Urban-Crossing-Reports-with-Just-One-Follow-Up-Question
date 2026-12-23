@@ -1,0 +1,51 @@
+[
+  {
+    "stage": "修复前",
+    "receipt": {
+      "round": "R12",
+      "version": "29308b608181bd0028b0f47ee2134138e9888319",
+      "recovered_t02": "c49983100d0b093e29df59e7375688c538c21643d250916ee12ed3751b5342e1",
+      "test": "backend/tests/test_m3.py",
+      "filter": "",
+      "source_sha256": "6f06dcf2c0f16c573f6e69ce066ebae73b880424af5014bd7b7662a361251192",
+      "prior_test_sha256": "6f06dcf2c0f16c573f6e69ce066ebae73b880424af5014bd7b7662a361251192",
+      "exit_code": 1,
+      "failed": 2,
+      "passed": 0,
+      "expected": [
+        2,
+        0
+      ],
+      "ok": true,
+      "failed_cases": [
+        "backend/tests/test_m3.py::test_complete_winner_contract[around]",
+        "backend/tests/test_m3.py::test_complete_winner_contract[east]"
+      ]
+    },
+    "output": "FF                                                                       [100%]\r\n================================== FAILURES ===================================\r\n____________________ test_complete_winner_contract[around] ____________________\r\nbackend\\tests\\test_m3.py:16: in test_complete_winner_contract\r\n    assert p.decision.model_dump(mode=\"json\")[\"branch_matrix\"]==rows\r\nE   AssertionError: assert [{'branch_id'...ain': 0}, ...] == [{'branch_id'... 0, ...}, ...]\r\nE     \r\nE     At index 0 diff: {'branch_id': 'LOCATED', 'tier': 'INFORMATIVE', 'remaining_actions': ['L0', 'T', 'R'], 'gain': 1} != {'branch_id': 'LOCATED', 'tier': 'INFORMATIVE', 'remaining_actions': ['L0', 'T', 'R'], 'gain': 1, 'remaining_cost': 3, 'handler': 'project'}\r\nE     Use -v to get more diff\r\n_____________________ test_complete_winner_contract[east] _____________________\r\nbackend\\tests\\test_m3.py:16: in test_complete_winner_contract\r\n    assert p.decision.model_dump(mode=\"json\")[\"branch_matrix\"]==rows\r\nE   AssertionError: assert [{'branch_id'...ain': 0}, ...] == [{'branch_id'... 0, ...}, ...]\r\nE     \r\nE     At index 0 diff: {'branch_id': 'LOCATED', 'tier': 'INFORMATIVE', 'remaining_actions': ['L0', 'T', 'R'], 'gain': 1} != {'branch_id': 'LOCATED', 'tier': 'INFORMATIVE', 'remaining_actions': ['L0', 'T', 'R'], 'gain': 1, 'remaining_cost': 3, 'handler': 'project'}\r\nE     Use -v to get more diff\r\n=========================== short test summary info ===========================\r\nFAILED backend/tests/test_m3.py::test_complete_winner_contract[around] - Asse...\r\nFAILED backend/tests/test_m3.py::test_complete_winner_contract[east] - Assert...\r\n2 failed in 0.41s\r\n",
+    "output_sha256": "f8b2c15e6ca4dad3d940effc959db207c96fbaed3bc7e1005d0fff9b3c659505"
+  },
+  {
+    "stage": "修复后",
+    "receipt": {
+      "round": "R12",
+      "version": "7530cee36ebdaa6114be5fcdf70fadbbb0c9bcfd",
+      "recovered_t02": "c49983100d0b093e29df59e7375688c538c21643d250916ee12ed3751b5342e1",
+      "test": "backend/tests/test_m3.py",
+      "filter": "",
+      "source_sha256": "6f06dcf2c0f16c573f6e69ce066ebae73b880424af5014bd7b7662a361251192",
+      "prior_test_sha256": "6f06dcf2c0f16c573f6e69ce066ebae73b880424af5014bd7b7662a361251192",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 2,
+      "expected": [
+        0,
+        2
+      ],
+      "ok": true,
+      "failed_cases": []
+    },
+    "output": "..                                                                       [100%]\r\n2 passed in 0.40s\r\n",
+    "output_sha256": "5ff85d91eea18fa57557932282fcabb6b4254239c7ff75d77e81114d6a92b9f5"
+  }
+]

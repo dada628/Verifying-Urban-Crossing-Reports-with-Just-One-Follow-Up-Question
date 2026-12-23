@@ -1,0 +1,26 @@
+[
+  {
+    "name": "red",
+    "source": {
+      "path": "docs/开发记录/24轮/第12轮/运行证据.json",
+      "sha256": "f5d5cd7d227b0679eb04e9d311e896bf4d7f43b84c66fb5773d3743dcec2d30c"
+    },
+    "record": {
+      "cmd": "backend/.venv/Scripts/python.exe -X utf8 -m pytest -q backend/tests/test_m3.py --tb=short -s",
+      "exit_code": 1,
+      "output": "FF\r\n================================== FAILURES ===================================\r\n____________________ test_complete_winner_contract[around] ____________________\r\nbackend\\tests\\test_m3.py:16: in test_complete_winner_contract\r\n    assert p.decision.model_dump(mode=\"json\")[\"branch_matrix\"]==rows\r\nE   AssertionError: assert [{'branch_id'...ain': 0}, ...] == [{'branch_id'... 0, ...}, ...]\r\nE     \r\nE     At index 0 diff: {'branch_id': 'LOCATED', 'tier': 'INFORMATIVE', 'remaining_actions': ['L0', 'T', 'R'], 'gain': 1} != {'branch_id': 'LOCATED', 'tier': 'INFORMATIVE', 'remaining_actions': ['L0', 'T', 'R'], 'gain': 1, 'remaining_cost': 3, 'handler': 'project'}\r\nE     Use -v to get more diff\r\n_____________________ test_complete_winner_contract[east] _____________________\r\nbackend\\tests\\test_m3.py:16: in test_complete_winner_contract\r\n    assert p.decision.model_dump(mode=\"json\")[\"branch_matrix\"]==rows\r\nE   AssertionError: assert [{'branch_id'...ain': 0}, ...] == [{'branch_id'... 0, ...}, ...]\r\nE     \r\nE     At index 0 diff: {'branch_id': 'LOCATED', 'tier': 'INFORMATIVE', 'remaining_actions': ['L0', 'T', 'R'], 'gain': 1} != {'branch_id': 'LOCATED', 'tier': 'INFORMATIVE', 'remaining_actions': ['L0', 'T', 'R'], 'gain': 1, 'remaining_cost': 3, 'handler': 'project'}\r\nE     Use -v to get more diff\r\n=========================== short test summary info ===========================\r\nFAILED backend/tests/test_m3.py::test_complete_winner_contract[around] - Asse...\r\nFAILED backend/tests/test_m3.py::test_complete_winner_contract[east] - Assert...\r\n2 failed in 0.48s\r\n"
+    }
+  },
+  {
+    "name": "green",
+    "source": {
+      "path": "docs/开发记录/24轮/第12轮/运行证据.json",
+      "sha256": "f5d5cd7d227b0679eb04e9d311e896bf4d7f43b84c66fb5773d3743dcec2d30c"
+    },
+    "record": {
+      "cmd": "backend/.venv/Scripts/python.exe -X utf8 -m scripts.sync_contracts; backend/.venv/Scripts/python.exe -X utf8 -m pytest -q backend/tests/test_m3.py --tb=short -s",
+      "exit_code": 0,
+      "output": "..\r\n2 passed in 0.34s\r\n"
+    }
+  }
+]

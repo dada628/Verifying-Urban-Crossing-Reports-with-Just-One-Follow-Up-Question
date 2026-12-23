@@ -1,0 +1,51 @@
+[
+  {
+    "stage": "修复前",
+    "receipt": {
+      "round": "R15",
+      "version": "9f03ebe501a80d13857df32c65c4a33f45b5964c",
+      "recovered_t02": "c49983100d0b093e29df59e7375688c538c21643d250916ee12ed3751b5342e1",
+      "test": "backend/tests/test_disclosure.py",
+      "filter": "rehashed or noop",
+      "source_sha256": "20b7904531cc19caf14348702705d2c833e3eb1a2f6d2728e143fcfc313d700b",
+      "prior_test_sha256": "19f9375371bef9bb8ddcbc6a39395d4912d84b4d1b4cced4fc8033f0c3f97a66",
+      "exit_code": 1,
+      "failed": 2,
+      "passed": 0,
+      "expected": [
+        2,
+        0
+      ],
+      "ok": true,
+      "failed_cases": [
+        "backend/tests/test_disclosure.py::test_rehashed_revision_requires_original_journal\r",
+        "backend/tests/test_disclosure.py::test_noop_id_cannot_be_repurposed"
+      ]
+    },
+    "output": "FF                                                                       [100%]\r\n================================== FAILURES ===================================\r\n______________ test_rehashed_revision_requires_original_journal _______________\r\nbackend\\tests\\test_disclosure.py:174: in test_rehashed_revision_requires_original_journal\r\n    assert c.post(\"lock\",request(v))[0]==403\r\nE   assert 200 == 403\r\n______________________ test_noop_id_cannot_be_repurposed ______________________\r\nbackend\\tests\\test_disclosure.py:181: in test_noop_id_cannot_be_repurposed\r\n    assert c.post(\"assess\",dict(q,reviewer_note=\"变\"))[0]==403\r\nE   assert 200 == 403\r\n=========================== short test summary info ===========================\r\nFAILED backend/tests/test_disclosure.py::test_rehashed_revision_requires_original_journal\r\nFAILED backend/tests/test_disclosure.py::test_noop_id_cannot_be_repurposed - ...\r\n2 failed, 52 deselected in 2.01s\r\n",
+    "output_sha256": "b78dd649d6fbf69729a31823dff07c41813f509cc3e5b1e88a8402fa1c3e5522"
+  },
+  {
+    "stage": "修复后",
+    "receipt": {
+      "round": "R15",
+      "version": "2042919edf5bc3caba2a24944c18d14fefbf89d1",
+      "recovered_t02": "c49983100d0b093e29df59e7375688c538c21643d250916ee12ed3751b5342e1",
+      "test": "backend/tests/test_disclosure.py",
+      "filter": "rehashed or noop",
+      "source_sha256": "20b7904531cc19caf14348702705d2c833e3eb1a2f6d2728e143fcfc313d700b",
+      "prior_test_sha256": "20b7904531cc19caf14348702705d2c833e3eb1a2f6d2728e143fcfc313d700b",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 2,
+      "expected": [
+        0,
+        2
+      ],
+      "ok": true,
+      "failed_cases": []
+    },
+    "output": "..                                                                       [100%]\r\n2 passed, 52 deselected in 1.54s\r\n",
+    "output_sha256": "9fc6e6da22c4cb51b6d170226a0bcde836aaedc791c33f1ccbcd065e9e899daf"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "name": "red3",
+    "source": {
+      "path": "docs/开发记录/24轮/第11轮/运行证据.json",
+      "sha256": "5acc4c1ffa8dc267828edd62bdcce2deca6bc0dcbe0c9e59cf0f1e1d280eea2f"
+    },
+    "record": {
+      "cmd": "backend/.venv/Scripts/python.exe -X utf8 -m pytest -q backend/tests/test_ranker.py --tb=short -s",
+      "exit_code": 1,
+      "output": "...PASS Q1 min=1 Q2 min=0; five fallback rows each retain 4\r\n..PASS 6 permutations -> b,z,a_works\r\n.....................................FF\r\n================================== FAILURES ===================================\r\n________________ test_reserved_diagnostic_id_is_never_a_winner ________________\r\nbackend\\tests\\test_ranker.py:256: in test_reserved_diagnostic_id_is_never_a_winner\r\n    assert result.decision.question_id is None and result.handoff.state==\"WAIT\"\r\nE   AssertionError: assert ('q_date' is None)\r\nE    +  where 'q_date' = Decision(note_id=5598799, cutoff_utc='2026-10-24T21:28:09Z', input_fingerprint='sha256:2dc18f32630e9c23f7afde3f4326979... 'DEGRADED_FALLBACK'>, remaining_actions=['L0', 'LN', 'T', 'R'], gain=0)], support_refs=['o1'], visual_support_refs=[]).question_id\r\nE    +    where Decision(note_id=5598799, cutoff_utc='2026-10-24T21:28:09Z', input_fingerprint='sha256:2dc18f32630e9c23f7afde3f4326979... 'DEGRADED_FALLBACK'>, remaining_actions=['L0', 'LN', 'T', 'R'], gain=0)], support_refs=['o1'], visual_support_refs=[]) = ReviewPacket(review=ReviewInput(note_id=5598799, cutoff_utc='2026-10-24T21:28:09Z', source_tag=<SourceTag.SYNTHETIC_DR...side or stretch checked and any obstructions. Describe only the area you saw and mark any areas you could not see.']))).decision\r\n_________________ test_repeated_action_cannot_inflate_matrix __________________\r\nbackend\\tests\\test_ranker.py:262: in test_repeated_action_cannot_inflate_matrix\r\n    scores,_=ranker.compare([scene[0].candidate],[\"L0\",\"LN\",\"T\",\"R\",\"LN\"],[\"o1\"])\r\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nbackend\\app\\ranker.py:139: in compare\r\n    rows.append(score(q, registry, policy, full, blocker))\r\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nbackend\\app\\ranker.py:118: in score\r\n    rows.append(MatrixRow(branch_id=branch, tier=tier, remaining_actions=left,\r\nE   pydantic_core._pydantic_core.ValidationError: 1 validation error for MatrixRow\r\nE   remaining_actions\r\nE     引用或编号重复 [type=DUPLICATE_ID, input_value=['L0', 'LN', 'T', 'R', 'LN'], input_type=list]\r\n=========================== short test summary info ===========================\r\nFAILED backend/tests/test_ranker.py::test_reserved_diagnostic_id_is_never_a_winner\r\nFAILED backend/tests/test_ranker.py::test_repeated_action_cannot_inflate_matrix\r\n2 failed, 42 passed in 2.82s\r\n"
+    }
+  },
+  {
+    "name": "green3",
+    "source": {
+      "path": "docs/开发记录/24轮/第11轮/运行证据.json",
+      "sha256": "5acc4c1ffa8dc267828edd62bdcce2deca6bc0dcbe0c9e59cf0f1e1d280eea2f"
+    },
+    "record": {
+      "cmd": "backend/.venv/Scripts/python.exe -X utf8 -m pytest -q backend/tests/test_ranker.py --tb=short -s",
+      "exit_code": 0,
+      "output": "...PASS Q1 min=1 Q2 min=0; five fallback rows each retain 4\r\n..PASS 6 permutations -> b,z,a_works\r\n.......................................\r\n44 passed in 2.39s\r\n"
+    }
+  }
+]

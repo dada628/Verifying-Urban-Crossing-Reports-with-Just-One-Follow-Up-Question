@@ -1,0 +1,25 @@
+{
+  "round": "R11",
+  "excerpt_paths": [
+    "backend/app/ranker.py",
+    "backend/app/t02/validation.py"
+  ],
+  "command": [
+    "git",
+    "diff",
+    "--no-ext-diff",
+    "--no-textconv",
+    "--no-color",
+    "--ignore-cr-at-eol",
+    "--full-index",
+    "--no-renames",
+    "--unified=3",
+    "23f9c26b579a0c9ec2cdac1fa7683106a5be9621",
+    "3e65b96434d7b194f88264cd3af920c009e799c5",
+    "--",
+    "backend/app/ranker.py",
+    "backend/app/t02/validation.py"
+  ],
+  "diff_sha256": "0547c55fdd69a01364ab6fc450c4110791c552f105557a353eb1a751d2d1db5a",
+  "diff": "diff --git a/backend/app/ranker.py b/backend/app/ranker.py\nindex b13578f74166403bc594c9af8e8c6bcdd50d4703..43996f44c98396cba153d797a86c256a08f1ab40 100644\n--- a/backend/app/ranker.py\n+++ b/backend/app/ranker.py\n@@ -98,6 +98,7 @@ def score(q, registry, policy, full, blocker=None):\n     \"\"\"Lower-level arithmetic shared by authorized selection and isolated diagnostics.\"\"\"\n     spec = check_coverage(q, registry)\n     q = QuestionCandidate.model_validate(q)\n+    full = list(dict.fromkeys(full))\n     total = cost(full)\n     rows, gains = [], []\n     for tier in (\"INFORMATIVE\", \"DEGRADED_FALLBACK\"):\n@@ -129,6 +130,8 @@ def score(q, registry, policy, full, blocker=None):\n def compare(candidates, full, allowed_refs, blocker=None):\n     \"\"\"Pure computation. The return value has no authority to change a workflow.\"\"\"\n     registry, policy = load_policy()\n+    if len(candidates) > 3:\n+        raise ValueError(\"TOO_MANY_CANDIDATES\")\n     ids = [q.question_id for q in candidates]\n     if len(set(ids)) != len(ids):\n         raise ValueError(\"DUPLICATE_ID\")\ndiff --git a/backend/app/t02/validation.py b/backend/app/t02/validation.py\nindex 811ac8ccbe52515ab7d5d27dcc4694b48fb11d7b..3b896487d7740f28f425af568579f3147743829a 100644\n--- a/backend/app/t02/validation.py\n+++ b/backend/app/t02/validation.py\n@@ -77,6 +77,8 @@ def check_one(q, payload):\n     if not spec or not spec[\"INFORMATIVE\"] or not all(\n             b in payload[\"actions\"] for b in CATALOGS[q.catalog_id][1].values()):\n         return \"NO_ACTION_CHANGE\"\n+    if q.question_id == \"q_date\":\n+        return \"RESERVED_DIAGNOSTIC_ID\"\n     rule = options(payload).get(q.catalog_id)\n     if not rule:\n         return \"KNOWN_OR_UNSUPPORTED_FACT\"\n"
+}

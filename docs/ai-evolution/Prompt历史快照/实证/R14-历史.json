@@ -1,0 +1,26 @@
+[
+  {
+    "name": "red14",
+    "source": {
+      "path": "docs/开发记录/24轮/第14轮/运行证据.json",
+      "sha256": "50fb091b08bcb40cf80cc4f991d3ac8bdec7c434c900d19959f9d1e1712a6ab1"
+    },
+    "record": {
+      "cmd": "backend/.venv/Scripts/python.exe -X utf8 -m pytest -q backend/tests/test_workflow.py --tb=short -s",
+      "exit_code": 1,
+      "output": "F\r\n================================== FAILURES ===================================\r\n_________________________ test_progress_then_retract __________________________\r\nbackend\\tests\\test_workflow.py:9: in test_progress_then_retract\r\n    from backend.app.workflow import command\r\nE   ModuleNotFoundError: No module named 'backend.app.workflow'\r\n=========================== short test summary info ===========================\r\nFAILED backend/tests/test_workflow.py::test_progress_then_retract - ModuleNot...\r\n1 failed in 0.95s\r\n"
+    }
+  },
+  {
+    "name": "test14",
+    "source": {
+      "path": "docs/开发记录/24轮/第14轮/运行证据.json",
+      "sha256": "50fb091b08bcb40cf80cc4f991d3ac8bdec7c434c900d19959f9d1e1712a6ab1"
+    },
+    "record": {
+      "cmd": "backend/.venv/Scripts/python.exe -X utf8 -m pytest -q backend/tests/test_workflow.py backend/tests/test_workflow_guard.py --tb=short -s",
+      "exit_code": 0,
+      "output": ".PASS 1 LOCKED LOCK ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 0 ['o1'] [] withdraw [] restore []\r\nPASS 2 AWAITING_REPLY SIMULATE_SEND ['L0', 'LN', 'T', 'R'] 4 gain 0 budget 1 ['o1'] [] withdraw [] restore []\r\nPASS 3 PRIORITIZED LOCATED ['L0', 'T', 'R'] 3 gain 1 budget 1 ['o1'] ['50916e516d2048f5a149305f06082444'] withdraw [] restore []\r\nPASS 4 WAIT WRONG_OBJECT ['L0', 'LN', 'T', 'R'] 4 gain -1 budget 1 ['o1'] ['50916e516d2048f5a149305f06082444', '805726be7b1542a488f3336c64b67434'] withdraw ['priority-50916e516d2048f5a149305f06082444'] restore ['LN']\r\n.............................................................\r\n62 passed in 35.73s\r\n"
+    }
+  }
+]

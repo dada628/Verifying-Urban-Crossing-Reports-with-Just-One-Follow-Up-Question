@@ -1,0 +1,26 @@
+[
+  {
+    "name": "fault15",
+    "source": {
+      "path": "docs/开发记录/24轮/第15轮/运行证据.json",
+      "sha256": "af021de80604ef50d767e3e66e27a129fbfad6ac081e50fc56a2bb2e957a81f9"
+    },
+    "record": {
+      "cmd": "backend/.venv/Scripts/python.exe -X utf8 -m pytest -q backend/tests/test_disclosure.py --tb=short -s -k 'rehashed or noop'",
+      "exit_code": 1,
+      "output": "FF\r\n================================== FAILURES ===================================\r\n______________ test_rehashed_revision_requires_original_journal _______________\r\nbackend\\tests\\test_disclosure.py:175: in test_rehashed_revision_requires_original_journal\r\n    assert c.post(\"lock\",request(v))[0]==403\r\nE   assert 200 == 403\r\n______________________ test_noop_id_cannot_be_repurposed ______________________\r\nbackend\\tests\\test_disclosure.py:182: in test_noop_id_cannot_be_repurposed\r\n    assert c.post(\"assess\",dict(q,reviewer_note=\"变\"))[0]==403\r\nE   assert 200 == 403\r\n=========================== short test summary info ===========================\r\nFAILED backend/tests/test_disclosure.py::test_rehashed_revision_requires_original_journal\r\nFAILED backend/tests/test_disclosure.py::test_noop_id_cannot_be_repurposed - ...\r\n2 failed, 52 deselected in 1.29s\r\n"
+    }
+  },
+  {
+    "name": "fix15",
+    "source": {
+      "path": "docs/开发记录/24轮/第15轮/运行证据.json",
+      "sha256": "af021de80604ef50d767e3e66e27a129fbfad6ac081e50fc56a2bb2e957a81f9"
+    },
+    "record": {
+      "cmd": "backend/.venv/Scripts/python.exe -X utf8 -m pytest -q backend/tests/test_disclosure.py --tb=short -s -k 'rehashed or noop or late_failure'",
+      "exit_code": 0,
+      "output": "...\r\n3 passed, 51 deselected in 1.38s\r\n"
+    }
+  }
+]

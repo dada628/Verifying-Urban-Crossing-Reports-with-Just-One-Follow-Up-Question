@@ -1,0 +1,697 @@
+{
+  "format": "crossing-prompt-history-1",
+  "base": "b2df627ea482ebcf3a6eeeed438cd7582dd22f44",
+  "titles": {
+    "R05": "截点快照与时间倒填",
+    "R11": "单句排序与动作去重",
+    "R12": "分支矩阵与决策一致性",
+    "R13": "实答解析与否定语义",
+    "R14": "连续更正与任务恢复",
+    "R15": "首判锁定与历史揭晓",
+    "R25": "动作顺序归一与三族问句",
+    "R34": "导览、演练与候选对照",
+    "R35": "评测兼容与模型授权边界"
+  },
+  "rounds": [
+    {
+      "round": "R05",
+      "messages": 9,
+      "original_sha256_rechecked": 9,
+      "r31_rechecked": 9,
+      "pasted": 0,
+      "redacted_messages": 1,
+      "path_edits": 37,
+      "by_role": {
+        "user": 1,
+        "commentary": 7,
+        "final_answer": 1
+      }
+    },
+    {
+      "round": "R11",
+      "messages": 10,
+      "original_sha256_rechecked": 10,
+      "r31_rechecked": 10,
+      "pasted": 0,
+      "redacted_messages": 1,
+      "path_edits": 65,
+      "by_role": {
+        "user": 1,
+        "commentary": 8,
+        "final_answer": 1
+      }
+    },
+    {
+      "round": "R12",
+      "messages": 11,
+      "original_sha256_rechecked": 11,
+      "r31_rechecked": 0,
+      "pasted": 0,
+      "redacted_messages": 1,
+      "path_edits": 55,
+      "by_role": {
+        "user": 2,
+        "commentary": 8,
+        "final_answer": 1
+      }
+    },
+    {
+      "round": "R13",
+      "messages": 9,
+      "original_sha256_rechecked": 9,
+      "r31_rechecked": 9,
+      "pasted": 1,
+      "redacted_messages": 1,
+      "path_edits": 62,
+      "by_role": {
+        "user": 1,
+        "commentary": 7,
+        "final_answer": 1
+      }
+    },
+    {
+      "round": "R14",
+      "messages": 11,
+      "original_sha256_rechecked": 11,
+      "r31_rechecked": 11,
+      "pasted": 1,
+      "redacted_messages": 1,
+      "path_edits": 41,
+      "by_role": {
+        "user": 1,
+        "commentary": 9,
+        "final_answer": 1
+      }
+    },
+    {
+      "round": "R15",
+      "messages": 10,
+      "original_sha256_rechecked": 10,
+      "r31_rechecked": 10,
+      "pasted": 1,
+      "redacted_messages": 1,
+      "path_edits": 57,
+      "by_role": {
+        "user": 1,
+        "commentary": 8,
+        "final_answer": 1
+      }
+    },
+    {
+      "round": "R25",
+      "messages": 14,
+      "original_sha256_rechecked": 14,
+      "r31_rechecked": 14,
+      "pasted": 0,
+      "redacted_messages": 1,
+      "path_edits": 60,
+      "by_role": {
+        "user": 1,
+        "commentary": 12,
+        "final_answer": 1
+      }
+    },
+    {
+      "round": "R34",
+      "messages": 11,
+      "original_sha256_rechecked": 11,
+      "r31_rechecked": 0,
+      "pasted": 0,
+      "redacted_messages": 1,
+      "path_edits": 47,
+      "by_role": {
+        "user": 1,
+        "commentary": 9,
+        "final_answer": 1
+      }
+    },
+    {
+      "round": "R35",
+      "messages": 13,
+      "original_sha256_rechecked": 13,
+      "r31_rechecked": 0,
+      "pasted": 1,
+      "redacted_messages": 1,
+      "path_edits": 53,
+      "by_role": {
+        "user": 2,
+        "commentary": 10,
+        "final_answer": 1
+      }
+    }
+  ],
+  "pairs": {
+    "11": {
+      "prior": "R11-09",
+      "later": "R12-00",
+      "prior_sha": "74a99fb4a3e83d1cf1bae9c0eeea3b32d7274577c7ba79f000743cd3ffa4dc39",
+      "later_sha": "56259797a28d325329c873004942163dc86531fba401bc642bc444f79d4b1563",
+      "size": 4769,
+      "later_size": 4804,
+      "same": false
+    },
+    "12": {
+      "prior": "R12-10",
+      "later": "R13-00",
+      "prior_sha": "cf1a2b18bb60d671de1916197bb44c551bf3eb6e09135439b2357ede713c71f0",
+      "later_sha": "cf1a2b18bb60d671de1916197bb44c551bf3eb6e09135439b2357ede713c71f0",
+      "size": 5665,
+      "later_size": 5665,
+      "same": true
+    },
+    "13": {
+      "prior": "R13-08",
+      "later": "R14-00",
+      "prior_sha": "a5415614eb47e09d123d8e83f89165ff82b780bd03902daa3d4d1b1efebfe702",
+      "later_sha": "a5415614eb47e09d123d8e83f89165ff82b780bd03902daa3d4d1b1efebfe702",
+      "size": 6412,
+      "later_size": 6412,
+      "same": true
+    },
+    "14": {
+      "prior": "R14-10",
+      "later": "R15-00",
+      "prior_sha": "07e30d9efab495f4ee6f7ba64fc680cb8ad5be1bfe1a3592ead6ab6cbf70700f",
+      "later_sha": "07e30d9efab495f4ee6f7ba64fc680cb8ad5be1bfe1a3592ead6ab6cbf70700f",
+      "size": 7163,
+      "later_size": 7163,
+      "same": true
+    },
+    "34": {
+      "prior": "R34-10",
+      "later": "R35-00",
+      "prior_sha": "cac9bb2c42ddd54428bb2610a3cada096e497a96a248386cd8f78feca174ad77",
+      "later_sha": "cac9bb2c42ddd54428bb2610a3cada096e497a96a248386cd8f78feca174ad77",
+      "size": 5002,
+      "later_size": 5002,
+      "same": true
+    }
+  },
+  "chains": [
+    {
+      "key": "order",
+      "name": "动作顺序",
+      "title": "同一张核验清单，换个顺序就失效？",
+      "summary": "按原位、周边、施工、历史四项核验。仅仅改变录入顺序，旧版就可能把合格的定位问句挡在门外。",
+      "guide": "先看第 11 轮为何去重，再看第 12 轮把哪些数据写回决策。第 25 轮参赛者明确要求修复顺序缺陷。AI 将归一提前到矩阵生成之前，保留对结果的严格校验。",
+      "result": "相同 528 组输入，通过数由 22 增至 528。原有 127 组缺分支反例仍全部拒收。",
+      "caution": "528 组考查排列和重复输入。127 组只针对定位问句，报告中的 381 组覆盖三族。两者均为规则测试。",
+      "video": "03:30.12 回读指令，03:55.12–06:10.12 为第 25 轮开发原录片段。",
+      "paper": "第 5–6、16、23 页",
+      "rounds": [
+        "R11",
+        "R12",
+        "R25"
+      ],
+      "pairs": [
+        11
+      ],
+      "steps": [
+        {
+          "label": "参赛者规定反例",
+          "id": "R11-00",
+          "role": "user",
+          "quote": "重复动作计费、动作成本篡改、伪造收益",
+          "start": 3148,
+          "stop": 3166,
+          "quote_sha256": "814afef8df4cccec42f8f8fa73325ab33a7eeaa11cc0f2b165971126e36284bf"
+        },
+        {
+          "label": "AI 报告两个问题",
+          "id": "R11-07",
+          "role": "commentary",
+          "quote": "定位候选能冒用 `q_date`，重复动作会导致矩阵校验异常。",
+          "start": 36,
+          "stop": 67,
+          "quote_sha256": "dd43530c0e58238d2baa883f5a8b6b6c45e81aecbdae52608dda46e49edc39a2"
+        },
+        {
+          "label": "AI 建议保留诊断边界",
+          "id": "R11-09",
+          "role": "final_answer",
+          "quote": "保留生产 T02 对日期问句的 NO_ACTION_CHANGE 拒收和 q_date 诊断专用编号保护",
+          "start": 23160,
+          "stop": 23212,
+          "quote_sha256": "2fae63a12bd12134d5caf7fdff193aa20710a02ee031810b429f099c959f9fd5"
+        },
+        {
+          "label": "参赛者下达回归要求",
+          "id": "R12-00",
+          "role": "user",
+          "quote": "原始动作集合、剩余动作集合、原始成本、剩余成本、净收益、安全回退策略",
+          "start": 3231,
+          "stop": 3265,
+          "quote_sha256": "bc5b2e5ed906c46a20e66d71722b0aed9f57f94b07f5982cab3187e70a67349d"
+        },
+        {
+          "label": "AI 提出统一矩阵",
+          "id": "R12-03",
+          "role": "commentary",
+          "quote": "我会让工作台、决策和审计共用完整矩阵，同时保留旧版归档的复算能力。",
+          "start": 76,
+          "stop": 109,
+          "quote_sha256": "b885a07a520db52c94a82bdc0579e4d895a50a0e5b19208d48399f579b0fc148"
+        },
+        {
+          "label": "参赛者指定修复缺陷",
+          "id": "R25-00",
+          "role": "user",
+          "quote": "修复动作顺序归一化缺陷并扩展三类生产问句族",
+          "start": 25,
+          "stop": 46,
+          "quote_sha256": "a5f6581931ee506d9ca4264ca4010f6e3c5c718774d2cd5785473ab73fe93b16"
+        },
+        {
+          "label": "AI 给出改法",
+          "id": "R25-02",
+          "role": "commentary",
+          "quote": "我会保留矩阵对最终结果的严格校验，在生成矩阵前统一动作顺序，并记录原始输入。",
+          "start": 73,
+          "stop": 111,
+          "quote_sha256": "8f78693d61bcb305d5a67e9a359d037ab4b6a5fef1d63618b9041901470495a5"
+        },
+        {
+          "label": "AI 回报复测",
+          "id": "R25-04",
+          "role": "commentary",
+          "quote": "原探针复测已从 22/528 提升到 528/528，127 组缺分支输入仍全部拒收。",
+          "start": 0,
+          "stop": 43,
+          "quote_sha256": "d3bf547147c949752f45bf717b80ac92331d91f7d8e00ee34133fd76702c7ba4"
+        }
+      ],
+      "checks": [
+        "R11",
+        "R12",
+        "R25"
+      ]
+    },
+    {
+      "key": "lock",
+      "name": "首判锁定",
+      "title": "改了首判，还能用旧回执揭晓吗？",
+      "summary": "报错 #4927158 后来补充了东北侧施工线索。核对第一次判断时，必须知道当时能读到哪几条留言。",
+      "guide": "参赛者先限定可见时间，再明确要求改稿后重新锁判。AI 在追加测试中发现，仅校验同一行的摘要仍会放行被改写的草稿。修复把版本、回执和揭晓结果与首次记录关联。",
+      "result": "两项时间反例、两项锁判反例都在旧版失败，在修复版通过。",
+      "caution": "参赛者要求改稿后重锁。重算草稿摘要及复用无变化事件号这两个具体反例，由 AI 在测试中发现。",
+      "video": "02:31 进入 #4927158，先锁定首判，再揭晓后续线索。",
+      "paper": "第 7、9、20 页",
+      "rounds": [
+        "R05",
+        "R14",
+        "R15"
+      ],
+      "checks": [
+        "R05",
+        "R15"
+      ],
+      "pairs": [
+        14
+      ],
+      "steps": [
+        {
+          "label": "参赛者限定可见信息",
+          "id": "R05-00",
+          "role": "user",
+          "quote": "未来评论与地图变更隔离",
+          "start": 149,
+          "stop": 160,
+          "quote_sha256": "47dba16f4a4318a2461a4a2793dd1b9c1579ebe7cd76c782dada9698b2693678"
+        },
+        {
+          "label": "AI 报告时间漏洞及改法",
+          "id": "R05-06",
+          "role": "commentary",
+          "quote": "现在会用已验收原文的发布时间拦截倒填，缺采集时间的材料单独转待核。",
+          "start": 62,
+          "stop": 95,
+          "quote_sha256": "fb349fa8616f0e399e30b8dff39f4aa0a1949596b7fbdef5d16872966cdc6da5"
+        },
+        {
+          "label": "AI 建议用最小变更检验",
+          "id": "R14-10",
+          "role": "final_answer",
+          "quote": "主动验证只修改一个汉字、改变空白、修改标点、变更证据引用、删除必要动作、切换案例及刷新页面后的版本一致性。",
+          "start": 15141,
+          "stop": 15194,
+          "quote_sha256": "dcc6516b9b4805a8e823c6b3ace99f3e5899303cfc92015cd601b9b075ca0712"
+        },
+        {
+          "label": "参赛者要求改稿重锁",
+          "id": "R15-00",
+          "role": "user",
+          "quote": "用户修改草稿后必须形成可追溯的新版本，并使旧回执无法继续揭晓当前草稿。",
+          "start": 3120,
+          "stop": 3155,
+          "quote_sha256": "77dc605e21c79b4f6f13e07e00ba025b6fb95f09375458484191b60bb983243e"
+        },
+        {
+          "label": "AI 找到绕过条件",
+          "id": "R15-06",
+          "role": "commentary",
+          "quote": "一个是有人改写数据库草稿并重算该行摘要时，锁判前没有再核对首次审计记录。",
+          "start": 22,
+          "stop": 58,
+          "quote_sha256": "6d9e9e93cd4793f478255d7c6725d24014636653244235f62d6dff35f1c1b066"
+        },
+        {
+          "label": "AI 回报复测",
+          "id": "R15-07",
+          "role": "commentary",
+          "quote": "两处缺口修复后，54 项第 15 轮专项测试全部通过。",
+          "start": 0,
+          "stop": 27,
+          "quote_sha256": "a437785b99195c25439ad77107039c155a6443469afac7810bd42b45c683022b"
+        }
+      ]
+    },
+    {
+      "key": "restore",
+      "name": "反证撤回",
+      "title": "认错了路口，哪项核验要恢复？",
+      "summary": "定位回复可以暂缓周边搜寻。随后有人确认看错了设施，工作台应撤回那条定位依据，恢复周边搜寻。",
+      "guide": "参赛者在实答解析阶段要求区分否定与部分观察。AI 报告了七个误判，并建议在同一流程追加反证。参赛者沿用这条用例，明确要求列出撤回依据、恢复任务及成本。",
+      "result": "93 项语义测试全部通过。连续演练中任务数从 4 变 3，再回到 4，模拟发问仍为一次。",
+      "caution": "这里包含两种试验。第 13 轮修复语言误判，第 14 轮从缺少入口开始实现连续撤回。片中是中文演练。",
+      "video": "01:20 准确定位，01:37 追加更正并恢复东侧搜寻。",
+      "paper": "第 7、17、19、22 页",
+      "rounds": [
+        "R12",
+        "R13",
+        "R14"
+      ],
+      "checks": [
+        "R13",
+        "R14"
+      ],
+      "pairs": [
+        12,
+        13
+      ],
+      "steps": [
+        {
+          "label": "AI 建议限制否定证据",
+          "id": "R12-10",
+          "role": "final_answer",
+          "quote": "禁止升级为完整范围否定",
+          "start": 19681,
+          "stop": 19692,
+          "quote_sha256": "386081f1bdc88b0c0562a87ff861944535ec93dbb155d13241fe9a25f60d7330"
+        },
+        {
+          "label": "参赛者限定解析边界",
+          "id": "R13-00",
+          "role": "user",
+          "quote": "禁止升级为完整范围否定",
+          "start": 2764,
+          "stop": 2775,
+          "quote_sha256": "386081f1bdc88b0c0562a87ff861944535ec93dbb155d13241fe9a25f60d7330"
+        },
+        {
+          "label": "AI 报告语义误判",
+          "id": "R13-05",
+          "role": "commentary",
+          "quote": "把“没能找到”当成找到、把猜测坐标当成有效定位，以及漏掉“但没有检查北侧”",
+          "start": 28,
+          "stop": 65,
+          "quote_sha256": "ff3be46bd80be21ae65f5e5c91102ead46b30312ba3f03717632b05347c79441"
+        },
+        {
+          "label": "AI 提议追加反证",
+          "id": "R13-08",
+          "role": "final_answer",
+          "quote": "在同一工作流中追加具有合法时间顺序且来源明确的新证据，表明“现场确认是相邻另一处设施”。",
+          "start": 19777,
+          "stop": 19821,
+          "quote_sha256": "4607dc920ff6d1cf60cb55d94dc36069641f14cb2caa4655bf72cdff9eb9e636"
+        },
+        {
+          "label": "参赛者指定撤回凭据",
+          "id": "R14-00",
+          "role": "user",
+          "quote": "原始依据、新增反证、恢复动作、恢复成本及撤回原因",
+          "start": 3661,
+          "stop": 3685,
+          "quote_sha256": "752fe83e44423ddc7df499f3b6ff5a3a7754b41655cfd1a5ed8a61fa53784163"
+        },
+        {
+          "label": "AI 拆开两项操作",
+          "id": "R14-02",
+          "role": "commentary",
+          "quote": "接下来会把“撤回定位优先项”和“恢复 LN”分别记账，方便独立复算。",
+          "start": 77,
+          "stop": 111,
+          "quote_sha256": "0505c1489d8cfd77e1724276f1b5c6df4ec366c475936b8bd297669d08f5aeb2"
+        },
+        {
+          "label": "AI 回报同流程结果",
+          "id": "R14-03",
+          "role": "commentary",
+          "quote": "成本从 4 降到 3，追加“现场确认是相邻另一处设施”后恢复到 4。模拟发问只消耗一次预算。",
+          "start": 15,
+          "stop": 61,
+          "quote_sha256": "83ce8bcb35242db0c7bf84a27824de49526b542cdea6077927e375a5143974e6"
+        }
+      ]
+    },
+    {
+      "key": "family",
+      "name": "三族兼容",
+      "title": "为什么合法的施工问句会被拒收？",
+      "summary": "工作台已经能比较原位覆盖、施工范围、附近定位三类问题，旧评测程序却认不全新增的字段。",
+      "guide": "参赛者要求复用三族问句。AI 建议修复字段映射，参赛者随后发出包含具体映射及先复现后修改要求的完整指令。测试复现了字段异常和合法问句误拒。",
+      "result": "同一组 19 项测试，修复前 15 项失败、4 项通过，修复后全部通过。",
+      "caution": "使用合成三题和离线夹具核对策略兼容性。真实在线效果、未见样本表现仍需单独实测。",
+      "video": "06:10.12 可看三题竞争演练。第 35 轮修复证据见下方测试和提交。",
+      "paper": "第 13、18 页",
+      "rounds": [
+        "R34",
+        "R35"
+      ],
+      "checks": [
+        "R35"
+      ],
+      "pairs": [
+        34
+      ],
+      "steps": [
+        {
+          "label": "参赛者提出三题对照",
+          "id": "R34-00",
+          "role": "user",
+          "quote": "复用第25轮三族候选及第11轮确定性排序机制。",
+          "start": 1700,
+          "stop": 1723,
+          "quote_sha256": "7703fe959bdf82b22b9a0d56fe328bcd89fefbcaec61cb7b9f0353408877cd6a"
+        },
+        {
+          "label": "AI 提议修复映射",
+          "id": "R34-10",
+          "role": "final_answer",
+          "quote": "works_scope 到 works 的字段映射。",
+          "start": 12304,
+          "stop": 12330,
+          "quote_sha256": "15080a855c7553de7f481ae88e1aa59751f80efa478473b24a8ad31a4190eba2"
+        },
+        {
+          "label": "参赛者明确修复前提",
+          "id": "R35-00",
+          "role": "user",
+          "quote": "在修改前构造真实失败用例，确认手册指出的问题是否仍然存在。",
+          "start": 931,
+          "stop": 960,
+          "quote_sha256": "2775447cfca0a8570b12d6bf03ad276765896b5f3e90ff53916674a77a559ff8"
+        },
+        {
+          "label": "参赛者给出两项映射",
+          "id": "R35-00",
+          "role": "user",
+          "quote": "works_scope 到 works 的字段映射。\ncrossing_coverage 到 origin 的字段映射。",
+          "start": 996,
+          "stop": 1056,
+          "quote_sha256": "86ae9315d7f8beaee827e2cf6f8da94aece2df491aa53f015488bdd6a44d6a76"
+        },
+        {
+          "label": "AI 定位错误并给出改法",
+          "id": "R35-03",
+          "role": "commentary",
+          "quote": "我已保留修复前日志，接下来会绑定候选编号、目录和双语句对。",
+          "start": 101,
+          "stop": 130,
+          "quote_sha256": "67c5f5d11c53f20c444c43bfa2f78077cfb9fffecdf26a645f604b5d48f10c57"
+        },
+        {
+          "label": "AI 回报复测",
+          "id": "R35-04",
+          "role": "commentary",
+          "quote": "三族问句修复后的 19 项专项已通过，覆盖单题、双题和三题全部排列。",
+          "start": 0,
+          "stop": 34,
+          "quote_sha256": "a0f94cac40f077a50031c990deae99fcca40e26e333c4278c18f5dd67e64321a"
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "R05": {
+      "name": "时间倒填与缺失采集时间",
+      "explain": "同时修改发生时间和可见时间，先前的先后顺序检查仍会放行。修复后还要核对已冻结的发布时间。缺采集时间的材料单独待核。",
+      "old": "9aba49a4dbc9ee3f890c8048c5efbc3026607314",
+      "new": "e8dd25be5b98f0502acbd7974306e604eaae396f",
+      "paths": [
+        "backend/app/snapshot_builder.py"
+      ],
+      "history": [
+        "timeRed",
+        "timeGreen"
+      ],
+      "failures": 2,
+      "before": 0,
+      "after": 2,
+      "script": "backend/tests/test_cutoffs.py",
+      "where": "backdating_both or unknown_capture",
+      "test_sha256": "d480b920d499916ebb718e885b9ec3f56cfa19188992591cf2043ca1fcae271e"
+    },
+    "R11": {
+      "name": "诊断编号与重复动作",
+      "explain": "生产问题不能冒用日期诊断编号。重复的动作在投影前去重。这里尚未覆盖动作顺序的全部排列。",
+      "old": "23f9c26b579a0c9ec2cdac1fa7683106a5be9621",
+      "new": "3e65b96434d7b194f88264cd3af920c009e799c5",
+      "paths": [
+        "backend/app/ranker.py",
+        "backend/app/t02/validation.py"
+      ],
+      "history": [
+        "red3",
+        "green3"
+      ],
+      "failures": 2,
+      "before": 42,
+      "after": 44,
+      "script": "backend/tests/test_ranker.py",
+      "where": "",
+      "test_sha256": "66150e11327e3a1fbc679f9b2bf12dc6592a6597077870f23d085afe6bed5049"
+    },
+    "R12": {
+      "name": "补全写回决策的矩阵",
+      "explain": "前后使用同两条胜者契约检查。归档中的修复后命令还包括契约同步，本次仅重跑这两条测试。",
+      "old": "29308b608181bd0028b0f47ee2134138e9888319",
+      "new": "7530cee36ebdaa6114be5fcdf70fadbbb0c9bcfd",
+      "paths": [
+        "backend/app/ranker.py",
+        "backend/app/matrix.py",
+        "backend/app/schemas/decision.py"
+      ],
+      "history": [
+        "red",
+        "green"
+      ],
+      "failures": 2,
+      "before": 0,
+      "after": 2,
+      "script": "backend/tests/test_m3.py",
+      "where": "",
+      "test_sha256": "6f06dcf2c0f16c573f6e69ce066ebae73b880424af5014bd7b7662a361251192"
+    },
+    "R13": {
+      "name": "否定、盲区与猜测坐标",
+      "explain": "固定同一组 93 项。七个误判修复后全部通过。历史日志里的 104 项来自后来扩充的集合。",
+      "old": "bb8647474ef923ce633116efc1e74500219202d0",
+      "new": "4cbb1f3d9dd068c1435a0f18105385050bd590d3",
+      "paths": [
+        "backend/app/t03/__init__.py",
+        "backend/app/t03/guard.py"
+      ],
+      "history": [
+        "faults13",
+        "fix13",
+        "test13"
+      ],
+      "failures": 7,
+      "before": 86,
+      "after": 93,
+      "script": "backend/tests/test_t03.py",
+      "where": "",
+      "test_sha256": "7c4c88837082b8ba635d3e8af6bb9c16d9768023d657046e6e8f189c965d9fbf"
+    },
+    "R14": {
+      "name": "同一流程撤回定位",
+      "explain": "首个提交只有验收用例，缺少状态机入口。对照包含状态机和持久化的实现，用一条连续演练核对 4→3→4 及一次模拟发问。历史 62 项为扩展回归。",
+      "old": "f83671dc065fa0265129c4f10389e7a6714add55",
+      "new": "b0cda6da4c4ed6067dba84d62eb5718b2e92ed71",
+      "paths": [
+        "backend/app/workflow/machine.py",
+        "backend/app/workflow/__init__.py"
+      ],
+      "history": [
+        "red14",
+        "test14"
+      ],
+      "failures": 1,
+      "before": 0,
+      "after": 1,
+      "script": "backend/tests/test_workflow.py",
+      "where": "progress_then_retract",
+      "test_sha256": "d0be09f28dca7ecfb78d831a8e9fa73ea31c3be81b4eb16ad3cdb80e3a5c599e"
+    },
+    "R15": {
+      "name": "首判摘要与事件复用",
+      "explain": "两项分别检查重算摘要后绕过首次记录、无变化保存后复用事件号。历史修复后另测事务失败，本次只比同两项。",
+      "old": "9f03ebe501a80d13857df32c65c4a33f45b5964c",
+      "new": "2042919edf5bc3caba2a24944c18d14fefbf89d1",
+      "paths": [
+        "backend/app/disclosure/__init__.py"
+      ],
+      "history": [
+        "fault15",
+        "fix15"
+      ],
+      "failures": 2,
+      "before": 0,
+      "after": 2,
+      "script": "backend/tests/test_disclosure.py",
+      "where": "rehashed or noop",
+      "test_sha256": "20b7904531cc19caf14348702705d2c833e3eb1a2f6d2728e143fcfc313d700b"
+    },
+    "R25": {
+      "name": "逐项重放 528 组动作",
+      "explain": "两次探针都运行成功。表中的失败指合法输入被错误拒收。对照逐行核对动作、问题、结果、候选与输入摘要。另有定位题 127 组漏分支输入始终被拒收。",
+      "old": "e2b36f08e3c39df8f91f192ccb4712ea88546ee4",
+      "new": "0bf5e495f2e09f06f942fa041b647779472a5d17",
+      "paths": [
+        "backend/app/action_costs.py",
+        "backend/app/ranker.py"
+      ],
+      "history": [
+        "ide-before.json",
+        "ide-after.json"
+      ],
+      "failures": 506,
+      "before": 22,
+      "after": 528,
+      "script": "scripts/paper_replay.py",
+      "where": "",
+      "test_sha256": "98dad23faf610e1bc5a609cba5f2cef8af9da285bedb3b68577a64f3679f47ea"
+    },
+    "R35": {
+      "name": "三族问题进入评测策略",
+      "explain": "公开提交合并了多处修改。旧版临时目录只加入新版的同一测试文件，生产代码原封不动。固定选择 19 项，附带保留一次命令参数错误。",
+      "old": "f23d222a01f01cba7fd57e60348f82e5b331caf8",
+      "new": "2d16245a30217c038718aaffe5bfd8b6dc36884f",
+      "paths": [
+        "backend/evaluation/strategies.py"
+      ],
+      "history": [
+        "red.log",
+        "family.log",
+        "family2.log"
+      ],
+      "failures": 15,
+      "before": 4,
+      "after": 19,
+      "script": "backend/tests/test_r35_strategies.py",
+      "where": "fixed_order or strategy_drill or alias_rejected",
+      "test_sha256": "30e9627e94e72ceddbe0625e24b69a89018eff4efe7c3a78939be7780a160d28"
+    }
+  }
+}

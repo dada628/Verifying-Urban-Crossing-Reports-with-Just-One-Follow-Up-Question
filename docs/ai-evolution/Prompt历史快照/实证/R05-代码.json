@@ -1,0 +1,23 @@
+{
+  "round": "R05",
+  "excerpt_paths": [
+    "backend/app/snapshot_builder.py"
+  ],
+  "command": [
+    "git",
+    "diff",
+    "--no-ext-diff",
+    "--no-textconv",
+    "--no-color",
+    "--ignore-cr-at-eol",
+    "--full-index",
+    "--no-renames",
+    "--unified=3",
+    "9aba49a4dbc9ee3f890c8048c5efbc3026607314",
+    "e8dd25be5b98f0502acbd7974306e604eaae396f",
+    "--",
+    "backend/app/snapshot_builder.py"
+  ],
+  "diff_sha256": "c72c69e4cb76356f12236505ac110b83b81ecfd39988c3bddf629cd518919b27",
+  "diff": "diff --git a/backend/app/snapshot_builder.py b/backend/app/snapshot_builder.py\nindex ada1e57bfb291ad62851ac740a376c64f0f7c64d..3fc23062431b11322272461e8fd78dcd825a9ced 100644\n--- a/backend/app/snapshot_builder.py\n+++ b/backend/app/snapshot_builder.py\n@@ -15,7 +15,9 @@ class Stamp(Contract):\n     source_tag: SourceTag = Field(strict=False)\n     occurred_at_utc: Utc | None\n     visible_at_utc: Utc | None\n-    captured_at_utc: Utc\n+    captured_at_utc: Utc | None\n+    # Lower bound copied from the digest-checked publication, before any time normalization.\n+    publication_floor_utc: Utc | None = None\n \n \n class Quote(Contract):\n@@ -80,9 +82,11 @@ class SnapshotBuilder:\n             return False\n         if row.visible_at_utc is not None and row.visible_at_utc > cutoff:\n             return False\n-        if row.visible_at_utc is None or row.occurred_at_utc is None:\n+        if row.visible_at_utc is None or row.occurred_at_utc is None or row.captured_at_utc is None:\n             self.pending[key] = \"TIME_UNKNOWN\"\n             return False\n+        if row.publication_floor_utc is not None and row.visible_at_utc < row.publication_floor_utc:\n+            raise ValueError(\"SOURCE_TIME_MISMATCH\")\n         if not row.occurred_at_utc <= row.visible_at_utc <= row.captured_at_utc:\n             raise ValueError(\"EVENT_TIME_ORDER\")\n         return True\n"
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "stage": "修复前",
+    "receipt": {
+      "round": "R11",
+      "version": "23f9c26b579a0c9ec2cdac1fa7683106a5be9621",
+      "recovered_t02": "c49983100d0b093e29df59e7375688c538c21643d250916ee12ed3751b5342e1",
+      "test": "backend/tests/test_ranker.py",
+      "filter": "",
+      "source_sha256": "66150e11327e3a1fbc679f9b2bf12dc6592a6597077870f23d085afe6bed5049",
+      "prior_test_sha256": "66150e11327e3a1fbc679f9b2bf12dc6592a6597077870f23d085afe6bed5049",
+      "exit_code": 1,
+      "failed": 2,
+      "passed": 42,
+      "expected": [
+        2,
+        42
+      ],
+      "ok": true,
+      "failed_cases": [
+        "backend/tests/test_ranker.py::test_reserved_diagnostic_id_is_never_a_winner\r",
+        "backend/tests/test_ranker.py::test_repeated_action_cannot_inflate_matrix\r"
+      ]
+    },
+    "output": "..........................................FF                             [100%]\r\n================================== FAILURES ===================================\r\n________________ test_reserved_diagnostic_id_is_never_a_winner ________________\r\nbackend\\tests\\test_ranker.py:256: in test_reserved_diagnostic_id_is_never_a_winner\r\n    assert result.decision.question_id is None and result.handoff.state==\"WAIT\"\r\nE   AssertionError: assert ('q_date' is None)\r\nE    +  where 'q_date' = Decision(note_id=5598799, cutoff_utc='2026-10-24T21:28:09Z', input_fingerprint='sha256:2dc18f32630e9c23f7afde3f4326979... 'DEGRADED_FALLBACK'>, remaining_actions=['L0', 'LN', 'T', 'R'], gain=0)], support_refs=['o1'], visual_support_refs=[]).question_id\r\nE    +    where Decision(note_id=5598799, cutoff_utc='2026-10-24T21:28:09Z', input_fingerprint='sha256:2dc18f32630e9c23f7afde3f4326979... 'DEGRADED_FALLBACK'>, remaining_actions=['L0', 'LN', 'T', 'R'], gain=0)], support_refs=['o1'], visual_support_refs=[]) = ReviewPacket(review=ReviewInput(note_id=5598799, cutoff_utc='2026-10-24T21:28:09Z', source_tag=<SourceTag.SYNTHETIC_DR...side or stretch checked and any obstructions. Describe only the area you saw and mark any areas you could not see.']))).decision\r\n_________________ test_repeated_action_cannot_inflate_matrix __________________\r\nbackend\\tests\\test_ranker.py:262: in test_repeated_action_cannot_inflate_matrix\r\n    scores,_=ranker.compare([scene[0].candidate],[\"L0\",\"LN\",\"T\",\"R\",\"LN\"],[\"o1\"])\r\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nbackend\\app\\ranker.py:139: in compare\r\n    rows.append(score(q, registry, policy, full, blocker))\r\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nbackend\\app\\ranker.py:118: in score\r\n    rows.append(MatrixRow(branch_id=branch, tier=tier, remaining_actions=left,\r\nE   pydantic_core._pydantic_core.ValidationError: 1 validation error for MatrixRow\r\nE   remaining_actions\r\nE     引用或编号重复 [type=DUPLICATE_ID, input_value=['L0', 'LN', 'T', 'R', 'LN'], input_type=list]\r\n=========================== short test summary info ===========================\r\nFAILED backend/tests/test_ranker.py::test_reserved_diagnostic_id_is_never_a_winner\r\nFAILED backend/tests/test_ranker.py::test_repeated_action_cannot_inflate_matrix\r\n2 failed, 42 passed in 2.60s\r\n",
+    "output_sha256": "bf00ae31a1692b964acbf4461055a972551e6f076c1ecc54190b97fdfedb0faa"
+  },
+  {
+    "stage": "修复后",
+    "receipt": {
+      "round": "R11",
+      "version": "3e65b96434d7b194f88264cd3af920c009e799c5",
+      "recovered_t02": "c49983100d0b093e29df59e7375688c538c21643d250916ee12ed3751b5342e1",
+      "test": "backend/tests/test_ranker.py",
+      "filter": "",
+      "source_sha256": "66150e11327e3a1fbc679f9b2bf12dc6592a6597077870f23d085afe6bed5049",
+      "prior_test_sha256": "66150e11327e3a1fbc679f9b2bf12dc6592a6597077870f23d085afe6bed5049",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 44,
+      "expected": [
+        0,
+        44
+      ],
+      "ok": true,
+      "failed_cases": []
+    },
+    "output": "............................................                             [100%]\r\n44 passed in 2.44s\r\n",
+    "output_sha256": "c747f10baa59b6f9a4e17bdb3408a8785abff8d963412a9aa69f91756c9f66c6"
+  }
+]

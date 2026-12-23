@@ -1,0 +1,23 @@
+{
+  "round": "R15",
+  "excerpt_paths": [
+    "backend/app/disclosure/__init__.py"
+  ],
+  "command": [
+    "git",
+    "diff",
+    "--no-ext-diff",
+    "--no-textconv",
+    "--no-color",
+    "--ignore-cr-at-eol",
+    "--full-index",
+    "--no-renames",
+    "--unified=3",
+    "9f03ebe501a80d13857df32c65c4a33f45b5964c",
+    "2042919edf5bc3caba2a24944c18d14fefbf89d1",
+    "--",
+    "backend/app/disclosure/__init__.py"
+  ],
+  "diff_sha256": "8545e7ac2af3e7acf4fabcb1fbdd1aba34a91e0f1b59c6bfff20ea0cc6ffebb6",
+  "diff": "diff --git a/backend/app/disclosure/__init__.py b/backend/app/disclosure/__init__.py\nindex 2549fdbb5375bee01cd74180cf990a6c7b629358..638e20864e5ad2005ab4f64a27f84ab0e3e80885 100644\n--- a/backend/app/disclosure/__init__.py\n+++ b/backend/app/disclosure/__init__.py\n@@ -1,7 +1,6 @@\n \"\"\"Session-bound assessment journal. Only an authorized current lock may enter history.\"\"\"\r\n from contextlib import closing\r\n from datetime import datetime,timezone\r\n-import json\n import sqlite3\r\n from uuid import uuid4\r\n \r\n@@ -63,13 +62,18 @@ def current(db,scope,review):\n     a=Assessment.model_validate_json(raw)\r\n     check(fp==digest(a) and a.revision==rev and a.run_id==run,\"ASSESSMENT_INVALID\")\r\n     validate(a,review)\r\n+    registered=db.execute(\"\"\"SELECT operation,result_hash FROM disclosure_audit\r\n+        WHERE session_id=? AND note=? AND revision=? AND outcome='OK' ORDER BY id\"\"\",(*scope,rev)).fetchall()\r\n+    check(registered and registered[0]==(\"assess\",digest(view(a,None))),\"REVISION_UNREGISTERED\")\r\n     row=db.execute(\"SELECT lock_id,receipt,digest FROM assessment_locks WHERE session_id=? AND note=? AND revision=?\",\r\n                    (*scope,rev)).fetchone()\r\n     if not row:\r\n+        check(not any(op=='lock' for op,_ in registered),'LOCK_INVALID')\r\n         return a,None\r\n     lock_id,data,seal=row\r\n     r=AssessmentLockReceipt.model_validate_json(data)\r\n     check(digest(r)==seal and r.lock_id==lock_id and r==receipt(a,scope[0],lock_id,r.locked_utc),\"LOCK_INVALID\")\r\n+    check(('lock',digest(view(a,r))) in registered,'LOCK_UNREGISTERED')\r\n     return a,r\r\n \r\n \r\n@@ -89,6 +93,10 @@ def disclose(db,store,a,r):\n     # No later snapshot, archive, cached disclosure or timeline has been opened above this line.\r\n     b=history.extend(store,a.packet.review)\r\n     cached=db.execute(\"SELECT document,digest FROM disclosures WHERE lock_id=?\",(r.lock_id,)).fetchone()\r\n+    logged=db.execute(\"\"\"SELECT result_hash FROM disclosure_audit WHERE session_id=? AND note=? AND\r\n+         revision=? AND operation='reveal' AND outcome='OK' ORDER BY id LIMIT 1\"\"\",\r\n+         (r.session_id,str(r.note_id),r.revision)).fetchone()\r\n+    check((cached is None and logged is None) or (cached and logged==(cached[1],)),\"HISTORY_UNREGISTERED\")\r\n     if cached:\r\n         result=RevealResult.model_validate_json(cached[0])\r\n         check(digest(result)==cached[1] and result.original==a and result.receipt==r,\"HISTORY_INVALID\")\r\n@@ -112,7 +120,7 @@ def execute(db,scope,op,body,eid,request_hash):\n     store=Snapshots()\r\n     review=store.initial(next(n for n in FIRST if str(n)==note))\r\n     a,r=current(db,scope,review)\r\n-    prior=db.execute(\"\"\"SELECT session_id,note,operation,request_hash,revision FROM disclosure_audit\n+    prior=db.execute(\"\"\"SELECT session_id,note,operation,request_hash,revision,result_hash FROM disclosure_audit\r\n                         WHERE event_id=? AND outcome='OK'\"\"\",(eid,)).fetchone()\r\n     if prior:\r\n         check(prior[:4]==(*scope,op,request_hash),\"EVENT_ID_CONFLICT\")\r\n@@ -135,11 +143,12 @@ def execute(db,scope,op,body,eid,request_hash):\n             req=(EditAssessment if op==\"assess\" else AssessmentLockRequest).model_validate(body)\r\n         check(req.input_fingerprint==review.input_fingerprint,\"INPUT_MISMATCH\")\r\n         if op==\"assess\" and prior:\r\n-            return view(a,None),False\n+            original=view(a,None)\r\n+            return (original if digest(original)==prior[5] else view(a,r)),False\r\n         check(req.expected_revision==a.revision,\"STALE_REVISION\")\r\n         if op==\"assess\":\r\n             if req.reviewer_note==a.draft.reviewer_note:\r\n-                return view(a,r),False\n+                return view(a,r),True\r\n             draft=AssessmentDraft(handoff=a.packet.handoff,reviewer_note=req.reviewer_note)\r\n             a=a.model_copy(update=dict(revision=a.revision+1,draft=draft,draft_fingerprint=digest(draft)))\r\n         else:\r\n"
+}
