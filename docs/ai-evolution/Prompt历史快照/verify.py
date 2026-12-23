@@ -12,7 +12,7 @@ import sys
 
 D=Path(__file__).resolve().parent
 ROOT=D.parents[2] if len(D.parents)>2 else None
-ANCHOR='ff58f3315ea0d89b695fd513b930d951707d72e2b6cd38ef36fdd98ea4cbc52b'
+ANCHOR='2fa168767eb11b4533978c9e910807897bba37b478838946a6a574a13f463446'
 BASE='b2df627ea482ebcf3a6eeeed438cd7582dd22f44'
 SIZES={'R05':9,'R11':10,'R12':11,'R13':9,'R14':11,'R15':10,'R25':14,'R34':11,'R35':13}
 HIST={'R05','R11','R13','R14','R15','R25'}

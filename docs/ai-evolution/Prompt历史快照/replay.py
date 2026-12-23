@@ -79,7 +79,8 @@ def execute(root,record,side,rawdir):
         parts=git(root,'ls-tree','-d','--name-only',rev,'--','backend','rules','fixtures','scripts','references','archive','frontend/src').decode().splitlines()
         if not {'backend','fixtures','scripts'}.issubset(parts):
             raise ValueError('公开源码不完整')
-        archive=git(root,'archive','--format=zip',rev,'--',*parts)
+        # 早期提交没有完整的换行属性。只约束这一次归档，保留冻结文件的原始字节。
+        archive=git(root,'-c','core.autocrlf=false','-c','core.eol=lf','archive','--format=zip',rev,'--',*parts)
         with zipfile.ZipFile(io.BytesIO(archive)) as z:
             if any(not (base/k).resolve().is_relative_to(base) for k in z.namelist()):
                 raise ValueError('归档路径异常')
