@@ -11,13 +11,13 @@
     "docs/ai-evolution/终验/时间隔离.md": "9a273254759cb534bfbca26c6335684a9fe84a91554e2d5a401300d2b2df3160",
     "docs/ai-evolution/终验/反证撤回.md": "beb995666f4ba3cb0a790c49a5b9fbe5722d3522363b33bd1ac896b58bd3f780",
     "docs/ai-evolution/终验/动作归一.md": "39b90041abf009a9892c8283789f1636334b9b8e22db54554e2ca33db3d23580",
-    "README.md": "8296e6fd3bd13e1140dc38f6988367784d9764e8b4a936e2cc528058a5a36d6c",
+    "README.md": "9e0b3eaf86126f11cd2e4f12106fd44d1b1fe76abbb7d0ce0eaf72255378ea12",
     "index.html": "a56ba33e0d6397b086b19f46e9ea399df0fcda2daaea9c02a99ecc695ec7d065",
     "docs/工程架构.md": "9b3d9398586ea04e9bd880422db63c3dcb6b04537fa968526a9e9086dc14975f",
     "docs/技术报告/README.md": "2eb46ec2e4154897688526426bfb26180fc214edae77452703c67858b1064047",
     "docs/ai-evolution/当前复核.md": "ebbb9eea8faa3503e33d57b7dc515827a4bda5d8d261f21df0ea7382cc7d9b69",
     "docs/ai-evolution/视频与复验.md": "8558815da5683dc8b9ab07e559c052d84b1f3498abf0e91c77c789901e51dc88",
-    "docs/ai-evolution/终验/README.md": "b1a4a51fa750fe2a3a34d0a8efa9dd0ff17b4b8dc63761faed03854ca187f8f4",
+    "docs/ai-evolution/终验/README.md": "60255eda718b1903b540bdf00a73e05e17bd44c3ce711b667fbee677681d0d23",
     "docs/技术报告/国赛交付/三视口.json": "16c2c8f2287df26257fcb6f416d30125ce3dcc1413b98c42cc3854e299d1d9af",
     "docs/ai-evolution/home.png": "7fe2d7bc5bcf387525a39625a959d9e3d7193884e0fd65fc151b207d5b57af57",
     "docs/ai-evolution/phone.png": "dfa721f1ead3a1191be08c4e84f9f0d4ce485e844df206e6a79e5f723324c7b4",
@@ -42,7 +42,10 @@
     "docs/技术报告/国赛交付/复现记录/本次复验.json": "69da8bce030b8fa963758c61fe6be203010b434dcf807de56155c20c30fd79ed",
     "docs/技术报告/国赛交付/复现记录/表8-连续演练.json": "c3a120abbcd5e370b131e7ae61d63ffd36ec3828545412772075be7e50d47a37",
     "docs/技术报告/国赛交付/复现记录/表9-施工演练.sse": "f865004ef02e8d68eda0d388d4e6faa69ca3b3c4572ebba204a8290d26f70fc6",
-    "docs/技术报告/国赛交付/复现记录/语义诊断.json": "97d42e422b96d52387e34bd49c67856cf29f72ed795de49c1902b1456ecfd82a"
+    "docs/技术报告/国赛交付/复现记录/语义诊断.json": "97d42e422b96d52387e34bd49c67856cf29f72ed795de49c1902b1456ecfd82a",
+    "docs/ai-evolution/README.md": "7dd62d14deb6d0b429ff3ff9a584e5648371acd60e1baef6facd5fc8a2b7a636",
+    "docs/ai-evolution/Prompt历史快照/SHA256SUMS.txt": "ff58f3315ea0d89b695fd513b930d951707d72e2b6cd38ef36fdd98ea4cbc52b",
+    "docs/ai-evolution/Prompt历史快照/verify.py": "5a76b971503b331b23b870a918b55550f3dd9fa15c63f93c1ace9aa174f8057c"
   },
   "video": {
     "name": "只补问一句-演示视频-1080P.mp4",

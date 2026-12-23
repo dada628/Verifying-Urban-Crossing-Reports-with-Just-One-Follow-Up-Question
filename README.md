@@ -8,7 +8,7 @@
 
 ![地铁口报错、东侧限定范围和现场核验清单](docs/ai-evolution/home.png)
 
-[无缝顺接版 · 07:40.12](docs/ai-evolution/视频与复验.md) · [主片分镜](docs/ai-evolution/地图分镜.jpg) · [25 页技术报告](docs/技术报告/国赛交付/只补问一句-技术报告.pdf) · [协作原话与提交](docs/ai-evolution/终验/README.md) · [390 像素移动视口](docs/ai-evolution/phone.png)
+[无缝顺接版 · 07:40.12](docs/ai-evolution/视频与复验.md) · [主片分镜](docs/ai-evolution/地图分镜.jpg) · [25 页技术报告](docs/技术报告/国赛交付/只补问一句-技术报告.pdf) · [Prompt 历史快照](docs/ai-evolution/Prompt历史快照/README.md) · [原有协作记录](docs/ai-evolution/终验/README.md) · [390 像素移动视口](docs/ai-evolution/phone.png)
 
 ## 十分钟复现指南
 
@@ -72,13 +72,18 @@ py -3.12 -X utf8 docs/ai-evolution/终验/复核证据.py
 
 可将另行交付的 MP4 路径作为最后一个参数。程序会比对整部影片的 SHA-256。未提供视频时只核对仓库附件和检测记录。[成片指纹](docs/ai-evolution/终验/成片核对.json) · [逐帧对照](docs/ai-evolution/终验/协作画面对照.csv)
 
-### 三条核心 Prompt 链
+### 四条核心 Prompt 链
+
+[四条核心 Prompt 链 · 9 轮 98 条消息](docs/ai-evolution/Prompt历史快照/README.md)　·　[12 张 Codex 原窗口截图](docs/ai-evolution/Prompt历史快照/Codex截图/README.md)
+
+按每一轮的消息顺序查看参赛者的提问、AI 的修改建议和下一步修复要求。[五组建议与实际发送的指令](docs/ai-evolution/Prompt历史快照/前后指令.md)可分别核对。
 
 | 追查的错误 | 参赛者的要求如何改变实现 | 复查入口 |
 |---|---|---|
-| 时间倒填后出现未来评论 | 固定原始时间，再要求服务端先锁首判、后揭晓 | [第 5、15 轮](docs/ai-evolution/终验/时间隔离.md) |
-| 同一组任务换序后被误拒 | 保留缺项检查，先去重、重排，再计算收益 | [第 11、25 轮](docs/ai-evolution/终验/动作归一.md) |
-| 把没找到当成找到，或更正后仍沿用旧位置 | 区分弱否定，记录撤回依据并恢复搜寻 | [第 13、14 轮](docs/ai-evolution/终验/反证撤回.md) |
+| 时间倒填后出现未来评论 | 固定原始时间，再要求服务端先锁首判、后揭晓 | [第 5、15 轮](docs/ai-evolution/终验/时间隔离.md) · [完整对话](docs/ai-evolution/Prompt历史快照/首判锁定.md) |
+| 同一组任务换序后被误拒 | 保留缺项检查，先去重、重排，再计算收益 | [第 11、25 轮](docs/ai-evolution/终验/动作归一.md) · [完整对话](docs/ai-evolution/Prompt历史快照/动作顺序.md) |
+| 把没找到当成找到，或更正后仍沿用旧位置 | 区分弱否定，记录撤回依据并恢复搜寻 | [第 13、14 轮](docs/ai-evolution/终验/反证撤回.md) · [完整对话](docs/ai-evolution/Prompt历史快照/反证撤回.md) |
+| 新问句报错或被误拒 | 先复现两处故障，再补齐三类问句的字段映射、目录和双语句对 | [第 34、35 轮](docs/ai-evolution/Prompt历史快照/三族兼容.md) |
 
 每条链都可读当轮完整公开问答、助手修改建议、失败和复测。后续轮次的要求按原时间标注。[第 1–32 轮历史编号](commit-map.csv) · [第 33–36 轮提交映射及合并说明](docs/ai-evolution/终验/提交说明.md) · [11 条可运行的 Git 差异命令](docs/ai-evolution/终验/命令复验.csv)。
 

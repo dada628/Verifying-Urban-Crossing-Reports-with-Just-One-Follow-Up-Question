@@ -52,7 +52,7 @@ def build():
     return dict(notes='行号从 0 起。公开文本摘要对脱敏后正文重算。历史核对标记沿用摘录记录，未比对者保留 null。',chains=groups,messages=leaves)
 def validate(movie=None):
     check(read(D/'消息索引.json')==build(),'公开对话、引文、顺序或提交映射不匹配')
-    print('PASS 7 轮 76 条公开消息，4 组修改过程，历史映射 8 项')
+    print('PASS 第 31 轮留存的 7 轮 76 条公开消息，4 组修改过程，历史映射 8 项')
     core=ROOT/'review-code.sha256'
     entries=core.read_text('utf8').splitlines()
     check(len(entries)==344,'核心清单行数')
@@ -60,7 +60,7 @@ def validate(movie=None):
         h,key=line.split('  ',1)
         path=(ROOT/key).resolve()
         check(path.is_relative_to(ROOT) and sha(path)==h,'文件有变动 '+key)
-    check(sha(D/'成片核对.json')=='f0a871d02effbc6caee218e2516d8238fc40b3647dcda2dcd5a0a9469f3531b6','当前报告、成片及复核记录清单已变更')
+    check(sha(D/'成片核对.json')=='0e45ab367586568b21c9d0afcdb43630bec2118ba6f927bf350002f71ded8cbb','当前报告、成片及复核记录清单已变更')
     item=read(D/'成片核对.json')
     for file,h in item['attachment_hashes'].items():
         path=(ROOT/file).resolve()
