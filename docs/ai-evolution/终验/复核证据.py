@@ -60,7 +60,7 @@ def validate(movie=None):
         h,key=line.split('  ',1)
         path=(ROOT/key).resolve()
         check(path.is_relative_to(ROOT) and sha(path)==h,'文件有变动 '+key)
-    check(sha(D/'成片核对.json')=='f9030348ae736a3ce887dd3c9908daa4215a314484e9e05f6dc721f56899f512','当前报告、成片及复核记录清单已变更')
+    check(sha(D/'成片核对.json')=='73bf6dbbfe1877bdbceddeee819b45bae77e7d5854af72e83be04d701d8afcdd','当前报告、成片及复核记录清单已变更')
     item=read(D/'成片核对.json')
     for file,h in item['attachment_hashes'].items():
         path=(ROOT/file).resolve()
@@ -74,7 +74,15 @@ def validate(movie=None):
         trial=read(data/(name+'.json'))
         check(trial['origin']==origin and trial['dependency_cache']=='empty' and trial['states']==['L0,LN,T,R','L0,T,R','L0,LN,T,R'],name+' 实验条件')
         check(trial['files']['review-code.sha256']==sha(core),name+' 源码')
-        check(trial['files']['docs/ai-evolution/地图主片.srt']==sha(D.parent/'地图主片.srt'),name+' 字幕')
+        # 表 10 记录的是计时时的输入。原始提交和字幕同时固定，现版字幕另按交付清单检查。
+        key='docs/ai-evolution/地图主片.srt'
+        historical='d24116e097d21dc5b51e98e151cfadd2198fbc227d5167b25659774e575e35af'
+        revision='14afcd7e2df8e7b9aece3fb146f42962c1ebbcd3' if origin=='github' else 'f4b81c39c85cfea7b7bee8b5dae2b09bc6291c64'
+        check(trial['commit']==revision and trial['files'][key]==historical,name+' 计时输入')
+        if (ROOT/'.git').is_dir() and not (ROOT/'.git/shallow').exists():
+            import subprocess
+            blob=subprocess.check_output(['git','--no-lazy-fetch','-C',str(ROOT),'show',revision+':'+key])
+            check(sha256(blob).hexdigest()==historical,name+' 历史字幕原件')
         t=trial['steps']
         check(sorted(t.values())==list(t.values()) and t['locked']<t['B'] and t['export']<t['judges']<t['replay']<600,'复验顺序或时限')
         s=read(data/(name[0]+'-复算.json'))
@@ -103,30 +111,48 @@ def validate(movie=None):
     runs=item['collaboration']['parts']
     check([(r['film_start'],r['source_start'],r['frames'],r['source_step']) for r in runs]==[(210.12,11.52,625,1),(235.12,14.,3375,1)],'协同段来源')
     check(min(r['minimum_correlation'] for r in runs)>=.94 and sum(r['frames'] for r in runs)==4000,'逐帧核对')
-    check(item['speech']['n']==94==len((D.parent/'地图主片.srt').read_text('utf-8').strip().split('\n\n')),'字幕数量')
+    check(item['speech']['n']==95==len((D.parent/'地图主片.srt').read_text('utf-8').strip().split('\n\n')),'字幕数量')
     check(item['collaboration']['film_sha256']==item['speech']['sha256']==vid['sha256'],'成片对应关系')
     print('PASS PDF、字幕、分镜、成片检测记录一致。视频 460.12 秒，协作 25 + 135 秒')
-    check(vid['sha256']=='2c5d55ccd262a8a0f2ac5386c9c0a96504c392f7b5f6dfc951c51a9c396c20b1' and len(vid['chapters'])==19 and [vid['chapters'][i][0] for i in (8,9,14)]==[210,235,370],'成片版本或章节')
+    check(vid['sha256']=='76fc8389142246d23d0ad0d6a81589511b5d6072c0fea0d895347b708eba3539' and len(vid['chapters'])==19 and [vid['chapters'][i][0] for i in (8,9,14)]==[210,235,370],'成片版本或章节')
     def table(name):
         with (D/name).open(encoding='utf-8-sig',newline='') as fp:return list(csv.reader(fp))[1:]
+    check(vid['size']==182663593 and vid['chapters'][8:10]==[[210.0,'AI 协同 · 核验约束与换序复现'],[235.0,'AI 协同 · 开发原录与明文指令']],'片名与章名')
+    check(vid['credits']['map_attribution']=='公开地图报错    © OpenStreetMap contributors' and vid['credits']['credit_frames_checked']==110,'片尾署名')
+    guide=(D.parent/'视频与复验.md').read_text('utf8')
+    def seconds(t):
+        nums=[float(x) for x in t.replace(',','.').split(':')]
+        return sum(v*60**n for n,v in enumerate(reversed(nums)))
+    starts=[seconds(t) for t in re.findall(r'^\| (\d+:\d+(?:\.\d+)?) \|',guide,re.M)]
+    check(starts==[x[0]for x in vid['chapters']] and vid['sha256'] in guide,'章节或影片指纹与复验指引不一致')
     frames=table('协作画面对照.csv')
     check(len(frames)==4000,'协作帧数')
     for j,row in enumerate(frames):
         check(int(row[0])==5251+j and abs(float(row[1])-210.12-j*.04)<1e-6 and int(row[3])==(288+j if j<625 else 350+j-625) and float(row[-1])>=.94,'协作画面 '+str(j))
+        check(row[2]==runs[int(j>=625)]['part'] and abs(float(row[4])-int(row[3])/25)<1e-6,'原录来源或时间')
+    for run in runs:
+        i=run['first_frame']-5251
+        counts=[float(z[-1]) for z in frames[i:i+run['frames']]]
+        check(min(counts)==run['minimum_correlation'] and abs(sum(counts)/len(counts)-run['mean_correlation'])<1e-6,'协作画面对照统计')
     speech=table('逐句同步.csv')
     srt=D.parent/'地图主片.srt'
-    check(sha(srt)==item['speech']['srt_sha256'] and len(speech)==94,'字幕版本')
+    check(sha(srt)==item['speech']['srt_sha256'] and len(speech)==95,'字幕版本')
     for j,(chunk,row) in enumerate(zip(srt.read_text('utf-8-sig').strip().split('\n\n'),speech),1):
         idx,stamp,body=chunk.split('\n',2)
         check(idx==row[0]==str(j) and body==row[-1] and abs(int(row[5]))<=96 and float(row[6])>=.95,'第 '+idx+' 条字幕')
+        a,b=map(seconds,stamp.split(' --> '))
+        check(0<=a<b<=vid['seconds'] and abs(a-float(row[1]))<1e-6 and abs(b-float(row[2]))<1e-6 and re.fullmatch(r'[a-f0-9]{64}',row[4]),'字幕时间或来源 '+idx)
+        check(j==1 or a>=float(speech[j-2][2]),'字幕重叠 '+idx)
+    check(speech[73][1:3]==['347.32','349.647'] and speech[73][-1]=='528组全部排列通过。','复测旁白')
+    check(max(abs(int(x[5]))for x in speech)==item['speech']['max_absolute_lag_samples'] and min(float(x[6])for x in speech)==item['speech']['lowest_correlation'],'音画同步统计')
     mapping=table('第33至36轮提交映射.csv')
     for n,dev,web in [(33,5,1),(34,6,1),(35,8,1),(36,111,50)]:
         rows=[r for r in mapping if r[0]==str(n)]
         check(len({r[1] for r in rows if r[1]})==dev and len({r[3] for r in rows if r[3]})==web,'提交映射 '+str(n))
     check(len(table('命令复验.csv'))==11,'命令清单')
-    print('PASS 94 段字幕、4,000 帧记录、四轮提交对照和 11 条命令记录')
+    print('PASS 95 条字幕、4,000 帧记录、四轮提交对照和 11 条命令记录')
     if movie:
-        check(sha(movie)==vid['sha256'],'所选 MP4 与发布摘要不符')
+        check(movie.stat().st_size==vid['size'] and sha(movie)==vid['sha256'],'所选 MP4 与发布摘要不符')
         print('PASS 外部 MP4 字节与本次交付一致')
     else:print('未指定 MP4，仅检查检测记录与仓库附件，不代替播放。')
 if __name__=='__main__':

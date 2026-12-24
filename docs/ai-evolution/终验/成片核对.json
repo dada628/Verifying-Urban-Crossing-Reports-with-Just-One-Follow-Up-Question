@@ -1,23 +1,23 @@
 {
   "attachment_hashes": {
-    "docs/ai-evolution/地图分镜.jpg": "28c7446fe1236f70c0c0951a3630820467ad7d6e484c2eeb92e2d9b9b78014c9",
-    "docs/ai-evolution/地图主片.srt": "d24116e097d21dc5b51e98e151cfadd2198fbc227d5167b25659774e575e35af",
-    "docs/技术报告/国赛交付/只补问一句-技术报告.pdf": "f5461fec34edbf039b217d06aee3cc9365f44569121cfef74270fa001dc0d98b",
+    "docs/ai-evolution/地图分镜.jpg": "6632f4f430f9bb58733e4d74ccbd9d2014bac13e2ef17e7e62e626558ccf5290",
+    "docs/ai-evolution/地图主片.srt": "26f0d41c79d16a98d490bcfb47e17b62d1ab45f90690b31a34101cc1be0bb35a",
+    "docs/技术报告/国赛交付/只补问一句-技术报告.pdf": "63671ee0fcc48399b47feae3dcaee1ce2cfa734b7114d96ef9caaa78a0a02b73",
     "docs/ai-evolution/终验/消息索引.json": "70fb899ad74cafa8217ec565b895b120f670e3bd79b3f97d12b5f732e59be762",
-    "docs/ai-evolution/终验/逐句同步.csv": "54aacf8dcb299d1fc362c4259333a8494c7ef749383be6d11497814f92e6e7a2",
-    "docs/ai-evolution/终验/协作画面对照.csv": "90c3a82f515bbe8cf4ea86db2d9c82dde161c404fa71f27e46faf784f72d9e4b",
+    "docs/ai-evolution/终验/逐句同步.csv": "f52efff7b9b462e62795e31e6d43b209340c814ae34d3cd2fac1f7afa4e61101",
+    "docs/ai-evolution/终验/协作画面对照.csv": "327b0e3ef201a5839b59b561d1af1ecfea67c941a3d4c475b4ad48f9caab5655",
     "docs/ai-evolution/终验/第33至36轮提交映射.csv": "be4254b7429b4b6a26e832fb5e80051d2fa6c297d8454010e1614812521d40c2",
     "docs/ai-evolution/终验/命令复验.csv": "c2e23991301c19b136b96d013b2aaa69442055da5278eb0b90e9f659fca173d9",
     "docs/ai-evolution/终验/时间隔离.md": "9a273254759cb534bfbca26c6335684a9fe84a91554e2d5a401300d2b2df3160",
     "docs/ai-evolution/终验/反证撤回.md": "beb995666f4ba3cb0a790c49a5b9fbe5722d3522363b33bd1ac896b58bd3f780",
-    "docs/ai-evolution/终验/动作归一.md": "39b90041abf009a9892c8283789f1636334b9b8e22db54554e2ca33db3d23580",
-    "README.md": "9e0b3eaf86126f11cd2e4f12106fd44d1b1fe76abbb7d0ce0eaf72255378ea12",
-    "index.html": "a56ba33e0d6397b086b19f46e9ea399df0fcda2daaea9c02a99ecc695ec7d065",
+    "docs/ai-evolution/终验/动作归一.md": "7cb078a1d44e0de491d1f184374b538dbc0ed354e92ae06f40888a9bfab33dad",
+    "README.md": "9e5923ad6bf8dbf0d563d73c1138032f2c2b8b86cfde89ac131c30a6cab9a47d",
+    "index.html": "f6e41f4a0c15c992593a7b866c570427e4e4d4457a25d294272012a3adcaa374",
     "docs/工程架构.md": "9b3d9398586ea04e9bd880422db63c3dcb6b04537fa968526a9e9086dc14975f",
-    "docs/技术报告/README.md": "2eb46ec2e4154897688526426bfb26180fc214edae77452703c67858b1064047",
-    "docs/ai-evolution/当前复核.md": "ebbb9eea8faa3503e33d57b7dc515827a4bda5d8d261f21df0ea7382cc7d9b69",
-    "docs/ai-evolution/视频与复验.md": "8558815da5683dc8b9ab07e559c052d84b1f3498abf0e91c77c789901e51dc88",
-    "docs/ai-evolution/终验/README.md": "60255eda718b1903b540bdf00a73e05e17bd44c3ce711b667fbee677681d0d23",
+    "docs/技术报告/README.md": "1e165ecb28516ed24ef07ab0ad0eaef0f689eba239a806def1308b2b39ec7e4e",
+    "docs/ai-evolution/当前复核.md": "7a06dbe72925c058b973144b64daddbeec8c466246e56d971011a79b1e472dbd",
+    "docs/ai-evolution/视频与复验.md": "8f71f09bcbf9c3404b5a62dddb78969f4e4dfe43add758c7742e9159ebf78263",
+    "docs/ai-evolution/终验/README.md": "836bef838ae07fb9e8400422f697b066a7aa78868bc85c687c04af74d2021ef7",
     "docs/技术报告/国赛交付/三视口.json": "16c2c8f2287df26257fcb6f416d30125ce3dcc1413b98c42cc3854e299d1d9af",
     "docs/ai-evolution/home.png": "7fe2d7bc5bcf387525a39625a959d9e3d7193884e0fd65fc151b207d5b57af57",
     "docs/ai-evolution/phone.png": "dfa721f1ead3a1191be08c4e84f9f0d4ce485e844df206e6a79e5f723324c7b4",
@@ -44,14 +44,14 @@
     "docs/技术报告/国赛交付/复现记录/表9-施工演练.sse": "f865004ef02e8d68eda0d388d4e6faa69ca3b3c4572ebba204a8290d26f70fc6",
     "docs/技术报告/国赛交付/复现记录/语义诊断.json": "97d42e422b96d52387e34bd49c67856cf29f72ed795de49c1902b1456ecfd82a",
     "docs/ai-evolution/README.md": "7dd62d14deb6d0b429ff3ff9a584e5648371acd60e1baef6facd5fc8a2b7a636",
-    "docs/ai-evolution/Prompt历史快照/SHA256SUMS.txt": "2fa168767eb11b4533978c9e910807897bba37b478838946a6a574a13f463446",
-    "docs/ai-evolution/Prompt历史快照/verify.py": "8c7957fe68a43a734261f85f56c0b7fbb2d0942aa6628751759b09a2c3d47810"
+    "docs/ai-evolution/Prompt历史快照/SHA256SUMS.txt": "08e5b0e827ba75a0b3ef3d924db257025627b4a55ca65e8e1e1c52567e9fa5c8",
+    "docs/ai-evolution/Prompt历史快照/verify.py": "ec21bdb961f2002cc11553b13078222f76d2785bbe3fc9bc60b52f88bb4b9958"
   },
   "video": {
     "name": "只补问一句-演示视频-1080P.mp4",
-    "sha256": "2c5d55ccd262a8a0f2ac5386c9c0a96504c392f7b5f6dfc951c51a9c396c20b1",
-    "size": 197111074,
-    "video_payload": "SHA256=c0c347ae2da2cf8789a123732813f1dceb8f916b3a3cf8f5dd3c5d24d0ecd870",
+    "sha256": "76fc8389142246d23d0ad0d6a81589511b5d6072c0fea0d895347b708eba3539",
+    "size": 182663593,
+    "video_payload": "SHA256=2db2d67ec02a3d9cfa6aa9454ddb777fb268f10e2d1a98b7e01e2eca9e87149a",
     "frame_count": 11501,
     "seconds": 460.12,
     "frame_rate": 25,
@@ -100,11 +100,11 @@
       ],
       [
         210.0,
-        "AI 协同 · 本次读取第 11、25 轮原始指令"
+        "AI 协同 · 核验约束与换序复现"
       ],
       [
         235.0,
-        "AI 协同 · 第 25 轮原速开发录屏"
+        "AI 协同 · 开发原录与明文指令"
       ],
       [
         268.52,
@@ -142,51 +142,59 @@
         445.0,
         "交给下一位志愿者"
       ]
-    ]
+    ],
+    "credits": {
+      "credit_start_seconds": 455.72,
+      "credit_frames_checked": 110,
+      "map_attribution": "公开地图报错    © OpenStreetMap contributors",
+      "center_x_min": 960.0,
+      "center_x_max": 960.5
+    }
   },
   "speech": {
     "sample_rate": 48000,
     "audio_samples": 22080000,
-    "srt_sha256": "d24116e097d21dc5b51e98e151cfadd2198fbc227d5167b25659774e575e35af",
-    "sha256": "2c5d55ccd262a8a0f2ac5386c9c0a96504c392f7b5f6dfc951c51a9c396c20b1",
-    "n": 94,
+    "srt_sha256": "26f0d41c79d16a98d490bcfb47e17b62d1ab45f90690b31a34101cc1be0bb35a",
+    "sha256": "76fc8389142246d23d0ad0d6a81589511b5d6072c0fea0d895347b708eba3539",
+    "n": 95,
     "max_absolute_lag_samples": 0,
-    "lowest_correlation": 0.98275,
-    "measurement": "逐句核对字幕与剪辑记录，时间按毫秒舍入。用解码后的 AAC 和原始干声在 ±40 ms 内搜索互相关峰。"
+    "lowest_correlation": 0.9797508,
+    "measurement": "字幕时间按毫秒舍入。解码音轨与 48 kHz 单声道干声在 ±40 ms 内寻找相关峰。表中逐句指纹取字幕区间内的小端 float32 干声。第 74 句使用剪辑后的干声。"
   },
   "collaboration": {
-    "film_sha256": "2c5d55ccd262a8a0f2ac5386c9c0a96504c392f7b5f6dfc951c51a9c396c20b1",
+    "film_sha256": "76fc8389142246d23d0ad0d6a81589511b5d6072c0fea0d895347b708eba3539",
     "fps": 25,
     "frame_count": 4000,
     "seconds": 160.0,
     "parts": [
       {
-        "part": "提示词复核",
+        "part": "指令回读",
         "frames": 625,
         "seconds": 25.0,
         "source_start": 11.52,
         "film_start": 210.12,
         "first_frame": 5251,
-        "minimum_correlation": 0.943148,
-        "mean_correlation": 0.969811,
+        "minimum_correlation": 0.94131,
+        "mean_correlation": 0.971563,
         "source_sha256": "bf577ffb0dcacbebe0d88d8da5254c031b947e65c2e7645b530633dd970f7519",
         "source_step": 1
       },
       {
-        "part": "第25轮开发原录",
+        "part": "真实开发原录",
         "frames": 3375,
         "seconds": 135.0,
         "source_start": 14.0,
         "film_start": 235.12,
         "first_frame": 5876,
-        "minimum_correlation": 0.943877,
-        "mean_correlation": 0.976497,
+        "minimum_correlation": 0.954511,
+        "mean_correlation": 0.978704,
         "source_sha256": "8f4038c7e02d2d01360f20d421f8b633c115c0b2b3fbd60cf70b91974c44fc35",
         "source_step": 1
       }
     ],
     "min_threshold": 0.94,
-    "measure": "按显示时间戳对比两份原录的裁切灰度图。章节整秒入口比首个对应画面早 0.12 秒。"
+    "measure": "按成片显示时间戳比对录屏可见区域的灰度图。章节标记比首个相应画面早 0.12 秒。明文指令展开稿和红线是后期标注。",
+    "red_annotations": 84
   },
   "sound": {
     "lufs": -15.96,
