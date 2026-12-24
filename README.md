@@ -1,3 +1,11 @@
+<p align="center">
+  <a href="https://crossing-workbench.vercel.app/"><img src="docs/ai-evolution/online-demo.svg" width="224" height="56" alt="在线体验"></a>
+  <br>
+  <a href="https://crossing-workbench.vercel.app/">crossing-workbench.vercel.app</a> · 免登录 · 免安装 · 无需 API Key
+</p>
+
+打开后点 **「先定位后认错」**，看地图上的搜索范围和待核清单一起变化，任务从 **4 项减到 3 项，再恢复到 4 项**。
+
 # 只补问一句 · 城市过街设施报错高可信核验工作台
 
 **给地图志愿者的过街报错核验助手。** 你收到一条留言，下一位同伴正好要去现场。把留言和坐标交给工作台，就能拿到一张写明第一站、查找范围和依据的[现场核验单](docs/技术报告/国赛交付/现场核验单.txt)。

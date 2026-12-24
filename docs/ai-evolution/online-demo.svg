@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="56" viewBox="0 0 224 56" role="img" aria-labelledby="label">
+  <title id="label">在线体验</title>
+  <rect x=".5" y=".5" width="223" height="55" rx="13" fill="#007767" stroke="#159582"/>
+  <g fill="#ffffff">
+    <path d="M19 38l5-16h5l-4 16zm9 0 4-16h5l-3 16zm9 0 3-16h5l-2 16z"/>
+    <circle cx="44" cy="16" r="3" fill="#c4fa55"/>
+    <text x="114" y="36" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-weight="700" font-size="22" letter-spacing="2">在线体验</text>
+  </g>
+  <path d="M184 36l16-16m-15 0h15v15" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
