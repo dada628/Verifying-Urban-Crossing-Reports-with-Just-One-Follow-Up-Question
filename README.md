@@ -1,5 +1,6 @@
 <p align="center">
-  <a href="https://crossing-workbench.vercel.app/"><img src="docs/ai-evolution/online-demo.svg" width="224" height="56" alt="在线体验"></a>
+  <a href="https://crossing-workbench.vercel.app/"><img src="docs/ai-evolution/online-demo.svg" width="46%" alt="在线体验"></a>&nbsp;&nbsp;
+  <a href="https://crossing-guide.vercel.app/"><img src="docs/ai-evolution/project-guide.svg" width="46%" alt="作品介绍"></a>
   <br>
   <a href="https://crossing-workbench.vercel.app/">crossing-workbench.vercel.app</a> · 免登录 · 免安装 · 无需 API Key
 </p>

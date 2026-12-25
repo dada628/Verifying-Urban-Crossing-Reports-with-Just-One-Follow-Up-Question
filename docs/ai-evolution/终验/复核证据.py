@@ -60,7 +60,7 @@ def validate(movie=None):
         h,key=line.split('  ',1)
         path=(ROOT/key).resolve()
         check(path.is_relative_to(ROOT) and sha(path)==h,'文件有变动 '+key)
-    check(sha(D/'成片核对.json')=='ec90f1a432d7800ed5b20fd47614e7b14b266dcf46787d50e849160a464ba755','当前报告、成片及复核记录清单已变更')
+    check(sha(D/'成片核对.json')=='45318779f15e734f32bb402703395347de8aa4cb59e0c7ee767cdf5da2e9b798','当前报告、成片及复核记录清单已变更')
     item=read(D/'成片核对.json')
     for file,h in item['attachment_hashes'].items():
         path=(ROOT/file).resolve()

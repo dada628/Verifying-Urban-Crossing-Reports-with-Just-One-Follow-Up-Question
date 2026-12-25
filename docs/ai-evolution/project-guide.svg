@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="56" viewBox="0 0 224 56" role="img" aria-labelledby="label">
+  <title id="label">作品介绍</title>
+  <rect x=".5" y=".5" width="223" height="55" rx="13" fill="#0A3640" stroke="#21616A"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 21c-4-3-8-3-13-3v18c5 0 9 0 13 3 4-3 8-3 13-3V18c-5 0-9 0-13 3zm0 0v18" stroke="#ffffff" stroke-width="2.2"/>
+    <path d="M37 19v9l2.5-2L42 28v-9" fill="#c4fa55" stroke="#c4fa55"/>
+    <path d="M184 36l16-16m-15 0h15v15" stroke="#ffffff" stroke-width="2.8"/>
+  </g>
+  <text x="114" y="36" text-anchor="middle" fill="#ffffff" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-weight="700" font-size="22" letter-spacing="2">作品介绍</text>
+</svg>
